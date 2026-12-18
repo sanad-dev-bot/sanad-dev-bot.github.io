@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="الرد التلقائي — تطبيق أندرويد من Hamo Dev يرد على رسائلك وانت مشغول. نزّل الإصدار 1.7." />
+<link rel="icon" href="data:," />
+<title>Hamo Dev — الرد التلقائي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#071527;
+    --navy-2:#0a1f3a;
+    --navy-3:#0e2a4d;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.07);
+    --line:rgba(148,197,255,.16);
+    --ink:#eef5ff;
+    --muted:#a9bdd6;
+    --faint:#7e93b0;
+    --emerald:#10c98d;
+    --emerald-2:#0aa877;
+    --emerald-soft:rgba(16,201,141,.13);
+    --gold:#e8b64c;
+    --gold-soft:rgba(232,182,76,.13);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -120px, rgba(16,201,141,.16), transparent 60%),
+      radial-gradient(760px 480px at 8% 12%, rgba(232,182,76,.08), transparent 55%),
+      linear-gradient(180deg,var(--navy-2) 0%,var(--navy) 420px,var(--navy) 100%);
+    color:var(--ink);
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;line-height:1.3;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  ::selection{background:rgba(16,201,141,.35)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:52px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .dev-badge{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--gold-soft);border:1px solid rgba(232,182,76,.35);
+    color:#f3cd7e;border-radius:999px;padding:6px 16px 6px 12px;
+    font-size:.92rem;font-weight:600;
+  }
+  .dev-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+  .dev-badge bdi{font-family:"Cairo",sans-serif;font-weight:800;letter-spacing:.02em}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,4.4rem);font-weight:900;margin:20px 0 6px;
+    background:linear-gradient(120deg,#ffffff 30%,#9fe8cd 75%,var(--emerald));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .tagline{font-size:clamp(1.08rem,2.6vw,1.3rem);color:var(--muted);max-width:34em}
+  .hero .tagline strong{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
+  .btn-download{
+    display:inline-flex;align-items:center;gap:12px;
+    background:linear-gradient(135deg,#17dc9c,var(--emerald-2));
+    color:#04241a;text-decoration:none;font-family:"Cairo",sans-serif;
+    font-weight:800;font-size:1.22rem;padding:16px 34px;border-radius:16px;
+    box-shadow:0 14px 34px rgba(16,201,141,.32),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .18s ease,box-shadow .18s ease;
+    min-height:60px;
+  }
+  .btn-download:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(16,201,141,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-download:active{transform:translateY(0)}
+  .btn-download svg{flex:none}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:9px;min-height:52px;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    text-decoration:none;font-weight:600;padding:12px 22px;border-radius:16px;
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .btn-ghost:hover{border-color:rgba(16,201,141,.5);background:var(--panel-2)}
+  .meta-line{margin-top:18px;color:var(--faint);font-size:.95rem;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .meta-line span{display:inline-flex;align-items:center;gap:7px}
+  .meta-line svg{color:var(--emerald);flex:none}
+  .temp-note{
+    margin-top:22px;display:flex;gap:11px;align-items:flex-start;
+    background:var(--gold-soft);border:1px solid rgba(232,182,76,.3);
+    border-radius:14px;padding:13px 16px;color:#f0d9a4;font-size:.96rem;max-width:36em;
+  }
+  .temp-note svg{flex:none;margin-top:4px;color:var(--gold)}
+  .temp-note a{color:#ffd97a;font-weight:700;text-underline-offset:3px}
+  .install-note{margin-top:20px;border-color:rgba(232,182,76,.55);background:rgba(232,182,76,.17);color:#f7e3b2}
+  .install-note strong{color:#ffd97a}
+
+  /* Phone mockup */
+  .phone-zone{display:flex;justify-content:center}
+  .phone{
+    width:min(300px,86vw);border-radius:42px;padding:12px;
+    background:linear-gradient(160deg,#16365f,#081a30);
+    border:1px solid rgba(148,197,255,.28);
+    box-shadow:0 34px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.02),0 0 90px rgba(16,201,141,.14);
+    transform:rotate(-2deg);
+  }
+  .screen{
+    border-radius:32px;overflow:hidden;background:#0b1e36;
+    border:1px solid rgba(255,255,255,.06);padding:18px 16px 20px;min-height:520px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .notch{width:92px;height:22px;background:#05101f;border-radius:999px;margin:0 auto}
+  .busy-card{
+    background:linear-gradient(135deg,rgba(16,201,141,.22),rgba(16,201,141,.08));
+    border:1px solid rgba(16,201,141,.45);border-radius:18px;padding:14px 16px;
+  }
+  .busy-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .busy-card .title{font-family:"Cairo",sans-serif;font-weight:800;font-size:.97rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .pulse{width:10px;height:10px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,201,141,.55);animation:pulse 2s infinite;flex:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(16,201,141,0)}100%{box-shadow:0 0 0 0 rgba(16,201,141,0)}}
+  .stop-btn{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;
+    font-family:inherit;font-weight:700;font-size:.85rem;border-radius:999px;padding:5px 16px;min-height:34px;
+  }
+  .busy-card p{color:#b9e9d5;font-size:.86rem;margin-top:4px;line-height:1.6}
+  .chat{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .bubble{max-width:88%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.65}
+  .bubble.in{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.07);border-bottom-right-radius:5px;align-self:flex-start}
+  .bubble.out{background:linear-gradient(135deg,#0e7c5c,#0aa877);color:#eafff6;border-bottom-left-radius:5px;align-self:flex-end}
+  .bubble .who{display:block;font-size:.74rem;font-weight:700;color:var(--gold);margin-bottom:2px}
+  .bubble.out .who{color:#ffe1a1}
+  .bubble .when{display:block;font-size:.7rem;opacity:.65;margin-top:3px;text-align:left}
+  .screen .foot{margin-top:auto;display:flex;align-items:center;gap:7px;color:var(--faint);font-size:.76rem;justify-content:center;white-space:nowrap}
+  .screen .foot svg{color:var(--emerald)}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{max-width:44em;margin-bottom:30px}
+  .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.3rem);font-weight:800}
+  .sec-head h2 .accent{color:var(--emerald)}
+  .sec-head p{color:var(--muted);margin-top:8px;font-size:1.02rem}
+  .rule{width:64px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--gold));margin-bottom:18px}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feature{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;transition:border-color .18s ease,background .18s ease;
+  }
+  .feature:hover{border-color:rgba(16,201,141,.45);background:var(--panel-2)}
+  .feature.wide{grid-column:span 2;background:linear-gradient(135deg,rgba(16,201,141,.14),rgba(232,182,76,.06));border-color:rgba(16,201,141,.35)}
+  .f-icon{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:15px;
+    background:var(--emerald-soft);color:var(--emerald);border:1px solid rgba(16,201,141,.3);
+  }
+  .feature.gold .f-icon{background:var(--gold-soft);color:var(--gold);border-color:rgba(232,182,76,.35)}
+  .feature h3{font-size:1.13rem;font-weight:800;margin-bottom:6px}
+  .feature p{color:var(--muted);font-size:.97rem}
+
+  /* Supported apps */
+  .apps-panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px 28px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:9px;
+    background:rgba(255,255,255,.055);border:1px solid var(--line);
+    border-radius:999px;padding:9px 18px 9px 14px;font-weight:600;font-size:.98rem;min-height:44px;
+  }
+  .chip .swatch{width:11px;height:11px;border-radius:4px;flex:none}
+  .apps-note{margin-top:22px;color:var(--muted);display:flex;gap:11px;align-items:flex-start;font-size:.98rem}
+  .apps-note svg{flex:none;margin-top:5px;color:var(--gold)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;counter-reset:step}
+  .step{
+    display:flex;gap:18px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 22px;
+  }
+  .step-num{
+    flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:1.15rem;color:#04241a;
+    background:linear-gradient(135deg,#2ee6ac,var(--emerald-2));
+    box-shadow:0 8px 20px rgba(16,201,141,.3);
+  }
+  .step:nth-child(even) .step-num{background:linear-gradient(135deg,#f4cf7d,#d99f2e);color:#2e2003;box-shadow:0 8px 20px rgba(232,182,76,.28)}
+  .step h3{font-size:1.1rem;font-weight:800;margin-bottom:5px}
+  .step p{color:var(--muted);font-size:.97rem}
+  .step p b{color:var(--ink);font-weight:600}
+
+  /* Privacy */
+  .privacy-panel{
+    background:linear-gradient(150deg,rgba(16,201,141,.1),rgba(255,255,255,.03) 55%);
+    border:1px solid rgba(16,201,141,.32);border-radius:26px;padding:34px 32px;
+    display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start;
+  }
+  .shield{
+    width:86px;height:86px;border-radius:26px;display:grid;place-items:center;
+    background:var(--emerald-soft);border:1px solid rgba(16,201,141,.4);color:var(--emerald);
+  }
+  .privacy-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+  .privacy-list li{display:flex;gap:11px;align-items:flex-start;color:var(--muted);font-size:.99rem}
+  .privacy-list svg{flex:none;margin-top:5px;color:var(--emerald)}
+  .privacy-list b{color:var(--ink);font-weight:600}
+
+  /* Contact */
+  .contact-panel{
+    text-align:center;background:var(--panel);border:1px solid var(--line);
+    border-radius:26px;padding:44px 28px;margin-bottom:10px;
+  }
+  .contact-panel h2{font-size:clamp(1.6rem,4.2vw,2.15rem);font-weight:800}
+  .contact-panel p{color:var(--muted);margin:10px auto 26px;max-width:36em}
+  .btn-whatsapp{
+    display:inline-flex;align-items:center;gap:12px;min-height:60px;
+    background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;text-decoration:none;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:1.15rem;
+    padding:15px 32px;border-radius:16px;box-shadow:0 14px 32px rgba(37,211,102,.28);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(37,211,102,.36)}
+  .contact-num{display:block;margin-top:16px;color:var(--muted);font-size:1.02rem}
+  .contact-num bdi{font-family:"Cairo",sans-serif;font-weight:800;color:var(--ink);letter-spacing:.06em}
+
+  footer{
+    margin-top:64px;border-top:1px solid var(--line);
+    padding:30px 0 38px;text-align:center;color:var(--faint);font-size:.95rem;
+  }
+  footer .brand{font-family:"Cairo",sans-serif;font-weight:800;color:var(--muted)}
+  footer a{color:var(--muted);text-underline-offset:3px;padding:8px 4px;display:inline-block}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .features{grid-template-columns:1fr 1fr}
+    .feature.wide{grid-column:span 2}
+    .steps{grid-template-columns:1fr}
+    .privacy-panel{grid-template-columns:1fr;gap:20px;padding:28px 24px}
+    .shield{width:64px;height:64px;border-radius:20px}
+  }
+  @media (max-width:600px){
+    .hero{padding-top:36px}
+    .features{grid-template-columns:1fr}
+    .feature.wide{grid-column:span 1}
+    .privacy-list{grid-template-columns:1fr}
+    .cta-row{flex-direction:column;align-items:stretch}
+    .btn-download,.btn-ghost{justify-content:center}
+    .apps-panel{padding:24px 20px}
+    section{padding-top:44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .pulse{animation:none}
+    .btn-download,.btn-whatsapp{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="dev-badge"><span class="dot"></span> المطور: محمد أسامة — <bdi>Hamo Dev</bdi></span>
+      <h1>الرد التلقائي</h1>
+      <p class="tagline">مشغول ومش قادر ترد؟ <strong>شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك</strong> على رسائل واتساب وماسنجر وغيرها — رد مهذب من اختيارك، بيتكرر كل 5 دقائق بس لو الشخص فضل يبعت، من غير ما يزعج حد.</p>
+
+      <div class="cta-row">
+        <a class="btn-download" id="downloadBtn" href="auto-reply.apk.b64" download="auto-reply.apk">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          تنزيل التطبيق APK
+        </a>
+        <a class="btn-ghost" href="#how">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M12 11v5"/></svg>
+          طريقة الاستخدام
+        </a>
+      </div>
+
+      <p class="temp-note install-note">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <span><strong>مهم:</strong> بعد التنزيل افتح ملف <bdi dir="ltr">auto-reply.apk</bdi> على طول وثبّته، <strong>ما تعملش استخراج للملف أبداً</strong>. لو التليفون سألك تفتحه بإيه اختار مثبّت الحزم (<bdi dir="ltr">Package installer</bdi>).</span>
+      </p>
+
+      <div class="meta-line">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> الإصدار 1.7</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg> أندرويد 8.0 فأحدث</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg> حجم صغير حوالي 93 كيلوبايت</span>
+      </div>
+
+      <p class="temp-note">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>رابط التنزيل ثابت ومش بينتهي، نزّل التطبيق في أي وقت من الزرار اللي فوق.</span>
+      </p>
+    </div>
+
+    <div class="phone-zone" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="busy-card">
+            <div class="row">
+              <span class="title"><span class="pulse"></span> وضع مشغول شغّال</span>
+              <span class="stop-btn">إيقاف</span>
+            </div>
+            <p>الرد التلقائي بيرد بدل منك دلوقتي. دوس «إيقاف» لما ترجع.</p>
+          </div>
+          <div class="chat">
+            <div class="bubble in">
+              <span class="who">أحمد — واتساب</span>
+              يا محمد، انت فين؟ محتاجك في حاجة مهمة
+              <span class="when">10:42 ص</span>
+            </div>
+            <div class="bubble out">
+              <span class="who">رد تلقائي</span>
+              أهلاً بيك، أنا مشغول حالياً ومش قادر أرد. هرجعلك أول ما أفضى إن شاء الله.
+              <span class="when">10:42 ص ✓✓</span>
+            </div>
+            <div class="bubble in">
+              <span class="who">سارة — ماسنجر</span>
+              تمام، مستنياك لما ترجع
+              <span class="when">11:05 ص</span>
+            </div>
+          </div>
+          <div class="foot">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            بيشتغل على جهازك بس — من غير إنترنت
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>مزايا <span class="accent">تخليك مطمّن</span> وانت مشغول</h2>
+        <p>كل حاجة معمولة عشان الرد يوصل بأدب، من غير إزعاج ومن غير ما تفقد السيطرة لحظة واحدة.</p>
+      </div>
+      <div class="features">
+        <article class="feature wide">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></div>
+          <h3>وضع مشغول بإشعار ثابت وزرار إيقاف</h3>
+          <p>أول ما تشغّل وضع مشغول بيظهر إشعار ثابت في شريط الإشعارات يفكّرك إنه شغّال، وفيه زرار إيقاف فوري — تقفله في ثانية أول ما ترجع، من غير ما تفتح التطبيق أصلاً.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>الرد بيتكرر كل 5 دقائق</h3>
+          <p>لو الشخص فضل يبعت رسائل، الرد بيتبعت تاني بعد 5 دقائق بس مش ساعة كاملة. وتقدر تغيّر المدة من إعداد «تكرار الرد كل» جوه التطبيق: 5 أو 15 أو 30 دقيقة أو ساعة، على حسب ما يناسبك.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+          <h3>الخاص فقط، والجروبات مستثناة</h3>
+          <p>الرد بيروح للمحادثات الخاصة بس، والجروبات برّه الموضوع افتراضياً عشان ما يحصلش إحراج قدام الكل.</p>
+        </article>
+        <article class="feature gold">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <h3>اختيار جروبات مسموحة من «اختر من اللي بعتولك»</h3>
+          <p>عايز جروب معين يرد فيه؟ أول ما توصلك رسالة منه من أي برنامج مراسلة — حتى نسخ واتساب المعدّلة أو المكررة — اسمه بيظهر لوحده جوه التطبيق تحت «اختر من اللي بعتولك». دوس عليه واسمح له واحفظ، وبعدها يرد فيه زي الخاص بالظبط، من غير ما تكتب أي اسم بإيدك. وزرار «تحديث القائمة» بيفحص الإشعارات الموجودة ويقولك لقّى إيه بالظبط.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></div>
+          <h3>نص رد قابل للتعديل</h3>
+          <p>اكتب الرد بصياغتك انت — رسمي، ودود، أو حتى بلمستك الخاصة — والتطبيق يبعته زي ما كتبته بالحرف.</p>
+        </article>
+        <article class="feature">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16.5" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+          <h3>تشغيل وإيقاف لكل برنامج لوحده</h3>
+          <p>فعّل الرد على واتساب بس واقفله على ماسنجر، أو العكس — كل برنامج ليه مفتاحه المستقل تماماً.</p>
+        </article>
+        <article class="feature gold">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 11-4.6"/><path d="m16.5 16.5 5 5"/><path d="m21.5 16.5-5 5"/></svg></div>
+          <h3>أشخاص مستثنيين من الرد</h3>
+          <p>أسماء اللي بيبعتولك بتظهر لوحدها تحت «اختر من اللي بعتولك» أول ما توصلك رسالة منهم من أي برنامج مراسلة، حتى نسخ واتساب المعدّلة — دوس على الشخص واستثنيه، ومش هيوصله الرد التلقائي أبداً حتى لو وضع مشغول مفعّل، وحتى لو بعت في جروب مسموح.</p>
+        </article>
+        <article class="feature gold">
+          <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>بدون إنترنت وبدون جمع بيانات</h3>
+          <p>التطبيق مش متصل بحساب واتساب أو ماسنجر بتاعك ومش بيقرأ محادثاتك — هو بيشوف بس إشعارات الرسائل اللي توصلك وبإذنك انت. وما عندوش صلاحية إنترنت أصلاً، وكل حاجة بتحصل على جهازك بس. خصوصيتك مش للبيع.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supported apps -->
+  <section id="apps">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>البرامج <span class="accent">المدعومة</span></h2>
+        <p>مش واتساب وماسنجر بس — الرد التلقائي بيشتغل مع أشهر برامج المحادثة، وكل برنامج تقدر تشغّله أو تقفله لوحده.</p>
+      </div>
+      <div class="apps-panel">
+        <div class="chips">
+          <span class="chip"><span class="swatch" style="background:#25d366"></span>واتساب</span>
+          <span class="chip"><span class="swatch" style="background:#128c7e"></span>واتساب بيزنس</span>
+          <span class="chip"><span class="swatch" style="background:#0084ff"></span>ماسنجر</span>
+          <span class="chip"><span class="swatch" style="background:#4aa8ff"></span>ماسنجر لايت</span>
+          <span class="chip"><span class="swatch" style="background:#1877f2"></span>فيسبوك</span>
+          <span class="chip"><span class="swatch" style="background:#229ed9"></span>تيليجرام</span>
+          <span class="chip"><span class="swatch" style="background:#e1306c"></span>إنستجرام</span>
+          <span class="chip"><span class="swatch" style="background:#3a76f0"></span>سيجنال</span>
+          <span class="chip"><span class="swatch" style="background:#7360f2"></span>فايبر</span>
+          <span class="chip"><span class="swatch" style="background:#00b4e6"></span>إيمو</span>
+          <span class="chip"><span class="swatch" style="background:#5865f2"></span>ديسكورد</span>
+          <span class="chip"><span class="swatch" style="background:#f7e017"></span>سناب شات</span>
+          <span class="chip"><span class="swatch" style="background:#06c755"></span>لاين</span>
+          <span class="chip"><span class="swatch" style="background:#07c160"></span>وي شات</span>
+          <span class="chip"><span class="swatch" style="background:#00aff0"></span>سكايب</span>
+          <span class="chip"><span class="swatch" style="background:#e7e9ea"></span>X (تويتر)</span>
+          <span class="chip"><span class="swatch" style="background:#1a73e8"></span>رسائل جوجل</span>
+        </div>
+        <p class="apps-note">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M12 11v5"/></svg>
+          <span>الرد بيشتغل بس لو إشعار الرسالة فيه زرار رد، وكل برنامج ليه مفتاح تشغيل/إيقاف لوحده.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to use -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>طريقة <span class="accent">الاستخدام</span></h2>
+        <p>ست خطوات بسيطة وتكون جاهز — الإعداد بياخد دقيقة واحدة بس.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3>نزّل وثبّت التطبيق</h3>
+            <p>نزّل ملف الـ APK من الزرار اللي فوق وثبّته. ممكن تحتاج تسمح بالتثبيت من المتصفح، ولو <b>Play Protect</b> حذّرك اختار <b>«تثبيت على أي حال»</b> — ده طبيعي لأن التطبيق من بره المتجر مؤقتاً.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3>فعّل الوصول للإشعارات</h3>
+            <p>افتح التطبيق واسمح له بالوصول للإشعارات. دي الطريقة اللي بيعرف بيها إن فيه رسالة جت، وبيرد عليها من زرار الرد اللي في الإشعار نفسه. ولو تليفونك شاومي أو ريدمي (<bdi dir="ltr">MIUI</bdi>) فعّل «التشغيل التلقائي» للتطبيق وخلي إعداد البطارية على «بدون قيود» عشان النظام ما يقفلش الخدمة. ولو حاجة وقفت، افتح قسم «تشخيص سريع» جوه التطبيق وهيقولك حالة صلاحية الإشعارات والخدمة على طول.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h3>عدّل نص الرد</h3>
+            <p>اكتب الرسالة اللي عايزها توصل للناس وانت مشغول، بصياغتك وأسلوبك، واحفظها. ومن إعداد <b>«تكرار الرد كل»</b> اختار الرد يتبعت تاني بعد قد إيه لو الشخص فضل يبعت: 5 دقائق (الافتراضي) أو 15 أو 30 دقيقة أو ساعة.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">4</span>
+          <div>
+            <h3>اختار البرامج والجروبات المسموحة والمستثنيين</h3>
+            <p>شغّل الرد على البرامج اللي تعجبك بس. وبعدين افتح قسم <b>«اختر من اللي بعتولك»</b> جوه التطبيق: أسماء الأشخاص والجروبات بتظهر فيه لوحدها أول ما توصلك رسالة منهم من أي برنامج مراسلة، حتى نسخ واتساب المعدّلة أو المكررة، من غير ما تكتب أي اسم بإيدك — دوس على الجروب عشان تسمح له بالرد، أو دوس على الشخص عشان تستثنيه، وبعدين احفظ. ولو الاسم لسه ما ظهرش، دوس زرار <b>«تحديث القائمة»</b> وهو هيفحص الإشعارات الموجودة ويقولك نتيجة الفحص. خليك فاكر: التطبيق مش متصل بحساب واتساب أو ماسنجر بتاعك ومش بيقرأ محادثاتك، هو بيشوف بس إشعارات الرسائل اللي توصلك وبإذنك انت.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">5</span>
+          <div>
+            <h3>شغّل وضع مشغول</h3>
+            <p>دوس زرار التشغيل وسيب الباقي على التطبيق. هيظهر إشعار ثابت يأكد إن الوضع شغّال.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">6</span>
+          <div>
+            <h3>اقفله لما ترجع</h3>
+            <p>أول ما تفضى، دوس <b>«إيقاف»</b> من الإشعار الثابت نفسه وارجع رد بنفسك عادي.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>سياسة <span class="accent">الخصوصية</span></h2>
+      </div>
+      <div class="privacy-panel">
+        <div class="shield">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <p style="color:var(--muted)">تطبيق «الرد التلقائي» معمول عشان يساعدك، مش عشان يتتبّعك. دي سياسة الخصوصية كاملة وببساطة:</p>
+          <ul class="privacy-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>بيشتغل بالكامل على جهازك</b> — مفيش سيرفرات ومفيش حسابات.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>مفيش صلاحية إنترنت</b> أصلاً، فمفيش أي حاجة بتطلع من تليفونك.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>مفيش جمع أو مشاركة أو بيع</b> لأي بيانات، لأي حد، لأي سبب.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>الوصول للإشعارات بيُستخدم <b>محلياً بس</b> لاكتشاف الرسائل وبعت الرد اللي انت اخترته.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>أسماء الجروبات والأشخاص اللي ظهروا وإعداداتك وسجل آخر ردود (اسم البرنامج والوقت بس) <b>بتتخزن على الجهاز فقط</b>.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تقدر <b>تلغي صلاحية الإشعارات في أي وقت</b> من إعدادات تليفونك، والتطبيق هيوقف فوراً.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>كود النسخة دي <b>محمي بالتشويش (<bdi dir="ltr">obfuscation</bdi>) وموقّع رقمياً</b>، عشان ما حدش يقدر يعدّل على التطبيق أو يعبث بيه.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <h2>تواصل مع المطور</h2>
+        <p>عندك سؤال، أو مشكلة في التثبيت، أو اقتراح لتحسين التطبيق؟ كلّم <strong>محمد أسامة</strong> على واتساب على طول.</p>
+        <a class="btn-whatsapp" href="https://wa.me/201006150778" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87Zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+          كلّمني على واتساب
+        </a>
+        <span class="contact-num">محمد أسامة — <bdi dir="ltr">01006150778</bdi></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>صنع بواسطة <span class="brand">محمد أسامة</span> • <span class="brand"><bdi>Hamo Dev</bdi></span> • الإصدار 1.7</p>
+    <p><a href="#privacy">سياسة الخصوصية</a> · <a href="#how">طريقة الاستخدام</a> · <a href="#apps">البرامج المدعومة</a> · <a href="#contact">تواصل مع المطور</a></p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('downloadBtn').addEventListener('click', async function (e) {
+  e.preventDefault();
+  var btn = this;
+  var label = btn.lastChild;
+  try {
+    btn.style.pointerEvents = 'none';
+    var res = await fetch('auto-reply.apk.b64');
+    if (!res.ok) throw new Error('fetch failed');
+    var b64 = (await res.text()).replace(/\s+/g, '');
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var blob = new Blob([bytes], {type: 'application/vnd.android.package-archive'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'auto-reply.apk';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  } catch (err) {
+    window.location.href = 'auto-reply.apk.b64';
+  } finally {
+    btn.style.pointerEvents = '';
+  }
+});
+</script>
+</body>
+</html>

@@ -268,86 +268,94 @@
     .pulse{animation:none}
     .btn-download,.btn-whatsapp{transition:none}
   }
+
+  /* App chooser grid (home) */
+  .home-hero{padding:44px 0 10px;text-align:center}
+  .home-hero h1{font-size:clamp(2.4rem,7vw,3.8rem);font-weight:900;margin:18px 0 8px;background:linear-gradient(120deg,#ffffff 30%,#9fe8cd 75%,var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .home-hero .tagline{color:var(--muted);font-size:clamp(1.02rem,2.6vw,1.22rem);max-width:40em;margin:0 auto}
+  .chooser{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;text-align:right}
+  .chooser-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+  .chooser-card:hover{border-color:rgba(16,201,141,.5);background:var(--panel-2);transform:translateY(-2px)}
+  .chooser-icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:1.75rem;background:var(--emerald-soft);border:1px solid rgba(16,201,141,.35);margin-bottom:14px}
+  .chooser-card.gold .chooser-icon{background:var(--gold-soft);border-color:rgba(232,182,76,.4)}
+  .chooser-card h3{font-size:1.28rem;font-weight:900;margin-bottom:5px}
+  .chooser-card p{color:var(--muted);font-size:.96rem;flex:1}
+  .chooser-meta{margin-top:14px;color:var(--faint);font-size:.88rem}
+  .premium-line{margin-top:10px;color:#f0d9a4;background:var(--gold-soft);border:1px solid rgba(232,182,76,.3);border-radius:12px;padding:8px 12px;font-size:.88rem}
+  .chooser-card .btn-download{margin-top:16px;justify-content:center;font-size:1.02rem;padding:12px 20px;min-height:52px}
+  .details-link{display:inline-block;margin-top:12px;color:var(--emerald);font-weight:700;text-decoration:none;text-align:center;padding:6px}
+  .details-link:hover{text-decoration:underline}
+  @media (max-width:900px){.chooser{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.chooser{grid-template-columns:1fr}.home-hero{padding-top:32px}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="dev-badge"><span class="dot"></span> المطور: محمد أسامة — <bdi>Hamo Dev</bdi></span>
-      <h1>الرد التلقائي</h1>
-      <p class="tagline">مشغول ومش قادر ترد؟ <strong>شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك</strong> على رسائل واتساب وماسنجر وغيرها — رد مهذب من اختيارك، بيتكرر كل 5 دقائق بس لو الشخص فضل يبعت، من غير ما يزعج حد.</p>
-
-      <div class="cta-row">
-        <a class="btn-download" id="downloadBtn" href="auto-reply.apk.b64" download="auto-reply.apk">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-          تنزيل التطبيق APK
-        </a>
-        <a class="btn-ghost" href="#how">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M12 11v5"/></svg>
-          طريقة الاستخدام
-        </a>
-      </div>
-
-      <p class="temp-note install-note">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-        <span><strong>مهم:</strong> بعد التنزيل افتح ملف <bdi dir="ltr">auto-reply.apk</bdi> على طول وثبّته، <strong>ما تعملش استخراج للملف أبداً</strong>. لو التليفون سألك تفتحه بإيه اختار مثبّت الحزم (<bdi dir="ltr">Package installer</bdi>).</span>
-      </p>
-
-      <div class="meta-line">
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> الإصدار 1.8</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg> أندرويد 8.0 فأحدث</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg> حجم صغير حوالي 93 كيلوبايت</span>
-      </div>
-
-      <p class="temp-note">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>رابط التنزيل ثابت ومش بينتهي، نزّل التطبيق في أي وقت من الزرار اللي فوق.</span>
-      </p>
-    </div>
-
-    <div class="phone-zone" aria-hidden="true">
-      <div class="phone">
-        <div class="screen">
-          <div class="notch"></div>
-          <div class="busy-card">
-            <div class="row">
-              <span class="title"><span class="pulse"></span> وضع مشغول شغّال</span>
-              <span class="stop-btn">إيقاف</span>
-            </div>
-            <p>الرد التلقائي بيرد بدل منك دلوقتي. دوس «إيقاف» لما ترجع.</p>
-          </div>
-          <div class="chat">
-            <div class="bubble in">
-              <span class="who">أحمد — واتساب</span>
-              يا محمد، انت فين؟ محتاجك في حاجة مهمة
-              <span class="when">10:42 ص</span>
-            </div>
-            <div class="bubble out">
-              <span class="who">رد تلقائي</span>
-              أهلاً بيك، أنا مشغول حالياً ومش قادر أرد. هرجعلك أول ما أفضى إن شاء الله.
-              <span class="when">10:42 ص ✓✓</span>
-            </div>
-            <div class="bubble in">
-              <span class="who">سارة — ماسنجر</span>
-              تمام، مستنياك لما ترجع
-              <span class="when">11:05 ص</span>
-            </div>
-          </div>
-          <div class="foot">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-            بيشتغل على جهازك بس — من غير إنترنت
-          </div>
-        </div>
-      </div>
+<header class="home-hero">
+  <div class="wrap">
+    <span class="dev-badge"><span class="dot"></span> المطور: محمد أسامة — <bdi>Hamo Dev</bdi></span>
+    <h1>تطبيقات Hamo Dev</h1>
+    <p class="tagline">ستة تطبيقات أندرويد مجانية وخفيفة من <strong>محمد أسامة</strong>، بتشتغل على جهازك من غير إنترنت ومن غير إعلانات. اختار التطبيق اللي يعجبك ونزّله على طول.</p>
+    <p class="temp-note install-note" style="margin:22px auto 0;text-align:right">
+      <span><strong>مهم:</strong> بعد التنزيل افتح ملف الـAPK على طول وثبّته، <strong>ما تعملش استخراج للملف أبداً</strong>. لو التليفون سألك تفتحه بإيه اختار مثبّت الحزم (<bdi dir="ltr">Package installer</bdi>)، ولو Play Protect حذّرك اختار «تثبيت على أي حال».</span>
+    </p>
+    <div class="chooser">
+        <article class="chooser-card">
+          <div class="chooser-icon" aria-hidden="true">💬</div>
+          <h3>الرد التلقائي</h3>
+          <p>مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها.</p>
+          <p class="chooser-meta">الإصدار 1.8 · حوالي 97 كيلوبايت · أندرويد 8.0 فأحدث · مجاني وبدون إعلانات</p>
+          <a class="btn-download" id="downloadBtn" href="auto-reply.apk.b64" download="auto-reply.apk">تنزيل الرد التلقائي APK</a>
+          <a class="details-link" href="#auto-reply-details">الشرح الكامل والمميزات ↓</a>
+        </article>
+        <article class="chooser-card gold">
+          <div class="chooser-icon" aria-hidden="true">🕌</div>
+          <h3>أذكار وصلاة</h3>
+          <p>مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد.</p>
+          <p class="chooser-meta">الإصدار 1.1 · حوالي 77 كيلوبايت · أندرويد 8.0 فأحدث · مجاني وبدون إعلانات</p><p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash لدعم التطوير — كل المزايا الأساسية مجانية.</p>
+          <a class="btn-download apk-download" href="prayer.apk.b64" download="prayer.apk" data-apk="prayer">تنزيل أذكار وصلاة APK</a>
+          <a class="details-link" href="#more-apps">الشرح الكامل والمميزات ↓</a>
+        </article>
+        <article class="chooser-card">
+          <div class="chooser-icon" aria-hidden="true">💰</div>
+          <h3>حاسبة المصاريف</h3>
+          <p>سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول.</p>
+          <p class="chooser-meta">الإصدار 1.1 · حوالي 61 كيلوبايت · أندرويد 8.0 فأحدث · مجاني وبدون إعلانات</p><p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash لدعم التطوير — كل المزايا الأساسية مجانية.</p>
+          <a class="btn-download apk-download" href="expenses.apk.b64" download="expenses.apk" data-apk="expenses">تنزيل حاسبة المصاريف APK</a>
+          <a class="details-link" href="#more-apps">الشرح الكامل والمميزات ↓</a>
+        </article>
+        <article class="chooser-card gold">
+          <div class="chooser-icon" aria-hidden="true">📄</div>
+          <h3>صور إلى PDF</h3>
+          <p>حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة.</p>
+          <p class="chooser-meta">الإصدار 1.1 · حوالي 65 كيلوبايت · أندرويد 8.0 فأحدث · مجاني وبدون إعلانات</p><p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash لدعم التطوير — كل المزايا الأساسية مجانية.</p>
+          <a class="btn-download apk-download" href="imgpdf.apk.b64" download="imgpdf.apk" data-apk="imgpdf">تنزيل صور إلى PDF APK</a>
+          <a class="details-link" href="#more-apps">الشرح الكامل والمميزات ↓</a>
+        </article>
+        <article class="chooser-card">
+          <div class="chooser-icon" aria-hidden="true">💊</div>
+          <h3>تذكير الأدوية</h3>
+          <p>ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة.</p>
+          <p class="chooser-meta">الإصدار 1.1 · حوالي 65 كيلوبايت · أندرويد 8.0 فأحدث · مجاني وبدون إعلانات</p><p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash لدعم التطوير — كل المزايا الأساسية مجانية.</p>
+          <a class="btn-download apk-download" href="meds.apk.b64" download="meds.apk" data-apk="meds">تنزيل تذكير الأدوية APK</a>
+          <a class="details-link" href="#more-apps">الشرح الكامل والمميزات ↓</a>
+        </article>
+        <article class="chooser-card gold">
+          <div class="chooser-icon" aria-hidden="true">🧹</div>
+          <h3>منظّم واتساب</h3>
+          <p>شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي.</p>
+          <p class="chooser-meta">الإصدار 1.1 · حوالي 32 كيلوبايت · أندرويد 8.0 فأحدث · مجاني وبدون إعلانات</p><p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash لدعم التطوير — كل المزايا الأساسية مجانية.</p>
+          <a class="btn-download apk-download" href="wacleaner.apk.b64" download="wacleaner.apk" data-apk="wacleaner">تنزيل منظّم واتساب APK</a>
+          <a class="details-link" href="#more-apps">الشرح الكامل والمميزات ↓</a>
+        </article>
     </div>
   </div>
 </header>
 
 <main>
   <!-- Features -->
-  <section id="features">
+  <section id="auto-reply-details">
+    <div class="wrap"><div class="sec-head"><div class="rule"></div><h2>💬 الرد التلقائي — <span class="accent">الشرح الكامل</span></h2><p>مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على رسائل واتساب وماسنجر وغيرها — رد مهذب من اختيارك، بيتكرر كل 5 دقائق بس لو الشخص فضل يبعت.</p></div></div>
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
@@ -524,7 +532,7 @@
       <div class="sec-head">
         <div class="rule"></div>
         <h2>تطبيقات <span class="accent">تانية من Hamo Dev</span></h2>
-        <p>خمسة تطبيقات مجانية جديدة من محمد أسامة، كلها خفيفة وبتشتغل على جهازك من غير إنترنت ومن غير إعلانات. نزّل اللي يعجبك وثبّته على طول — وافتح ملف الـAPK مباشرة من غير استخراج.</p>
+        <p>شرح مفصل للخمسة تطبيقات، كلها خفيفة وبتشتغل على جهازك من غير إنترنت ومن غير إعلانات، وبواجهة احترافية جديدة في الإصدار 1.1. كل تطبيق فيه قسم اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash لدعم التطوير — وكل المزايا الأساسية مجانية ومش مقفولة. نزّل اللي يعجبك وثبّته على طول — وافتح ملف الـAPK مباشرة من غير استخراج.</p>
       </div>
       <div class="app-grid">
         <article class="app-card">
@@ -532,7 +540,8 @@
           <p class="app-tag">مواقيت صلاة مصر وأذكار بعدّاد</p>
           <p>مواقيت الصلاة الخمس لمدينتك محسوبة على جهازك من غير إنترنت، مع تنبيه عند كل صلاة وقبلها بـ10 دقائق، وأذكار صباح ومساء بعدّاد تسبيح.</p>
           <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>اختيار مدينتك من مدن مصرية رئيسية: القاهرة، الإسكندرية، المنصورة، سمنود وغيرها</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>عدّاد تنازلي حيّ للصلاة القادمة وإبرازها في الجدول</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تنبيه عند الأذان وتنبيه قبل الصلاة بـ10 دقائق، كلٌّ تقدر تشغّله أو تقفله</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>أذكار صباح ومساء بعدّاد لكل ذكر يتصفّر لوحده كل يوم</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>المواقيت تقريبية بالحساب الفلكي على طريقة الهيئة المصرية، من غير إنترنت</span></li></ul>
-          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 65 كيلوبايت · مجاني وبدون إعلانات</p>
+          <p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash من داخل التطبيق لدعم التطوير والحصول على شارة «مشترك ✓» — كل المزايا الأساسية مجانية.</p>
+          <p class="app-meta">الإصدار 1.1 · أندرويد 8.0 فأحدث · الحجم حوالي 77 كيلوبايت · مجاني وبدون إعلانات</p>
           <a class="btn-download apk-download" href="prayer.apk.b64" download="prayer.apk" data-apk="prayer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل أذكار وصلاة APK</a>
         </article>
         <article class="app-card">
@@ -540,7 +549,8 @@
           <p class="app-tag">اعرف فلوسك راحت فين</p>
           <p>سجّل مصروفك ودخلك في ثواني، وشوف إجمالي اليوم والشهر وصافي فلوسك على طول. كل بياناتك محفوظة على تليفونك بس.</p>
           <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>إضافة مصروف أو دخل بمبلغ وتصنيف وملحوظة وتاريخ</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تصنيفات جاهزة: أكل، مواصلات، فواتير، تسوق، صحة، تعليم، ترفيه، راتب</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>إجمالي مصروفات اليوم ومصروفات ودخل وصافي الشهر</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>حذف أي عملية بضغطة، وحفظ دائم على الجهاز من غير إنترنت</span></li></ul>
-          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 53 كيلوبايت · مجاني وبدون إعلانات</p>
+          <p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash من داخل التطبيق لدعم التطوير والحصول على شارة «مشترك ✓» — كل المزايا الأساسية مجانية.</p>
+          <p class="app-meta">الإصدار 1.1 · أندرويد 8.0 فأحدث · الحجم حوالي 61 كيلوبايت · مجاني وبدون إعلانات</p>
           <a class="btn-download apk-download" href="expenses.apk.b64" download="expenses.apk" data-apk="expenses"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل حاسبة المصاريف APK</a>
         </article>
         <article class="app-card">
@@ -548,7 +558,8 @@
           <p class="app-tag">حوّل صورك لملف PDF في دقيقة</p>
           <p>اختار صور من المعرض أو صوّر بالكاميرا، رتّبها زي ما تحب، واعمل منها ملف PDF جاهز للحفظ والمشاركة — مفيد للمستندات والمذاكرة والأوراق الرسمية.</p>
           <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>اختيار صور متعددة من المعرض أو التقاط صورة بالكاميرا</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>ترتيب الصور وحذف أي صورة قبل الإنشاء</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>صفحة لكل صورة مع الحفاظ على جودتها واتجاهها</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>حفظ في مجلد Documents/HamoDev ومشاركة أو فتح مباشرة</span></li></ul>
-          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 57 كيلوبايت · مجاني وبدون إعلانات</p>
+          <p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash من داخل التطبيق لدعم التطوير والحصول على شارة «مشترك ✓» — كل المزايا الأساسية مجانية.</p>
+          <p class="app-meta">الإصدار 1.1 · أندرويد 8.0 فأحدث · الحجم حوالي 65 كيلوبايت · مجاني وبدون إعلانات</p>
           <a class="btn-download apk-download" href="imgpdf.apk.b64" download="imgpdf.apk" data-apk="imgpdf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل صور إلى PDF APK</a>
         </article>
         <article class="app-card">
@@ -556,7 +567,8 @@
           <p class="app-tag">ما تنساش جرعتك أبداً</p>
           <p>ضيف أدويتك بجرعتها ومواعيدها اليومية، والتطبيق هينبّهك بإشعار في كل موعد. مناسب ليك أو لحد من أهلك.</p>
           <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>أدوية متعددة بمواعيد يومية متعددة لكل دواء</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>إشعار في الموعد مع زرار «أخذت الجرعة»</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تشغيل وإيقاف كل دواء لوحده، وإعادة جدولة تلقائية بعد إعادة تشغيل التليفون</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تنبيه: التطبيق مساعد تذكير ولا يغني عن تعليمات الطبيب</span></li></ul>
-          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 57 كيلوبايت · مجاني وبدون إعلانات</p>
+          <p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash من داخل التطبيق لدعم التطوير والحصول على شارة «مشترك ✓» — كل المزايا الأساسية مجانية.</p>
+          <p class="app-meta">الإصدار 1.1 · أندرويد 8.0 فأحدث · الحجم حوالي 65 كيلوبايت · مجاني وبدون إعلانات</p>
           <a class="btn-download apk-download" href="meds.apk.b64" download="meds.apk" data-apk="meds"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل تذكير الأدوية APK</a>
         </article>
         <article class="app-card">
@@ -564,7 +576,8 @@
           <p class="app-tag">وفّر مساحة تليفونك بأمان</p>
           <p>افحص ملفات واتساب وشوف أكبر الملفات والمكررة اللي واكلة مساحتك، واحذف اللي تختاره انت بس بعد تأكيد. مفيش حذف تلقائي أبداً.</p>
           <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>فحص مجلد WhatsApp Media بإذنك من منتقي المجلدات</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>عرض إجمالي الحجم وأكبر 50 ملفاً والمكررة المحتملة</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>اختيار ملفات بعينها وحذفها بعد حوار تأكيد يعرض العدد والحجم</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تحذير واضح قبل الحذف عشان ما تخسرش صور أو فيديوهات من محادثاتك</span></li></ul>
-          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 25 كيلوبايت · مجاني وبدون إعلانات</p>
+          <p class="premium-line">⭐ اشتراك اختياري 50 جنيهاً/شهر عبر Vodafone Cash من داخل التطبيق لدعم التطوير والحصول على شارة «مشترك ✓» — كل المزايا الأساسية مجانية.</p>
+          <p class="app-meta">الإصدار 1.1 · أندرويد 8.0 فأحدث · الحجم حوالي 32 كيلوبايت · مجاني وبدون إعلانات</p>
           <a class="btn-download apk-download" href="wacleaner.apk.b64" download="wacleaner.apk" data-apk="wacleaner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل منظّم واتساب APK</a>
         </article>
       </div>
@@ -590,8 +603,8 @@
 
 <footer>
   <div class="wrap">
-    <p>صنع بواسطة <span class="brand">محمد أسامة</span> • <span class="brand"><bdi>Hamo Dev</bdi></span> • الإصدار 1.8</p>
-    <p><a href="#privacy">سياسة الخصوصية</a> · <a href="#how">طريقة الاستخدام</a> · <a href="#apps">البرامج المدعومة</a> · <a href="#more-apps">تطبيقات تانية</a> · <a href="#contact">تواصل مع المطور</a></p>
+    <p>صنع بواسطة <span class="brand">محمد أسامة</span> • <span class="brand"><bdi>Hamo Dev</bdi></span> </p>
+    <p><a href="#privacy">سياسة الخصوصية</a> · <a href="#how">طريقة الاستخدام</a> · <a href="#apps">البرامج المدعومة</a> · <a href="#more-apps">كل التطبيقات</a> · <a href="#contact">تواصل مع المطور</a></p>
   </div>
 </footer>
 

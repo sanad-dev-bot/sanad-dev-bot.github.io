@@ -287,6 +287,16 @@
   .details-link:hover{text-decoration:underline}
   @media (max-width:900px){.chooser{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:600px){.chooser{grid-template-columns:1fr}.home-hero{padding-top:32px}}
+
+  /* Category tabs */
+  .cat-tabs{display:flex;gap:12px;justify-content:center;margin:30px auto 0;max-width:640px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:22px;padding:8px}
+  .cat-tab{flex:1;appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(1.15rem,4vw,1.45rem);padding:16px 10px;border-radius:16px;cursor:pointer;min-height:64px;transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .cat-tab small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:.82rem;margin-top:2px;opacity:.85}
+  .cat-tab:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+  .cat-tab.active-apps{background:linear-gradient(135deg,#17dc9c,var(--emerald-2));color:#04241a;box-shadow:0 12px 28px rgba(16,201,141,.3)}
+  .cat-tab.active-games{background:linear-gradient(135deg,#f4cf7d,#d99f2e);color:#2e2003;box-shadow:0 12px 28px rgba(232,182,76,.3)}
+  .cat-panel[hidden]{display:none!important}
+  @media (max-width:600px){.cat-tabs{gap:8px;padding:6px;border-radius:18px}.cat-tab{padding:13px 6px;min-height:60px}}
 </style>
 </head>
 <body>
@@ -299,7 +309,11 @@
     <p class="temp-note install-note" style="margin:22px auto 0;text-align:right">
       <span><strong>مهم:</strong> بعد التنزيل افتح ملف الـAPK على طول وثبّته، <strong>ما تعملش استخراج للملف أبداً</strong>. لو التليفون سألك تفتحه بإيه اختار مثبّت الحزم (<bdi dir="ltr">Package installer</bdi>)، ولو Play Protect حذّرك اختار «تثبيت على أي حال».</span>
     </p>
-    <div class="chooser">
+    <div class="cat-tabs" role="tablist" aria-label="اختر القسم">
+      <button type="button" class="cat-tab active-apps" id="tab-apps" role="tab" aria-selected="true" aria-controls="panel-apps" data-cat="apps">📱 التطبيقات<small>6 تطبيقات مفيدة</small></button>
+      <button type="button" class="cat-tab" id="tab-games" role="tab" aria-selected="false" aria-controls="panel-games" data-cat="games">🎮 الألعاب<small>3 ألعاب خفيفة</small></button>
+    </div>
+    <div class="chooser cat-panel" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps">
         <article class="chooser-card">
           <div class="chooser-icon" aria-hidden="true">💬</div>
           <h3>الرد التلقائي</h3>
@@ -348,6 +362,8 @@
           <a class="btn-download apk-download" href="wacleaner.apk.b64" download="wacleaner.apk" data-apk="wacleaner">تنزيل منظّم واتساب APK</a>
           <a class="details-link" href="#more-apps">الشرح الكامل والمميزات ↓</a>
         </article>
+    </div>
+    <div class="chooser cat-panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" hidden>
         <article class="chooser-card">
           <div class="chooser-icon" aria-hidden="true">🏎️</div>
           <h3>سباق العربيات</h3>
@@ -378,7 +394,7 @@
 
 <main>
   <!-- Features -->
-  <section id="auto-reply-details">
+  <section id="auto-reply-details" data-cat-section="apps">
     <div class="wrap"><div class="sec-head"><div class="rule"></div><h2>💬 الرد التلقائي — <span class="accent">الشرح الكامل</span></h2><p>مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على رسائل واتساب وماسنجر وغيرها — رد مهذب من اختيارك، بيتكرر كل 5 دقائق بس لو الشخص فضل يبعت.</p></div></div>
     <div class="wrap">
       <div class="sec-head">
@@ -432,7 +448,7 @@
   </section>
 
   <!-- Supported apps -->
-  <section id="apps">
+  <section id="apps" data-cat-section="apps">
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
@@ -468,7 +484,7 @@
   </section>
 
   <!-- How to use -->
-  <section id="how">
+  <section id="how" data-cat-section="apps">
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
@@ -523,7 +539,7 @@
   </section>
 
   <!-- Privacy -->
-  <section id="privacy">
+  <section id="privacy" data-cat-section="apps">
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
@@ -551,7 +567,7 @@
 
 
   <!-- More apps -->
-  <section id="more-apps">
+  <section id="more-apps" data-cat-section="apps">
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
@@ -611,7 +627,7 @@
 
 
   <!-- Games -->
-  <section id="games">
+  <section id="games" data-cat-section="games" hidden>
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
@@ -709,6 +725,28 @@ bindDownload(document.getElementById('downloadBtn'), 'auto-reply');
 document.querySelectorAll('.apk-download').forEach(function (btn) {
   bindDownload(btn, btn.getAttribute('data-apk'));
 });
+</script>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.cat-tab');
+  function show(cat){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('data-cat')===cat;
+      t.classList.toggle('active-apps',on&&cat==='apps');
+      t.classList.toggle('active-games',on&&cat==='games');
+      t.setAttribute('aria-selected',on?'true':'false');
+    });
+    document.getElementById('panel-apps').hidden=cat!=='apps';
+    document.getElementById('panel-games').hidden=cat!=='games';
+    document.querySelectorAll('[data-cat-section]').forEach(function(sec){
+      sec.hidden=sec.getAttribute('data-cat-section')!==cat;
+    });
+    try{history.replaceState(null,'','#'+cat);}catch(e){}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-cat'));});});
+  if(location.hash==='#games')show('games');
+})();
 </script>
 </body>
 </html>

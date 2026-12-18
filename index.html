@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="الرد التلقائي — تطبيق أندرويد من Hamo Dev يرد على رسائلك وانت مشغول. نزّل الإصدار 1.8." />
+<meta name="description" content="Hamo Dev — تطبيقات أندرويد مجانية من محمد أسامة: الرد التلقائي، أذكار وصلاة، حاسبة المصاريف، صور إلى PDF، تذكير الأدوية، منظّم واتساب." />
 <link rel="icon" href="data:," />
-<title>Hamo Dev — الرد التلقائي</title>
+<title>Hamo Dev — تطبيقات محمد أسامة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -224,6 +224,20 @@
   .contact-num{display:block;margin-top:16px;color:var(--muted);font-size:1.02rem}
   .contact-num bdi{font-family:"Cairo",sans-serif;font-weight:800;color:var(--ink);letter-spacing:.06em}
 
+
+  /* More apps */
+  .app-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .app-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:28px 26px;display:flex;flex-direction:column}
+  .app-card:hover{border-color:rgba(16,201,141,.45);background:var(--panel-2)}
+  .app-card h3{font-size:1.35rem;font-weight:900;margin-bottom:6px}
+  .app-card .app-tag{color:var(--gold);font-weight:700;font-size:.92rem;margin-bottom:10px}
+  .app-card p{color:var(--muted);font-size:.98rem}
+  .app-card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .app-card li{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:.95rem}
+  .app-card li svg{flex:none;margin-top:5px;color:var(--emerald)}
+  .app-card .app-meta{margin-top:16px;color:var(--faint);font-size:.9rem}
+  .app-card .btn-download{margin-top:18px;justify-content:center;font-size:1.05rem;padding:13px 24px;min-height:54px}
+  @media (max-width:900px){.app-grid{grid-template-columns:1fr}}
   footer{
     margin-top:64px;border-top:1px solid var(--line);
     padding:30px 0 38px;text-align:center;color:var(--faint);font-size:.95rem;
@@ -503,6 +517,60 @@
     </div>
   </section>
 
+
+  <!-- More apps -->
+  <section id="more-apps">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>تطبيقات <span class="accent">تانية من Hamo Dev</span></h2>
+        <p>خمسة تطبيقات مجانية جديدة من محمد أسامة، كلها خفيفة وبتشتغل على جهازك من غير إنترنت ومن غير إعلانات. نزّل اللي يعجبك وثبّته على طول — وافتح ملف الـAPK مباشرة من غير استخراج.</p>
+      </div>
+      <div class="app-grid">
+        <article class="app-card">
+          <h3>أذكار وصلاة</h3>
+          <p class="app-tag">مواقيت صلاة مصر وأذكار بعدّاد</p>
+          <p>مواقيت الصلاة الخمس لمدينتك محسوبة على جهازك من غير إنترنت، مع تنبيه عند كل صلاة وقبلها بـ10 دقائق، وأذكار صباح ومساء بعدّاد تسبيح.</p>
+          <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>اختيار مدينتك من مدن مصرية رئيسية: القاهرة، الإسكندرية، المنصورة، سمنود وغيرها</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>عدّاد تنازلي حيّ للصلاة القادمة وإبرازها في الجدول</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تنبيه عند الأذان وتنبيه قبل الصلاة بـ10 دقائق، كلٌّ تقدر تشغّله أو تقفله</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>أذكار صباح ومساء بعدّاد لكل ذكر يتصفّر لوحده كل يوم</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>المواقيت تقريبية بالحساب الفلكي على طريقة الهيئة المصرية، من غير إنترنت</span></li></ul>
+          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 65 كيلوبايت · مجاني وبدون إعلانات</p>
+          <a class="btn-download apk-download" href="prayer.apk.b64" download="prayer.apk" data-apk="prayer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل أذكار وصلاة APK</a>
+        </article>
+        <article class="app-card">
+          <h3>حاسبة المصاريف</h3>
+          <p class="app-tag">اعرف فلوسك راحت فين</p>
+          <p>سجّل مصروفك ودخلك في ثواني، وشوف إجمالي اليوم والشهر وصافي فلوسك على طول. كل بياناتك محفوظة على تليفونك بس.</p>
+          <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>إضافة مصروف أو دخل بمبلغ وتصنيف وملحوظة وتاريخ</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تصنيفات جاهزة: أكل، مواصلات، فواتير، تسوق، صحة، تعليم، ترفيه، راتب</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>إجمالي مصروفات اليوم ومصروفات ودخل وصافي الشهر</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>حذف أي عملية بضغطة، وحفظ دائم على الجهاز من غير إنترنت</span></li></ul>
+          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 53 كيلوبايت · مجاني وبدون إعلانات</p>
+          <a class="btn-download apk-download" href="expenses.apk.b64" download="expenses.apk" data-apk="expenses"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل حاسبة المصاريف APK</a>
+        </article>
+        <article class="app-card">
+          <h3>صور إلى PDF</h3>
+          <p class="app-tag">حوّل صورك لملف PDF في دقيقة</p>
+          <p>اختار صور من المعرض أو صوّر بالكاميرا، رتّبها زي ما تحب، واعمل منها ملف PDF جاهز للحفظ والمشاركة — مفيد للمستندات والمذاكرة والأوراق الرسمية.</p>
+          <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>اختيار صور متعددة من المعرض أو التقاط صورة بالكاميرا</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>ترتيب الصور وحذف أي صورة قبل الإنشاء</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>صفحة لكل صورة مع الحفاظ على جودتها واتجاهها</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>حفظ في مجلد Documents/HamoDev ومشاركة أو فتح مباشرة</span></li></ul>
+          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 57 كيلوبايت · مجاني وبدون إعلانات</p>
+          <a class="btn-download apk-download" href="imgpdf.apk.b64" download="imgpdf.apk" data-apk="imgpdf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل صور إلى PDF APK</a>
+        </article>
+        <article class="app-card">
+          <h3>تذكير الأدوية</h3>
+          <p class="app-tag">ما تنساش جرعتك أبداً</p>
+          <p>ضيف أدويتك بجرعتها ومواعيدها اليومية، والتطبيق هينبّهك بإشعار في كل موعد. مناسب ليك أو لحد من أهلك.</p>
+          <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>أدوية متعددة بمواعيد يومية متعددة لكل دواء</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>إشعار في الموعد مع زرار «أخذت الجرعة»</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تشغيل وإيقاف كل دواء لوحده، وإعادة جدولة تلقائية بعد إعادة تشغيل التليفون</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تنبيه: التطبيق مساعد تذكير ولا يغني عن تعليمات الطبيب</span></li></ul>
+          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 57 كيلوبايت · مجاني وبدون إعلانات</p>
+          <a class="btn-download apk-download" href="meds.apk.b64" download="meds.apk" data-apk="meds"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل تذكير الأدوية APK</a>
+        </article>
+        <article class="app-card">
+          <h3>منظّم واتساب</h3>
+          <p class="app-tag">وفّر مساحة تليفونك بأمان</p>
+          <p>افحص ملفات واتساب وشوف أكبر الملفات والمكررة اللي واكلة مساحتك، واحذف اللي تختاره انت بس بعد تأكيد. مفيش حذف تلقائي أبداً.</p>
+          <ul><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>فحص مجلد WhatsApp Media بإذنك من منتقي المجلدات</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>عرض إجمالي الحجم وأكبر 50 ملفاً والمكررة المحتملة</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>اختيار ملفات بعينها وحذفها بعد حوار تأكيد يعرض العدد والحجم</span></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>تحذير واضح قبل الحذف عشان ما تخسرش صور أو فيديوهات من محادثاتك</span></li></ul>
+          <p class="app-meta">الإصدار 1.0 · أندرويد 8.0 فأحدث · الحجم حوالي 25 كيلوبايت · مجاني وبدون إعلانات</p>
+          <a class="btn-download apk-download" href="wacleaner.apk.b64" download="wacleaner.apk" data-apk="wacleaner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg> تنزيل منظّم واتساب APK</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section id="contact">
     <div class="wrap">
@@ -523,37 +591,44 @@
 <footer>
   <div class="wrap">
     <p>صنع بواسطة <span class="brand">محمد أسامة</span> • <span class="brand"><bdi>Hamo Dev</bdi></span> • الإصدار 1.8</p>
-    <p><a href="#privacy">سياسة الخصوصية</a> · <a href="#how">طريقة الاستخدام</a> · <a href="#apps">البرامج المدعومة</a> · <a href="#contact">تواصل مع المطور</a></p>
+    <p><a href="#privacy">سياسة الخصوصية</a> · <a href="#how">طريقة الاستخدام</a> · <a href="#apps">البرامج المدعومة</a> · <a href="#more-apps">تطبيقات تانية</a> · <a href="#contact">تواصل مع المطور</a></p>
   </div>
 </footer>
 
 <script>
-document.getElementById('downloadBtn').addEventListener('click', async function (e) {
-  e.preventDefault();
-  var btn = this;
-  var label = btn.lastChild;
-  try {
-    btn.style.pointerEvents = 'none';
-    var res = await fetch('auto-reply.apk.b64');
-    if (!res.ok) throw new Error('fetch failed');
-    var b64 = (await res.text()).replace(/\s+/g, '');
-    var bin = atob(b64);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var blob = new Blob([bytes], {type: 'application/vnd.android.package-archive'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'auto-reply.apk';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-  } catch (err) {
-    window.location.href = 'auto-reply.apk.b64';
-  } finally {
-    btn.style.pointerEvents = '';
-  }
+async function downloadApk(name) {
+  var res = await fetch(name + '.apk.b64');
+  if (!res.ok) throw new Error('fetch failed');
+  var b64 = (await res.text()).replace(/\s+/g, '');
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var blob = new Blob([bytes], {type: 'application/vnd.android.package-archive'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name + '.apk';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+function bindDownload(btn, name) {
+  btn.addEventListener('click', async function (e) {
+    e.preventDefault();
+    try {
+      btn.style.pointerEvents = 'none';
+      await downloadApk(name);
+    } catch (err) {
+      window.location.href = name + '.apk.b64';
+    } finally {
+      btn.style.pointerEvents = '';
+    }
+  });
+}
+bindDownload(document.getElementById('downloadBtn'), 'auto-reply');
+document.querySelectorAll('.apk-download').forEach(function (btn) {
+  bindDownload(btn, btn.getAttribute('data-apk'));
 });
 </script>
 </body>

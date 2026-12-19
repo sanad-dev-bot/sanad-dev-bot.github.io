@@ -691,27 +691,52 @@
 </footer>
 
 <script>
+async function fetchPart(url) {
+  var lastErr = null;
+  for (var attempt = 0; attempt < 3; attempt++) {
+    try {
+      var res = await fetch(url, {cache: 'no-store'});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.text();
+    } catch (err) {
+      lastErr = err;
+      await new Promise(function (r) { setTimeout(r, 800 * (attempt + 1)); });
+    }
+  }
+  throw lastErr || new Error('part failed');
+}
 async function downloadApk(name, btn) {
-  var mres = await fetch(name + '.apk.parts.json?v=' + Date.now());
+  var mres = await fetch(name + '.apk.parts.json?v=' + Date.now(), {cache: 'no-store'});
   if (!mres.ok) throw new Error('manifest failed');
   var manifest = await mres.json();
-  var chunks = new Array(manifest.parts);
-  var done = 0;
   var label = btn ? btn.innerHTML : '';
-  await Promise.all(chunks.map(async function (_, idx) {
+  var chunks = [];
+  var total = 0;
+  // Sequential fetch + per-part decode: parallel fetch of all parts and one
+  // giant base64 string exhaust mobile browser memory (Brave: download failed).
+  for (var idx = 0; idx < manifest.parts; idx++) {
     var num = String(idx + 1).padStart(3, '0');
-    var res = await fetch(name + '.apk.b64.' + num);
-    if (!res.ok) throw new Error('part failed');
-    chunks[idx] = (await res.text()).replace(/\s+/g, '');
-    done++;
-    if (btn) btn.textContent = 'جارٍ التنزيل… ' + Math.round(done * 100 / manifest.parts) + '%';
-  }));
-  if (btn) btn.innerHTML = label;
-  var b64 = chunks.join('');
-  var bin = atob(b64);
-  var bytes = new Uint8Array(bin.length);
-  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  var blob = new Blob([bytes], {type: 'application/vnd.android.package-archive'});
+    var text = (await fetchPart(name + '.apk.b64.' + num + '?v=' + manifest.sha256.slice(0, 12))).replace(/\s+/g, '');
+    var bin = atob(text);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    chunks.push(bytes);
+    total += bytes.length;
+    if (btn) btn.textContent = 'جارٍ التنزيل… ' + Math.round((idx + 1) * 100 / manifest.parts) + '%';
+  }
+  if (manifest.size && total !== manifest.size) throw new Error('size mismatch');
+  if (!chunks.length || chunks[0][0] !== 0x50 || chunks[0][1] !== 0x4b) throw new Error('not an apk');
+  var blob = new Blob(chunks, {type: 'application/vnd.android.package-archive'});
+  chunks = null;
+  if (window.crypto && crypto.subtle && manifest.sha256) {
+    try {
+      var digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+      var hex = Array.from(new Uint8Array(digest)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      if (hex !== manifest.sha256) throw new Error('checksum mismatch');
+    } catch (err) {
+      if (err && err.message === 'checksum mismatch') throw err;
+    }
+  }
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url;
@@ -719,16 +744,22 @@ async function downloadApk(name, btn) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  if (btn) btn.textContent = 'بدأ التنزيل ✓ شوف التنزيلات في المتصفح';
+  setTimeout(function () { if (btn) btn.innerHTML = label; }, 6000);
+  // Revoking after a few seconds cancels the save on mobile Brave/Chrome
+  // before it finishes reading the blob; keep the URL alive much longer.
+  setTimeout(function () { URL.revokeObjectURL(url); }, 120000);
 }
 function bindDownload(btn, name) {
   btn.addEventListener('click', async function (e) {
     e.preventDefault();
+    var old = btn.innerHTML;
     try {
       btn.style.pointerEvents = 'none';
       await downloadApk(name, btn);
     } catch (err) {
-      btn.textContent = 'حصلت مشكلة، حاول تاني';
+      btn.textContent = 'حصلت مشكلة في التنزيل، دوس تاني';
+      setTimeout(function () { btn.innerHTML = old; }, 5000);
     } finally {
       btn.style.pointerEvents = '';
     }

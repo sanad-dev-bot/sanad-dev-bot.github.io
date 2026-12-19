@@ -691,10 +691,23 @@
 </footer>
 
 <script>
-async function downloadApk(name) {
-  var res = await fetch(name + '.apk.b64');
-  if (!res.ok) throw new Error('fetch failed');
-  var b64 = (await res.text()).replace(/\s+/g, '');
+async function downloadApk(name, btn) {
+  var mres = await fetch(name + '.apk.parts.json?v=' + Date.now());
+  if (!mres.ok) throw new Error('manifest failed');
+  var manifest = await mres.json();
+  var chunks = new Array(manifest.parts);
+  var done = 0;
+  var label = btn ? btn.innerHTML : '';
+  await Promise.all(chunks.map(async function (_, idx) {
+    var num = String(idx + 1).padStart(3, '0');
+    var res = await fetch(name + '.apk.b64.' + num);
+    if (!res.ok) throw new Error('part failed');
+    chunks[idx] = (await res.text()).replace(/\s+/g, '');
+    done++;
+    if (btn) btn.textContent = 'جارٍ التنزيل… ' + Math.round(done * 100 / manifest.parts) + '%';
+  }));
+  if (btn) btn.innerHTML = label;
+  var b64 = chunks.join('');
   var bin = atob(b64);
   var bytes = new Uint8Array(bin.length);
   for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -713,9 +726,9 @@ function bindDownload(btn, name) {
     e.preventDefault();
     try {
       btn.style.pointerEvents = 'none';
-      await downloadApk(name);
+      await downloadApk(name, btn);
     } catch (err) {
-      window.location.href = name + '.apk.b64';
+      btn.textContent = 'حصلت مشكلة، حاول تاني';
     } finally {
       btn.style.pointerEvents = '';
     }

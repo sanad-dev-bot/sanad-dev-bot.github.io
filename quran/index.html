@@ -46,7 +46,7 @@ section.view.on{display:block}
 .card{background:linear-gradient(180deg,var(--card),#0c1e39);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 6px;font-size:19px;color:#fff}
 .muted{color:var(--muted);font-size:14px;line-height:1.8}
-input[type=search],input[type=text],select{width:100%;background:#081830;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit}
+input[type=search],input[type=text],input[type=number],select{width:100%;background:#081830;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit}
 input:focus,select:focus{outline:2px solid var(--emerald)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .surah{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:right;color:var(--text);font-family:inherit;width:100%}
@@ -60,6 +60,11 @@ input:focus,select:focus{outline:2px solid var(--emerald)}
 .toolbar .sp{flex:1}
 .aya{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
 .aya.marked{border-color:var(--gold)}
+.aya.playing{border-color:var(--emerald);box-shadow:0 0 0 2px rgba(14,159,110,.45)}
+.recite-grid{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.recite-grid select{width:auto;flex:1;min-width:150px}
+.recite-grid input[type=number]{width:96px;text-align:center}
+#reciteStatus{color:#7ee2b8;font-weight:700}
 .aya .txt{font-size:var(--font);line-height:2.15;font-family:"Traditional Arabic","Amiri Quran","Scheherazade New",serif;text-align:justify}
 .aya .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border:1px solid var(--gold);color:var(--gold2);border-radius:50%;font-size:14px;font-family:system-ui,sans-serif;vertical-align:middle;margin-inline-start:8px}
 .aya .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -150,6 +155,37 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center;co
       </div>
       <p class="muted">حرّك المؤشر لإخفاء نسبة من كلمات كل آية، واضغط على أي كلمة مخفية لإظهارها. ازدد الإخفاء كلما قوي حفظك.</p>
     </div>
+    <div class="card" id="reciteCard">
+      <h2>🎧 تلاوة الشيخ — آية بآية</h2>
+      <p class="muted">اختر القارئ واسمع أي آية من زر «تلاوة الشيخ» تحتها، أو شغّل نطاق آيات بالتتابع مع التكرار عشان تحفظ. التلاوة بتحتاج إنترنت أول مرة لكل آية، وبعدها بتتخزن على جهازك وتشتغل من غير نت (حسب دعم المتصفح).</p>
+      <div class="recite-grid">
+        <select id="reciterSelect" aria-label="اختر القارئ"></select>
+        <select id="reciteMode" aria-label="طريقة تكرار التلاوة">
+          <option value="0">تكرار كل آية</option>
+          <option value="1">تكرار النطاق كله</option>
+        </select>
+        <select id="reciteRepeat" aria-label="عدد مرات تكرار التلاوة">
+          <option value="1">مرة واحدة</option>
+          <option value="2">مرتين</option>
+          <option value="3">3 مرات</option>
+          <option value="5">5 مرات</option>
+          <option value="10">10 مرات</option>
+          <option value="20">20 مرة</option>
+          <option value="0">بدون حد ∞</option>
+        </select>
+      </div>
+      <div class="recite-grid">
+        <label class="pill" for="reciteFrom">من آية</label>
+        <input type="number" id="reciteFrom" min="1" value="1" aria-label="من آية">
+        <label class="pill" for="reciteTo">إلى آية</label>
+        <input type="number" id="reciteTo" min="1" value="7" aria-label="إلى آية">
+        <button class="btn primary" id="reciteRangeBtn">▶ تلاوة النطاق</button>
+        <button class="btn" id="recitePauseBtn" disabled>⏸ إيقاف مؤقت</button>
+        <button class="btn" id="reciteStopBtn" disabled>⏹ إيقاف</button>
+      </div>
+      <p class="muted" id="reciteStatus" role="status">جاهز — اختر القارئ واضغط «تلاوة النطاق» أو زر التلاوة تحت أي آية.</p>
+      <p class="muted">مصدر التلاوة: <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener">Islamic Network / AlQuran Cloud</a> — بث وتخزين على جهازك للاستخدام الشخصي والتعليمي حسب <a href="https://alquran.cloud/terms-and-conditions" target="_blank" rel="noopener">شروطهم</a>، وحقوق التسجيلات لأصحابها من الشيوخ. التلاوة مجانية للكل.</p>
+    </div>
     <div class="card counter hidden" id="counterCard">
       <h2 id="counterTitle">عدّاد التكرار</h2>
       <p class="muted" id="counterRef"></p>
@@ -232,6 +268,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center;co
       <a href="../">الموقع الرئيسي Hamo Dev</a>
     </div>
     <div>نص المصحف برواية حفص بالرسم العثماني من <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project — tanzil.net</a>، جزاهم الله خيراً.</div>
+    <div>التلاوة من <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener">Islamic Network / AlQuran Cloud</a> للاستخدام الشخصي والتعليمي، وحقوقها لأصحابها من الشيوخ.</div>
   </div>
 </footer>
 <div id="toast" role="status"></div>
@@ -293,6 +330,7 @@ const key = (s,a) => s + ":" + a;
 const totalAyat = () => { let n=0; Q.forEach(v=>n+=v.length); return n; };
 
 function showView(name){
+  if(name !== "reader") suspendRecitation();
   document.querySelectorAll("section.view").forEach(v=>v.classList.toggle("on", v.id==="view-"+name));
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.view===name));
   if(name==="marks") renderMarks();
@@ -345,7 +383,7 @@ function renderReader(scrollToAya){
   ayat.forEach((x, ai)=>{
     const k = key(x.s, x.a);
     const div = document.createElement("div");
-    div.className = "aya" + (bookmarks.includes(k) ? " marked" : "");
+    div.className = "aya" + (bookmarks.includes(k) ? " marked" : "") + (recite.current && recite.current.s === x.s && recite.current.a === x.a && (recite.state === "playing" || recite.state === "loading") ? " playing" : "");
     div.id = "aya-" + x.a;
     const txt = document.createElement("div"); txt.className = "txt";
     x.t.split(/\s+/).forEach((w, wi)=>{
@@ -377,6 +415,7 @@ function renderReader(scrollToAya){
       store.set("memorized", memorized); renderReader(); renderSurahs($("#surahFilter").value); updateProgress();
       toast(memorized.includes(k) ? "أحسنت، سُجّلت محفوظة" : "أُلغي تعليم الحفظ");
     }, memorized.includes(k));
+    mk("🎧 تلاوة الشيخ", ()=>startRecitation(x.s, x.a, x.a));
     const rc = repeatCounts[k] || 0;
     mk("عدّاد التكرار" + (rc ? " ("+rc+")" : ""), ()=>openCounter(x));
     mk("آخر موضع هنا", ()=>{
@@ -393,8 +432,13 @@ function renderReader(scrollToAya){
 }
 
 function openSurah(s, aya){
+  stopRecitation();
   curSurah = Math.min(114, Math.max(1, s));
   store.set("lastSurah", curSurah);
+  const count = Q && Q.get(curSurah) ? Q.get(curSurah).length : 7;
+  const from = Math.min(count, Math.max(1, aya || 1));
+  $("#reciteFrom").value = from;
+  $("#reciteTo").value = Math.min(count, from + 6);
   renderReader(aya);
 }
 $("#prevSurah").addEventListener("click", ()=>openSurah(curSurah-1));
@@ -409,6 +453,295 @@ $("#hideRange").addEventListener("input", e=>{
 $("#revealAll").addEventListener("click", ()=>{
   document.querySelectorAll(".w.hidden-w").forEach(w=>w.classList.remove("hidden-w"));
 });
+
+/* ===== تلاوة الشيخ آية بآية =====
+   بث MP3 لكل آية من Islamic Network / AlQuran Cloud CDN أول مرة،
+   وكاش Service Worker بعدها للعمل أوفلاين حسب دعم المتصفح.
+   الشروط: https://alquran.cloud/terms-and-conditions — بث/تضمين/تنزيل
+   للاستخدام الشخصي والتعليمي، والحقوق للشيوخ. التلاوة مجانية للكل،
+   وتقدم الحفظ في localStorage لا يُمس هنا أبداً. */
+/*RECITE-LOGIC-START*/
+const RECITERS = [
+  {id:"ar.husary", name:"محمود خليل الحصري", br:64},
+  {id:"ar.minshawi", name:"محمد صديق المنشاوي", br:128},
+  {id:"ar.alafasy", name:"مشاري راشد العفاسي", br:64},
+  {id:"ar.mahermuaiqly", name:"ماهر المعيقلي", br:64},
+  {id:"ar.abdulsamad", name:"عبد الباسط عبد الصمد", br:64},
+  {id:"ar.abdurrahmaansudais", name:"عبد الرحمن السديس", br:64},
+  {id:"ar.saoodshuraym", name:"سعود الشريم", br:64},
+  {id:"ar.ahmedajamy", name:"أحمد بن علي العجمي", br:128},
+  {id:"ar.hudhaify", name:"علي بن عبد الرحمن الحذيفي", br:64},
+  {id:"ar.shaatree", name:"أبو بكر الشاطري", br:64}
+];
+function reciterIndex(id){
+  const i = RECITERS.findIndex(r => r.id === id);
+  return i < 0 ? 0 : i;
+}
+function globalAyahFromCounts(counts, sura, aya){
+  if(!counts || sura < 1 || sura > counts.length) return -1;
+  if(aya < 1 || aya > counts[sura-1]) return -1;
+  let n = aya;
+  for(let s = 1; s < sura; s++) n += counts[s-1];
+  return n;
+}
+function recitationUrl(reciterIdx, globalAyah){
+  if(globalAyah < 1 || globalAyah > 6236) return null;
+  const r = RECITERS[reciterIdx] || RECITERS[0];
+  return "https://cdn.islamic.network/quran/audio/" + r.br + "/" + r.id + "/" + globalAyah + ".mp3";
+}
+/* قائمة تشغيل كسولة: mode 0 تكرار كل آية، mode 1 تكرار النطاق، repeat 0 = بدون حد */
+function makePlaylist(from, to, mode, repeat){
+  const lo = Math.min(from, to), hi = Math.max(from, to);
+  let aya = lo, ayahPlay = 0, pass = 0, started = 0, done = false;
+  repeat = repeat < 0 ? 1 : Math.min(repeat, 100);
+  mode = mode === 1 ? 1 : 0;
+  return {
+    from: lo, to: hi, mode, repeat,
+    isDone: () => done,
+    currentRepeat: () => mode === 0 ? ayahPlay : pass + 1,
+    peekNext(){
+      if(done) return -1;
+      if(mode === 0){
+        if(repeat === 0 || ayahPlay < repeat) return aya;
+        return aya < hi ? aya + 1 : -1;
+      }
+      if(aya < hi) return aya + 1;
+      return (repeat === 0 || pass + 1 < repeat) ? lo : -1;
+    },
+    next(){
+      if(done) return -1;
+      if(started === 0){ started = 1; ayahPlay = 1; return aya; }
+      if(mode === 0){
+        if(repeat === 0 || ayahPlay < repeat){ ayahPlay++; started++; return aya; }
+        if(aya >= hi){ done = true; return -1; }
+        aya++; ayahPlay = 1; started++; return aya;
+      }
+      if(aya < hi){ aya++; started++; return aya; }
+      pass++;
+      if(repeat !== 0 && pass >= repeat){ done = true; return -1; }
+      aya = lo; started++; return aya;
+    }
+  };
+}
+function recitationErrorMessage(online){
+  const tail = " تقدمك وجلسة الحفظ زي ما هما، جرّب تاني لما النت يرجع.";
+  return online
+    ? "تعذّر تشغيل التلاوة — ممكن خادم التلاوة مش بيرد أو ملف الآية مش متوفر عند القارئ ده، جرّب قارئ تاني أو أعد المحاولة." + tail
+    : "مفيش اتصال بالإنترنت، والآية دي لسه مش متخزنة على جهازك. التلاوة بتحتاج نت أول مرة لكل آية، وبعدها بتشتغل من غير نت." + tail;
+}
+/*RECITE-LOGIC-END*/
+
+const recite = {
+  audio: new Audio(),
+  state: "idle",           // idle | loading | playing | paused | error
+  generation: 0,
+  playlist: null,
+  sura: 0,
+  current: null,           // {s, a}
+  reciterIdx: reciterIndex(store.get("reciter", "")),
+  lastTapMs: 0
+};
+recite.audio.preload = "none";
+
+function reciteStatus(msg){ $("#reciteStatus").textContent = msg; }
+function repeatLabel(repeat, total){
+  if(total === 0) return " — تكرار " + repeat + " (بدون حد)";
+  if(total > 1) return " — تكرار " + repeat + " من " + total;
+  return "";
+}
+function refreshReciteButtons(){
+  const pauseBtn = $("#recitePauseBtn"), stopBtn = $("#reciteStopBtn");
+  const loading = recite.state === "loading";
+  $("#reciteRangeBtn").disabled = loading;
+  if(recite.state === "playing"){ pauseBtn.textContent = "⏸ إيقاف مؤقت"; pauseBtn.disabled = false; }
+  else if(recite.state === "paused"){ pauseBtn.textContent = "▶ استئناف"; pauseBtn.disabled = false; }
+  else if(recite.state === "error"){ pauseBtn.textContent = "↻ إعادة المحاولة"; pauseBtn.disabled = false; }
+  else if(loading){ pauseBtn.textContent = "⏳ جارٍ التحميل…"; pauseBtn.disabled = true; }
+  else { pauseBtn.textContent = "⏸ إيقاف مؤقت"; pauseBtn.disabled = true; }
+  stopBtn.disabled = !(recite.playlist || recite.state === "error");
+}
+function highlightReciting(scroll){
+  document.querySelectorAll(".aya.playing").forEach(el => el.classList.remove("playing"));
+  if(!recite.current || recite.current.s !== curSurah) return;
+  const el = document.getElementById("aya-" + recite.current.a);
+  if(el){
+    el.classList.add("playing");
+    if(scroll) el.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+}
+function surahCounts(){
+  const counts = [];
+  for(let s = 1; s <= 114; s++) counts.push(Q && Q.get(s) ? Q.get(s).length : 0);
+  return counts;
+}
+function startRecitation(sura, from, to){
+  const now = Date.now();
+  if(now - recite.lastTapMs < 600) return;      // حماية من الضغط المزدوج
+  recite.lastTapMs = now;
+  if(recite.state === "loading") return;
+  if(!Q){ toast("استنى تحميل نص المصحف الأول"); return; }
+  const mode = parseInt($("#reciteMode").value, 10) === 1 ? 1 : 0;
+  const repeat = parseInt($("#reciteRepeat").value, 10) || 0;
+  recite.sura = sura;
+  recite.playlist = makePlaylist(from, to, mode, repeat);
+  recite.current = null;
+  advanceRecitation();
+}
+function advanceRecitation(){
+  if(!recite.playlist) return;
+  const aya = recite.playlist.next();
+  if(aya < 0){
+    recite.playlist = null; recite.current = null; recite.state = "idle";
+    highlightReciting(false);
+    reciteStatus("✅ خلصت التلاوة — بارك الله فيك. كرّرها أو علّم الآية محفوظة لو أتقنتها.");
+    refreshReciteButtons();
+    return;
+  }
+  recite.current = {s: recite.sura, a: aya};
+  loadRecitationAya();
+}
+function loadRecitationAya(){
+  const token = ++recite.generation;
+  const {s, a} = recite.current;
+  const global = globalAyahFromCounts(surahCounts(), s, a);
+  const url = recitationUrl(recite.reciterIdx, global);
+  if(!url){ failRecitation(token); return; }
+  recite.state = "loading";
+  reciteStatus("جارٍ تحميل تلاوة سورة " + SURAH_NAMES[s-1] + " — الآية " + a +
+    " بصوت " + RECITERS[recite.reciterIdx].name +
+    repeatLabel(recite.playlist.currentRepeat(), recite.playlist.repeat) + "…");
+  highlightReciting(true);
+  refreshReciteButtons();
+  recite.audio.src = url;
+  try{
+    if("mediaSession" in navigator){
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: "سورة " + SURAH_NAMES[s-1] + " — الآية " + a,
+        artist: RECITERS[recite.reciterIdx].name,
+        album: "حفظ القرآن — Hamo Dev"
+      });
+    }
+  }catch(e){}
+  const p = recite.audio.play();
+  if(p && p.catch) p.catch(err => {
+    if(token !== recite.generation) return;
+    if(err && err.name === "NotAllowedError"){
+      recite.state = "paused";
+      reciteStatus("المتصفح منع بدء الصوت — اضغط «استئناف» للتشغيل.");
+      refreshReciteButtons();
+    } else if(recite.state === "loading"){
+      failRecitation(token);
+    }
+  });
+}
+function failRecitation(token){
+  if(token !== undefined && token !== recite.generation) return;
+  if(recite.state === "idle" || recite.state === "error") return;
+  recite.state = "error";
+  highlightReciting(false);
+  reciteStatus("⚠️ " + recitationErrorMessage(navigator.onLine));
+  toast("تعذّرت التلاوة — التفاصيل في قسم تلاوة الشيخ");
+  refreshReciteButtons();
+}
+function suspendRecitation(){
+  if(recite.state !== "playing" && recite.state !== "loading") return;
+  recite.generation++;
+  recite.audio.pause();
+  recite.state = "paused";
+  highlightReciting(false);
+  if(recite.current) reciteStatus("⏸ التلاوة موقوفة عند سورة " + SURAH_NAMES[recite.current.s-1] +
+    " — الآية " + recite.current.a + ". ارجع لصفحة القراءة واضغط «استئناف».");
+  refreshReciteButtons();
+}
+function stopRecitation(){
+  const wasActive = !!recite.playlist || recite.state !== "idle";
+  recite.generation++;
+  recite.audio.pause();
+  recite.audio.removeAttribute("src");
+  try{ recite.audio.load(); }catch(e){}
+  recite.playlist = null; recite.current = null; recite.state = "idle";
+  highlightReciting(false);
+  if(wasActive) reciteStatus("اتوقفت التلاوة. اضغط تشغيل في أي وقت للبدء من جديد — تقدمك محفوظ زي ما هو.");
+  refreshReciteButtons();
+}
+recite.audio.addEventListener("playing", () => {
+  if(recite.state !== "loading" && recite.state !== "paused") return;
+  recite.state = "playing";
+  if(recite.current && recite.playlist){
+    reciteStatus("🎧 بيتشغل دلوقتي: سورة " + SURAH_NAMES[recite.current.s-1] +
+      " — الآية " + recite.current.a + " بصوت " + RECITERS[recite.reciterIdx].name +
+      repeatLabel(recite.playlist.currentRepeat(), recite.playlist.repeat));
+    highlightReciting(true);
+  }
+  refreshReciteButtons();
+});
+recite.audio.addEventListener("waiting", () => {
+  if(recite.state === "loading") refreshReciteButtons();
+});
+recite.audio.addEventListener("ended", () => {
+  if(recite.state !== "playing" && recite.state !== "loading") return;
+  advanceRecitation();
+});
+recite.audio.addEventListener("error", () => {
+  if(recite.audio.getAttribute("src")) failRecitation();
+});
+$("#recitePauseBtn").addEventListener("click", () => {
+  if(recite.state === "playing"){
+    recite.audio.pause();
+    recite.state = "paused";
+    highlightReciting(false);
+    if(recite.current) reciteStatus("⏸ التلاوة موقوفة مؤقتاً عند سورة " +
+      SURAH_NAMES[recite.current.s-1] + " — الآية " + recite.current.a + ". اضغط «استئناف» للمتابعة.");
+    refreshReciteButtons();
+  } else if(recite.state === "paused"){
+    if(recite.audio.getAttribute("src") && recite.current){
+      recite.state = "loading";
+      const token = recite.generation;
+      const p = recite.audio.play();
+      if(p && p.catch) p.catch(() => { if(token === recite.generation) loadRecitationAya(); });
+      refreshReciteButtons();
+    } else if(recite.current){
+      loadRecitationAya();
+    }
+  } else if(recite.state === "error" && recite.current){
+    loadRecitationAya();   // إعادة محاولة نفس الآية من غير ما القائمة تتقدم
+  }
+});
+$("#reciteStopBtn").addEventListener("click", stopRecitation);
+$("#reciteRangeBtn").addEventListener("click", () => {
+  if(!Q){ toast("استنى تحميل نص المصحف الأول"); return; }
+  const count = (Q.get(curSurah) || []).length || 1;
+  let from = Math.min(count, Math.max(1, parseInt($("#reciteFrom").value, 10) || 1));
+  let to = Math.min(count, Math.max(1, parseInt($("#reciteTo").value, 10) || from));
+  if(to < from){ const t = from; from = to; to = t; }
+  $("#reciteFrom").value = from; $("#reciteTo").value = to;
+  startRecitation(curSurah, from, to);
+});
+(function initRecitationUi(){
+  const sel = $("#reciterSelect");
+  RECITERS.forEach((r, i) => {
+    const o = document.createElement("option");
+    o.value = r.id; o.textContent = r.name;
+    sel.appendChild(o);
+  });
+  sel.value = RECITERS[recite.reciterIdx].id;
+  sel.addEventListener("change", () => {
+    recite.reciterIdx = reciterIndex(sel.value);
+    store.set("reciter", sel.value);
+    if(recite.playlist){
+      stopRecitation();
+      reciteStatus("اتغيّر القارئ إلى " + RECITERS[recite.reciterIdx].name + " — اضغط تشغيل للاستماع بصوته.");
+    }
+  });
+  const mode = store.get("reciteMode", 0), repeat = store.get("reciteRepeat", 3);
+  $("#reciteMode").value = mode === 1 ? "1" : "0";
+  $("#reciteRepeat").value = [0,1,2,3,5,10,20].includes(repeat) ? String(repeat) : "3";
+  $("#reciteMode").addEventListener("change", e =>
+    store.set("reciteMode", parseInt(e.target.value, 10) === 1 ? 1 : 0));
+  $("#reciteRepeat").addEventListener("change", e =>
+    store.set("reciteRepeat", parseInt(e.target.value, 10) || 0));
+  refreshReciteButtons();
+})();
 
 /* عدّاد التكرار */
 function openCounter(x){

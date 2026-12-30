@@ -891,6 +891,70 @@
     h2,h3{break-after:avoid}
     footer{color:#222!important}
   }
+
+  /* ===== الجولة الثالثة: مساعد اختيار + حزم + مبتدئين + لغة + روابط عميقة ===== */
+  .r3-sec{margin-top:44px;text-align:start}
+  .r3-sec .sec-head{max-width:46em}
+  .r3-note{color:var(--muted);font-size:.98rem}
+  .r3-card{background:linear-gradient(165deg,rgba(255,238,214,.09),rgba(255,226,180,.04) 55%);
+    border:1px solid rgba(232,182,76,.4);border-radius:22px;padding:20px;min-width:0}
+  html[data-theme="light"] .r3-card{background:linear-gradient(165deg,#fffdf7,#fdf6e3);
+    box-shadow:0 10px 28px rgba(120,85,30,.12)}
+  .r3-qs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media (max-width:900px){.r3-qs{grid-template-columns:1fr}}
+  .r3-q{border:1px solid var(--line);border-radius:18px;padding:14px;margin:0;min-width:0;background:var(--panel)}
+  .r3-q legend{font-family:"Cairo",sans-serif;font-weight:900;padding:0 6px}
+  .r3-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .r3-opt{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:9px 14px;
+    border:1px solid rgba(232,182,76,.45);border-radius:999px;cursor:pointer;font-weight:800;
+    color:var(--ink);background:var(--panel-2)}
+  .r3-opt input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:0}
+  .r3-opt:has(input:checked){background:var(--gold-soft);border-color:var(--gold);
+    box-shadow:inset 0 0 0 1px var(--gold)}
+  .r3-opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+  .r3-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+  .r3-actions .tool-btn{min-height:52px}
+  .r3-results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  @media (max-width:1000px){.r3-results{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.r3-results{grid-template-columns:1fr}}
+  .r3-result{display:flex;flex-direction:column;gap:8px}
+  .r3-result h3{font-size:1.15rem;font-weight:900;overflow-wrap:anywhere}
+  .r3-why{color:var(--muted);font-size:.95rem;flex:1}
+  .r3-meta{color:var(--faint);font-size:.87rem;font-weight:700}
+  html[data-theme="light"] .r3-meta{color:#5d4726}
+  .r3-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .r3-btns .tool-btn{min-height:48px;padding:8px 14px;font-size:.92rem}
+  .r3-empty{margin-top:16px;border:1px dashed rgba(232,182,76,.55);border-radius:16px;
+    padding:16px;color:var(--muted);font-weight:700}
+  .r3-bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media (max-width:1000px){.r3-bundles{grid-template-columns:1fr}}
+  .r3-bundle h3{font-size:1.22rem;font-weight:900;margin-bottom:4px}
+  .r3-bundle>p{color:var(--muted);font-size:.95rem}
+  .r3-bundle ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .r3-bundle li{border-top:1px dashed var(--line);padding-top:12px;min-width:0}
+  .r3-bundle li b{display:block;font-family:"Cairo",sans-serif;overflow-wrap:anywhere}
+  .r3-bundle li .r3-why{flex:none;margin-top:2px}
+  .r3-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  @media (max-width:1000px){.r3-steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.r3-steps{grid-template-columns:1fr}}
+  .r3-step .step-num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,#f4cf7d,var(--gold));color:#2e2003;font-weight:900;font-size:1.15rem}
+  .r3-step h3{font-size:1.12rem;font-weight:900;margin:10px 0 4px}
+  .r3-step p{color:var(--muted);font-size:.95rem}
+  .r3-lang-note{max-width:760px;margin:12px auto 0;color:var(--gold);font-weight:800;font-size:.94rem}
+  html[data-theme="light"] .r3-lang-note{color:#7a4d00}
+  .r3-share-btn{appearance:none;cursor:pointer;font-family:"Cairo",sans-serif;font-weight:800;
+    min-height:48px;padding:9px 16px;border-radius:14px;color:var(--ink);background:transparent;
+    border:1px solid rgba(232,182,76,.5);margin-top:12px;width:100%}
+  .r3-share-btn:hover{background:var(--gold-soft)}
+  .hamodev-banner .r3-share-btn{width:auto}
+  .r3-share-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html[lang="en"] .r3-sec,html[lang="en"] .custom-panel{text-align:left}
+  html[lang="en"] .chooser,html[lang="en"] .hamodev-banner{text-align:right}
+  @media (forced-colors:active){.r3-card,.r3-q,.r3-opt,.r3-share-btn{border:1px solid CanvasText}}
+  @media print{.r3-sec .r3-actions,.r3-share-btn{display:none!important}
+    .r3-results,.r3-bundles,.r3-steps{grid-template-columns:1fr 1fr}}
+
 </style>
 <script>try{var p=JSON.parse(localStorage.getItem('hamodev-prefs')||'{}');
 var h=document.documentElement;h.dataset.theme=p.theme||'dark';h.dataset.font=p.font||'medium';
@@ -1268,6 +1332,60 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <div class="compare-scroll" id="compareResult" aria-live="polite"></div>
       <noscript><p class="compare-note">المقارنة محتاجة جافاسكربت — بيانات كل منتج موجودة على كارته فوق.</p></noscript>
     </section>
+
+    <!-- الجولة الثالثة 1: مساعد اختيار منتج -->
+    <section class="r3-sec" id="chooser-assistant" aria-labelledby="assistantTitle">
+      <div class="sec-head" style="text-align:start">
+        <div class="rule"></div>
+        <h2 id="assistantTitle" data-i18n="assistantTitle">🧭 مش عارف تبدأ منين؟ جاوب 3 أسئلة</h2>
+        <p class="r3-note" data-i18n="assistantNote">مساعد اختيار بسيط: قولنا هتستخدمه في إيه، وجهازك إيه، والحجم يفرق معاك ولا لأ — وهنقترح عليك منتجات حقيقية من كروت الصفحة نفسها، بسبب مأخوذ من وصف كل كارت، من غير أي أرقام مخترعة.</p>
+      </div>
+      <form id="assistantForm">
+        <div class="r3-qs">
+          <fieldset class="r3-q">
+            <legend data-i18n="qUse">1) هتستخدمه في إيه؟</legend>
+            <div class="r3-opts">
+              <label class="r3-opt"><input type="radio" name="r3-use" value="worship" checked /><span data-i18n="useWorship">🕌 عبادة وحفظ</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-use" value="productivity" /><span data-i18n="useProd">🗂️ تنظيم وإنتاجية</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-use" value="messaging" /><span data-i18n="useMsg">💬 رسائل وشغل</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-use" value="games" /><span data-i18n="useGames">🎮 لعب</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="r3-q">
+            <legend data-i18n="qDevice">2) جهازك إيه؟</legend>
+            <div class="r3-opts">
+              <label class="r3-opt"><input type="radio" name="r3-device" value="android" checked /><span data-i18n="devAndroid">📱 أندرويد</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-device" value="web" /><span data-i18n="devWeb">🌐 آيفون / كمبيوتر (نسخة ويب)</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-device" value="windows" /><span data-i18n="devWin">💻 كمبيوتر ويندوز</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="r3-q">
+            <legend data-i18n="qSize">3) الحجم يفرق معاك؟</legend>
+            <div class="r3-opts">
+              <label class="r3-opt"><input type="radio" name="r3-size" value="small" /><span data-i18n="sizeSmall">الأصغر أولاً</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-size" value="any" checked /><span data-i18n="sizeAny">مش فارق</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="r3-actions">
+          <button type="submit" class="tool-btn primary" id="assistantGo" data-i18n="assistantGo">اقترح لي ✨</button>
+          <span class="r3-note" id="assistantStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="r3-results" id="assistantResults" aria-live="polite"></div>
+      <noscript><p class="r3-empty">المساعد محتاج جافاسكربت — بس كل المنتجات موجودة على كروتها فوق، اختار اللي يناسبك على طول.</p></noscript>
+    </section>
+
+    <!-- الجولة الثالثة 2: حزم ومجموعات -->
+    <section class="r3-sec" id="bundles" aria-labelledby="bundlesTitle">
+      <div class="sec-head" style="text-align:start">
+        <div class="rule"></div>
+        <h2 id="bundlesTitle" data-i18n="bundlesTitle">🎁 حزم جاهزة على حسب احتياجك</h2>
+        <p class="r3-note" data-i18n="bundlesNote">مجموعات مقترحة من منتجات الصفحة نفسها. زرار التنزيل هنا بيضغط زرار الكارت الأصلي نفسه، بنفس التحقق من سلامة الملف — نزّل كل منتج لوحده بالترتيب اللي يعجبك.</p>
+      </div>
+      <div class="r3-bundles" id="bundlesGrid"></div>
+      <noscript><p class="r3-empty">الحزم محتاجة جافاسكربت — منتجاتها كلها موجودة على كروتها فوق.</p></noscript>
+    </section>
   </div>
 </header>
 
@@ -1566,6 +1684,36 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
         <article class="feature"><h3>بدون إعلانات</h3><p>مفيش إعلانات في الموقع ولا في البرامج والألعاب، ومفيش تسجيل أو حساب مطلوب عشان تنزّل.</p></article>
         <article class="feature gold"><h3>الأساسي مجاني</h3><p>كل المزايا الأساسية في التطبيقات واللعب الأساسي في الألعاب مجاناً. الاشتراك أو VIP بـ50 جنيهاً اختياري لدعم التطوير وفتح عناصر إضافية بس.</p></article>
         <article class="feature gold"><h3>مطور معروف وتواصل مباشر</h3><p>كل برنامج مكتوب عليه «المطور: محمد أسامة» وفيه قسم تواصل، وتقدر تكلّمه واتساب لو وقفت معاك حاجة في التثبيت أو الاستخدام.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- الجولة الثالثة 3: دليل المبتدئين -->
+  <section id="beginner">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2 id="beginnerTitle" data-i18n="beginnerTitle">🌱 أول مرة تنزّل من هنا؟ امشِ كده</h2>
+        <p data-i18n="beginnerNote">أربع خطوات من اختيار المنتج لحد التحديث بعد كده — من غير ما توقف أي حماية على تليفونك.</p>
+      </div>
+      <div class="r3-steps">
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">1</span>
+          <h3 data-i18n="step1T">اختار المنتج</h3>
+          <p data-i18n="step1P">تصفح تبويب «التطبيقات» أو «الألعاب» فوق، أو استخدم مساعد الاختيار والبحث. كل كارت مكتوب عليه الإصدار والحجم والمنصة قبل ما تنزّل أي حاجة.</p></article>
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">2</span>
+          <h3 data-i18n="step2T">نزّل من زرار الكارت</h3>
+          <p data-i18n="step2P">دوس زرار التنزيل على الكارت واستنى شريط التقدم يخلص ويقولك إن الملف اتحقق منه واتحفظ. افتح ملف الـAPK على طول وما تعملش استخراج للملف أبداً.</p></article>
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">3</span>
+          <h3 data-i18n="step3T">ثبّت — وعدّي تحذير Play Protect صح</h3>
+          <p data-i18n="step3P">لو التليفون سألك تفتح الملف بإيه اختار مثبّت الحزم (Package installer). ولو ظهر تحذير Play Protect دوس «مزيد من التفاصيل» الأول وبعدين «التثبيت على أي حال» — وما توقفش Play Protect نفسه أبداً، هو بيحميك والخطوتين دول كفاية.</p></article>
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">4</span>
+          <h3 data-i18n="step4T">حدّث من غير ما تخسر بياناتك</h3>
+          <p data-i18n="step4P">لما تنزل نسخة جديدة، ارجع هنا ونزّلها وثبّتها فوق القديمة على طول — بياناتك وإعداداتك بتفضل محفوظة، ومش محتاج تمسح القديمة الأول.</p></article>
+      </div>
+      <div class="r3-actions">
+        <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#chooser-assistant" data-i18n="beginnerCta1">🧭 ساعدني أختار</a>
+        <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#install" data-i18n="beginnerCta2">شرح التثبيت الكامل ↓</a>
       </div>
     </div>
   </section>
@@ -2748,6 +2896,423 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
     openedForPrint.forEach(function (det) { det.open = false; });
     openedForPrint = [];
   });
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== الجولة الثالثة: مساعد اختيار + حزم + لغة/اتجاه + روابط عميقة =====
+     كل البيانات من كروت المنتجات نفسها. أزرار التنزيل هنا بتضغط زرار
+     الكارت الأصلي نفسه — مفيش data-apk مكرر ومفيش لمس لكود التجميع. */
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+
+  /* ---- جمع المنتجات من الكروت (شامل كارت الكمبيوتر وبرنامج الموقع) ---- */
+  var products = [];
+  function collect(card, slugOverride) {
+    var btn = card.querySelector('.btn-download');
+    if (!btn) return;
+    var apk = btn.getAttribute('data-apk') || '';
+    var slug = slugOverride || (apk ? apk.replace(/-[0-9a-f]{8}$/, '') : 'haunted-house');
+    var meta = text(card.querySelector('.chooser-meta'));
+    var sizeMatch = meta.match(/([\d.]+)\s*ميجابايت/);
+    var desc = '';
+    Array.prototype.forEach.call(card.querySelectorAll('p'), function (p) {
+      if (!desc && !p.className) desc = text(p);
+    });
+    var web = null;
+    Array.prototype.forEach.call(card.querySelectorAll('a'), function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!web && /^[a-z]+\/$/.test(href)) web = a;
+    });
+    products.push({
+      card: card, btn: btn, slug: slug,
+      name: text(card.querySelector('h3, h2')),
+      cat: card.closest('#panel-games') ? 'games' : 'apps',
+      meta: meta, desc: desc,
+      sizeNum: sizeMatch ? parseFloat(sizeMatch[1]) : null,
+      isWindows: !apk,
+      hasWeb: !!web, webHref: web ? web.getAttribute('href') : null
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.chooser-card'), function (c) { collect(c); });
+  var banner = document.querySelector('.hamodev-banner');
+  if (banner) collect(banner, 'hamodev');
+  function bySlug(s) {
+    for (var i = 0; i < products.length; i++) if (products[i].slug === s) return products[i];
+    return null;
+  }
+
+  /* ---- اللغة والاتجاه: العناوين والأزرار الرئيسية بس ---- */
+  var lang = read('hamodev-lang', 'ar') === 'en' ? 'en' : 'ar';
+  var STR = {
+    ar: {
+      assistantTitle: '🧭 مش عارف تبدأ منين؟ جاوب 3 أسئلة',
+      assistantNote: 'مساعد اختيار بسيط: قولنا هتستخدمه في إيه، وجهازك إيه، والحجم يفرق معاك ولا لأ — وهنقترح عليك منتجات حقيقية من كروت الصفحة نفسها، بسبب مأخوذ من وصف كل كارت، من غير أي أرقام مخترعة.',
+      qUse: '1) هتستخدمه في إيه؟', qDevice: '2) جهازك إيه؟', qSize: '3) الحجم يفرق معاك؟',
+      useWorship: '🕌 عبادة وحفظ', useProd: '🗂️ تنظيم وإنتاجية', useMsg: '💬 رسائل وشغل', useGames: '🎮 لعب',
+      devAndroid: '📱 أندرويد', devWeb: '🌐 آيفون / كمبيوتر (نسخة ويب)', devWin: '💻 كمبيوتر ويندوز',
+      sizeSmall: 'الأصغر أولاً', sizeAny: 'مش فارق', assistantGo: 'اقترح لي ✨',
+      bundlesTitle: '🎁 حزم جاهزة على حسب احتياجك',
+      bundlesNote: 'مجموعات مقترحة من منتجات الصفحة نفسها. زرار التنزيل هنا بيضغط زرار الكارت الأصلي نفسه، بنفس التحقق من سلامة الملف — نزّل كل منتج لوحده بالترتيب اللي يعجبك.',
+      beginnerTitle: '🌱 أول مرة تنزّل من هنا؟ امشِ كده',
+      beginnerNote: 'أربع خطوات من اختيار المنتج لحد التحديث بعد كده — من غير ما توقف أي حماية على تليفونك.',
+      step1T: 'اختار المنتج',
+      step1P: 'تصفح تبويب «التطبيقات» أو «الألعاب» فوق، أو استخدم مساعد الاختيار والبحث. كل كارت مكتوب عليه الإصدار والحجم والمنصة قبل ما تنزّل أي حاجة.',
+      step2T: 'نزّل من زرار الكارت',
+      step2P: 'دوس زرار التنزيل على الكارت واستنى شريط التقدم يخلص ويقولك إن الملف اتحقق منه واتحفظ. افتح ملف الـAPK على طول وما تعملش استخراج للملف أبداً.',
+      step3T: 'ثبّت — وعدّي تحذير Play Protect صح',
+      step3P: 'لو التليفون سألك تفتح الملف بإيه اختار مثبّت الحزم (Package installer). ولو ظهر تحذير Play Protect دوس «مزيد من التفاصيل» الأول وبعدين «التثبيت على أي حال» — وما توقفش Play Protect نفسه أبداً، هو بيحميك والخطوتين دول كفاية.',
+      step4T: 'حدّث من غير ما تخسر بياناتك',
+      step4P: 'لما تنزل نسخة جديدة، ارجع هنا ونزّلها وثبّتها فوق القديمة على طول — بياناتك وإعداداتك بتفضل محفوظة، ومش محتاج تمسح القديمة الأول.',
+      beginnerCta1: '🧭 ساعدني أختار', beginnerCta2: 'شرح التثبيت الكامل ↓',
+      why: 'ليه ده؟ ', viewCard: 'شوف الكارت ↓', download: '⬇ تنزيل', openWeb: '🌐 افتح نسخة الويب',
+      shareProduct: '🔗 نسخ رابط المنتج', copied: '✅ اتنسخ الرابط', copyFail: 'انسخ الرابط من شريط العنوان',
+      langBtn: '🌐 English',
+      langNote: '',
+      found: function (n) { return 'لقينا ' + n + ' اقتراح يناسب إجاباتك:'; },
+      noMatch: 'مفيش منتج في كروت الصفحة بيجمع الاختيارات دي مع بعض — جرّب تغيّر الجهاز أو نوع الاستخدام. (مثلاً: «الرد التلقائي» أندرويد بس ومفيش منه نسخة ويب، ولعبة الكمبيوتر الوحيدة هنا هي «بيت مهجور».)',
+      bundles: [
+        { title: '🗂️ حزمة الإنتاجية والتنظيم', note: 'فلوسك وملفاتك ومساحة تليفونك وشغل موظفينك — كل حاجة منظمة من مكان واحد.', keys: ['expenses', 'imgpdf', 'wacleaner', 'attendance'] },
+        { title: '🕌 حزمة العبادة', note: 'مواقيت وأذكار يومك، وحفظ ومراجعة القرآن — رفيقك اليومي.', keys: ['prayer', 'quran'] },
+        { title: '🎮 ألعاب خفيفة الحجم', note: 'أخف الألعاب حجماً حسب المكتوب على كروتها، مرتبة من الأصغر — مناسبة لو مساحتك أو باقتك محدودة.', keys: ['motorcycle', 'pirates', 'racing'] }
+      ]
+    },
+    en: {
+      assistantTitle: '🧭 Not sure where to start? Answer 3 questions',
+      assistantNote: 'A simple product chooser: tell us what you will use it for, your device, and whether size matters — we suggest real products from the cards on this page, with the reason taken from each card itself. No invented numbers.',
+      qUse: '1) What will you use it for?', qDevice: '2) Your device?', qSize: '3) Does size matter?',
+      useWorship: '🕌 Worship & memorization', useProd: '🗂️ Productivity & organizing', useMsg: '💬 Messages & work', useGames: '🎮 Games',
+      devAndroid: '📱 Android', devWeb: '🌐 iPhone / computer (web version)', devWin: '💻 Windows computer',
+      sizeSmall: 'Smallest first', sizeAny: 'Does not matter', assistantGo: 'Suggest for me ✨',
+      bundlesTitle: '🎁 Ready-made bundles for your needs',
+      bundlesNote: 'Suggested groups from the products on this page. The download button here presses the original card button itself, with the same file verification — download each product one by one, in any order.',
+      beginnerTitle: '🌱 First time downloading here? Follow this',
+      beginnerNote: 'Four steps from choosing a product to updating it later — without turning off any protection on your phone.',
+      step1T: 'Choose the product',
+      step1P: 'Browse the Apps or Games tab above, or use the chooser assistant and search. Every card shows its version, size and platform before you download anything.',
+      step2T: 'Download from the card button',
+      step2P: 'Press the download button on the card and wait for the progress bar to finish and confirm the file was verified and saved. Open the APK file directly — never extract it.',
+      step3T: 'Install — and handle the Play Protect warning correctly',
+      step3P: 'If your phone asks what to open the file with, choose Package installer. If a Play Protect warning appears, tap "More details" first, then "Install anyway" — and never turn Play Protect itself off; it protects you, and those two taps are enough.',
+      step4T: 'Update without losing your data',
+      step4P: 'When a new version is released, come back here, download it and install it over the old one — your data and settings stay saved, no need to uninstall first.',
+      beginnerCta1: '🧭 Help me choose', beginnerCta2: 'Full install guide ↓',
+      why: 'Why this one? ', viewCard: 'View card ↓', download: '⬇ Download', openWeb: '🌐 Open web version',
+      shareProduct: '🔗 Copy product link', copied: '✅ Link copied', copyFail: 'Copy the link from the address bar',
+      langBtn: '🌐 عربي',
+      langNote: 'Main headings and buttons are in English — product names and descriptions stay in Arabic, as written on their cards.',
+      found: function (n) { return 'Found ' + n + ' suggestion(s) matching your answers:'; },
+      noMatch: 'No product on this page matches that combination — try changing the device or the use type. (For example: the auto-reply app is Android-only with no web version, and the only Windows game here is the haunted-house game.)',
+      bundles: [
+        { title: '🗂️ Productivity & organizing bundle', note: 'Your money, files, phone space and staff attendance — organized in one place. (Product descriptions stay in Arabic.)', keys: ['expenses', 'imgpdf', 'wacleaner', 'attendance'] },
+        { title: '🕌 Worship bundle', note: 'Prayer times and daily remembrances, plus Quran memorization and review. (Product descriptions stay in Arabic.)', keys: ['prayer', 'quran'] },
+        { title: '🎮 Lightweight games', note: 'The smallest games by the size written on their cards, smallest first. (Product descriptions stay in Arabic.)', keys: ['motorcycle', 'pirates', 'racing'] }
+      ]
+    }
+  };
+  function S() { return STR[lang]; }
+
+  /* ترجمة العناوين والأزرار الرئيسية الموجودة أصلاً (النص الأصلي بيتحفظ ويرجع) */
+  var MAIN_EN = [
+    ['.topnav nav a[href="#panel-apps"]', 'Apps'],
+    ['.topnav nav a[href="#panel-games"]', 'Games'],
+    ['.topnav nav a[href="#web-apps"]', 'Web versions'],
+    ['.topnav nav a[href="#install"]', 'How to install'],
+    ['.topnav nav a[href="#faq"]', 'FAQ'],
+    ['.topnav nav a[href="#contact"]', 'Contact'],
+    ['.topnav nav a.nav-wa', 'Developer on WhatsApp'],
+    ['[data-quick="apps"]', '📱 Browse apps'],
+    ['[data-quick="games"]', '🎮 Browse games'],
+    ['.quick-actions a[href="#web-apps"]', '🌐 Web versions'],
+    ['#quickFav', '♥ Favorites'],
+    ['#customToggle', '🎨 Customize'],
+    ['#shareBtn', '↗ Share site'],
+    ['#copyLinkBtn', '🔗 Copy link'],
+    ['#printBtn', '🖨 Print'],
+    ['#tourBtn', '🧭 Guided tour'],
+    ['.quick-actions a[href="#compare"]', '⚖️ Compare two products'],
+    ['#readingBtn', '📖 Reading mode'],
+    ['label[for="appSearch"]', 'Search for an app or game'],
+    ['#tab-apps', '📱 Apps<small>8 useful apps</small>'],
+    ['#tab-games', '🎮 Games<small>5 Android games + 1 PC game</small>'],
+    ['[data-filter="all"]', 'All'],
+    ['[data-filter="apps"]', '📱 Apps'],
+    ['[data-filter="games"]', '🎮 Games'],
+    ['[data-filter="web"]', '🌐 Has a web version'],
+    ['[data-filter="free"]', 'Fully free'],
+    ['[data-filter="fav"]', '♥ Favorites'],
+    ['#clearFilters', 'Clear search & filters'],
+    ['#webAppsTitle', '🌐 Web versions — iPhone, computer & Android'],
+    ['#showcaseTitle', '📸 Inside the apps & games'],
+    ['#whatsNewTitle', '🆕 Latest updates'],
+    ['#picksTitle', '⭐ Developer picks — start here'],
+    ['#compareTitle', '⚖️ Compare two products'],
+    ['#install h2', 'How to install, step by step'],
+    ['#faq h2', 'Frequently asked questions'],
+    ['#contact h2', 'Contact the developer']
+  ];
+  var mainOriginals = [];
+  MAIN_EN.forEach(function (pair) {
+    var n = document.querySelector(pair[0]);
+    if (n) mainOriginals.push({ node: n, ar: n.innerHTML, en: pair[1] });
+  });
+  var searchInput = document.getElementById('appSearch');
+  var searchPlaceholderAr = searchInput ? searchInput.getAttribute('placeholder') : '';
+
+  var langBtn = el('button', 'tool-btn');
+  langBtn.type = 'button'; langBtn.id = 'langToggle';
+  var quick = document.querySelector('.quick-actions');
+  if (quick) quick.appendChild(langBtn);
+  var langNote = el('p', 'r3-lang-note');
+  langNote.setAttribute('role', 'status');
+  if (quick && quick.parentNode) quick.parentNode.insertBefore(langNote, quick.nextSibling);
+
+  function applyLang() {
+    var s = S();
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ar';
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    /* كروت المنتجات ووصفها عربي — تفضل RTL حتى في وضع English */
+    ['panel-apps', 'panel-games'].forEach(function (id) {
+      var panel = document.getElementById(id);
+      if (panel) { panel.setAttribute('dir', 'rtl'); panel.setAttribute('lang', 'ar'); }
+    });
+    if (banner) { banner.setAttribute('dir', 'rtl'); banner.setAttribute('lang', 'ar'); }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (n) {
+      var v = s[n.getAttribute('data-i18n')];
+      if (typeof v === 'string') n.textContent = v;
+    });
+    mainOriginals.forEach(function (item) {
+      item.node.innerHTML = lang === 'en' ? item.en : item.ar;
+    });
+    if (searchInput) searchInput.setAttribute('placeholder',
+      lang === 'en' ? 'Example: prayer, expenses, racing, quiz…' : (searchPlaceholderAr || ''));
+    langBtn.textContent = s.langBtn;
+    langBtn.setAttribute('aria-label', lang === 'en' ? 'التبديل إلى العربية' : 'Switch main headings and buttons to English');
+    langNote.textContent = s.langNote;
+    langNote.hidden = !s.langNote;
+    Array.prototype.forEach.call(document.querySelectorAll('.r3-share-btn'), function (b) {
+      if (!b.dataset.done) b.textContent = s.shareProduct;
+    });
+    renderBundles();
+    if (assistantSubmitted) renderAssistant();
+  }
+  langBtn.addEventListener('click', function () {
+    lang = lang === 'en' ? 'ar' : 'en';
+    store('hamodev-lang', lang);
+    applyLang();
+  });
+
+  /* ---- الذهاب لكارت منتج ---- */
+  function gotoProduct(p) {
+    var search = document.getElementById('appSearch');
+    if (search && search.value) {
+      var clear = document.getElementById('clearFilters');
+      if (clear) clear.click();
+    }
+    if (p.card.closest('#panel-games') || p.card.closest('#panel-apps')) {
+      var tab = document.getElementById(p.cat === 'games' ? 'tab-games' : 'tab-apps');
+      if (tab) tab.click();
+    }
+    var reduced = document.documentElement.dataset.motion === 'reduce';
+    p.card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    p.card.classList.add('card-flash');
+    setTimeout(function () { p.card.classList.remove('card-flash'); }, 2200);
+    p.card.setAttribute('tabindex', '-1');
+    try { p.card.focus({ preventScroll: true }); } catch (e) { p.card.focus(); }
+  }
+  function productActions(p) {
+    var s = S();
+    var wrap = el('div', 'r3-btns');
+    var go = el('button', 'tool-btn', s.viewCard);
+    go.type = 'button';
+    go.setAttribute('aria-label', s.viewCard + ' — ' + p.name);
+    go.addEventListener('click', function () { gotoProduct(p); });
+    wrap.appendChild(go);
+    if (p.hasWeb && assistantDevice === 'web') {
+      var web = el('a', 'tool-btn', s.openWeb);
+      web.href = p.webHref;
+      web.style.textDecoration = 'none';
+      web.style.display = 'inline-flex';
+      web.style.alignItems = 'center';
+      wrap.appendChild(web);
+    } else {
+      var dl = el('button', 'tool-btn primary', s.download);
+      dl.type = 'button';
+      dl.setAttribute('aria-label', s.download + ' — ' + p.name);
+      dl.addEventListener('click', function () { p.btn.click(); });
+      wrap.appendChild(dl);
+    }
+    return wrap;
+  }
+  function resultCard(p) {
+    var s = S();
+    var card = el('article', 'r3-card r3-result');
+    card.setAttribute('dir', 'rtl'); card.setAttribute('lang', 'ar');
+    card.appendChild(el('h3', '', p.name));
+    card.appendChild(el('p', 'r3-why', s.why + p.desc));
+    if (p.meta) card.appendChild(el('p', 'r3-meta', p.meta));
+    card.appendChild(productActions(p));
+    return card;
+  }
+
+  /* ---- 1) مساعد الاختيار ---- */
+  var USE_KEYS = {
+    worship: ['prayer', 'quran'],
+    productivity: ['expenses', 'imgpdf', 'meds', 'wacleaner', 'attendance'],
+    messaging: ['auto-reply', 'wacleaner', 'attendance'],
+    games: ['motorcycle', 'pirates', 'racing', 'runner', 'quiz', 'haunted-house']
+  };
+  var assistantSubmitted = false;
+  var assistantDevice = 'android';
+  function checkedValue(name) {
+    var n = document.querySelector('input[name="' + name + '"]:checked');
+    return n ? n.value : '';
+  }
+  function renderAssistant() {
+    var s = S();
+    var use = checkedValue('r3-use');
+    assistantDevice = checkedValue('r3-device');
+    var size = checkedValue('r3-size');
+    var list = (USE_KEYS[use] || []).map(bySlug).filter(Boolean);
+    list = list.filter(function (p) {
+      if (assistantDevice === 'windows') return p.isWindows;
+      if (assistantDevice === 'web') return p.hasWeb;
+      return !p.isWindows;
+    });
+    if (size === 'small') {
+      list = list.slice().sort(function (a, b) {
+        return (a.sizeNum == null ? 1e9 : a.sizeNum) - (b.sizeNum == null ? 1e9 : b.sizeNum);
+      });
+    }
+    list = list.slice(0, 3);
+    var box = document.getElementById('assistantResults');
+    var status = document.getElementById('assistantStatus');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!list.length) {
+      box.appendChild(el('p', 'r3-empty', s.noMatch));
+      if (status) status.textContent = '';
+      return;
+    }
+    if (status) status.textContent = s.found(list.length);
+    list.forEach(function (p) { box.appendChild(resultCard(p)); });
+  }
+  var form = document.getElementById('assistantForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      assistantSubmitted = true;
+      renderAssistant();
+    });
+    form.addEventListener('change', function () {
+      if (assistantSubmitted) renderAssistant();
+    });
+  }
+
+  /* ---- 2) الحزم ---- */
+  function renderBundles() {
+    var s = S();
+    var grid = document.getElementById('bundlesGrid');
+    if (!grid) return;
+    var savedDevice = assistantDevice;
+    assistantDevice = 'android';
+    grid.innerHTML = '';
+    s.bundles.forEach(function (bundle) {
+      var card = el('article', 'r3-card r3-bundle');
+      card.appendChild(el('h3', '', bundle.title));
+      card.appendChild(el('p', '', bundle.note));
+      var ul = el('ul');
+      bundle.keys.map(bySlug).filter(Boolean).forEach(function (p) {
+        var li = el('li');
+        li.setAttribute('dir', 'rtl'); li.setAttribute('lang', 'ar');
+        li.appendChild(el('b', '', p.name));
+        li.appendChild(el('p', 'r3-why', p.desc));
+        if (p.meta) li.appendChild(el('p', 'r3-meta', p.meta));
+        li.appendChild(productActions(p));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      grid.appendChild(card);
+    });
+    assistantDevice = savedDevice;
+  }
+
+  /* ---- 5) روابط عميقة + مشاركة ---- */
+  var shareStatus = el('p', 'r3-share-status');
+  shareStatus.setAttribute('role', 'status');
+  shareStatus.setAttribute('aria-live', 'polite');
+  document.body.appendChild(shareStatus);
+  function deepLink(p) {
+    return location.href.split('#')[0] + '#product-' + p.slug;
+  }
+  products.forEach(function (p) {
+    if (!p.card.id) p.card.id = 'product-' + p.slug;
+    p.card.setAttribute('data-product-slug', p.slug);
+    var btn = el('button', 'r3-share-btn', S().shareProduct);
+    btn.type = 'button';
+    btn.setAttribute('aria-label', S().shareProduct + ' — ' + p.name);
+    btn.addEventListener('click', function () {
+      var url = deepLink(p);
+      function done(ok) {
+        btn.dataset.done = '1';
+        btn.textContent = ok ? S().copied : S().copyFail;
+        shareStatus.textContent = (ok ? S().copied : S().copyFail) + ' — ' + p.name;
+        try { history.replaceState(null, '', '#product-' + p.slug); } catch (e) {}
+        setTimeout(function () {
+          delete btn.dataset.done;
+          btn.textContent = S().shareProduct;
+        }, 2600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { fallback(); });
+      } else fallback();
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          done(!!ok);
+        } catch (e) { done(false); }
+      }
+    });
+    var host = p.card.classList.contains('hamodev-banner')
+      ? (p.card.querySelector(':scope > div') || p.card) : p.card;
+    host.appendChild(btn);
+  });
+  function openDeepLink() {
+    var m = location.hash.match(/^#product-([a-z0-9-]+)$/);
+    if (!m) return;
+    var p = bySlug(m[1]);
+    if (!p) return;
+    gotoProduct(p);
+    /* افتح التفاصيل إن وجد زرارها، بعد ما التبويب يفتح */
+    setTimeout(function () {
+      var detail = p.card.querySelector('.detail-open-btn');
+      if (detail) detail.click();
+      /* ضغطة التبويب بتغيّر الهاش — رجّع رابط المنتج العميق زي ما هو */
+      try { history.replaceState(null, '', '#product-' + p.slug); } catch (e) {}
+    }, 450);
+  }
+  window.addEventListener('hashchange', openDeepLink);
+
+  applyLang();
+  if (location.hash.indexOf('#product-') === 0) {
+    setTimeout(openDeepLink, 350);
+  }
 })();
 </script>
 </body>

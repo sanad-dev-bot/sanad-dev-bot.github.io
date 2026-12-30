@@ -1,12 +1,13 @@
 /* حاسبة المصاريف — Hamo Dev: كاش لملفات البرنامج للعمل دون إنترنت بعد أول فتح */
-const CACHE = "hamo-expenses-web-v1";
-const ASSETS = ["./", "./index.html", "./style.css", "./common.js", "./app.js", "./manifest.webmanifest"];
+const CACHE = "hamo-expenses-web-v22";
+const ASSETS = ["./", "./index.html", "./style.css", "./common.js", "./app.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+      /* البرومبت 16: لا تفعيل قسري — النسخة الجديدة تستنى اختيار
+         المستخدم من بانر «فيه نسخة جديدة» عشان إدخاله ما يضيعش. */
   );
 });
 
@@ -56,4 +57,25 @@ self.addEventListener("fetch", (event) => {
       return cached || network;
     })
   );
+});
+
+/* البرومبت الحادي عشر: الضغط على إشعار الميزانية يفتح التقارير */
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true })
+      .then((list) => {
+        for (const c of list) {
+          if ("focus" in c) { c.navigate("./?open=reports"); return c.focus(); }
+        }
+        return clients.openWindow("./?open=reports");
+      })
+  );
+});
+
+/* البرومبت 16: التفعيل بس لما المستخدم يضغط «تحديث دلوقتي». */
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });

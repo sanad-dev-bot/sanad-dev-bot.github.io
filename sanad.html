@@ -8,6 +8,7 @@
 <meta name="author" content="محمد أسامة — Hamo Dev">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1b1030">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://sanad-dev-bot.github.io/sanad.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="سند | Sanad">
@@ -96,11 +97,45 @@ kbd{background:var(--code);border:1px solid var(--border);border-radius:6px;padd
 .step-check{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:800;cursor:pointer;margin-top:10px}
 .step-check input{width:26px;height:26px;accent-color:var(--accent);flex:none}
 .step-time{color:var(--muted);font-size:.9em;margin:0}
+
+/* round 2: simulator, permissions, fit quiz, reading mode */
+.sim-log{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);margin:14px 0}
+.sim-msg{max-width:92%;padding:10px 16px;border-radius:16px;overflow-wrap:anywhere}
+.sim-msg.me{align-self:flex-start;background:var(--accent);color:var(--on-accent);font-weight:700}
+.sim-msg.bot{align-self:flex-end;background:var(--surface2);border:1px solid var(--border)}
+.sim-msg .sim-tag{display:block;font-size:.8em;font-weight:900;color:var(--accent);margin-bottom:2px}
+.sim-row{display:flex;gap:10px;flex-wrap:wrap}.sim-row .field{flex:1 1 220px}
+.sim-row button,.quiz button{min-height:52px;padding:10px 24px;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent)}
+.sim-row button.alt2,.quiz button.alt2{background:var(--surface);color:var(--text);border-color:var(--border)}
+input[type="text"]{min-height:52px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit}
+.perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:14px 0}
+.perm-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface);cursor:pointer;min-height:52px}
+.perm-opt input{width:26px;height:26px;accent-color:var(--accent);flex:none;margin-top:4px}
+.perm-out{border:1px solid var(--accent);border-radius:14px;padding:16px 20px;background:var(--surface)}
+.perm-out ul{margin:6px 0;padding-inline-start:22px}
+.warn{border:1px dashed var(--accent);border-radius:14px;padding:14px 18px;margin-top:14px}
+.quiz fieldset{border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:12px 0;background:var(--surface)}
+.quiz legend{font-weight:900;color:var(--accent);padding:0 8px}
+.quiz label{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer;padding:4px 0}
+.quiz input{width:24px;height:24px;accent-color:var(--accent);flex:none}
+html[data-reading="1"] .banner-wrap,html[data-reading="1"] .stats,html[data-reading="1"] .tour{display:none!important}
+html[data-reading="1"] body{background:var(--bg)}
+html[data-reading="1"] section,html[data-reading="1"] .hero{max-width:760px}
+html[data-reading="1"] body{line-height:2.05;letter-spacing:.01em}
+html[data-reading="1"] .reveal{opacity:1;transform:none}
+@media (forced-colors:active){.card,.panel,details,table,.sim-msg,.perm-out{border:1px solid CanvasText}.btn,.filters button[aria-pressed="true"]{forced-color-adjust:none}}
+@media print{.sim-row,.sim-log,.perm-grid,.quiz button,#reading-btn,.topbar{display:none!important}details{break-inside:avoid}section{break-inside:auto}.perm-out,.warn,.quiz fieldset{background:#fff;border-color:#999}}
+
+.topbar nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar a{white-space:nowrap;flex:none}
+section[id],header[id]{scroll-margin-top:96px}
+@media (max-width:560px){.topbar{flex-wrap:nowrap}.brand{flex:none}}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#faq">الأسئلة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#faq">الأسئلة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -211,6 +246,29 @@ kbd{background:var(--code);border:1px solid var(--border);border-radius:6px;padd
 <p class="status" id="copy-status" role="status" aria-live="polite"></p>
 </section>
 
+
+<section id="try" aria-labelledby="try-h" class="reveal">
+<h2 id="try-h">جرّب الأوامر هنا 🎮</h2>
+<p style="text-align:center;color:var(--muted)">شات تجريبي جوه الصفحة: اكتب أمر من الأوامر الموجودة أصلًا في قسم «أهم الأوامر» فوق، وهتشوف ردًا تجريبيًا يوضّح فكرته. <strong>دي محاكاة للتوضيح بس، مش سند الحقيقي، ومفيش أي حاجة بتتبعت لأي مكان.</strong></p>
+<div class="panel">
+<div class="filters" role="group" aria-label="أمثلة سريعة للمحاكاة">
+<button type="button" data-sim="شغل محمد سعيد">شغل محمد سعيد</button>
+<button type="button" data-sim="/ai setup">/ai setup</button>
+<button type="button" data-sim="/channel lock">/channel lock</button>
+<button type="button" data-sim="/help">/help</button>
+</div>
+<div class="sim-log" id="sim-log" role="log" aria-live="polite" aria-label="سجل المحاكاة التجريبية">
+<div class="sim-msg bot"><span class="sim-tag">محاكاة تجريبية — مش رد حقيقي من سند</span>أهلًا بيك! جرّب تكتب <code>شغل محمد سعيد</code> أو <code>/ai setup</code> أو أي أمر من اللي في الجدول فوق.</div>
+</div>
+<form class="sim-row" id="sim-form">
+<div class="field"><label for="sim-input">اكتب أمرًا من أوامر الصفحة</label><input type="text" id="sim-input" placeholder="مثال: شغل محمد سعيد" autocomplete="off" maxlength="120"></div>
+<button type="submit">ابعت للمحاكاة</button>
+<button type="button" class="alt2" id="sim-clear">امسح الشات</button>
+</form>
+<p class="status" id="sim-status" role="status" aria-live="polite"></p>
+</div>
+</section>
+
 <section id="start" aria-labelledby="start-h" class="reveal">
 <h2 id="start-h">ابدأ في دقيقة 🚀</h2>
 <div class="progress-wrap">
@@ -224,6 +282,52 @@ kbd{background:var(--code);border:1px solid var(--border);border-radius:6px;padd
 <div class="card step-card"><h3>3️⃣ شغّل واستمتع</h3><p class="step-time">⏱️ حوالي 10 ثواني</p><p>ادخل روم صوتية واكتب <code>شغل</code> واسم المغني اللي تحبه، وسيب الباقي على سند: هيكمل لوحده بأغاني شبهها. ولو عايز تشوف كل الأوامر اكتب <code>/help</code>.</p><label class="step-check"><input type="checkbox" class="setup-step" data-step="3"> خلصت الخطوة دي</label></div>
 </div>
 <p style="text-align:center"><button type="button" class="btn alt" id="setup-reset">ابدأ الخطوات من الأول</button></p>
+</section>
+
+
+<section id="perms" aria-labelledby="perms-h" class="reveal">
+<h2 id="perms-h">حاسبة الصلاحيات 🔐</h2>
+<p style="text-align:center;color:var(--muted)">علّم على اللي عايز سند يعمله في سيرفرك، وهنوريك الصلاحيات اللي غالبًا هتحتاج تفعّلها له يدويًا في ديسكورد. دي إرشادات عامة من طبيعة كل ميزة، مش وعد إن كل سيرفر هيحتاج نفس الإعداد بالحرف.</p>
+<div class="panel">
+<div class="perm-grid" role="group" aria-label="اختر ما تريده من سند">
+<label class="perm-opt"><input type="checkbox" class="perm-feat" value="music"><span><strong>🎧 موسيقى</strong><br>تشغيل وتكملة بالمشابه في الرومات الصوتية</span></label>
+<label class="perm-opt"><input type="checkbox" class="perm-feat" value="ai"><span><strong>🤖 ذكاء اصطناعي</strong><br>قناة 🤖-ai بـ <code>/ai setup</code></span></label>
+<label class="perm-opt"><input type="checkbox" class="perm-feat" value="admin"><span><strong>🛡️ إدارة وحماية</strong><br>قفل قنوات وتنظيم السيرفر بالعربي</span></label>
+<label class="perm-opt"><input type="checkbox" class="perm-feat" value="welcome"><span><strong>👋 ترحيب ومستويات</strong><br>ترحيب بالجدد وXP ومستويات</span></label>
+</div>
+<div class="perm-out" id="perm-out" role="status" aria-live="polite"></div>
+<div class="warn">
+<p style="margin-top:0"><strong>⚠️ حدود الرولات بصراحة:</strong> سند ما يقدرش يلمس روله هو، ولا أي رول أعلى منه، ولا صاحب السيرفر — دي حدود ديسكورد نفسه لأي بوت. عشان الإدارة تشتغل، حط رول سند فوق الرولات اللي عايزه يتحكم فيها.</p>
+<p style="margin-bottom:0"><strong>بصراحة:</strong> زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية. الحاسبة اللي فوق بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p>
+</div>
+</div>
+</section>
+
+<section id="fit" aria-labelledby="fit-h" class="reveal">
+<h2 id="fit-h">سند ينفع سيرفرك؟ 🤔</h2>
+<p style="text-align:center;color:var(--muted)">أربع أسئلة سريعة، والنتيجة مبنية بس على اللي الصفحة دي بتقوله فعلًا عن سند — من غير وعود زيادة.</p>
+<form class="quiz panel" id="fit-form">
+<fieldset><legend>1) معاك صلاحية إدارة السيرفر (Manage Server) في سيرفرك؟</legend>
+<label><input type="radio" name="q-manage" value="yes"> أيوه، أقدر أضيف بوتات</label>
+<label><input type="radio" name="q-manage" value="no"> لا، مش معايا الصلاحية دي</label>
+</fieldset>
+<fieldset><legend>2) أهم حاجة عايزها من البوت إيه؟</legend>
+<label><input type="radio" name="q-main" value="music"> موسيقى تشتغل وتكمل لوحدها بالمشابه</label>
+<label><input type="radio" name="q-main" value="ai"> ذكاء اصطناعي يرد على الأعضاء جوه السيرفر</label>
+<label><input type="radio" name="q-main" value="admin"> إدارة وحماية بأوامر عربية</label>
+<label><input type="radio" name="q-main" value="other"> حاجة تانية مش مذكورة في الصفحة دي</label>
+</fieldset>
+<fieldset><legend>3) سيرفرك عربي أو أعضاؤه بيفضلوا العربي؟</legend>
+<label><input type="radio" name="q-arabic" value="yes"> أيوه، العربي مهم عندنا</label>
+<label><input type="radio" name="q-arabic" value="no"> لا، الإنجليزي عادي</label>
+</fieldset>
+<fieldset><legend>4) مرتاح تظبط صلاحيات ورولات البوت يدويًا لو احتاج؟</legend>
+<label><input type="radio" name="q-perms" value="yes"> أيوه، عادي أظبطها</label>
+<label><input type="radio" name="q-perms" value="no"> لا، عايز كل حاجة تشتغل لوحدها تمامًا</label>
+</fieldset>
+<p><button type="submit">شوف النتيجة</button> <button type="button" class="alt2" id="fit-reset">ابدأ من الأول</button></p>
+<div class="perm-out" id="fit-out" role="status" aria-live="polite" hidden></div>
+</form>
 </section>
 
 <section aria-labelledby="game-h" class="reveal"><h2 id="game-h">👻 لعبة بيت مهجور</h2><p>لعبة رعب 3D من منظور الشخص الأول من تطوير HAMO Dev: استكشف بيتًا مهجورًا من طابقين بكشافك، اجمع 5 مفاتيح واهرب قبل أن تمسكك ليلى. التحكم: WASD والماوس، Shift للجري، E للتفاعل، F للكشاف. للويندوز، حوالي 100MB.</p><p><a class="btn" href="https://github.com/sanad-dev-bot/sanad-dev-bot.github.io/releases/download/haunted-house-v1/HauntedHouse3D.exe">⬇️ حمّل اللعبة مجانًا</a></p></section>
@@ -258,7 +362,8 @@ kbd{background:var(--code);border:1px solid var(--border);border-radius:6px;padd
 <div class="field"><label for="set-bg">الخلفية</label><select id="set-bg"><option value="night">ليلية دافية</option><option value="emerald">زمردية</option><option value="amber">عنبرية</option><option value="plain">بسيطة</option></select></div>
 <div class="field"><label for="set-motion">الحركة</label><select id="set-motion"><option value="auto">عادية</option><option value="reduced">تقليل الحركة</option></select></div>
 </div>
-<p><button type="button" class="btn alt" id="set-reset">استعادة الافتراضي</button></p>
+<p><button type="button" class="btn alt" id="reading-btn" aria-pressed="false">📖 وضع القراءة</button> <button type="button" class="btn alt" id="set-reset">استعادة الافتراضي</button></p>
+<p>وضع القراءة بيخفي البانر والإحصائيات وبيوسّع السطور عشان قراءة وطباعة أريح، وبيتحفظ على جهازك بس زي باقي تفضيلاتك.</p>
 <p>🔒 خصوصيتك: تفضيلاتك بتتحفظ على جهازك بس (localStorage) عشان الصفحة تفتكر ذوقك، ومفيش أي تتبع أو إرسال لبياناتك من الصفحة دي.</p>
 </div></section>
 
@@ -293,7 +398,7 @@ kbd{background:var(--code);border:1px solid var(--border);border-radius:6px;padd
 (function(){
 "use strict";
 var KEY="sanad-page-prefs-v1",TOUR="sanad-tour-done-v1";
-var defaults={theme:"dark",font:"normal",accent:"gold",bg:"night",motion:"auto"};
+var defaults={theme:"dark",font:"normal",accent:"gold",bg:"night",motion:"auto",reading:"0"};
 var prefs=Object.assign({},defaults);
 try{var saved=JSON.parse(localStorage.getItem(KEY)||"{}");for(var k in defaults)if(saved[k])prefs[k]=saved[k];}catch(e){}
 var root=document.documentElement;
@@ -310,7 +415,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}}
 [["set-theme","theme"],["set-font","font"],["set-accent","accent"],["set-bg","bg"],["set-motion","motion"]].forEach(function(pair){
  document.getElementById(pair[0]).addEventListener("change",function(ev){prefs[pair[1]]=ev.target.value;apply();save();});
 });
-document.getElementById("set-reset").addEventListener("click",function(){prefs=Object.assign({},defaults);apply();save();});
+document.getElementById("set-reset").addEventListener("click",function(){prefs=Object.assign({},defaults);apply();if(typeof applyReading==="function")applyReading();save();});
 apply();
 
 /* reveal on scroll */
@@ -402,6 +507,94 @@ document.getElementById("share-btn").addEventListener("click",function(){
  else copyText(data.text,shareStatus,"المشاركة المباشرة مش متاحة هنا، فنسخنا لك نص المشاركة ✅");
 });
 document.getElementById("print-btn").addEventListener("click",function(){window.print();});
+
+
+/* round 2 prompt 1: command simulator (existing page commands only) */
+var simLog=document.getElementById("sim-log"),simInput=document.getElementById("sim-input"),simStatus=document.getElementById("sim-status");
+function simAdd(text,who){
+ var d=document.createElement("div");d.className="sim-msg "+who;
+ if(who==="bot"){var t=document.createElement("span");t.className="sim-tag";t.textContent="محاكاة تجريبية — مش رد حقيقي من سند";d.appendChild(t);}
+ d.appendChild(document.createTextNode(text));simLog.appendChild(d);simLog.scrollTop=simLog.scrollHeight;
+}
+function simReply(raw){
+ var q=norm(raw);
+ if(!q)return "اكتب أمر من أوامر الصفحة، زي: شغل محمد سعيد أو /ai setup أو /help.";
+ if(q.indexOf("شغل")===0)return "في الحقيقي: لو إنت داخل روم صوتية، سند هيشغّل اللي طلبته ويكمل بعده لوحده بأغاني شبهها. عايز اللي بعدها؟ اكتب: التالي — وعايز تقفل؟ اكتب: وقف.";
+ if(q==="التالي"||q==="تخطي")return "في الحقيقي: سند هيعدّي للأغنية اللي بعدها في القائمة.";
+ if(q==="وقف")return "في الحقيقي: سند هيوقف الموسيقى ويمسح القائمة.";
+ if(q.indexOf("/play")===0)return "في الحقيقي: /play بيشغّل الموسيقى، والتحكم الكامل في الإيقاف المؤقت والتكرار والصوت والقائمة والخلط من /music.";
+ if(q.indexOf("/music")===0)return "في الحقيقي: /music هو التحكم الكامل: إيقاف مؤقت، تكرار، صوت، قائمة الانتظار، وخلط.";
+ if(q.indexOf("/ai setup")===0)return "في الحقيقي: صاحب السيرفر بيكتب /ai setup مرة واحدة فتتجهز قناة 🤖-ai تلقائيًا، ترد على كل الأعضاء، وتنفيذ الأوامر لصاحب السيرفر بس.";
+ if(q.indexOf("/help")===0)return "في الحقيقي: /help بيعرض كل أوامر سند بالعربي جوه سيرفرك. والصفحة دي فيها أهم الأوامر في الجدول فوق.";
+ if(q.indexOf("/level rank")===0)return "في الحقيقي: /level rank بيوريك مستواك ونقاطك في السيرفر.";
+ if(q.indexOf("/channel lock")===0)return "في الحقيقي: /channel lock بيقفل القناة الحالية ويمنع الكتابة فيها لحد ما تهدى الدنيا — بشرط رول سند يكون فوق رولات اللي بيتحكم فيهم.";
+ if(q.indexOf("/welcome set-channel")===0)return "في الحقيقي: /welcome set-channel بيحدد قناة الترحيب بالأعضاء الجدد.";
+ return "الأمر ده مش من الأوامر المكتوبة في الصفحة دي، فالمحاكاة مش هتخترع له رد. جرّب أمر من الجدول فوق، أو اكتب /help هنا عشان تشوف فكرته.";
+}
+function simSend(raw){
+ var v=(raw||"").trim();if(!v){simStatus.textContent="اكتب أمر الأول، أو اضغط مثال من اللي فوق.";return;}
+ simAdd(v,"me");simAdd(simReply(v),"bot");simStatus.textContent="دي محاكاة تجريبية بس — سند الحقيقي بيشتغل جوه سيرفرك في ديسكورد.";
+}
+document.getElementById("sim-form").addEventListener("submit",function(ev){ev.preventDefault();simSend(simInput.value);simInput.value="";simInput.focus();});
+document.querySelectorAll("[data-sim]").forEach(function(b){b.addEventListener("click",function(){simSend(b.dataset.sim);});});
+document.getElementById("sim-clear").addEventListener("click",function(){simLog.innerHTML="";simAdd("اتمسح الشات. جرّب أمر من أوامر الصفحة، زي: شغل محمد سعيد.","bot");simInput.focus();});
+
+/* round 2 prompt 2: permissions calculator */
+var permData={
+ music:{t:"🎧 الموسيقى",items:["Connect — يدخل الروم الصوتية","Speak — يتكلم/يشغّل الصوت جوه الروم (مش ضمن الصلاحيات الافتراضية للدعوة حسب آخر فحص، فعّلها يدويًا لو الموسيقى سكتت)","View Channel وSend Messages — يشوف قناة الأوامر ويرد فيها"]},
+ ai:{t:"🤖 الذكاء الاصطناعي",items:["Manage Channels — غالبًا عشان يجهّز قناة 🤖-ai بأمر /ai setup","View Channel وSend Messages وRead Message History — يقرأ الأسئلة في قناة AI ويرد عليها"]},
+ admin:{t:"🛡️ الإدارة والحماية",items:["Manage Channels — لقفل القنوات وتنظيمها زي /channel lock","Manage Messages — غالبًا لتنظيف الرسايل لو استخدمته","رول سند فوق الرولات اللي هيتحكم فيها — من غير كده ديسكورد نفسه هيمنعه، ومش هيلمس روله أو الأعلى منه أو صاحب السيرفر"]},
+ welcome:{t:"👋 الترحيب والمستويات",items:["View Channel وSend Messages — في قناة الترحيب اللي تحددها بـ /welcome set-channel","Send Messages — عشان إشعارات المستويات والردود توصل للأعضاء"]}
+};
+var permOut=document.getElementById("perm-out");
+function renderPerms(){
+ var chosen=[].slice.call(document.querySelectorAll(".perm-feat:checked")).map(function(c){return c.value;});
+ if(!chosen.length){permOut.innerHTML="<strong>علّم على اللي عايزه فوق</strong> وهنوريك الصلاحيات اللازمة له بصدق، من غير ما نطلب صلاحيات أوسع من اللازم.";return;}
+ var html="<strong>الصلاحيات اللي غالبًا هتحتاج تفعّلها يدويًا:</strong>";
+ chosen.forEach(function(k){html+="<p style='margin:10px 0 2px'><strong>"+permData[k].t+"</strong></p><ul>"+permData[k].items.map(function(i){return "<li><code>"+i.split(" — ")[0]+"</code>"+(i.indexOf(" — ")>-1?" — "+i.split(" — ").slice(1).join(" — "):"")+"</li>";}).join("")+"</ul>";});
+ html+="<p style='margin-bottom:0'>ملحوظة صادقة: دي مش قائمة رسمية من البوت، دي الصلاحيات الطبيعية لكل ميزة في ديسكورد. ولو ميزة وقفت، راجع صلاحية القناة نفسها ومكان رول سند قبل أي حاجة.</p>";
+ permOut.innerHTML=html;
+}
+document.querySelectorAll(".perm-feat").forEach(function(c){c.addEventListener("change",renderPerms);});
+renderPerms();
+
+/* round 2 prompt 3: fit quiz */
+var fitOut=document.getElementById("fit-out");
+document.getElementById("fit-form").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ function val(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:"";}
+ var manage=val("q-manage"),main=val("q-main"),arabic=val("q-arabic"),perms=val("q-perms");
+ fitOut.hidden=false;
+ if(!manage||!main||!arabic||!perms){fitOut.innerHTML="<strong>جاوب على الأربع أسئلة الأول</strong> عشان النتيجة تبقى صادقة ومبنية على إجاباتك.";return;}
+ var lines=[];
+ if(manage==="no")lines.push("⚠️ أول عقبة: إضافة أي بوت محتاجة صلاحية إدارة السيرفر (Manage Server). ابعت رابط الصفحة دي لصاحب السيرفر أو لحد معاه الصلاحية، وهو يضيف سند في دقيقة — وبعدها تقدر تستخدمه عادي.");
+ else lines.push("✅ معاك صلاحية الإضافة، فتقدر تضيف سند بنفسك من زر «ضيف سند لسيرفرك» فوق.");
+ if(main==="music")lines.push("🎧 أهم حاجة عندك هي نقطة قوة سند النادرة: تكتب «شغل» واسم الأغنية أو المغني مرة، وهو يكمل لوحده بأغاني شبهها.");
+ else if(main==="ai")lines.push("🤖 أهم حاجة عندك موجودة: /ai setup بيجهّز قناة AI ترد على الكل، وتنفيذ الأوامر لصاحب السيرفر بس عشان الأمان.");
+ else if(main==="admin")lines.push("🛡️ أهم حاجة عندك موجودة: إدارة وحماية بأوامر عربية زي /channel lock، بس افتكر حدود الرولات: سند ما يلمسش روله أو الأعلى منه أو صاحب السيرفر.");
+ else lines.push("🤔 الحاجة اللي عايزها مش مذكورة في الصفحة دي، فمش هنوعدك إن سند بيعملها. شوف كل الأوامر بـ /help جوه سيرفر سند أو اسأل هناك قبل ما تعتمد عليه فيها.");
+ if(arabic==="yes")lines.push("🇪🇬 وسند بالعربي أصلًا: الأوامر والردود بالعربي، فده في صالح سيرفرك.");
+ else lines.push("العربي مش شرط عندك، وسند أوامره وردوده بالعربي — لو ده مش مناسب لذوق سيرفرك، خده في الاعتبار.");
+ if(perms==="no")lines.push("⚠️ تنبيه بصراحة: بعض الصلاحيات ممكن تحتاج تفعيل يدوي (زي Speak للموسيقى حسب آخر فحص)، فلو عايز صفر تظبيط تمامًا، جرّب الأول وانت عارف النقطة دي.");
+ else lines.push("🔐 وانت مرتاح تظبط الصلاحيات، فحاسبة الصلاحيات اللي فوق هتساعدك تفعّل اللازم بس.");
+ var verdict=(manage==="yes"&&main!=="other")?"النتيجة: سند غالبًا ينفع سيرفرك ✅":(main==="other"?"النتيجة: مش أكيد — اللي عايزه مش مذكور هنا 🤔":"النتيجة: ينفع، بس بعد ما صاحب الصلاحية يضيفه 👈");
+ fitOut.innerHTML="<strong>"+verdict+"</strong>"+lines.map(function(l){return "<p>"+l+"</p>";}).join("");
+ fitOut.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+});
+document.getElementById("fit-reset").addEventListener("click",function(){
+ document.querySelectorAll('#fit-form input[type="radio"]').forEach(function(r){r.checked=false;});
+ fitOut.hidden=true;fitOut.innerHTML="";
+});
+
+/* round 2 prompt 4: reading mode */
+var readingBtn=document.getElementById("reading-btn");
+function applyReading(){
+ root.dataset.reading=prefs.reading==="1"?"1":"0";
+ readingBtn.setAttribute("aria-pressed",prefs.reading==="1"?"true":"false");
+ readingBtn.textContent=prefs.reading==="1"?"📖 إيقاف وضع القراءة":"📖 وضع القراءة";
+}
+readingBtn.addEventListener("click",function(){prefs.reading=prefs.reading==="1"?"0":"1";applyReading();save();});
+applyReading();
 
 /* first-visit tour */
 var steps=[

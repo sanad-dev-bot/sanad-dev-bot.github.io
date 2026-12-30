@@ -751,6 +751,146 @@
   @media print{
     .feature, .app-card, .install-step, .wn-card, .trust-grid > *,
     .faq-list details{content-visibility:visible}}
+  /* ===== الجولة الثانية: مقارنة + اختيارات المطور + تقييم محلي + قراءة + طباعة ===== */
+  /* حركة تعريفية خفيفة في الهيرو (transform/opacity بس) */
+  .home-hero{position:relative;overflow:clip}
+  .home-hero>.wrap{position:relative;z-index:1}
+  .home-hero::before,.home-hero::after{content:"";position:absolute;border-radius:50%;
+    pointer-events:none;z-index:0;will-change:transform}
+  .home-hero::before{width:460px;height:460px;top:-190px;inset-inline-start:-120px;
+    background:radial-gradient(circle,rgba(232,182,76,.20),rgba(232,182,76,0) 65%);
+    animation:heroGlow 9s ease-in-out infinite alternate}
+  .home-hero::after{width:380px;height:380px;top:60px;inset-inline-end:-140px;
+    background:radial-gradient(circle,rgba(224,122,74,.16),rgba(224,122,74,0) 65%);
+    animation:heroGlow 11s ease-in-out infinite alternate-reverse}
+  @keyframes heroGlow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(26px,18px,0) scale(1.08)}}
+  .home-hero h1{background-size:220% 100%;animation:heroSheen 7s ease-in-out infinite alternate}
+  @keyframes heroSheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .home-hero .dev-badge,.home-hero .tagline{animation:heroRise .7s ease both}
+  .home-hero .tagline{animation-delay:.12s}
+  .hero-stats span{animation:heroRise .6s ease both}
+  .hero-stats span:nth-child(2){animation-delay:.06s}.hero-stats span:nth-child(3){animation-delay:.12s}
+  .hero-stats span:nth-child(4){animation-delay:.18s}.hero-stats span:nth-child(5){animation-delay:.24s}
+  .hero-stats span:nth-child(6){animation-delay:.30s}.hero-stats span:nth-child(7){animation-delay:.36s}
+  @keyframes heroRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  html[data-motion="reduce"] .home-hero::before,html[data-motion="reduce"] .home-hero::after,
+  html[data-motion="reduce"] .home-hero h1,html[data-motion="reduce"] .home-hero .dev-badge,
+  html[data-motion="reduce"] .home-hero .tagline,html[data-motion="reduce"] .hero-stats span{animation:none!important}
+  @media (prefers-reduced-motion:reduce){
+    .home-hero::before,.home-hero::after,.home-hero h1,.home-hero .dev-badge,
+    .home-hero .tagline,.hero-stats span{animation:none!important}
+  }
+  /* اختيارات المطور + المقارنة */
+  .picks-sec,.compare-sec{padding:44px 0 6px;text-align:right}
+  .picks-note,.compare-note{color:var(--muted);max-width:62em}
+  .picks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  @media (max-width:1000px){.picks-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.picks-grid{grid-template-columns:1fr}}
+  .pick-card{background:linear-gradient(165deg,rgba(255,238,214,.10),rgba(255,226,180,.045) 55%);
+    border:1px solid rgba(232,182,76,.45);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .pick-card .pick-tag{align-self:flex-start;font-size:.82rem;font-weight:800;color:var(--gold);
+    border:1px solid rgba(232,182,76,.5);border-radius:999px;padding:3px 12px;background:var(--gold-soft)}
+  .pick-card h3{font-size:1.18rem;font-weight:900}
+  .pick-card p{color:var(--muted);font-size:.95rem;flex:1}
+  .pick-meta{color:var(--faint);font-size:.86rem;font-weight:700}
+  .pick-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .pick-actions .tool-btn{min-height:48px;padding:8px 14px;font-size:.92rem}
+  html[data-theme="light"] .pick-card{background:linear-gradient(165deg,#fffdf7,#fdf6e3);
+    box-shadow:0 10px 28px rgba(120,85,30,.14)}
+  html[data-theme="light"] .pick-tag{color:#7a4d00}
+  .compare-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:18px}
+  .compare-field{display:flex;flex-direction:column;gap:6px;flex:1 1 200px;min-width:0}
+  .compare-field label{font-family:"Cairo",sans-serif;font-weight:800}
+  .compare-field select{min-height:52px;width:100%;border-radius:14px;padding:10px 12px;
+    font-family:inherit;font-weight:700;font-size:1rem;color:var(--ink);
+    background:var(--navy-3);border:1.5px solid var(--line)}
+  html[data-theme="light"] .compare-field select{background:#fffdf7}
+  .compare-swap{min-height:52px}
+  .compare-warn{color:var(--gold);font-weight:800;margin-top:12px;min-height:1.6em}
+  html[data-theme="light"] .compare-warn{color:#7a4d00}
+  .compare-scroll{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:20px}
+  .compare-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.96rem}
+  .compare-table caption{text-align:right;font-weight:800;padding:14px 16px 6px;font-family:"Cairo",sans-serif}
+  .compare-table th,.compare-table td{padding:12px 14px;vertical-align:top;text-align:right;
+    border-top:1px solid var(--line);overflow-wrap:anywhere}
+  .compare-table thead th{border-top:none;font-family:"Cairo",sans-serif;font-weight:900;font-size:1.05rem}
+  .compare-table tbody th{color:var(--muted);font-weight:800;width:24%}
+  .compare-table td{width:38%;color:var(--ink)}
+  @media (max-width:480px){.compare-table{font-size:.88rem}
+    .compare-table th,.compare-table td{padding:9px 8px}}
+  .card-flash{outline:3px solid var(--accent);outline-offset:4px}
+  /* تقييم محلي بالنجوم */
+  .local-rating{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+  .local-rating .lr-label{display:block;font-weight:800;font-size:.92rem;color:var(--muted)}
+  .lr-stars{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:4px}
+  .lr-star{appearance:none;background:transparent;border:none;cursor:pointer;
+    min-width:44px;min-height:44px;font-size:1.55rem;line-height:1;color:var(--faint);padding:2px}
+  .lr-star.on{color:var(--gold)}
+  html[data-theme="light"] .lr-star.on{color:#8a5a00}
+  .lr-clear{appearance:none;background:transparent;border:1px solid var(--line);cursor:pointer;
+    min-height:44px;border-radius:999px;padding:6px 14px;font-family:inherit;font-weight:700;
+    color:var(--muted);margin-inline-start:6px}
+  .lr-note{color:var(--faint);font-size:.84rem;margin-top:2px}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  /* وضع القراءة */
+  html[data-reading="on"]{font-size:19px}
+  html[data-reading="on"] body{line-height:2.05}
+  html[data-reading="on"] .wrap{max-width:880px}
+  html[data-reading="on"] .hero-stats,html[data-reading="on"] .showcase,
+  html[data-reading="on"] .share-status{display:none!important}
+  html[data-reading="on"] .chooser-card p,html[data-reading="on"] .tagline{font-size:1.06rem}
+  html[data-reading="on"] section{padding-top:56px}
+  .reading-exit{position:fixed;inset-inline-end:16px;bottom:max(16px,env(safe-area-inset-bottom));
+    z-index:250;display:none;min-height:52px;padding:12px 20px;border-radius:999px;cursor:pointer;
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:1rem;color:var(--accent-ink);
+    background:linear-gradient(135deg,#f4cf7d,var(--accent));border:none;
+    box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  html[data-reading="on"] .reading-exit{display:block}
+  /* وصولية أعمق + سرعة */
+  .pick-card,.compare-scroll{
+    content-visibility:auto;contain-intrinsic-block-size:auto 240px}
+  @media (prefers-contrast:more){
+    :root{--muted:#d7e4f5;--faint:#b9cadd;--line:rgba(232,182,76,.55)}
+    html[data-theme="light"]{--muted:#3d2c17;--faint:#4c3a20;--line:rgba(110,72,0,.65)}
+  }
+  @media (forced-colors:active){
+    .chooser-card,.pick-card,.compare-scroll,.tool-btn,.filter-btn,.pref-btn{
+      border:1px solid CanvasText}
+    .lr-star.on{color:Highlight}
+    .home-hero::before,.home-hero::after{display:none}
+  }
+  /* طباعة كتالوج أنيقة */
+  .print-catalog-head{display:none}
+  @media print{
+    @page{margin:14mm}
+    .print-catalog-head{display:block;text-align:center;border-bottom:2px solid #8a5a00;
+      padding-bottom:12px;margin-bottom:8px;color:#111}
+    .print-catalog-head h2{font-size:1.7rem;font-weight:900}
+    .print-catalog-head p{color:#333;font-size:.95rem;margin-top:4px}
+    .home-hero{overflow:visible;padding-top:8px}
+    .home-hero::before,.home-hero::after,.compare-sec,.local-rating,.detail-open-btn,
+    .pick-actions,.reading-exit,.search-empty,.install-note,.temp-note{display:none!important}
+    .home-hero h1{color:#111!important;background:none!important;-webkit-text-fill-color:#111;
+      font-size:2.2rem;animation:none!important}
+    .home-hero .tagline,.picks-note{color:#222!important;animation:none!important}
+    .hero-stats span{animation:none!important;background:#fff!important;color:#111!important;
+      border:1px solid #999!important}
+    .chooser{display:grid!important;grid-template-columns:1fr 1fr;gap:14px}
+    .chooser-card{padding:16px}
+    .chooser-card[hidden]{display:flex!important}
+    .chooser-card p,.chooser-meta,.premium-line,.platform-note{color:#222!important}
+    .web-link,.details-link{display:none!important}
+    .picks-grid{grid-template-columns:1fr 1fr}
+    .pick-card{background:#fff!important;color:#111!important;border:1px solid #999!important;
+      break-inside:avoid}
+    .pick-card p,.pick-meta{color:#222!important}
+    .pick-card,.compare-scroll{content-visibility:visible}
+    .showcase{display:none!important}
+    .hamodev-banner,.wn-card,.web-card{break-inside:avoid}
+    h2,h3{break-after:avoid}
+    footer{color:#222!important}
+  }
 </style>
 <script>try{var p=JSON.parse(localStorage.getItem('hamodev-prefs')||'{}');
 var h=document.documentElement;h.dataset.theme=p.theme||'dark';h.dataset.font=p.font||'medium';
@@ -759,6 +899,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
 </head>
 <body>
 <a class="skip-link" href="#panel-apps">تخطَّ إلى قائمة البرامج</a>
+<div class="print-catalog-head" aria-hidden="true"><h2>كتالوج Hamo Dev</h2><p>المطور: محمد أسامة · https://sanad-dev-bot.github.io/ · الأساسي مجاني والاشتراك الاختياري 50 جنيهاً</p><p>اتطبع يوم <span id="printDate"></span></p></div>
 <div class="topnav">
   <div class="topnav-inner">
     <a class="brand-link" href="#top" aria-label="Hamo Dev — الصفحة الرئيسية"><span class="brand-mark" aria-hidden="true">H</span><span><bdi>Hamo Dev</bdi><small>المطور: محمد أسامة</small></span></a>
@@ -795,6 +936,8 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <button type="button" class="tool-btn" id="copyLinkBtn">🔗 نسخ الرابط</button>
       <button type="button" class="tool-btn" id="printBtn">🖨 طباعة</button>
       <button type="button" class="tool-btn" id="tourBtn">🧭 جولة تعريفية</button>
+      <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#compare">⚖️ قارن منتجين</a>
+      <button type="button" class="tool-btn" id="readingBtn" aria-pressed="false">📖 وضع القراءة</button>
     </div>
     <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
     <div class="custom-panel" id="customPanel" hidden>
@@ -1092,6 +1235,38 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
           </ul>
         </div>
       </div>
+    </section>
+
+    <section class="picks-sec" id="developer-picks" aria-labelledby="picksTitle">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="picksTitle">⭐ اختيارات المطور — ابدأ من هنا</h2>
+        <p class="picks-note">دي ترشيحات <strong>المطور: محمد أسامة</strong> نفسه لأحسن نقطة بداية، مش ترتيب حسب عدد التحميلات — الموقع ما عندوش أرقام تحميل منشورة، فمش هنخترع أرقام. الأساسي في الكل مجاني، والاشتراك أو VIP الاختياري بـ50 جنيهاً زي ما هو مكتوب على كل كارت.</p>
+      </div>
+      <div class="picks-grid" id="picksGrid"></div>
+      <noscript><p class="picks-note">فعّل الجافاسكربت عشان تشوف الترشيحات، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
+    </section>
+
+    <section class="compare-sec" id="compare" aria-labelledby="compareTitle">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="compareTitle">⚖️ قارن بين منتجين</h2>
+        <p class="compare-note">اختار منتجين وهتشوف الإصدار والحجم والوصف ونسخة الويب جنب بعض — كل البيانات دي متاخدة من كروت المنتجات نفسها اللي فوق، من غير أي أرقام زيادة.</p>
+      </div>
+      <div class="compare-controls">
+        <div class="compare-field">
+          <label for="compareA">المنتج الأول</label>
+          <select id="compareA"></select>
+        </div>
+        <button type="button" class="tool-btn compare-swap" id="compareSwap" aria-label="بدّل المنتجين">⇄ بدّل</button>
+        <div class="compare-field">
+          <label for="compareB">المنتج الثاني</label>
+          <select id="compareB"></select>
+        </div>
+      </div>
+      <p class="compare-warn" id="compareWarn" role="status" aria-live="polite"></p>
+      <div class="compare-scroll" id="compareResult" aria-live="polite"></div>
+      <noscript><p class="compare-note">المقارنة محتاجة جافاسكربت — بيانات كل منتج موجودة على كارته فوق.</p></noscript>
     </section>
   </div>
 </header>
@@ -2283,6 +2458,296 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
   }
   input.addEventListener('input', apply);
   apply();
+})();
+</script>
+<button type="button" class="reading-exit" id="readingExit">✕ اخرج من وضع القراءة</button>
+<script>
+(function () {
+  'use strict';
+  /* ===== الجولة الثانية: مقارنة + اختيارات المطور + تقييم محلي + وضع قراءة =====
+     كل البيانات من كروت المنتجات نفسها — مفيش أرقام مخترعة، ومفيش لمس لأزرار التنزيل. */
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  /* ---- جمع بيانات المنتجات من الكروت (اللي ليها تنزيل APK بس) ---- */
+  var products = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.chooser-card'), function (card) {
+    var apk = card.querySelector('.apk-download');
+    if (!apk) return; /* كارت الكمبيوتر بره المقارنة والتقييم تماماً */
+    var meta = text(card.querySelector('.chooser-meta'));
+    var parts = meta.split('·').map(function (s) { return s.trim(); });
+    var desc = '';
+    Array.prototype.forEach.call(card.querySelectorAll('p'), function (p) {
+      if (!desc && !p.className) desc = text(p);
+    });
+    var web = card.querySelector('.web-link');
+    if (!web) {
+      Array.prototype.forEach.call(card.querySelectorAll('.details-link'), function (a) {
+        if (!web && /^[a-z]+\/$/.test(a.getAttribute('href') || '')) web = a;
+      });
+    }
+    products.push({
+      card: card,
+      key: (apk.getAttribute('data-apk') || '').replace(/-[0-9a-f]{8}$/, ''),
+      name: text(card.querySelector('h3')),
+      cat: card.closest('#panel-games') ? 'games' : 'apps',
+      version: (meta.match(/الإصدار\s*([\d.]+)/) || [])[1] || '—',
+      size: parts[1] || '—',
+      platform: parts[2] || '—',
+      desc: desc,
+      premium: text(card.querySelector('.premium-line')) || 'مجاني بالكامل',
+      badges: Array.prototype.map.call(card.querySelectorAll('.badge'), text).join(' · '),
+      web: web ? 'أيوه — ليها نسخة ويب للآيفون والكمبيوتر' : 'لأ — أندرويد بس'
+    });
+  });
+  function byKey(k) {
+    for (var i = 0; i < products.length; i++) if (products[i].key === k) return products[i];
+    return null;
+  }
+
+  /* ---- الذهاب لكارت منتج (بيفتح تبويبه ويمسح أي بحث حاجبه) ---- */
+  function gotoCard(p) {
+    var search = document.getElementById('appSearch');
+    if (search && search.value) {
+      var clear = document.getElementById('clearFilters');
+      if (clear) clear.click();
+    }
+    var tab = document.getElementById(p.cat === 'games' ? 'tab-games' : 'tab-apps');
+    if (tab) tab.click();
+    var reduced = document.documentElement.dataset.motion === 'reduce';
+    p.card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    p.card.classList.add('card-flash');
+    setTimeout(function () { p.card.classList.remove('card-flash'); }, 1800);
+    p.card.setAttribute('tabindex', '-1');
+    try { p.card.focus({ preventScroll: true }); } catch (e) { p.card.focus(); }
+  }
+
+  /* ---- اختيارات المطور (ترشيح صريح، مش أرقام تحميل) ---- */
+  var picks = [
+    { key: 'auto-reply', tag: 'ابدأ بيه', reason: 'لو الرسائل بتزحمك وانت مشغول، ده اللي بيرد بدل منك — وهو المنتج اللي ليه الشرح الكامل في الصفحة دي.' },
+    { key: 'quran', tag: 'الأشمل', reason: 'المصحف كاملاً بالرسم العثماني مع حفظ ومراجعة متباعدة واختبارات وتلاوة، وليه نسخة ويب للآيفون والكمبيوتر.' },
+    { key: 'runner', tag: 'لعبة الجري', reason: 'جري لا نهائي فوق أسطح القطارات بهوفر بورد ومهام وميداليات — تجربة الأكشن الأبرز هنا.' },
+    { key: 'quiz', tag: 'العب على طول', reason: 'أسئلة عربية بمراحل ومؤقّت ووسائل مساعدة، وتقدر تلعب من المتصفح على طول من غير تنزيل.' }
+  ];
+  var picksGrid = document.getElementById('picksGrid');
+  if (picksGrid) {
+    picks.forEach(function (pick) {
+      var p = byKey(pick.key);
+      if (!p) return;
+      var card = el('article', 'pick-card');
+      card.appendChild(el('span', 'pick-tag', '⭐ ' + pick.tag));
+      card.appendChild(el('h3', '', p.name));
+      card.appendChild(el('p', '', pick.reason));
+      card.appendChild(el('p', 'pick-meta', 'الإصدار ' + p.version + ' · ' + p.size));
+      var actions = el('div', 'pick-actions');
+      var go = el('button', 'tool-btn', 'شوف الكارت ↓');
+      go.type = 'button';
+      go.setAttribute('aria-label', 'روح لكارت ' + p.name);
+      go.addEventListener('click', function () { gotoCard(p); });
+      var cmp = el('button', 'tool-btn', '⚖️ قارنه');
+      cmp.type = 'button';
+      cmp.setAttribute('aria-label', 'قارن ' + p.name + ' بمنتج تاني');
+      cmp.addEventListener('click', function () {
+        var selA = document.getElementById('compareA');
+        if (selA) { selA.value = p.key; selA.dispatchEvent(new Event('change')); }
+        var sec = document.getElementById('compare');
+        if (sec) sec.scrollIntoView({ behavior: document.documentElement.dataset.motion === 'reduce' ? 'auto' : 'smooth' });
+      });
+      actions.appendChild(go); actions.appendChild(cmp);
+      card.appendChild(actions);
+      picksGrid.appendChild(card);
+    });
+  }
+
+  /* ---- مقارنة منتجين ---- */
+  var selA = document.getElementById('compareA');
+  var selB = document.getElementById('compareB');
+  var result = document.getElementById('compareResult');
+  var warn = document.getElementById('compareWarn');
+  function fillSelect(sel) {
+    if (!sel) return;
+    [['apps', '📱 البرامج'], ['games', '🎮 الألعاب']].forEach(function (g) {
+      var group = document.createElement('optgroup');
+      group.label = g[1];
+      products.filter(function (p) { return p.cat === g[0]; }).forEach(function (p) {
+        var opt = document.createElement('option');
+        opt.value = p.key; opt.textContent = p.name;
+        group.appendChild(opt);
+      });
+      sel.appendChild(group);
+    });
+  }
+  function renderCompare() {
+    if (!selA || !selB || !result) return;
+    var a = byKey(selA.value), b = byKey(selB.value);
+    if (!a || !b) return;
+    if (warn) warn.textContent = a.key === b.key
+      ? '⚠️ اخترت نفس المنتج مرتين — غيّر واحد منهم عشان المقارنة تبقى مفيدة.' : '';
+    var rows = [
+      ['النوع', a.cat === 'games' ? '🎮 لعبة' : '📱 برنامج', b.cat === 'games' ? '🎮 لعبة' : '📱 برنامج'],
+      ['الإصدار', a.version, b.version],
+      ['الحجم', a.size, b.size],
+      ['المنصة', a.platform, b.platform],
+      ['نسخة ويب؟', a.web, b.web],
+      ['السعر', a.badges, b.badges],
+      ['الوصف', a.desc, b.desc]
+    ];
+    var table = el('table', 'compare-table');
+    table.appendChild(el('caption', '', 'مقارنة بين «' + a.name + '» و«' + b.name + '»'));
+    var thead = el('thead'), htr = el('tr');
+    htr.appendChild(el('th', '', 'وجه المقارنة'));
+    [a, b].forEach(function (p) {
+      var th = el('th', '', p.name); th.scope = 'col'; htr.appendChild(th);
+    });
+    thead.appendChild(htr); table.appendChild(thead);
+    var tbody = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      var th = el('th', '', r[0]); th.scope = 'row'; tr.appendChild(th);
+      tr.appendChild(el('td', '', r[1]));
+      tr.appendChild(el('td', '', r[2]));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    result.innerHTML = '';
+    result.appendChild(table);
+  }
+  if (selA && selB) {
+    fillSelect(selA); fillSelect(selB);
+    selA.value = byKey('auto-reply') ? 'auto-reply' : products[0].key;
+    selB.value = byKey('quran') ? 'quran' : products[1].key;
+    selA.addEventListener('change', renderCompare);
+    selB.addEventListener('change', renderCompare);
+    var swap = document.getElementById('compareSwap');
+    if (swap) swap.addEventListener('click', function () {
+      var v = selA.value; selA.value = selB.value; selB.value = v; renderCompare();
+    });
+    renderCompare();
+  }
+
+  /* ---- تقييم محلي بالنجوم (على جهازك بس، مش تقييمات ناس) ---- */
+  var ratings = read('hamodev-ratings', {});
+  if (!ratings || typeof ratings !== 'object' || Array.isArray(ratings)) ratings = {};
+  var status = el('p', 'visually-hidden');
+  status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
+  document.body.appendChild(status);
+  products.forEach(function (p) {
+    var box = el('div', 'local-rating');
+    box.appendChild(el('span', 'lr-label', '⭐ تقييمك انت لـ«' + p.name + '»'));
+    var stars = el('div', 'lr-stars');
+    stars.setAttribute('role', 'radiogroup');
+    stars.setAttribute('aria-label', 'تقييمك المحلي لـ' + p.name + ' من 5 نجوم');
+    var btns = [];
+    function paint() {
+      var v = ratings[p.key] || 0;
+      btns.forEach(function (btn, i) {
+        btn.textContent = i < v ? '★' : '☆';
+        btn.classList.toggle('on', i < v);
+        btn.setAttribute('aria-checked', i + 1 === v ? 'true' : 'false');
+      });
+      clear.hidden = !v;
+    }
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var btn = el('button', 'lr-star', '☆');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-label', n + (n === 1 ? ' نجمة' : ' نجوم'));
+        btn.addEventListener('click', function () {
+          ratings[p.key] = n; store('hamodev-ratings', ratings); paint();
+          status.textContent = 'اتحفظ تقييمك لـ' + p.name + ': ' + n + ' من 5 — على جهازك بس.';
+        });
+        btn.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = btns[Math.min(4, n)];
+          else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = btns[Math.max(0, n - 2)];
+          if (next) { e.preventDefault(); next.focus(); next.click(); }
+        });
+        btns.push(btn); stars.appendChild(btn);
+      })(i);
+    }
+    var clear = el('button', 'lr-clear', 'امسح تقييمي');
+    clear.type = 'button';
+    clear.addEventListener('click', function () {
+      delete ratings[p.key]; store('hamodev-ratings', ratings); paint();
+      status.textContent = 'اتمسح تقييمك لـ' + p.name + ' من جهازك.';
+    });
+    stars.appendChild(clear);
+    box.appendChild(stars);
+    box.appendChild(el('p', 'lr-note', 'ده تقييمك انت وبيتحفظ على جهازك بس — مش تقييمات ناس ومش بيتبعت لأي حد.'));
+    p.card.appendChild(box);
+    paint();
+  });
+
+  /* ---- وضع القراءة ---- */
+  var readingBtn = document.getElementById('readingBtn');
+  var readingExit = document.getElementById('readingExit');
+  function setReading(on, save) {
+    document.documentElement.dataset.reading = on ? 'on' : 'off';
+    if (readingBtn) readingBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (save) store('hamodev-reading', !!on);
+  }
+  setReading(!!read('hamodev-reading', false), false);
+  if (readingBtn) readingBtn.addEventListener('click', function () {
+    setReading(document.documentElement.dataset.reading !== 'on', true);
+  });
+  if (readingExit) readingExit.addEventListener('click', function () {
+    setReading(false, true);
+    if (readingBtn) readingBtn.focus();
+  });
+
+  /* ---- وصولية: اختصار بحث + صور كسولة ---- */
+  var search = document.getElementById('appSearch');
+  if (search) {
+    search.setAttribute('aria-keyshortcuts', '/');
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      var typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' ||
+        t.tagName === 'SELECT' || t.isContentEditable);
+      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault(); search.focus(); search.select();
+      }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('img'), function (img) {
+    if (!img.hasAttribute('loading') && img.id !== 'lbImg' && img.id !== 'pdIcon') {
+      img.setAttribute('loading', 'lazy');
+    }
+    if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+  });
+
+  /* ---- طباعة الكتالوج: تاريخ + فتح الأسئلة الشائعة ---- */
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    var d = document.getElementById('printDate');
+    if (d) {
+      try { d.textContent = new Date().toLocaleDateString('ar-EG',
+        { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) {}
+    }
+    var finals = { apps: products.filter(function (p) { return p.cat === 'apps'; }).length,
+      games: products.filter(function (p) { return p.cat === 'games'; }).length,
+      pc: document.querySelectorAll('.chooser-card').length - products.length,
+      web: document.querySelectorAll('.web-card').length };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-stat]'), function (n) {
+      var v = finals[n.getAttribute('data-stat')];
+      if (v != null) n.textContent = v;
+    });
+    openedForPrint = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.faq-list details'), function (det) {
+      if (!det.open && !det.hidden) { det.open = true; openedForPrint.push(det); }
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    openedForPrint.forEach(function (det) { det.open = false; });
+    openedForPrint = [];
+  });
 })();
 </script>
 </body>

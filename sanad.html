@@ -155,11 +155,28 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 .tpl-pre{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.94em;line-height:1.9;margin:10px 0}
 .gen-name{margin:14px 0}
 @media print{.gen-actions,.gen-opts{display:none!important}.gen-out{min-height:0}}
+
+/* round5: example library + honest comparison */
+.lib-card .ex-badge{align-self:flex-start;font-size:.78em;font-weight:900;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:2px 12px}
+.lib-card p{margin:0}
+.lib-cmd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.lib-cmd code{font-size:1.02em}
+.compare-note{color:var(--muted)}
+#compare td:first-child{font-weight:900;color:var(--accent);white-space:normal}
+@media print{#lib-searchbox{display:none!important}}
+@media(max-width:640px){
+#compare .table-wrap{overflow-x:visible}
+#compare-table,#compare-table tbody,#compare-table tr,#compare-table td{display:block;width:auto}
+#compare-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#compare-table tr{border:1px solid var(--border);border-radius:14px;margin-bottom:14px;padding:6px 4px;background:var(--surface)}
+#compare-table td{border:0}
+#compare-table td[data-label]::before{content:attr(data-label);display:block;font-weight:900;color:var(--accent);margin-bottom:4px}
+}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">الأسئلة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">الأسئلة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -270,6 +287,36 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <p class="status" id="copy-status" role="status" aria-live="polite"></p>
 </section>
 
+
+
+<section id="library" aria-labelledby="library-h" class="reveal">
+<h2 id="library-h">مكتبة أمثلة الأوامر 📚<a class="h-anchor" href="#library" aria-label="رابط مباشر لقسم مكتبة أمثلة الأوامر" title="رابط مباشر لقسم مكتبة أمثلة الأوامر">🔗</a></h2>
+<p>مواقف من سيرفرك وازاي تتحل بأمر من أوامر سند الموجودة أصلًا في قسم «أهم الأوامر» فوق — من غير أي أوامر جديدة. كل بطاقة <strong>مثال توضيحي</strong> لموقف ممكن يحصل، مش محادثة حقيقية ولا وعد بنتيجة بره اللي الصفحة بتوصفه. دوس على الأمر أو زرار النسخ عشان تنسخه وتجرّبه في سيرفرك.</p>
+<div class="panel searchbox" id="lib-searchbox">
+<div class="field"><label for="lib-search">دوّر في الأمثلة</label><input type="search" id="lib-search" placeholder="مثال: سبام، سهرة، ترحيب، مستوى…" autocomplete="off"></div>
+<div class="filters" role="group" aria-label="تصنيفات أمثلة الأوامر">
+<button type="button" data-lib-filter="all" aria-pressed="true">الكل</button>
+<button type="button" data-lib-filter="music" aria-pressed="false">🎧 موسيقى</button>
+<button type="button" data-lib-filter="ai" aria-pressed="false">🤖 ذكاء اصطناعي</button>
+<button type="button" data-lib-filter="admin" aria-pressed="false">🛡️ إدارة وترحيب</button>
+<button type="button" data-lib-filter="general" aria-pressed="false">📈 مستويات وعام</button>
+</div>
+<p class="status" id="lib-count" role="status" aria-live="polite"></p>
+</div>
+<div class="grid" id="lib-grid">
+<article class="card lib-card" data-cat="music"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">🎧 موسيقى</span><h3>سهرة تبدأ بأغنية واحدة</h3><p>إنت وصحابك في روم صوتية وعايزين الموسيقى تمشي لوحدها من غير ما حد يقعد يطلب كل أغنية.</p><p class="cmd-ex">اللي هيحصل: ادخل الروم الصوتية الأول، واكتب الأمر مرة واحدة، وسند يشغّل ويكمل تلقائيًا بأغاني شبهها.</p><div class="lib-cmd"><code data-copy="شغل محمد سعيد" title="اضغط للنسخ">شغل محمد سعيد</code><button type="button" class="copy-btn" data-copy="شغل محمد سعيد">انسخ شغل محمد سعيد</button></div></article>
+<article class="card lib-card" data-cat="music"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">🎧 موسيقى</span><h3>أغنية مش على مزاجك</h3><p>الأغنية اللي شغالة مش عاجبة اللي في الروم، وعايز تعدّيها من غير ما توقف السهرة كلها.</p><p class="cmd-ex">اللي هيحصل: اكتب «التالي» أو «تخطي» في الشات، وسند يعدّي للأغنية اللي بعدها.</p><div class="lib-cmd"><code data-copy="التالي" title="اضغط للنسخ">التالي</code> <code data-copy="تخطي" title="اضغط للنسخ">تخطي</code><button type="button" class="copy-btn" data-copy="التالي">انسخ التالي</button> <button type="button" class="copy-btn" data-copy="تخطي">انسخ تخطي</button></div></article>
+<article class="card lib-card" data-cat="music"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">🎧 موسيقى</span><h3>خلصت السهرة</h3><p>خلاص هتقفل الروم وعايز توقف الموسيقى وتمسح قائمة الانتظار مرة واحدة.</p><p class="cmd-ex">اللي هيحصل: اكتب «وقف»، وسند يوقف الموسيقى ويمسح القائمة.</p><div class="lib-cmd"><code data-copy="وقف" title="اضغط للنسخ">وقف</code><button type="button" class="copy-btn" data-copy="وقف">انسخ وقف</button></div></article>
+<article class="card lib-card" data-cat="music"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">🎧 موسيقى</span><h3>تحكم أدق في التشغيل</h3><p>عايز إيقاف مؤقت أو تكرار أو تظبيط صوت أو خلط لقائمة الانتظار، مش بس تشغيل وتخطي.</p><p class="cmd-ex">اللي هيحصل: «/play» للتشغيل، و«/music» للتحكم الكامل: إيقاف مؤقت، تكرار، صوت، قائمة الانتظار، وخلط.</p><div class="lib-cmd"><code data-copy="/play" title="اضغط للنسخ">/play</code> <code data-copy="/music" title="اضغط للنسخ">/music</code><button type="button" class="copy-btn" data-copy="/play">انسخ /play</button> <button type="button" class="copy-btn" data-copy="/music">انسخ /music</button></div></article>
+<article class="card lib-card" data-cat="ai"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">🤖 ذكاء اصطناعي</span><h3>تجهيز قناة الذكاء الاصطناعي</h3><p>صاحب السيرفر عايز قناة مخصوصة الأعضاء يسألوا فيها الذكاء الاصطناعي ويترد عليهم.</p><p class="cmd-ex">اللي هيحصل: صاحب السيرفر يكتب «/ai setup» مرة واحدة فتتجهز قناة 🤖-ai: ترد على الكل، وتنفيذ الأوامر لصاحب السيرفر بس.</p><div class="lib-cmd"><code data-copy="/ai setup" title="اضغط للنسخ">/ai setup</code><button type="button" class="copy-btn" data-copy="/ai setup">انسخ /ai setup</button></div></article>
+<article class="card lib-card" data-cat="admin"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">🛡️ إدارة وترحيب</span><h3>قناة ولّعت سبام</h3><p>قناة دردشة اتملت رسايل سبام وقت زحمة، وعايز تقفل الكتابة فيها لحد ما تهدى.</p><p class="cmd-ex">اللي هيحصل: اكتب «/channel lock» في القناة نفسها، فيتقفل منع الكتابة فيها.</p><div class="lib-cmd"><code data-copy="/channel lock" title="اضغط للنسخ">/channel lock</code><button type="button" class="copy-btn" data-copy="/channel lock">انسخ /channel lock</button></div></article>
+<article class="card lib-card" data-cat="admin"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">🛡️ إدارة وترحيب</span><h3>استقبال الأعضاء الجدد</h3><p>أعضاء جدد بيدخلوا السيرفر وعايز الترحيب بيهم يبقى في قناة محددة ومعروفة.</p><p class="cmd-ex">اللي هيحصل: اكتب «/welcome set-channel» واختار قناة الترحيب بالأعضاء الجدد.</p><div class="lib-cmd"><code data-copy="/welcome set-channel" title="اضغط للنسخ">/welcome set-channel</code><button type="button" class="copy-btn" data-copy="/welcome set-channel">انسخ /welcome set-channel</button></div></article>
+<article class="card lib-card" data-cat="general"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">📈 مستويات وعام</span><h3>أعرف كل الأوامر منين؟</h3><p>لسه جديد على سند ومش عارف أوامره، أو ناسي صيغة أمر معين.</p><p class="cmd-ex">اللي هيحصل: اكتب «/help» جوه السيرفر، وهيعرض لك كل الأوامر بالعربي.</p><div class="lib-cmd"><code data-copy="/help" title="اضغط للنسخ">/help</code><button type="button" class="copy-btn" data-copy="/help">انسخ /help</button></div></article>
+<article class="card lib-card" data-cat="general"><span class="ex-badge">مثال توضيحي</span><span class="cat-badge">📈 مستويات وعام</span><h3>مستواي ونقاطي كام؟</h3><p>عضو نشيط في السيرفر وعايز يعرف مستواه ونقاطه في نظام الـXP.</p><p class="cmd-ex">اللي هيحصل: اكتب «/level rank»، وهيوريك مستواك ونقاطك في السيرفر.</p><div class="lib-cmd"><code data-copy="/level rank" title="اضغط للنسخ">/level rank</code><button type="button" class="copy-btn" data-copy="/level rank">انسخ /level rank</button></div></article>
+</div>
+<div class="empty" id="lib-empty"><p>مفيش مثال مطابق لبحثك هنا. جرّب كلمة أقصر، أو شوف كل الأوامر بـ <code>/help</code> جوه السيرفر.</p><button type="button" class="copy-btn" id="lib-clear">امسح البحث والفلاتر</button></div>
+<p class="status" id="lib-status" role="status" aria-live="polite"></p>
+</section>
 
 <section id="try" aria-labelledby="try-h" class="reveal">
 <h2 id="try-h">جرّب الأوامر هنا 🎮<a class="h-anchor" href="#try" aria-label="رابط مباشر لقسم جرّب الأوامر" title="رابط مباشر لقسم جرّب الأوامر">🔗</a></h2>
@@ -384,6 +431,33 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 </ul></article>
 </div>
 <p style="text-align:center;color:var(--muted)">الأمثلة دي للتوضيح بس: اللي سند يعمله فعليًا في سيرفرك بيتوقف على الصلاحيات اللي تفعّلها له ومكان روله، وكل الأوامر تقدر تشوفها بـ <code>/help</code> جوه السيرفر.</p>
+</section>
+
+
+<section id="compare" aria-labelledby="compare-h" class="reveal">
+<h2 id="compare-h">سند قدام بوت عام: مقارنة صادقة ⚖️<a class="h-anchor" href="#compare" aria-label="رابط مباشر لقسم المقارنة الصادقة" title="رابط مباشر لقسم المقارنة الصادقة">🔗</a></h2>
+<p class="compare-note">المقارنة دي من غير أسماء منافسين ومن غير أرقام: عمود سند مكتوب بس من اللي الصفحة دي بتقوله عن مميزاته فعلًا، وعمود «بوت عام» مش ادعاء عن بوت بعينه — دي أسئلة تتحقق منها بنفسك في أي بوت تاني قبل ما تضيفه لسيرفرك.</p>
+<div class="table-wrap"><table id="compare-table">
+<thead><tr><th scope="col">وجه المقارنة</th><th scope="col">سند (زي ما الصفحة بتوصفه)</th><th scope="col">بوت عام متعدد الأغراض — اسأل واتحقق</th></tr></thead>
+<tbody>
+<tr><td>🎧 الموسيقى</td><td data-label="سند">تكتب <code>شغل</code> واسم أغنية أو مغني مرة واحدة، وسند يكمل تلقائيًا بأغاني شبهها. التحكم بالشات: <code>التالي</code> و<code>وقف</code>، وتحكم كامل بـ <code>/play</code> و<code>/music</code>.</td><td data-label="بوت عام — اسأل واتحقق">هل بيكمل بأغاني شبه اللي اخترتها لوحده، ولا بيشغّل اللي تطلبه بس ويقف عند آخر قائمتك؟ وازاي بتتحكم فيه وانت في الروم؟</td></tr>
+<tr><td>🤖 الذكاء الاصطناعي</td><td data-label="سند">قناة 🤖-ai خاصة بسيرفرك بـ <code>/ai setup</code>: ترد على كل الأعضاء، وتنفيذ الأوامر لصاحب السيرفر بس، بأمان وتأكيد قبل الإجراءات الحساسة.</td><td data-label="بوت عام — اسأل واتحقق">هل فيه قناة ذكاء اصطناعي جوه السيرفر أصلًا؟ ومين يقدر ينفّذ أوامر من خلالها — أي عضو ولا صاحب السيرفر بس؟</td></tr>
+<tr><td>🇪🇬 اللغة</td><td data-label="سند">بالعربي أصلًا: أوامر الشات بالعربي زي <code>شغل</code> و<code>التالي</code> و<code>وقف</code>، وكل أوصاف الأوامر والردود بالعربي، و<code>/help</code> يعرض كل الأوامر بالعربي.</td><td data-label="بوت عام — اسأل واتحقق">أوامره وردوده بلغة أعضائك فعلًا، ولا هيحتاجوا يتعلموا أوامر بلغة تانية عشان يبدأوا؟</td></tr>
+<tr><td>🛡️ الإدارة والحماية</td><td data-label="سند">قفل وفتح وإخفاء قنوات، كتم، طرد وحظر، تايم أوت، تنظيف رسايل، رتب، وفحص أمان للسيرفر — بأوامر عربية واضحة، زي <code>/channel lock</code> لقفل قناة وقت سبام.</td><td data-label="بوت عام — اسأل واتحقق">أدوات إدارته وحمايته إيه بالظبط، وبأي لغة، وصلاحياتها وحدود رولاتها واضحة قبل الإضافة ولا لأ؟</td></tr>
+<tr><td>👋 الترحيب والمستويات</td><td data-label="سند">ترحيب بالأعضاء الجدد في قناة تحددها بـ <code>/welcome set-channel</code>، ونظام XP ومستويات ورتب تلقائية، وكل عضو يشوف مستواه ونقاطه بـ <code>/level rank</code>.</td><td data-label="بوت عام — اسأل واتحقق">هل الترحيب والمستويات جزء منه ولا هتحتاج بوت تاني ليهم؟ وازاي العضو يعرف مستواه؟</td></tr>
+<tr><td>🔐 الصلاحيات عند الإضافة</td><td data-label="سند">بصراحة: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <strong>Administrator</strong> حاليًا، وهي أوسع صلاحية. <a href="#perms">حاسبة الصلاحيات</a> في الصفحة بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك.</td><td data-label="بوت عام — اسأل واتحقق">قارن صلاحيات أي بوت قبل إضافته: بيطلب إيه بالظبط؟ وهل تقدر تقللها بعد الإضافة للحد الأدنى اللي مميزاته محتاجاه فعلًا؟</td></tr>
+</tbody></table></div>
+<div class="panel">
+<h3>حدود سند بصراحة 🧭</h3>
+<ul>
+<li>زر الإضافة الحالي بيطلب <strong>Administrator</strong>، وحاسبة الصلاحيات هي اللي بتوضح الحد الأدنى لكل ميزة — راجعها وقلل الصلاحيات بعد الإضافة لو حابب، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</li>
+<li>سند ما يقدرش يلمس روله هو، ولا أي رول أعلى منه، ولا صاحب السيرفر — دي حدود ديسكورد نفسه لأي بوت، فحط رول سند فوق الرولات اللي عايزه يتحكم فيها.</li>
+<li>الموسيقى محتاجة تدخل روم صوتية الأول، وصلاحيتي <code>Connect</code> و<code>Speak</code> لرول سند في الروم.</li>
+<li><code>/ai setup</code> لصاحب السيرفر، وتنفيذ الأوامر من قناة الذكاء الاصطناعي لصاحب السيرفر بس — باقي الأعضاء يسألوا ويترد عليهم.</li>
+<li>إضافة سند أو أي بوت محتاجة صلاحية إدارة السيرفر (Manage Server) عندك في السيرفر، وده شرط من ديسكورد نفسه.</li>
+</ul>
+<p class="compare-note">لو الأسئلة اللي في عمود «بوت عام» إجاباتها عند بوت تاني أنسب لسيرفرك، اختاره وانت مطمن — ولو مميزات سند النادرة هي اللي بتدور عليها، جرّبها بنفسك من <a href="#library">مكتبة الأمثلة</a> فوق.</p>
+</div>
 </section>
 
 <section id="plan" aria-labelledby="plan-h" class="reveal">
@@ -544,6 +618,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>📚 مكتبة أمثلة ومقارنة صادقة</h3><p>الجولة الخامسة لصفحة سند: مكتبة أمثلة أوامر بمواقف توضيحية موسومة وبحث وتصنيفات ونسخ بضغطة، مبنية بس على الأوامر الموجودة أصلًا في الصفحة، وقسم مقارنة صادقة قدام بوت عام من غير أسماء منافسين ولا أرقام، بيبين حدود سند بصراحة ومنها أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى.</p></div>
 <div class="card"><h3>🧭 مولّد إعداد وقوالب وتصدير</h3><p>الجولة الرابعة لصفحة سند: مولّد خطة إعداد مخصصة حسب نوع سيرفرك والمميزات اللي تختارها، وقوالب قنوات مقترحة لألعاب ومجتمع ودراسة قابلة للنسخ، وتنزيل خطتك كملف نصي أو نسخها — كل ده من متصفحك بس ومن محتوى الصفحة الموجود.</p></div>
 <div class="card"><h3>🌙 هوية ليلية دافية</h3><p>الصفحة بقت بهوية ليلية دافية وبانر مرسوم بالكود خفيف، فبتفتح أسرع بكتير من غير صور تقيلة.</p></div>
 <div class="card"><h3>📜 مستكشف أوامر أغنى</h3><p>بحث بالعربي والإنجليزي، تصنيفات بعدّادات، مثال استخدام لكل أمر، ونسخ بضغطة واحدة — وزر <code>/</code> بيوصلك للبحث بسرعة.</p></div>
@@ -583,7 +658,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">أسئلة شائعة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">أسئلة شائعة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -926,6 +1001,47 @@ function endTour(){tour.classList.remove("show");try{localStorage.setItem(TOUR,"
 document.getElementById("tour-next").addEventListener("click",function(){idx++;if(idx>=steps.length)endTour();else showStep();});
 document.getElementById("tour-skip").addEventListener("click",endTour);
 if(!seen)setTimeout(showStep,600);
+})();
+</script>
+
+<script>
+/* round5: example library search + filters (copy uses the page's existing [data-copy] handler) */
+(function(){
+"use strict";
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim();}
+var cards=[].slice.call(document.querySelectorAll("#lib-grid .lib-card"));
+var search=document.getElementById("lib-search"),count=document.getElementById("lib-count"),
+    empty=document.getElementById("lib-empty"),status=document.getElementById("lib-status");
+var active="all";
+function run(){
+ var q=norm(search.value),shown=0;
+ cards.forEach(function(c){
+  var ok=(active==="all"||c.dataset.cat===active)&&(!q||norm(c.textContent).indexOf(q)>-1);
+  c.style.display=ok?"":"none"; if(ok)shown++;
+ });
+ count.textContent="ظاهر "+shown+" من "+cards.length+" مثال";
+ empty.classList.toggle("show",shown===0);
+}
+search.addEventListener("input",run);
+document.querySelectorAll("[data-lib-filter]").forEach(function(b){
+ var f=b.dataset.libFilter;
+ var n=f==="all"?cards.length:cards.filter(function(c){return c.dataset.cat===f;}).length;
+ b.innerHTML=b.textContent+' <span class="n">('+n+')</span>';
+ b.addEventListener("click",function(){
+  active=f;
+  document.querySelectorAll("[data-lib-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  run();
+ });
+});
+document.getElementById("lib-clear").addEventListener("click",function(){
+ search.value="";active="all";
+ document.querySelectorAll("[data-lib-filter]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.libFilter==="all"?"true":"false");});
+ run();search.focus();
+});
+document.querySelectorAll("#library [data-copy]").forEach(function(b){
+ b.addEventListener("click",function(){status.textContent="اتنسخ الأمر: "+b.dataset.copy+" ✅ الصقه في سيرفرك وجرّبه.";});
+});
+run();
 })();
 </script>
 </body>

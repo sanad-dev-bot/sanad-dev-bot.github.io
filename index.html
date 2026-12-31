@@ -1174,6 +1174,55 @@ html[data-theme="light"] .r11-ghost{color:#7a5200}
 html.r9-simple #new-year-2027,html.r9-simple #why-hamo-dev,html.r9-simple #free-tools{display:none!important}
 @media (max-width:480px){.r11-season,.r11-why,.r11-tools-wrap{padding:20px 14px}.r11-btn{width:100%}}
 </style>
+<style>
+/* ===== الجولة الثانية عشرة: أهداف 2027 + على قد وقتك + أدوات إضافية + مشاركة ===== */
+.r12-sec{margin:34px auto}
+.r12-panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+.r12-panel h2{margin:0 0 8px;color:var(--ink)}
+.r12-panel>p{color:var(--muted);line-height:1.9;margin:0 0 10px}
+.r12-tag{display:inline-block;background:var(--gold-soft);color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;font-size:.85rem;margin-bottom:12px}
+.r12-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:16px}
+.r12-card{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.r12-card h3{margin:0 0 6px;color:var(--ink);font-size:1.08rem}
+.r12-card p{margin:0 0 14px;color:var(--muted);line-height:1.85;font-size:.95rem}
+.r12-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid rgba(232,182,76,.55);background:linear-gradient(180deg,#f2c14e,#d99a1f);color:#241703;font-weight:900;font-size:1rem;cursor:pointer;font-family:inherit;text-decoration:none;box-sizing:border-box}
+.r12-btn:hover{filter:brightness(1.07)}
+.r12-ghost{background:transparent;color:var(--gold)}
+.r12-btn:focus-visible,.r12-panel input:focus-visible,.r12-panel select:focus-visible,.r12-panel textarea:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+.r12-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.r12-form{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.r12-form{grid-template-columns:2fr 1fr auto;align-items:end}}
+.r12-panel label{display:block;font-weight:800;color:var(--ink);margin:0 0 6px}
+.r12-panel input[type="text"],.r12-panel input[type="number"],.r12-panel select,.r12-panel textarea{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(7,21,39,.55);color:#eef5ff;padding:12px;font-family:inherit;font-size:1rem;line-height:1.6}
+.r12-panel textarea{min-height:96px;resize:vertical;line-height:1.8}
+.r11-tool input[type="number"],.r11-tool select{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(7,21,39,.55);color:#eef5ff;padding:12px;font-family:inherit;font-size:1rem}
+.r11-tool select:focus-visible,.r11-tool input[type="number"]:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+html[data-theme="light"] .r11-tool input[type="number"],html[data-theme="light"] .r11-tool select{background:#fff8ea;color:#241703;border-color:#8a5a00}
+.r12-suggest{margin-top:14px;background:var(--emerald-soft);border:1px dashed var(--emerald);border-radius:16px;padding:14px 16px;color:var(--ink);line-height:1.85}
+.r12-suggest p{margin:0 0 10px;color:var(--ink)}
+.r12-progress{margin-top:16px}
+.r12-bar{height:16px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden}
+.r12-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emerald),#f2c14e);transition:width .3s}
+.r12-status{color:#9fe8c9;font-weight:700;min-height:1.4em;margin:10px 0 0;line-height:1.8}
+.r12-goals{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.r12-goal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.r12-goal .r12-check{display:inline-flex;align-items:center;gap:10px;min-height:48px;flex:1 1 200px;cursor:pointer;color:var(--ink);font-weight:700;margin:0}
+.r12-goal input[type="checkbox"]{width:26px;height:26px;flex:none;accent-color:#0aa877}
+.r12-goal.done .r12-goal-text{text-decoration:line-through;color:var(--muted)}
+.r12-cat{font-size:.85rem;font-weight:800;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.r12-del{min-height:48px;min-width:48px}
+.r12-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.r12-tab[aria-pressed="true"]{background:linear-gradient(180deg,#f2c14e,#d99a1f);color:#241703}
+.r12-tab[aria-pressed="false"]{background:transparent;color:var(--gold)}
+.r12-out{margin-top:12px;background:var(--emerald-soft);border:1px solid var(--emerald);border-radius:14px;padding:12px 16px;color:var(--ink);line-height:1.9;font-weight:700;overflow-wrap:anywhere}
+.r12-sharebox{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+html[data-theme="light"] .r12-panel input[type="text"],html[data-theme="light"] .r12-panel input[type="number"],html[data-theme="light"] .r12-panel select,html[data-theme="light"] .r12-panel textarea{background:#fff8ea;color:#241703;border-color:#8a5a00}
+html[data-theme="light"] .r12-status{color:#065f46}
+html[data-theme="light"] .r12-ghost,html[data-theme="light"] .r12-tab[aria-pressed="false"]{color:#7a5200}
+html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!important}
+@media (prefers-reduced-motion:reduce){.r12-bar i{transition:none}}
+@media (max-width:480px){.r12-panel{padding:20px 14px}.r12-row .r12-btn,.r12-tabs .r12-btn{flex:1 1 100%}}
+</style>
 </head>
 <body>
 <script>try{if(localStorage.getItem('hamodev-simple-mode')==='1')document.documentElement.classList.add('r9-simple');}catch(e){}</script>
@@ -1457,6 +1506,74 @@ html.r9-simple #new-year-2027,html.r9-simple #why-hamo-dev,html.r9-simple #free-
         <p class="r11-status" id="r11AnnounceStatus" role="status" aria-live="polite"></p>
       </div>
     </section>
+
+    <!-- ===== الجولة الثانية عشرة 1: أهداف 2027 المحلية ===== -->
+    <section class="r12-sec r12-panel" id="new-year-goals-2027" aria-labelledby="goalsTitle">
+      <span class="r12-tag">🎯 أهدافك انت — على جهازك بس</span>
+      <h2 id="goalsTitle">🎯 أهداف 2027 — اكتبها وعلّم عليها بنفسك</h2>
+      <p>اكتب أهدافك لسنة 2027 واختار تصنيف كل هدف وعلّم عليه لما يخلص، وشوف تقدمك الحقيقي من أهدافك انت بس. الأهداف بتتحفظ في متصفحك على الجهاز ده فقط (localStorage) — مفيش تتبع ومفيش حاجة بتتبعت للمطور ولا لأي حد، ومفيش إنجازات مخترعة. تقدر تنسخها أو تصدّرها ملفاً نصياً، وتمسحها كلها في أي وقت.</p>
+      <form class="r12-form" id="r12GoalForm">
+        <div><label for="r12GoalText">هدفك في 2027</label>
+        <input type="text" id="r12GoalText" maxlength="120" placeholder="مثال: أتابع مصاريفي كل أسبوع" autocomplete="off"></div>
+        <div><label for="r12GoalCat">التصنيف</label>
+        <select id="r12GoalCat">
+          <option value="money">💰 فلوس ومصاريف</option>
+          <option value="quran">📖 قرآن وحفظ</option>
+          <option value="prayer">🕌 صلاة وأذكار</option>
+          <option value="health">💊 صحة وأدوية</option>
+          <option value="phone">📱 تنظيم التليفون وواتساب</option>
+          <option value="work">💼 شغل وحضور</option>
+          <option value="fun">🎮 لعب وترفيه</option>
+          <option value="other">🌱 هدف عام تاني</option>
+        </select></div>
+        <button type="submit" class="r12-btn" id="r12GoalAdd">➕ ضيف الهدف</button>
+      </form>
+      <div class="r12-suggest" id="r12GoalSuggest" aria-live="polite"></div>
+      <div class="r12-progress">
+        <p class="r12-status" id="r12GoalProgress" role="status" aria-live="polite">لسه ما ضفتش أهداف — اكتب أول هدف فوق.</p>
+        <div class="r12-bar" aria-hidden="true"><i id="r12GoalBar"></i></div>
+      </div>
+      <ul class="r12-goals" id="r12GoalList"></ul>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r12GoalCopy">📋 انسخ أهدافي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r12GoalExport">⬇️ صدّرها ملف نصي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r12GoalClear">🗑️ امسح كل أهدافي من الجهاز</button>
+        <button type="button" class="r12-btn r12-ghost" data-r12-share="goals">↗ شارك قسم الأهداف</button>
+      </div>
+      <p class="r12-status" id="r12GoalStatus" role="status" aria-live="polite"></p>
+      <noscript><p>قسم الأهداف محتاج جافاسكربت عشان يكتب ويحفظ على جهازك — من غيره مفيش أي بيانات بتتخزن أصلاً.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة الثانية عشرة 2: على قد وقتك ===== -->
+    <section class="r12-sec r12-panel" id="by-your-time" aria-labelledby="byTimeTitle">
+      <span class="r12-tag">⏱️ ترشيحات على قد وقتك</span>
+      <h2 id="byTimeTitle">⏱️ على قد وقتك — معاك وقت قد إيه؟</h2>
+      <p>اختار الوقت اللي معاك وهنرشح لك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. الأوقات دي اقتراحات للترتيب بس، مش وعود مقاسة ولا ضمان إنك هتخلص في المدة دي — وقتك وطريقتك هما الحكم. الأساسي في كل منتج مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار الوقت المتاح">
+        <button type="button" class="r12-btn r12-tab" data-r12-time="5" aria-pressed="true">⚡ 5 دقائق</button>
+        <button type="button" class="r12-btn r12-tab" data-r12-time="30" aria-pressed="false">🕐 نص ساعة</button>
+        <button type="button" class="r12-btn r12-tab" data-r12-time="evening" aria-pressed="false">🌙 سهرة كاملة</button>
+      </div>
+      <div class="r12-grid" id="time-5" data-r12-panel="5">
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة» — جولة أسئلة سريعة تنفع في دقائق قليلة.</p><button type="button" class="r12-btn" data-r12-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — ورد أذكار قصير بعدّاده.</p><button type="button" class="r12-btn" data-r12-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>🖼️ صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — مهمة صغيرة تخلص بسرعة.</p><button type="button" class="r12-btn" data-r12-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+      </div>
+      <div class="r12-grid" id="time-30" data-r12-panel="30" hidden>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ» — جلسة حفظ ومراجعة على مهلك، والتلاوة مجانية.</p><button type="button" class="r12-btn" data-r12-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — قعدة ترتيب مصاريف الشهر.</p><button type="button" class="r12-btn" data-r12-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل: اهرب من درون الأمن وحارسه، فعّل الهوفر بورد، واجري فوق أسطح القطارات» — كذا جولة جري ورا بعض.</p><button type="button" class="r12-btn" data-r12-download="runner">⬇️ تنزيل METRO DASH</button></div>
+      </div>
+      <div class="r12-grid" id="time-evening" data-r12-panel="evening" hidden>
+        <div class="r12-card"><h3>👻 بيت مهجور — رعب 3D (كمبيوتر ويندوز)</h3><p>من وصف كارته: «استكشف بيتًا مهجورًا من طابقين بكشافك، اجمع 5 مفاتيح واهرب قبل أن تمسكك ليلى» — لعبة كمبيوتر لسهرة رعب كاملة.</p><button type="button" class="r12-btn" data-r12-download="haunted-house">⬇️ تنزيل بيت مهجور لويندوز</button></div>
+        <div class="r12-card"><h3>🏴‍☠️ عاصفة القراصنة</h3><p>من وصف كارته: «معركة سفن قراصنة في عاصفة وموج عالي: 10 مراحل ومدافع وكنوز وترقيات» — مراحل كتير تملأ سهرة.</p><button type="button" class="r12-btn" data-r12-download="pirates">⬇️ تنزيل عاصفة القراصنة</button></div>
+        <div class="r12-card"><h3>🏎️ سباق العربيات</h3><p>من وصف كارته: «سباق سريع، بمراحل وعملات وعربيات مطوّرة، ومراحل زومبي» — مراحل وتطوير عربيات على مهلك.</p><button type="button" class="r12-btn" data-r12-download="racing">⬇️ تنزيل سباق العربيات</button></div>
+      </div>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" data-r12-share="time">↗ شارك قسم «على قد وقتك»</button>
+      </div>
+      <p class="r12-status" id="r12TimeStatus" role="status" aria-live="polite"></p>
+    </section>
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -1620,6 +1737,7 @@ html.r9-simple #new-year-2027,html.r9-simple #why-hamo-dev,html.r9-simple #free-
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
           <li><b>موقع Hamo Dev — الجولة العاشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>تدقيق شامل نهائي للموقع نفسه: أول شاشة أسرع وأوضح (المنتجات والبحث أقرب، والأدوات الإضافية مطوية)، ترتيب أقسام أنسب لأول زيارة (المساعدة والتحديثات أسهل، والأقسام المتقدمة والمحلية بعدين)، وإصلاح تباين وأهداف لمس وروابط عميقة كانت بتقف في مكان غلط — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
+          <li><b>موقع Hamo Dev — الجولة الثانية عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>أهداف 2027 محلية على جهازك بس بتصنيفات مربوطة بمنتجات حقيقية وتقدم صادق وتصدير ومسح، وقسم «على قد وقتك» بترشيحات من وصف الكروت، وأدوات مجانية إضافية في المتصفح (خصم ووحدات واختيار عشوائي)، ومشاركة أغنى للأقسام الجديدة، وتدقيق نهائي — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
           <li><b>نسخ الويب الأربع</b> <span class="wn-ver">من المتصفح</span><small>حفظ القرآن وأسئلة وذكاء وحاسبة المصاريف وصور إلى PDF بتشتغل على آيفون وكمبيوتر وأندرويد من غير تنزيل، وتتضاف للشاشة الرئيسية.</small></li>
           </ul>
@@ -2129,6 +2247,8 @@ html.r9-simple #new-year-2027,html.r9-simple #why-hamo-dev,html.r9-simple #free-
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثانية عشرة للموقع (النهارده)</b>
+            <small>قسم «أهداف 2027» تكتب فيه أهدافك وتصنيفها وتعلّم عليها وتشوف تقدمك الحقيقي وتصدّرها أو تمسحها — محفوظة على جهازك بس من غير تتبع، وكل تصنيف مربوط بمنتج حقيقي من الكروت حيث يناسب بصدق. وقسم «على قد وقتك» بيرشح منتجات حقيقية حسب وقتك (5 دقائق / نص ساعة / سهرة) بأسباب من وصف الكروت والأوقات اقتراحات مش وعود مقاسة. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة نسبة وخصم، ومحوّل وحدات، واختيار عشوائي من قائمتك)، ومشاركة أغنى للأقسام الجديدة بروابط مباشرة وإعلان جاهز للنسخ، وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الحادية عشرة للموقع (النهارده)</b>
             <small>قسم موسمي لتهنئة رأس السنة 2027 بترشيحات حقيقية من الكروت وإعلان جاهز للنسخ، وقسم «ليه Hamo Dev» بأسباب مكتوبة أصلاً في الموقع، وأدوات مجانية سريعة بتشتغل على جهازك بس (عدّاد نص عربي وفاحص ومولّد كلمات سر من غير إرسال أو تخزين)، وتحسين صور ومشاركة وتدقيق نهائي للعرض واللمس والتباين — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة العاشرة للموقع (النهارده)</b>
@@ -2238,6 +2358,9 @@ html.r9-simple #new-year-2027,html.r9-simple #why-hamo-dev,html.r9-simple #free-
         <a href="#visitor-dashboard">🧭 لوحتك على الجهاز ده</a>
         <a href="#update-reminder">⏰ تذكير التحديثات المحلي</a>
         <a href="#prefs-backup">💾 نسخ احتياطي لتفضيلاتك</a>
+        <a href="#new-year-goals-2027">🎯 أهداف 2027</a>
+        <a href="#by-your-time">⏱️ على قد وقتك</a>
+        <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
       <p class="r5-muted">وعايز منتج بعينه؟ كل كارت ليه رابط مباشر بصيغة <bdi dir="ltr">#product-…</bdi> من زر مشاركة المنتج في كارته.</p>
@@ -2306,6 +2429,23 @@ html.r9-simple #new-year-2027,html.r9-simple #why-hamo-dev,html.r9-simple #free-
           <button type="button" class="r9-btn r9-btn-primary" id="r9CopyAnnouncement">📋 انسخ الإعلان كامل</button>
         </div>
         <p class="r9-status" id="r9ShareStatus" role="status" aria-live="polite"></p>
+
+        <div class="r12-sharebox">
+          <h3>🎯 شارك الأقسام الجديدة</h3>
+          <p class="r9-muted">شارك قسم «أهداف 2027» أو قسم «على قد وقتك» برابطه المباشر — بمشاركة متصفحك لو موجودة، ولو مش موجودة بيتنسخ النص والرابط على طول.</p>
+          <div class="r9-row">
+            <button type="button" class="r9-btn" data-r12-share="goals">↗ شارك أهداف 2027</button>
+            <button type="button" class="r9-btn" data-r12-share="time">↗ شارك «على قد وقتك»</button>
+            <button type="button" class="r9-btn" data-r12-copy-link="goals">🔗 انسخ رابط الأهداف</button>
+            <button type="button" class="r9-btn" data-r12-copy-link="time">🔗 انسخ رابط «على قد وقتك»</button>
+          </div>
+          <label class="r9-label" for="r12Announcement">📣 إعلان جاهز للنسخ عن الأقسام الجديدة</label>
+          <textarea class="r9-textarea" id="r12Announcement" readonly aria-label="نص إعلان الأقسام الجديدة الجاهز للنسخ">🎯 جديد على موقع Hamo Dev من المطور محمد أسامة: اكتب أهدافك لسنة 2027 وعلّم عليها على جهازك بس، وشوف ترشيحات «على قد وقتك» من برامج وألعاب عربية الأساسي فيها مجاني — جرّب من هنا: https://sanad-dev-bot.github.io/#new-year-goals-2027</textarea>
+          <div class="r9-row">
+            <button type="button" class="r9-btn r9-btn-primary" id="r12CopyAnnouncement">📋 انسخ إعلان الأقسام الجديدة</button>
+          </div>
+          <p class="r9-status" id="r12ShareStatus" role="status" aria-live="polite"></p>
+        </div>
         <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
       </div>
     </div>
@@ -2477,6 +2617,45 @@ html.r9-simple #new-year-2027,html.r9-simple #why-hamo-dev,html.r9-simple #free-
             <button type="button" class="r11-btn r11-ghost" id="r11GenCopy">📋 انسخها</button>
           </div>
           <p class="r11-status" id="r11GenStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="r11-tool">
+          <h3>🧮 حاسبة النسبة والخصم</h3>
+          <p>اكتب السعر ونسبة الخصم وهيتحسب مبلغ الخصم والسعر بعد الخصم على جهازك بس — من غير سيرفر ومن غير تخزين.</p>
+          <label for="r12Price">السعر قبل الخصم (جنيه)</label>
+          <input type="number" id="r12Price" min="0" step="any" inputmode="decimal" placeholder="مثال: 200" autocomplete="off">
+          <label for="r12Percent">نسبة الخصم ٪</label>
+          <input type="number" id="r12Percent" min="0" max="100" step="any" inputmode="decimal" placeholder="مثال: 25" autocomplete="off">
+          <div class="r12-out" id="r12DiscountOut" role="status" aria-live="polite">اكتب السعر والنسبة وهيظهر الحساب هنا.</div>
+        </div>
+        <div class="r11-tool">
+          <h3>📐 محوّل وحدات</h3>
+          <p>حوّل بين وحدات الطول والوزن والحرارة بحساب محلي في متصفحك — من غير سيرفر ومن غير أي أصول خارجية.</p>
+          <label for="r12UnitKind">نوع الوحدة</label>
+          <select id="r12UnitKind">
+            <option value="length">📏 طول</option>
+            <option value="weight">⚖️ وزن</option>
+            <option value="temp">🌡️ حرارة</option>
+          </select>
+          <label for="r12UnitValue">القيمة</label>
+          <input type="number" id="r12UnitValue" step="any" inputmode="decimal" placeholder="مثال: 1" autocomplete="off">
+          <label for="r12UnitFrom">من</label>
+          <select id="r12UnitFrom"></select>
+          <label for="r12UnitTo">إلى</label>
+          <select id="r12UnitTo"></select>
+          <div class="r11-row"><button type="button" class="r11-btn r11-ghost" id="r12UnitSwap">⇄ بدّل الاتجاه</button></div>
+          <div class="r12-out" id="r12UnitOut" role="status" aria-live="polite">اكتب قيمة واختار الوحدات وهيظهر التحويل هنا.</div>
+        </div>
+        <div class="r11-tool">
+          <h3>🎯 اختيار عشوائي من قائمتك</h3>
+          <p>اكتب اختياراً في كل سطر وهنختار واحداً عشوائياً بمولّد العشوائية الآمن بتاع متصفحك، على جهازك بس ومن غير تخزين.</p>
+          <label for="r12PickList">القائمة (اختيار في كل سطر)</label>
+          <textarea id="r12PickList" placeholder="اختيار أول&#10;اختيار تاني&#10;اختيار تالت" autocomplete="off"></textarea>
+          <div class="r11-row">
+            <button type="button" class="r11-btn" id="r12PickBtn">🎯 اختار لي واحداً</button>
+            <button type="button" class="r11-btn r11-ghost" id="r12PickClear">🧹 امسح القائمة</button>
+          </div>
+          <div class="r12-out" id="r12PickOut" role="status" aria-live="polite">اكتب اختياراتك ودوس «اختار لي واحداً».</div>
         </div>
       </div>
     </div></div>
@@ -6314,6 +6493,302 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       gst.textContent = ok ? '✅ اتنسخت كلمة السر.' : '⚠️ النسخ التلقائي ما نفعش — هي متحددة، انسخها يدوياً.';
     }
   });
+})();
+</script>
+
+<script>
+/* ===== الجولة الثانية عشرة: أهداف محلية + على قد وقتك + أدوات + مشاركة ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = null;
+    if (key === 'haunted-house') {
+      var card = document.getElementById('product-haunted-house');
+      orig = card ? card.querySelector('a.btn-download') : null;
+    } else {
+      orig = document.querySelector('a.apk-download[data-apk^="' + key + '-"]');
+    }
+    if (orig) orig.click();
+    return !!orig;
+  }
+  document.querySelectorAll('[data-r12-download]').forEach(function (btn) {
+    btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r12-download')); });
+  });
+
+  /* ---------- مشاركة: Web Share API مع نسخ كبديل ---------- */
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  var SHARES = {
+    goals: { title: 'أهداف 2027 — Hamo Dev', text: '🎯 اكتب أهدافك لسنة 2027 وعلّم عليها على جهازك بس من موقع Hamo Dev من المطور محمد أسامة — جرّب من هنا:', url: SITE + '#new-year-goals-2027' },
+    time: { title: 'على قد وقتك — Hamo Dev', text: '⏱️ معاك 5 دقائق ولا نص ساعة ولا سهرة؟ شوف ترشيحات «على قد وقتك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة — من هنا:', url: SITE + '#by-your-time' }
+  };
+  function statusFor(btn) {
+    var sec = btn.closest('section');
+    if (sec && sec.id === 'new-year-goals-2027') return $('r12GoalStatus');
+    if (sec && sec.id === 'by-your-time') return $('r12TimeStatus');
+    return $('r12ShareStatus');
+  }
+  document.querySelectorAll('[data-r12-share]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var s = SHARES[btn.getAttribute('data-r12-share')]; if (!s) return;
+      var st = statusFor(btn);
+      if (navigator.share) {
+        navigator.share({ title: s.title, text: s.text, url: s.url }).then(
+          function () { if (st) st.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+          function (err) { if (!err || err.name !== 'AbortError') copyText(s.text + ' ' + s.url, st, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+      } else {
+        copyText(s.text + ' ' + s.url, st, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+      }
+    });
+  });
+  document.querySelectorAll('[data-r12-copy-link]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var s = SHARES[btn.getAttribute('data-r12-copy-link')]; if (!s) return;
+      copyText(s.url, statusFor(btn), 'اتنسخ الرابط المباشر ✅ ' + s.url);
+    });
+  });
+  var copyAnn = $('r12CopyAnnouncement');
+  if (copyAnn) copyAnn.addEventListener('click', function () {
+    copyText($('r12Announcement').value, $('r12ShareStatus'), 'اتنسخ الإعلان كامل ✅ الصقه في أي مكان.');
+  });
+
+  /* ---------- 1) أهداف 2027 المحلية ---------- */
+  var GOAL_KEY = 'hamodev-goals-2027-v1';
+  var CATS = {
+    money: { label: '💰 فلوس ومصاريف', product: 'expenses', name: 'حاسبة المصاريف', why: 'من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول».' },
+    quran: { label: '📖 قرآن وحفظ', product: 'quran', name: 'حفظ القرآن', why: 'من وصف كارته: «حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات» — والتلاوة مجانية.' },
+    prayer: { label: '🕌 صلاة وأذكار', product: 'prayer', name: 'أذكار وصلاة', why: 'من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد».' },
+    health: { label: '💊 صحة وأدوية', product: 'meds', name: 'تذكير الأدوية', why: 'من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — مساعد تذكير ولا يغني عن تعليمات الطبيب.' },
+    phone: { label: '📱 تنظيم التليفون وواتساب', product: 'wacleaner', name: 'منظّم واتساب', why: 'من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي».' },
+    work: { label: '💼 شغل وحضور', product: 'attendance', name: 'بصمة الموظفين', why: 'من وصف كارته: «حضور وانصراف الموظفين على تليفون واحد ببصمة التليفون أو PIN، مع ساعات وتأخير وإضافي وتقارير».' },
+    fun: { label: '🎮 لعب وترفيه', product: 'quiz', name: 'أسئلة وذكاء', why: 'من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة» — والأساسي مجاني.' },
+    other: { label: '🌱 هدف عام تاني', product: null, name: null, why: 'التصنيف ده عام، فمفيش منتج مفروض عليه بصدق — هدفك يتحفظ ويتتابع هنا بس.' }
+  };
+  function loadGoals() {
+    try { var g = JSON.parse(localStorage.getItem(GOAL_KEY) || '[]'); return Array.isArray(g) ? g.filter(function (x) { return x && typeof x.text === 'string' && CATS[x.cat]; }) : []; }
+    catch (e) { return []; }
+  }
+  function saveGoals(g) { try { localStorage.setItem(GOAL_KEY, JSON.stringify(g)); } catch (e) {} }
+  var goals = loadGoals();
+  var goalList = $('r12GoalList'), goalStatus = $('r12GoalStatus');
+  function renderSuggest() {
+    var box = $('r12GoalSuggest'), cat = CATS[$('r12GoalCat').value];
+    if (!box || !cat) return;
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.textContent = cat.product ? ('يساعدك في التصنيف ده: ' + cat.name + ' — ' + cat.why + ' الأساسي مجاني.') : cat.why;
+    box.appendChild(p);
+    if (cat.product) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'r12-btn';
+      b.textContent = '⬇️ تنزيل ' + cat.name;
+      b.addEventListener('click', function () { pressOriginal(cat.product); });
+      box.appendChild(b);
+    }
+  }
+  function renderGoals() {
+    if (!goalList) return;
+    goalList.innerHTML = '';
+    var done = goals.filter(function (g) { return g.done; }).length;
+    var prog = $('r12GoalProgress'), bar = $('r12GoalBar');
+    if (!goals.length) {
+      prog.textContent = 'لسه ما ضفتش أهداف — اكتب أول هدف فوق.';
+      bar.style.width = '0';
+    } else {
+      var pct = Math.round(done * 100 / goals.length);
+      prog.textContent = 'تقدمك الحقيقي من أهدافك انت: خلّصت ' + done + ' من ' + goals.length + ' (' + pct + '٪) — على جهازك بس.';
+      bar.style.width = pct + '%';
+    }
+    goals.forEach(function (g) {
+      var li = document.createElement('li');
+      li.className = 'r12-goal' + (g.done ? ' done' : '');
+      var lab = document.createElement('label'); lab.className = 'r12-check';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!g.done;
+      cb.setAttribute('aria-label', 'علّم على الهدف كمُنجز: ' + g.text);
+      cb.addEventListener('change', function () { g.done = cb.checked; saveGoals(goals); renderGoals(); });
+      var span = document.createElement('span'); span.className = 'r12-goal-text'; span.textContent = g.text;
+      lab.appendChild(cb); lab.appendChild(span); li.appendChild(lab);
+      var cat = document.createElement('span'); cat.className = 'r12-cat'; cat.textContent = CATS[g.cat].label; li.appendChild(cat);
+      var c = CATS[g.cat];
+      if (c.product) {
+        var dl = document.createElement('button');
+        dl.type = 'button'; dl.className = 'r12-btn r12-ghost';
+        dl.textContent = '⬇️ ' + c.name;
+        dl.setAttribute('aria-label', 'تنزيل ' + c.name + ' المساعد لهدفك');
+        dl.addEventListener('click', function () { pressOriginal(c.product); });
+        li.appendChild(dl);
+      }
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'r12-btn r12-ghost r12-del';
+      del.textContent = '🗑️'; del.setAttribute('aria-label', 'امسح الهدف: ' + g.text);
+      del.addEventListener('click', function () {
+        goals = goals.filter(function (x) { return x !== g; });
+        saveGoals(goals); renderGoals();
+        goalStatus.textContent = 'اتمسح الهدف من جهازك.';
+      });
+      li.appendChild(del);
+      goalList.appendChild(li);
+    });
+  }
+  var goalForm = $('r12GoalForm');
+  if (goalForm) {
+    $('r12GoalCat').addEventListener('change', renderSuggest);
+    renderSuggest(); renderGoals();
+    goalForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = $('r12GoalText').value.trim();
+      if (!text) { goalStatus.textContent = 'اكتب هدفك الأول.'; $('r12GoalText').focus(); return; }
+      if (goals.length >= 100) { goalStatus.textContent = 'وصلت لحد 100 هدف على الجهاز — امسح هدفاً قديماً الأول.'; return; }
+      goals.push({ text: text.slice(0, 120), cat: $('r12GoalCat').value, done: false });
+      saveGoals(goals); renderGoals();
+      $('r12GoalText').value = '';
+      goalStatus.textContent = 'اتضاف هدفك واتحفظ على جهازك بس ✅';
+    });
+    function goalsText() {
+      if (!goals.length) return '';
+      var lines = ['🎯 أهدافي في 2027 (من موقع Hamo Dev — المطور: محمد أسامة)'];
+      goals.forEach(function (g) { lines.push((g.done ? '✅ ' : '⬜ ') + g.text + ' — ' + CATS[g.cat].label); });
+      var done = goals.filter(function (g) { return g.done; }).length;
+      lines.push('خلّصت ' + done + ' من ' + goals.length + '.');
+      return lines.join('\n');
+    }
+    $('r12GoalCopy').addEventListener('click', function () {
+      var txt = goalsText();
+      if (!txt) { goalStatus.textContent = 'ضيف هدفاً الأول عشان تنسخه.'; return; }
+      copyText(txt, goalStatus, 'اتنسخت أهدافك ✅ الصقها في أي مكان.');
+    });
+    $('r12GoalExport').addEventListener('click', function () {
+      var txt = goalsText();
+      if (!txt) { goalStatus.textContent = 'ضيف هدفاً الأول عشان تصدّره.'; return; }
+      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'اهدافي-2027.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      goalStatus.textContent = 'اتصدّرت أهدافك ملفاً نصياً من جهازك ✅';
+    });
+    var clearBtn = $('r12GoalClear'), armed = false;
+    clearBtn.addEventListener('click', function () {
+      if (!goals.length) { goalStatus.textContent = 'مفيش أهداف محفوظة أصلاً.'; return; }
+      if (!armed) {
+        armed = true;
+        clearBtn.textContent = '⚠️ متأكد؟ دوس تاني لمسح كل أهدافك';
+        setTimeout(function () { armed = false; clearBtn.textContent = '🗑️ امسح كل أهدافي من الجهاز'; }, 5000);
+        return;
+      }
+      goals = []; armed = false;
+      clearBtn.textContent = '🗑️ امسح كل أهدافي من الجهاز';
+      try { localStorage.removeItem(GOAL_KEY); } catch (e) {}
+      renderGoals();
+      goalStatus.textContent = 'اتمسحت كل أهدافك من الجهاز ده.';
+    });
+  }
+
+  /* ---------- 2) على قد وقتك ---------- */
+  function showTime(key) {
+    document.querySelectorAll('[data-r12-time]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-r12-time') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r12-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r12-panel') !== key;
+    });
+  }
+  document.querySelectorAll('[data-r12-time]').forEach(function (btn) {
+    btn.addEventListener('click', function () { showTime(btn.getAttribute('data-r12-time')); });
+  });
+  if (location.hash === '#time-30') showTime('30');
+  else if (location.hash === '#time-evening') showTime('evening');
+  else if (location.hash === '#time-5') showTime('5');
+
+  /* ---------- 3) أدوات إضافية محلية ---------- */
+  function fmt(n) {
+    if (!isFinite(n)) return '—';
+    return (Math.round(n * 100) / 100).toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+  }
+  var price = $('r12Price'), percent = $('r12Percent'), dOut = $('r12DiscountOut');
+  function calcDiscount() {
+    if (!price) return;
+    var p = parseFloat(price.value), pc = parseFloat(percent.value);
+    if (isNaN(p) || isNaN(pc)) { dOut.textContent = 'اكتب السعر والنسبة وهيظهر الحساب هنا.'; return; }
+    if (p < 0 || pc < 0 || pc > 100) { dOut.textContent = 'السعر ما ينفعش يكون سالباً، ونسبة الخصم من 0 إلى 100٪.'; return; }
+    var off = p * pc / 100;
+    dOut.textContent = 'مبلغ الخصم: ' + fmt(off) + ' جنيه — والسعر بعد الخصم: ' + fmt(p - off) + ' جنيه (خصم ' + fmt(pc) + '٪ من ' + fmt(p) + ' جنيه).';
+  }
+  if (price) { price.addEventListener('input', calcDiscount); percent.addEventListener('input', calcDiscount); }
+
+  var UNITS = {
+    length: { base: 'm', units: { m: ['متر', 1], cm: ['سنتيمتر', 0.01], km: ['كيلومتر', 1000], mi: ['ميل', 1609.344], ft: ['قدم', 0.3048], inch: ['بوصة', 0.0254] } },
+    weight: { base: 'kg', units: { kg: ['كيلوجرام', 1], g: ['جرام', 0.001], lb: ['رطل', 0.45359237], oz: ['أونصة', 0.028349523125] } },
+    temp: { units: { c: ['درجة مئوية °C'], f: ['فهرنهايت °F'], k: ['كلفن K'] } }
+  };
+  var uKind = $('r12UnitKind'), uVal = $('r12UnitValue'), uFrom = $('r12UnitFrom'), uTo = $('r12UnitTo'), uOut = $('r12UnitOut');
+  function fillUnits() {
+    if (!uKind) return;
+    var units = UNITS[uKind.value].units, keys = Object.keys(units);
+    [uFrom, uTo].forEach(function (sel, i) {
+      sel.innerHTML = '';
+      keys.forEach(function (k) {
+        var o = document.createElement('option'); o.value = k; o.textContent = units[k][0]; sel.appendChild(o);
+      });
+      sel.value = keys[Math.min(i, keys.length - 1)];
+    });
+    calcUnit();
+  }
+  function calcUnit() {
+    if (!uKind) return;
+    var v = parseFloat(uVal.value);
+    if (isNaN(v)) { uOut.textContent = 'اكتب قيمة واختار الوحدات وهيظهر التحويل هنا.'; return; }
+    var kind = uKind.value, units = UNITS[kind].units, result;
+    if (kind === 'temp') {
+      var c = uFrom.value === 'c' ? v : (uFrom.value === 'f' ? (v - 32) * 5 / 9 : v - 273.15);
+      result = uTo.value === 'c' ? c : (uTo.value === 'f' ? c * 9 / 5 + 32 : c + 273.15);
+    } else {
+      result = v * units[uFrom.value][1] / units[uTo.value][1];
+    }
+    uOut.textContent = fmt(v) + ' ' + units[uFrom.value][0] + ' = ' + fmt(result) + ' ' + units[uTo.value][0] + '.';
+  }
+  if (uKind) {
+    uKind.addEventListener('change', fillUnits);
+    uVal.addEventListener('input', calcUnit);
+    uFrom.addEventListener('change', calcUnit);
+    uTo.addEventListener('change', calcUnit);
+    $('r12UnitSwap').addEventListener('click', function () {
+      var tmp = uFrom.value; uFrom.value = uTo.value; uTo.value = tmp; calcUnit();
+    });
+    fillUnits();
+  }
+
+  var pickList = $('r12PickList'), pickOut = $('r12PickOut');
+  if (pickList) {
+    $('r12PickBtn').addEventListener('click', function () {
+      var items = pickList.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (items.length < 2) { pickOut.textContent = 'اكتب اختيارين على الأقل، كل اختيار في سطر.'; return; }
+      var buf = new Uint32Array(1);
+      var limit = Math.floor(4294967296 / items.length) * items.length;
+      do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+      var chosen = items[buf[0] % items.length];
+      pickOut.textContent = '🎯 الاختيار العشوائي من قائمتك (' + items.length + ' اختياراً): ' + chosen;
+    });
+    $('r12PickClear').addEventListener('click', function () {
+      pickList.value = '';
+      pickOut.textContent = 'اتمسحت القائمة — ما اتخزنتش في أي مكان.';
+    });
+  }
 })();
 </script>
 </body>

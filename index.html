@@ -1157,6 +1157,11 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <button type="button" class="tool-btn primary" data-quick="apps">📱 تصفح التطبيقات</button>
       <button type="button" class="tool-btn" data-quick="games">🎮 تصفح الألعاب</button>
       <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#web-apps">🌐 نسخ الويب</a>
+      <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#global-search">🔎 بحث شامل</a>
+      <button type="button" class="tool-btn" id="langToggle">🌐 English</button>
+      <details class="more-tools" id="moreTools">
+        <summary>🧰 أدوات وأوضاع تانية</summary>
+        <div class="more-tools-body">
       <button type="button" class="tool-btn" id="quickFav">♥ المفضلة</button>
       <button type="button" class="tool-btn" id="customToggle" aria-expanded="false" aria-controls="customPanel">🎨 تخصيص الشكل</button>
       <button type="button" class="tool-btn" id="shareBtn">↗ مشاركة الموقع</button>
@@ -1165,9 +1170,10 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <button type="button" class="tool-btn" id="tourBtn">🧭 جولة تعريفية</button>
       <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#compare">⚖️ قارن منتجين</a>
       <button type="button" class="tool-btn" id="readingBtn" aria-pressed="false">📖 وضع القراءة</button>
-      <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#global-search">🔎 بحث شامل</a>
       <button type="button" class="tool-btn" id="r8FocusBtnTop" aria-pressed="false">🎯 وضع التركيز</button>
       <button type="button" class="tool-btn" id="r9SimpleBtn" aria-pressed="false">🌈 الوضع البسيط</button>
+        </div>
+      </details>
     </div>
     <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
     <div class="custom-panel" id="customPanel" hidden>
@@ -1198,14 +1204,12 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <div class="pref-row"><button type="button" class="tool-btn" id="prefsReset">↺ استعادة الافتراضي</button></div>
       <p class="privacy-line">🔒 خصوصيتك: التفضيلات والمفضلة بتتحفظ محلياً على جهازك بس (localStorage) ومش بتتبعت لأي حد، والموقع مفيهوش أي تتبع أو إعلانات.</p>
     </div>
-    <p class="temp-note install-note" style="margin:22px auto 0;text-align:right">
-      <span><strong>مهم:</strong> بعد التنزيل افتح ملف الـAPK على طول وثبّته، <strong>ما تعملش استخراج للملف أبداً</strong>. لو التليفون سألك تفتحه بإيه اختار مثبّت الحزم (<bdi dir="ltr">Package installer</bdi>)، ولو ظهر تحذير Play Protect دوس «مزيد من التفاصيل» وبعدين «التثبيت على أي حال» — <a href="#install">الشرح الكامل تحت</a>.</span>
-    </p>
     <div class="search-row">
       <label for="appSearch">دوّر على برنامج أو لعبة</label>
       <input type="search" id="appSearch" aria-describedby="resultsCount" placeholder="مثال: صلاة، مصاريف، سباق، أسئلة…" autocomplete="off" />
       <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </div>
+    <div class="r4-tools" id="r4Tools"></div>
     <div class="search-empty" id="searchEmpty" role="status"><p>🌙 مفيش نتيجة مطابقة — جرّب كلمة تانية، أو امسح البحث والفلاتر وارجع للكل.</p><button type="button" class="tool-btn" id="clearFiltersEmpty">مسح البحث والفلاتر</button></div>
     <div class="cat-tabs" role="tablist" aria-label="اختر القسم">
       <button type="button" class="cat-tab active-apps" id="tab-apps" role="tab" aria-selected="true" aria-controls="panel-apps" data-cat="apps">📱 التطبيقات<small>8 تطبيقات مفيدة</small></button>
@@ -1359,6 +1363,9 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
         </article>
     </div>
 
+    <p class="temp-note install-note" style="margin:22px auto 0;text-align:right">
+      <span><strong>مهم:</strong> بعد التنزيل افتح ملف الـAPK على طول وثبّته، <strong>ما تعملش استخراج للملف أبداً</strong>. لو التليفون سألك تفتحه بإيه اختار مثبّت الحزم (<bdi dir="ltr">Package installer</bdi>)، ولو ظهر تحذير Play Protect دوس «مزيد من التفاصيل» وبعدين «التثبيت على أي حال» — <a href="#install">الشرح الكامل تحت</a>.</span>
+    </p>
     <div class="hamodev-banner" id="hamodev-app">
       <img decoding="async" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAB/lBMVEUKJ04HGjf9/v7mvDYAAAACG0fDpDgLIT2IeDnbtDa1mjmIfELKqDcADTANNU3vxDknOk8Ad2OYhTpw68BTWEdxaDkgy5SEkaNnZkWhiznKpjf/qlX//wAtNTk2RUypqVMYxo5FRzhXVDlGXHkpQmMAmHJ7iZyb8tPRrTjWsjjY9+2VhUDSrTfZtTlDTEYiLTp8cTxv6r6Djp7QpTf/AADhujiEj6BlXDZ6ckKpiy67mjW9oTbUrzn/fwB/fwCZZgDMsjv/qgD//38IQFW9oDkW0JN/f3+2kSS2kUi/vz/UsTz/vz8eTGQaZGEat4g7RD8jpYR1f5F7l6GI48Wi6tOp9NrU2t/a6ecAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+6FS2AAAAgHRSTlP+/v/9AP5E/v39/v3+/v7+///+//3////+/zEDAf7+A//+/v//////aa///aOc//////8ZAcn//P8LJjGeAgIFHgMC////AgcHBGYE////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACONVg4AAAXCSURBVHja1ZppY+I2EIblylojISzXazeYYAjsdgsl1zak5Nwze/c+//8/6cg2sWXkM/Ch74ckyNI8Gs1ICpaQmdH+G/gxvh48aqnB9RgMvNnP2kTpny9em+arz/Nz/ACdzz+/Ms3XL3QA4A6OqBCULbottWCy/dEgMpYDDMfmYI4F73o2eoBsr8sFng/M8VAF7A/NGRYssd6SkTT2mMAzc7ifBQzNl0eC9tvbVil9Ko5emsMUMDbP5oKNtmA+QYyYmJ+Z43vA8ONcLOztmI8R9kLMPw4TwPLL7Y1YoC1rIW5uvywjwL45EwxtXUzMZLYi83Y4oHS0fcCI0sHwFgD75qHoox2oLw7BOBovB5ihnYjhwXKMxuaN8HYD8MSNOUbmGeVoR+L0DGIwE91dAbqQSAhCXGuE7JF3sQiY1OKiP7LrjdGhiS7PaXVlx1swnl33KXf71alt0/NLdFWdQ8cLTiOjd8wFsbvoI+aBV51HV+gauxV+Mhr32HMSV23nuB8xKauYQC6+Ro9waYxH0jx3PWdza1lwiSj1oosfSQApqUEp5hcjpK3i9BmmdFEcQlIBII400HUKO0DQBaeUH5N2AOJBazYiZWNAnIBS2m8FIH3Z/RprGoxitwWAQEPqEUQSbTxfl5NjSKgCGyUAaZ/D8Dx9kihfYV0O6eWwAh9KAMSL7Ntk76tEP6kVnq7Ln8mUBUKfNAI4EF8Z3hTwzVs94PnXJK7ukSJARwNgSYNqwGMJICNOubMJ6BQAgEzj0gzALgFEIQvqA2C/TlbAugBEXM0gFQJYHACQUReAbL65MxYAIIPuy4oARA1yMi8vSD0PGL4PWH2A9JvbdQDkmOJT0hwgp05uMhQA3NSBRh6A56yOBw7HLmkDIBeYqiu3FiA99bQAUgUY0bwtLQBGKO1sNeBxOkQbY6QfIpYZoSzgbfk8kPZ8iB6pAEg/+zrAAeoZqXq2DuDlZrMW4CmRSgF//vEsqz0dAPLjtBKgupkCipSNgTq8BQAX32U+NgOQQI2yFqDWaQhwqwE5LxsCTtU0+n8C7LaAv75T9LcW4Fd7kA/yj/cT7VtFv2kBHcxRdZrqAbAWZWQ4rdNUjZMCyIKd1hNtqi4VTQByqehUAn6l2G8LgM12WglAXFmuawCMRst1tOGk35iaAWSMqwE+pqmfxg8pwKgAkJDX2jKVao0AStfK/20J10W9+gASbcl1ANNMHjUBTJT8ywIMKyvDgp5YcVkOcF8nB4jbBeB5zpQWYBFfdqUpAByneUspwFBkwb+xYVSoAtJqKgDKrUyj1E4BwDImlLpNAafg9oahIg8M+LoS1Ua9PS3AygGiPsnA1QVY8K1xAr+R8fu/38c6yAH+ScqfA8AyTqBBuGmnABB3iJ9EXfv53UEsW62GfomL30VDxDYHqAwABTArY5ctG9mR8pWSYhvBg4DqrRQComeUnWie6BTAd1hNcRkABIRo4pTbluPPIvtWCUAvSZga5U7AwwmnODCKOlkGMHwK8+GkBCFDBJWKLVQAZOco940ChCycwvDQldESAMMbYIrZ1NpkRB8nEF3MQqMtQFqZghOU+RojoQ/JHzlolQKusVueJn78CtafhKmhk4kfyFfNvHNS2li+mL3CrCLLrRWL3yyzwPVBnYDFr5q1jimSr5Yvz3n1bJp01Hfj0HfWmVS2s/j5pXy9P6kzW8PpqcsYl2JuZxrWmeMT+XrfnImOUVfJRlVXneiA4oxyY0eKjljG5pGY7sb+VByZ4/iYazeA+JgrOqhb9bZvvreKD+rio8Zw+4BwfdQYH5buYIDWh6Xm8tP7G+Fu274rbt5/Wq4PrD/Mt01wxfzDMHfkHm4t0r0wd+SeXBpYGVtB9IxV/tJAfO2BCjZ9OKIHu5yg+WsP6cWNaI3stRQsVpOO/uJG5uqJXCxbymW88OrJ+vLM7PBhl2cOZ4WXZ9bXfy6v2l//ubrcuP7zH1swrpHdfpXWAAAAAElFTkSuQmCC" alt="أيقونة برنامج Hamo Dev" width="84" height="84" loading="lazy" data-icon-for="hamodev" />
       <div>
@@ -1405,6 +1412,70 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
         <button type="button" class="btn-install" id="installBtnMain" hidden>تثبيت موقع Hamo Dev على جهازك</button>
         <p style="margin-top:12px">على آيفون: افتح الموقع في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية»، وهتلاقي أيقونة Hamo Dev على شاشتك.</p>
       </div>
+    </section>
+
+    <section class="picks-sec" id="developer-picks" aria-labelledby="picksTitle">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="picksTitle">⭐ اختيارات المطور — ابدأ من هنا</h2>
+        <p class="picks-note">دي ترشيحات <strong>المطور: محمد أسامة</strong> نفسه لأحسن نقطة بداية، مش ترتيب حسب عدد التحميلات — الموقع ما عندوش أرقام تحميل منشورة، فمش هنخترع أرقام. الأساسي في الكل مجاني، والاشتراك أو VIP الاختياري بـ50 جنيهاً زي ما هو مكتوب على كل كارت.</p>
+      </div>
+      <div class="picks-grid" id="picksGrid"></div>
+      <noscript><p class="picks-note">فعّل الجافاسكربت عشان تشوف الترشيحات، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
+    </section>
+
+    <!-- الجولة الثالثة 1: مساعد اختيار منتج -->
+    <section class="r3-sec" id="chooser-assistant" aria-labelledby="assistantTitle">
+      <div class="sec-head" style="text-align:start">
+        <div class="rule"></div>
+        <h2 id="assistantTitle" data-i18n="assistantTitle">🧭 مش عارف تبدأ منين؟ جاوب 3 أسئلة</h2>
+        <p class="r3-note" data-i18n="assistantNote">مساعد اختيار بسيط: قولنا هتستخدمه في إيه، وجهازك إيه، والحجم يفرق معاك ولا لأ — وهنقترح عليك منتجات حقيقية من كروت الصفحة نفسها، بسبب مأخوذ من وصف كل كارت، من غير أي أرقام مخترعة.</p>
+      </div>
+      <form id="assistantForm">
+        <div class="r3-qs">
+          <fieldset class="r3-q">
+            <legend data-i18n="qUse">1) هتستخدمه في إيه؟</legend>
+            <div class="r3-opts">
+              <label class="r3-opt"><input type="radio" name="r3-use" value="worship" checked /><span data-i18n="useWorship">🕌 عبادة وحفظ</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-use" value="productivity" /><span data-i18n="useProd">🗂️ تنظيم وإنتاجية</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-use" value="messaging" /><span data-i18n="useMsg">💬 رسائل وشغل</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-use" value="games" /><span data-i18n="useGames">🎮 لعب</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="r3-q">
+            <legend data-i18n="qDevice">2) جهازك إيه؟</legend>
+            <div class="r3-opts">
+              <label class="r3-opt"><input type="radio" name="r3-device" value="android" checked /><span data-i18n="devAndroid">📱 أندرويد</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-device" value="web" /><span data-i18n="devWeb">🌐 آيفون / كمبيوتر (نسخة ويب)</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-device" value="windows" /><span data-i18n="devWin">💻 كمبيوتر ويندوز</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="r3-q">
+            <legend data-i18n="qSize">3) الحجم يفرق معاك؟</legend>
+            <div class="r3-opts">
+              <label class="r3-opt"><input type="radio" name="r3-size" value="small" /><span data-i18n="sizeSmall">الأصغر أولاً</span></label>
+              <label class="r3-opt"><input type="radio" name="r3-size" value="any" checked /><span data-i18n="sizeAny">مش فارق</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="r3-actions">
+          <button type="submit" class="tool-btn primary" id="assistantGo" data-i18n="assistantGo">اقترح لي ✨</button>
+          <span class="r3-note" id="assistantStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="r3-results" id="assistantResults" aria-live="polite"></div>
+      <noscript><p class="r3-empty">المساعد محتاج جافاسكربت — بس كل المنتجات موجودة على كروتها فوق، اختار اللي يناسبك على طول.</p></noscript>
+    </section>
+
+    <!-- الجولة الثالثة 2: حزم ومجموعات -->
+    <section class="r3-sec" id="bundles" aria-labelledby="bundlesTitle">
+      <div class="sec-head" style="text-align:start">
+        <div class="rule"></div>
+        <h2 id="bundlesTitle" data-i18n="bundlesTitle">🎁 حزم جاهزة على حسب احتياجك</h2>
+        <p class="r3-note" data-i18n="bundlesNote">مجموعات مقترحة من منتجات الصفحة نفسها. زرار التنزيل هنا بيضغط زرار الكارت الأصلي نفسه، بنفس التحقق من سلامة الملف — نزّل كل منتج لوحده بالترتيب اللي يعجبك.</p>
+      </div>
+      <div class="r3-bundles" id="bundlesGrid"></div>
+      <noscript><p class="r3-empty">الحزم محتاجة جافاسكربت — منتجاتها كلها موجودة على كروتها فوق.</p></noscript>
     </section>
 
     <section class="showcase" id="showcase" aria-labelledby="showcaseTitle">
@@ -1467,6 +1538,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
           <li><b>موقع Hamo Dev — الجولة الثامنة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>بحث شامل في الموقع كله مجمّع حسب النوع (منتجات وأسئلة وحزم ومجموعات وأقسام) ومتسامح مع الهمزات، وملخص شخصي قابل للطباعة من مفضلتك وتقييماتك وآخر ما شفته وإحصائيات جهازك بس، ووضع تركيز بيعتّم كل حاجة إلا كروت المنتجات أو قسم تختاره — كله محلي من غير تتبع.</small></li>
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
+          <li><b>موقع Hamo Dev — الجولة العاشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>تدقيق شامل نهائي للموقع نفسه: أول شاشة أسرع وأوضح (المنتجات والبحث أقرب، والأدوات الإضافية مطوية)، ترتيب أقسام أنسب لأول زيارة (المساعدة والتحديثات أسهل، والأقسام المتقدمة والمحلية بعدين)، وإصلاح تباين وأهداف لمس وروابط عميقة كانت بتقف في مكان غلط — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
           <li><b>نسخ الويب الأربع</b> <span class="wn-ver">من المتصفح</span><small>حفظ القرآن وأسئلة وذكاء وحاسبة المصاريف وصور إلى PDF بتشتغل على آيفون وكمبيوتر وأندرويد من غير تنزيل، وتتضاف للشاشة الرئيسية.</small></li>
           </ul>
@@ -1497,16 +1569,6 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       </div>
     </section>
 
-    <section class="picks-sec" id="developer-picks" aria-labelledby="picksTitle">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="picksTitle">⭐ اختيارات المطور — ابدأ من هنا</h2>
-        <p class="picks-note">دي ترشيحات <strong>المطور: محمد أسامة</strong> نفسه لأحسن نقطة بداية، مش ترتيب حسب عدد التحميلات — الموقع ما عندوش أرقام تحميل منشورة، فمش هنخترع أرقام. الأساسي في الكل مجاني، والاشتراك أو VIP الاختياري بـ50 جنيهاً زي ما هو مكتوب على كل كارت.</p>
-      </div>
-      <div class="picks-grid" id="picksGrid"></div>
-      <noscript><p class="picks-note">فعّل الجافاسكربت عشان تشوف الترشيحات، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
-    </section>
-
     <section class="compare-sec" id="compare" aria-labelledby="compareTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -1528,66 +1590,151 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <div class="compare-scroll" id="compareResult" aria-live="polite"></div>
       <noscript><p class="compare-note">المقارنة محتاجة جافاسكربت — بيانات كل منتج موجودة على كارته فوق.</p></noscript>
     </section>
-
-    <!-- الجولة الثالثة 1: مساعد اختيار منتج -->
-    <section class="r3-sec" id="chooser-assistant" aria-labelledby="assistantTitle">
-      <div class="sec-head" style="text-align:start">
-        <div class="rule"></div>
-        <h2 id="assistantTitle" data-i18n="assistantTitle">🧭 مش عارف تبدأ منين؟ جاوب 3 أسئلة</h2>
-        <p class="r3-note" data-i18n="assistantNote">مساعد اختيار بسيط: قولنا هتستخدمه في إيه، وجهازك إيه، والحجم يفرق معاك ولا لأ — وهنقترح عليك منتجات حقيقية من كروت الصفحة نفسها، بسبب مأخوذ من وصف كل كارت، من غير أي أرقام مخترعة.</p>
-      </div>
-      <form id="assistantForm">
-        <div class="r3-qs">
-          <fieldset class="r3-q">
-            <legend data-i18n="qUse">1) هتستخدمه في إيه؟</legend>
-            <div class="r3-opts">
-              <label class="r3-opt"><input type="radio" name="r3-use" value="worship" checked /><span data-i18n="useWorship">🕌 عبادة وحفظ</span></label>
-              <label class="r3-opt"><input type="radio" name="r3-use" value="productivity" /><span data-i18n="useProd">🗂️ تنظيم وإنتاجية</span></label>
-              <label class="r3-opt"><input type="radio" name="r3-use" value="messaging" /><span data-i18n="useMsg">💬 رسائل وشغل</span></label>
-              <label class="r3-opt"><input type="radio" name="r3-use" value="games" /><span data-i18n="useGames">🎮 لعب</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="r3-q">
-            <legend data-i18n="qDevice">2) جهازك إيه؟</legend>
-            <div class="r3-opts">
-              <label class="r3-opt"><input type="radio" name="r3-device" value="android" checked /><span data-i18n="devAndroid">📱 أندرويد</span></label>
-              <label class="r3-opt"><input type="radio" name="r3-device" value="web" /><span data-i18n="devWeb">🌐 آيفون / كمبيوتر (نسخة ويب)</span></label>
-              <label class="r3-opt"><input type="radio" name="r3-device" value="windows" /><span data-i18n="devWin">💻 كمبيوتر ويندوز</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="r3-q">
-            <legend data-i18n="qSize">3) الحجم يفرق معاك؟</legend>
-            <div class="r3-opts">
-              <label class="r3-opt"><input type="radio" name="r3-size" value="small" /><span data-i18n="sizeSmall">الأصغر أولاً</span></label>
-              <label class="r3-opt"><input type="radio" name="r3-size" value="any" checked /><span data-i18n="sizeAny">مش فارق</span></label>
-            </div>
-          </fieldset>
-        </div>
-        <div class="r3-actions">
-          <button type="submit" class="tool-btn primary" id="assistantGo" data-i18n="assistantGo">اقترح لي ✨</button>
-          <span class="r3-note" id="assistantStatus" role="status" aria-live="polite"></span>
-        </div>
-      </form>
-      <div class="r3-results" id="assistantResults" aria-live="polite"></div>
-      <noscript><p class="r3-empty">المساعد محتاج جافاسكربت — بس كل المنتجات موجودة على كروتها فوق، اختار اللي يناسبك على طول.</p></noscript>
-    </section>
-
-    <!-- الجولة الثالثة 2: حزم ومجموعات -->
-    <section class="r3-sec" id="bundles" aria-labelledby="bundlesTitle">
-      <div class="sec-head" style="text-align:start">
-        <div class="rule"></div>
-        <h2 id="bundlesTitle" data-i18n="bundlesTitle">🎁 حزم جاهزة على حسب احتياجك</h2>
-        <p class="r3-note" data-i18n="bundlesNote">مجموعات مقترحة من منتجات الصفحة نفسها. زرار التنزيل هنا بيضغط زرار الكارت الأصلي نفسه، بنفس التحقق من سلامة الملف — نزّل كل منتج لوحده بالترتيب اللي يعجبك.</p>
-      </div>
-      <div class="r3-bundles" id="bundlesGrid"></div>
-      <noscript><p class="r3-empty">الحزم محتاجة جافاسكربت — منتجاتها كلها موجودة على كروتها فوق.</p></noscript>
-    </section>
   </div>
 </header>
 
 <main id="main">
   <!-- Features -->
-  <section id="auto-reply-details" data-cat-section="apps">
+  
+
+  <section class="r7-sec" id="start-by-device" aria-labelledby="startByDeviceTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="startByDeviceTitle">📲 ابدأ هنا حسب جهازك</h2>
+        <p>كل جهاز وليه الطريق الصح — من غير وعود مش حقيقية: الأندرويد تنزيل APK مباشر، والآيفون نسخ ويب بتشتغل من المتصفح، والكمبيوتر نسخ ويب ولعبة ويندوز.</p>
+      </div>
+      <div class="r7-grid3">
+        <article class="r7-card">
+          <h3>🤖 أندرويد</h3>
+          <p class="r7-muted">نزّل أي تطبيق أو لعبة من زرار التنزيل على كارته وثبّتها على طول — 8 تطبيقات و5 ألعاب، الأساسي مجاني وبدون إعلانات. «الرد التلقائي» شغال على أندرويد بس لأنه بيقرأ إشعارات برامج المراسلة ويرد منها.</p>
+          <div class="r7-row">
+            <a class="r7-chip" href="#panel-apps" data-nav-cat="apps">📱 التطبيقات</a>
+            <a class="r7-chip" href="#panel-games" data-nav-cat="games">🎮 الألعاب</a>
+            <a class="r7-chip" href="#install">⬇️ طريقة التثبيت</a>
+            <a class="r7-chip" href="#product-auto-reply">💬 الرد التلقائي</a>
+          </div>
+        </article>
+        <article class="r7-card">
+          <h3>🍎 آيفون</h3>
+          <p class="r7-muted">الآيفون ما بيقبلش ملفات APK، فالطريق هنا نسخ الويب (PWA): بتفتح من المتصفح وتقدر تضيفها لشاشتك الرئيسية فتشتغل كبرنامج مستقل. المتاح دلوقتي: حفظ القرآن، أسئلة وذكاء، حاسبة المصاريف، وصور إلى PDF. و«الرد التلقائي» مفيش منه نسخة آيفون ولا ويب — أندرويد فقط.</p>
+          <div class="r7-row">
+            <a class="r7-chip" href="#web-apps">🌐 نسخ الويب</a>
+            <a class="r7-chip" href="quran/">📖 حفظ القرآن (ويب)</a>
+            <a class="r7-chip" href="quiz/">🧠 أسئلة وذكاء (ويب)</a>
+            <a class="r7-chip" href="expenses/">🧮 حاسبة المصاريف (ويب)</a>
+            <a class="r7-chip" href="imgpdf/">🖼️ صور إلى PDF (ويب)</a>
+          </div>
+        </article>
+        <article class="r7-card">
+          <h3>💻 كمبيوتر</h3>
+          <p class="r7-muted">من الكمبيوتر تقدر تستخدم نسخ الويب على طول من المتصفح، وتنزّل لعبة الرعب «بيت مهجور» لويندوز من كارته في تبويب الألعاب. برامج وألعاب الأندرويد نفسها ما بتتثبتش على الكمبيوتر — دي للهاتف الأندرويد.</p>
+          <div class="r7-row">
+            <a class="r7-chip" href="#web-apps">🌐 نسخ الويب</a>
+            <a class="r7-chip" href="#product-haunted-house">👻 بيت مهجور (ويندوز)</a>
+            <a class="r7-chip" href="#panel-games" data-nav-cat="games">🎮 تبويب الألعاب</a>
+            <a class="r7-chip" href="#showcase">📸 من جوه المنتجات</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- الجولة الثالثة 3: دليل المبتدئين -->
+  <section id="beginner">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2 id="beginnerTitle" data-i18n="beginnerTitle">🌱 أول مرة تنزّل من هنا؟ امشِ كده</h2>
+        <p data-i18n="beginnerNote">أربع خطوات من اختيار المنتج لحد التحديث بعد كده — من غير ما توقف أي حماية على تليفونك.</p>
+      </div>
+      <div class="r3-steps">
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">1</span>
+          <h3 data-i18n="step1T">اختار المنتج</h3>
+          <p data-i18n="step1P">تصفح تبويب «التطبيقات» أو «الألعاب» فوق، أو استخدم مساعد الاختيار والبحث. كل كارت مكتوب عليه الإصدار والحجم والمنصة قبل ما تنزّل أي حاجة.</p></article>
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">2</span>
+          <h3 data-i18n="step2T">نزّل من زرار الكارت</h3>
+          <p data-i18n="step2P">دوس زرار التنزيل على الكارت واستنى شريط التقدم يخلص ويقولك إن الملف اتحقق منه واتحفظ. افتح ملف الـAPK على طول وما تعملش استخراج للملف أبداً.</p></article>
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">3</span>
+          <h3 data-i18n="step3T">ثبّت — وعدّي تحذير Play Protect صح</h3>
+          <p data-i18n="step3P">لو التليفون سألك تفتح الملف بإيه اختار مثبّت الحزم (Package installer). ولو ظهر تحذير Play Protect دوس «مزيد من التفاصيل» الأول وبعدين «التثبيت على أي حال» — وما توقفش Play Protect نفسه أبداً، هو بيحميك والخطوتين دول كفاية.</p></article>
+        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">4</span>
+          <h3 data-i18n="step4T">حدّث من غير ما تخسر بياناتك</h3>
+          <p data-i18n="step4P">لما تنزل نسخة جديدة، ارجع هنا ونزّلها وثبّتها فوق القديمة على طول — بياناتك وإعداداتك بتفضل محفوظة، ومش محتاج تمسح القديمة الأول.</p></article>
+      </div>
+      <div class="r3-actions">
+        <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#chooser-assistant" data-i18n="beginnerCta1">🧭 ساعدني أختار</a>
+        <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#install" data-i18n="beginnerCta2">شرح التثبيت الكامل ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install guide -->
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>طريقة <span class="accent">التثبيت</span> خطوة بخطوة</h2>
+        <p>البرامج دي بتنزل من موقع المطور مباشرة مش من متجر Google Play، فالتليفون هيطلب منك تأكيدات إضافية أول مرة بس. امشِ على الخطوات دي بالترتيب:</p>
+      </div>
+      <div class="install-steps">
+        <article class="install-step"><span class="step-num">1</span><h3>نزّل الملف</h3><p>دوس زرار التنزيل واستنى شريط التقدم يخلص ويقولك إن الملف اتحقق منه واتحفظ.</p></article>
+        <article class="install-step"><span class="step-num">2</span><h3>افتح ملف الـAPK</h3><p>افتحه من التنزيلات على طول. <b>ما تعملش استخراج للملف أبداً</b>، ولو سألك تفتحه بإيه اختار مثبّت الحزم (Package installer).</p></article>
+        <article class="install-step"><span class="step-num">3</span><h3>اسمح بالتثبيت</h3><p>لو ظهرت رسالة إن التثبيت من المتصفح أو من برنامج Hamo Dev غير مسموح، دوس «الإعدادات» وفعّل «السماح من هذا المصدر» وبعدين ارجع وكمل.</p></article>
+        <article class="install-step"><span class="step-num">4</span><h3>تحذير Play Protect</h3><p>لو ظهر تحذير حماية، دوس <b>«مزيد من التفاصيل»</b> الأول وبعدين <b>«التثبيت على أي حال»</b>. التحذير ده بيظهر لأي برنامج من خارج المتجر. <b>ما توقفش Play Protect</b> — هو بيحميك، والخطوتين دول كفاية.</p></article>
+        <article class="install-step"><span class="step-num">5</span><h3>ثبّت وافتح</h3><p>دوس «تثبيت» واستنى يخلص، وبعدين «فتح». كده البرنامج جاهز، وتحديثه بعد كده بتنزيل النسخة الجديدة وتثبيتها فوق القديمة وبياناتك محفوظة.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><div class="rule"></div><h2>الأسئلة <span class="accent">الشائعة</span></h2><p>دوّر في الأسئلة بكلمة واحدة — زي «اشتراك» أو «آيفون» أو «تحديث» — وهتظهر الأسئلة اللي فيها الكلمة على طول.</p></div>
+      <div class="faq-search">
+        <label for="faqSearch">دوّر في الأسئلة الشائعة</label>
+        <input type="search" id="faqSearch" placeholder="مثال: اشتراك، Play Protect، بيت مهجور، نقل بيانات…" autocomplete="off" aria-describedby="faqCount" />
+        <p class="faq-count" id="faqCount" role="status" aria-live="polite"></p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <details><summary>البرامج والألعاب دي مجانية فعلاً؟</summary><p>أيوه، كل المزايا الأساسية في التطبيقات الثمانية واللعب الأساسي في الألعاب الخمس مجاناً ومن غير إعلانات. فيه اشتراك اختياري 50 جنيهاً/شهر في التطبيقات وحزمة VIP بـ50 جنيهاً في الألعاب لدعم التطوير وفتح عناصر إضافية، والتفعيل بكود بعد ما تبعت صورة إيصال التحويل (Vodafone Cash أو فوري) واتساب للمطور.</p></details>
+        <details><summary>ليه بيظهر تحذير Play Protect عند التثبيت؟</summary><p>لأن البرامج بتنزل من موقع المطور مباشرة مش من متجر Google Play، والتحذير بيظهر لأي برنامج من خارج المتجر. دوس «مزيد من التفاصيل» وبعدين «التثبيت على أي حال» وكمل، وما توقفش Play Protect نفسه.</p></details>
+        <details><summary>ليه حجم كل برنامج حوالي 25 ميجا؟</summary><p>لأن كل برنامج ولعبة فيهم واجهات وأصول وتفاصيل حقيقية (صور وأصوات ومحتوى) عشان يبقوا برامج بجد مش صفحات خفيفة. الحجم مكتوب على كل كارت قبل ما تنزّل.</p></details>
+        <details><summary>البرامج بتشتغل من غير إنترنت؟</summary><p>التطبيقات والألعاب بتشتغل على جهازك بعد التثبيت من غير إنترنت. الإنترنت مطلوب وقت التنزيل بس، وبرنامج Hamo Dev نفسه يحتاج إنترنت لأنه بيفتح الموقع.</p></details>
+        <details><summary>التنزيل وقف أو فشل، أعمل إيه؟</summary><p>التنزيل بيعيد محاولة كل جزء لوحده لو النت قطع لحظة. لو فشل خالص هيظهر سبب واضح وزرار إعادة محاولة — دوسه، أو جرّب تنزّل من برنامج Hamo Dev اللي فيه إشعار تقدم وإعادة محاولة تلقائية. واتأكد إن فيه مساحة فاضية كفاية على التليفون.</p></details>
+        <details><summary>أحدّث البرنامج إزاي من غير ما بياناتي تضيع؟</summary><p>نزّل النسخة الجديدة من الموقع وثبّتها فوق القديمة على طول من غير ما تحذفها، وبياناتك وإعداداتك هتفضل زي ما هي. رقم الإصدار مكتوب على كل كارت في الموقع وجوه كل برنامج.</p></details>
+        <details><summary>أنا آيفون أو كمبيوتر، أقدر أستخدم برامج Hamo Dev؟</summary><p>أيوه، في نسخ ويب بتشتغل من المتصفح على آيفون وأندرويد والكمبيوتر: <a href="quran/">حفظ القرآن</a> و<a href="quiz/">أسئلة وذكاء</a> و<a href="expenses/">حاسبة المصاريف</a> و<a href="imgpdf/">صور إلى PDF</a>. افتح أي واحدة وضيفها لشاشتك الرئيسية (على آيفون من Safari: زر المشاركة ← «إضافة إلى الشاشة الرئيسية») وهتشتغل كبرنامج مستقل ودون إنترنت بعد أول فتح. ملفات APK نفسها لأندرويد بس ومش بتتثبت على آيفون أبداً.</p></details>
+        <details><summary>ليه الرد التلقائي مفيش منه نسخة ويب أو آيفون؟</summary><p>لأن وظيفته تعتمد على صلاحية قراءة إشعارات برامج المراسلة والرد منها، ودي صلاحية أندرويد أصلية بس. آيفون بيمنع أي برنامج من قراءة إشعارات غيره أو الرد نيابة عنك، والمتصفح كذلك على كل الأنظمة — فالرد التلقائي أندرويد فقط، ومفيش حل التفافي مشروع لكده.</p></details>
+        <details><summary>محتاج أندرويد كام؟</summary><p>كل البرامج والألعاب وبرنامج الموقع بيشتغلوا على أندرويد 8.0 فأحدث.</p></details>
+        <details><summary>إزاي أدوّر وأفلتر وأحفظ مفضلة؟</summary><p>اكتب اسم البرنامج أو اللعبة في خانة البحث فوق وهتلاقي النتائج على طول (البحث بيتحمّل اختلاف الهمزات والتاء المربوطة). وتقدر تفلتر: برامج، ألعاب، اللي ليها نسخة ويب، المجاني بالكامل، أو مفضلتك، وترتّب بالاسم أو الحجم. دوس القلب ♥ على أي كارت عشان يتحفظ في مفضلتك.</p></details>
+        <details><summary>تفضيلاتي ومفضلتي بتتحفظ فين؟</summary><p>على جهازك بس، في متصفحك (localStorage): شكل الموقع وحجم الخط والمفضلة. مفيش حساب، ومفيش تتبع، ومفيش أي بيانات بتتبعت للمطور أو لأي حد من الموقع ده.</p></details>
+        <details><summary>دفعت الاشتراك أو حزمة VIP، التفعيل بيتم إزاي؟</summary><p>ابعت صورة إيصال التحويل (Vodafone Cash أو فوري) واتساب للمطور من قسم التواصل تحت، وهيوصلك كود تفعيل تدخّله جوه البرنامج أو اللعبة. التفعيل يدوي بالكود، فممكن يستنى لحد ما المطور يشوف رسالتك — والأساسي شغال مجاناً طول الوقت من غير ما تستنى.</p></details>
+        <details><summary>غيّرت تليفوني، بياناتي هتتنقل معايا؟</summary><p>نزّل البرامج من الموقع على التليفون الجديد وثبّتها عادي. بيانات كل برنامج محفوظة على جهازك نفسه، فنقلها بيختلف من برنامج للتاني: اللي فيه تصدير أو نسخة احتياطية (زي حاسبة المصاريف وبصمة الموظفين) صدّر منه ملف من التليفون القديم واستورده في الجديد، واللي مفيهوش هيبدأ من الأول على الجهاز الجديد. ولو اشتراكك مفعّل وغيّرت جهازك، كلّم المطور واتساب بصورة الإيصال.</p></details>
+        <details><summary>لعبة «بيت مهجور» بتشتغل على إيه؟</summary><p>دي لعبة كمبيوتر ويندوز بس، ملفها حوالي 100 ميجابايت وبتنزل من كارتها في تبويب الألعاب. مفيش منها نسخة أندرويد أو آيفون. باقي الألعاب الخمسة أندرويد، و«أسئلة وذكاء» ليها كمان نسخة ويب بتشتغل من المتصفح على أي جهاز.</p></details>
+        <details><summary>الصور اللي في معرض «من جوه البرامج والألعاب» دي حقيقية؟</summary><p>أيوه، دي صور متاخدة من جوه المنتجات نفسها ومضغوطة عشان الصفحة تفتح بسرعة، ودوس على أي صورة عشان تكبّرها. لسه في منتجات من غير صور في المعرض (زي الرد التلقائي وبصمة الموظفين وبيت مهجور) — تفاصيلها مكتوبة على كروتها، وزر «التفاصيل» في أي كارت بيفتح ملخص المنتج وإصداره وحجمه قبل التنزيل.</p></details>
+        <details><summary>إيه الفرق بين موقع Hamo Dev وبرنامج Hamo Dev؟</summary><p>الموقع هو الصفحة دي اللي بتنزّل منها. البرنامج (الإصدار 2.2، حوالي 75 كيلوبايت) بيحط أيقونة على شاشتك الرئيسية وبيفتح الموقع من جواه، وبينزّل البرامج والألعاب بشريط تقدم وإشعار وإعادة محاولة تلقائية لو النت قطع. هو بيحتاج إنترنت لأنه بيفتح الموقع، وأي تحديث ينزل على الصفحة بيظهر جواه من غير إعادة تثبيت.</p></details>
+        <details><summary>التلاوة في «حفظ القرآن» محتاجة إنترنت؟</summary><p>المصحف والحفظ والمراجعة والاختبارات شغالين على جهازك. التلاوة بصوت الشيوخ بتحتاج إنترنت أول مرة تسمع فيها الآية، وبعدها بتتخزن في الكاش على جهازك فتشتغل من غير نت. والتلاوة مجانية ومش مقفولة بالاشتراك الاختياري.</p></details>
+        <details><summary>عندي عطل أو اقتراح لبرنامج، أبلّغ إزاي؟</summary><p>كلّم المطور محمد أسامة واتساب من قسم «تواصل مع المطور» تحت، وقوله اسم البرنامج ورقم إصداره (مكتوب على كارته في الموقع وجوه البرنامج) وإيه اللي حصل بالظبط. صورة للشاشة اللي فيها المشكلة بتسرّع الإصلاح جداً.</p></details>
+        <details><summary>أقدر أشارك الموقع أو أطبعه؟</summary><p>أيوه، فوق في إجراءات سريعة: «مشاركة الموقع» و«نسخ الرابط» و«طباعة». وتقدر كمان تخصّص شكل الموقع (داكن دافئ أو فاتح عاجي وحجم الخط واللون) من زر «تخصيص الشكل»، واختيارك بيتحفظ على جهازك بس.</p></details>
+      </div>
+      <p class="faq-empty" id="faqEmpty" hidden>🌙 مفيش سؤال مطابق — جرّب كلمة تانية، أو امسح البحث عشان تشوف كل الأسئلة. ولو سؤالك مش موجود، كلّم المطور واتساب من قسم التواصل تحت.</p>
+    </div>
+  </section>
+
+
+  <!-- Trust -->
+  <section id="trust">
+    <div class="wrap">
+      <div class="sec-head"><div class="rule"></div><h2>ليه تنزّل من <span class="accent">Hamo Dev</span> وانت مطمّن؟</h2></div>
+      <div class="trust-grid">
+        <article class="feature"><h3>تحقق قبل الحفظ</h3><p>كل تنزيل بيتجمع من أجزاء وبيتتحقق من حجمه وبصمته الرقمية (SHA-256) قبل ما يتحفظ على تليفونك، فالملف التالف أو الناقص ما بيوصلكش أصلاً.</p></article>
+        <article class="feature"><h3>بدون إعلانات</h3><p>مفيش إعلانات في الموقع ولا في البرامج والألعاب، ومفيش تسجيل أو حساب مطلوب عشان تنزّل.</p></article>
+        <article class="feature gold"><h3>الأساسي مجاني</h3><p>كل المزايا الأساسية في التطبيقات واللعب الأساسي في الألعاب مجاناً. الاشتراك أو VIP بـ50 جنيهاً اختياري لدعم التطوير وفتح عناصر إضافية بس.</p></article>
+        <article class="feature gold"><h3>مطور معروف وتواصل مباشر</h3><p>كل برنامج مكتوب عليه «المطور: محمد أسامة» وفيه قسم تواصل، وتقدر تكلّمه واتساب لو وقفت معاك حاجة في التثبيت أو الاستخدام.</p></article>
+      </div>
+    </div>
+  </section><section id="auto-reply-details" data-cat-section="apps">
     <div class="wrap"><div class="sec-head"><div class="rule"></div><h2>💬 الرد التلقائي — <span class="accent">الشرح الكامل</span></h2><p>مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على رسائل واتساب وماسنجر وغيرها — رد مهذب من اختيارك، بيتكرر كل 5 دقائق بس لو الشخص فضل يبعت. <strong>البرنامج ده أندرويد فقط</strong> — مفيش نسخة ويب ولا آيفون منه، لأن آيفون والمتصفح بيمنعوا أي برنامج من قراءة إشعارات برامج تانية أو الرد نيابة عنك.</p></div></div>
     <div class="wrap">
       <div class="sec-head">
@@ -1871,102 +2018,6 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
   </section>
 
 
-  <!-- Trust -->
-  <section id="trust">
-    <div class="wrap">
-      <div class="sec-head"><div class="rule"></div><h2>ليه تنزّل من <span class="accent">Hamo Dev</span> وانت مطمّن؟</h2></div>
-      <div class="trust-grid">
-        <article class="feature"><h3>تحقق قبل الحفظ</h3><p>كل تنزيل بيتجمع من أجزاء وبيتتحقق من حجمه وبصمته الرقمية (SHA-256) قبل ما يتحفظ على تليفونك، فالملف التالف أو الناقص ما بيوصلكش أصلاً.</p></article>
-        <article class="feature"><h3>بدون إعلانات</h3><p>مفيش إعلانات في الموقع ولا في البرامج والألعاب، ومفيش تسجيل أو حساب مطلوب عشان تنزّل.</p></article>
-        <article class="feature gold"><h3>الأساسي مجاني</h3><p>كل المزايا الأساسية في التطبيقات واللعب الأساسي في الألعاب مجاناً. الاشتراك أو VIP بـ50 جنيهاً اختياري لدعم التطوير وفتح عناصر إضافية بس.</p></article>
-        <article class="feature gold"><h3>مطور معروف وتواصل مباشر</h3><p>كل برنامج مكتوب عليه «المطور: محمد أسامة» وفيه قسم تواصل، وتقدر تكلّمه واتساب لو وقفت معاك حاجة في التثبيت أو الاستخدام.</p></article>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- الجولة الثالثة 3: دليل المبتدئين -->
-  <section id="beginner">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rule"></div>
-        <h2 id="beginnerTitle" data-i18n="beginnerTitle">🌱 أول مرة تنزّل من هنا؟ امشِ كده</h2>
-        <p data-i18n="beginnerNote">أربع خطوات من اختيار المنتج لحد التحديث بعد كده — من غير ما توقف أي حماية على تليفونك.</p>
-      </div>
-      <div class="r3-steps">
-        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">1</span>
-          <h3 data-i18n="step1T">اختار المنتج</h3>
-          <p data-i18n="step1P">تصفح تبويب «التطبيقات» أو «الألعاب» فوق، أو استخدم مساعد الاختيار والبحث. كل كارت مكتوب عليه الإصدار والحجم والمنصة قبل ما تنزّل أي حاجة.</p></article>
-        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">2</span>
-          <h3 data-i18n="step2T">نزّل من زرار الكارت</h3>
-          <p data-i18n="step2P">دوس زرار التنزيل على الكارت واستنى شريط التقدم يخلص ويقولك إن الملف اتحقق منه واتحفظ. افتح ملف الـAPK على طول وما تعملش استخراج للملف أبداً.</p></article>
-        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">3</span>
-          <h3 data-i18n="step3T">ثبّت — وعدّي تحذير Play Protect صح</h3>
-          <p data-i18n="step3P">لو التليفون سألك تفتح الملف بإيه اختار مثبّت الحزم (Package installer). ولو ظهر تحذير Play Protect دوس «مزيد من التفاصيل» الأول وبعدين «التثبيت على أي حال» — وما توقفش Play Protect نفسه أبداً، هو بيحميك والخطوتين دول كفاية.</p></article>
-        <article class="r3-card r3-step"><span class="step-num" aria-hidden="true">4</span>
-          <h3 data-i18n="step4T">حدّث من غير ما تخسر بياناتك</h3>
-          <p data-i18n="step4P">لما تنزل نسخة جديدة، ارجع هنا ونزّلها وثبّتها فوق القديمة على طول — بياناتك وإعداداتك بتفضل محفوظة، ومش محتاج تمسح القديمة الأول.</p></article>
-      </div>
-      <div class="r3-actions">
-        <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#chooser-assistant" data-i18n="beginnerCta1">🧭 ساعدني أختار</a>
-        <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#install" data-i18n="beginnerCta2">شرح التثبيت الكامل ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Install guide -->
-  <section id="install">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rule"></div>
-        <h2>طريقة <span class="accent">التثبيت</span> خطوة بخطوة</h2>
-        <p>البرامج دي بتنزل من موقع المطور مباشرة مش من متجر Google Play، فالتليفون هيطلب منك تأكيدات إضافية أول مرة بس. امشِ على الخطوات دي بالترتيب:</p>
-      </div>
-      <div class="install-steps">
-        <article class="install-step"><span class="step-num">1</span><h3>نزّل الملف</h3><p>دوس زرار التنزيل واستنى شريط التقدم يخلص ويقولك إن الملف اتحقق منه واتحفظ.</p></article>
-        <article class="install-step"><span class="step-num">2</span><h3>افتح ملف الـAPK</h3><p>افتحه من التنزيلات على طول. <b>ما تعملش استخراج للملف أبداً</b>، ولو سألك تفتحه بإيه اختار مثبّت الحزم (Package installer).</p></article>
-        <article class="install-step"><span class="step-num">3</span><h3>اسمح بالتثبيت</h3><p>لو ظهرت رسالة إن التثبيت من المتصفح أو من برنامج Hamo Dev غير مسموح، دوس «الإعدادات» وفعّل «السماح من هذا المصدر» وبعدين ارجع وكمل.</p></article>
-        <article class="install-step"><span class="step-num">4</span><h3>تحذير Play Protect</h3><p>لو ظهر تحذير حماية، دوس <b>«مزيد من التفاصيل»</b> الأول وبعدين <b>«التثبيت على أي حال»</b>. التحذير ده بيظهر لأي برنامج من خارج المتجر. <b>ما توقفش Play Protect</b> — هو بيحميك، والخطوتين دول كفاية.</p></article>
-        <article class="install-step"><span class="step-num">5</span><h3>ثبّت وافتح</h3><p>دوس «تثبيت» واستنى يخلص، وبعدين «فتح». كده البرنامج جاهز، وتحديثه بعد كده بتنزيل النسخة الجديدة وتثبيتها فوق القديمة وبياناتك محفوظة.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head"><div class="rule"></div><h2>الأسئلة <span class="accent">الشائعة</span></h2><p>دوّر في الأسئلة بكلمة واحدة — زي «اشتراك» أو «آيفون» أو «تحديث» — وهتظهر الأسئلة اللي فيها الكلمة على طول.</p></div>
-      <div class="faq-search">
-        <label for="faqSearch">دوّر في الأسئلة الشائعة</label>
-        <input type="search" id="faqSearch" placeholder="مثال: اشتراك، Play Protect، بيت مهجور، نقل بيانات…" autocomplete="off" aria-describedby="faqCount" />
-        <p class="faq-count" id="faqCount" role="status" aria-live="polite"></p>
-      </div>
-      <div class="faq-list" id="faqList">
-        <details><summary>البرامج والألعاب دي مجانية فعلاً؟</summary><p>أيوه، كل المزايا الأساسية في التطبيقات الثمانية واللعب الأساسي في الألعاب الخمس مجاناً ومن غير إعلانات. فيه اشتراك اختياري 50 جنيهاً/شهر في التطبيقات وحزمة VIP بـ50 جنيهاً في الألعاب لدعم التطوير وفتح عناصر إضافية، والتفعيل بكود بعد ما تبعت صورة إيصال التحويل (Vodafone Cash أو فوري) واتساب للمطور.</p></details>
-        <details><summary>ليه بيظهر تحذير Play Protect عند التثبيت؟</summary><p>لأن البرامج بتنزل من موقع المطور مباشرة مش من متجر Google Play، والتحذير بيظهر لأي برنامج من خارج المتجر. دوس «مزيد من التفاصيل» وبعدين «التثبيت على أي حال» وكمل، وما توقفش Play Protect نفسه.</p></details>
-        <details><summary>ليه حجم كل برنامج حوالي 25 ميجا؟</summary><p>لأن كل برنامج ولعبة فيهم واجهات وأصول وتفاصيل حقيقية (صور وأصوات ومحتوى) عشان يبقوا برامج بجد مش صفحات خفيفة. الحجم مكتوب على كل كارت قبل ما تنزّل.</p></details>
-        <details><summary>البرامج بتشتغل من غير إنترنت؟</summary><p>التطبيقات والألعاب بتشتغل على جهازك بعد التثبيت من غير إنترنت. الإنترنت مطلوب وقت التنزيل بس، وبرنامج Hamo Dev نفسه يحتاج إنترنت لأنه بيفتح الموقع.</p></details>
-        <details><summary>التنزيل وقف أو فشل، أعمل إيه؟</summary><p>التنزيل بيعيد محاولة كل جزء لوحده لو النت قطع لحظة. لو فشل خالص هيظهر سبب واضح وزرار إعادة محاولة — دوسه، أو جرّب تنزّل من برنامج Hamo Dev اللي فيه إشعار تقدم وإعادة محاولة تلقائية. واتأكد إن فيه مساحة فاضية كفاية على التليفون.</p></details>
-        <details><summary>أحدّث البرنامج إزاي من غير ما بياناتي تضيع؟</summary><p>نزّل النسخة الجديدة من الموقع وثبّتها فوق القديمة على طول من غير ما تحذفها، وبياناتك وإعداداتك هتفضل زي ما هي. رقم الإصدار مكتوب على كل كارت في الموقع وجوه كل برنامج.</p></details>
-        <details><summary>أنا آيفون أو كمبيوتر، أقدر أستخدم برامج Hamo Dev؟</summary><p>أيوه، في نسخ ويب بتشتغل من المتصفح على آيفون وأندرويد والكمبيوتر: <a href="quran/">حفظ القرآن</a> و<a href="quiz/">أسئلة وذكاء</a> و<a href="expenses/">حاسبة المصاريف</a> و<a href="imgpdf/">صور إلى PDF</a>. افتح أي واحدة وضيفها لشاشتك الرئيسية (على آيفون من Safari: زر المشاركة ← «إضافة إلى الشاشة الرئيسية») وهتشتغل كبرنامج مستقل ودون إنترنت بعد أول فتح. ملفات APK نفسها لأندرويد بس ومش بتتثبت على آيفون أبداً.</p></details>
-        <details><summary>ليه الرد التلقائي مفيش منه نسخة ويب أو آيفون؟</summary><p>لأن وظيفته تعتمد على صلاحية قراءة إشعارات برامج المراسلة والرد منها، ودي صلاحية أندرويد أصلية بس. آيفون بيمنع أي برنامج من قراءة إشعارات غيره أو الرد نيابة عنك، والمتصفح كذلك على كل الأنظمة — فالرد التلقائي أندرويد فقط، ومفيش حل التفافي مشروع لكده.</p></details>
-        <details><summary>محتاج أندرويد كام؟</summary><p>كل البرامج والألعاب وبرنامج الموقع بيشتغلوا على أندرويد 8.0 فأحدث.</p></details>
-        <details><summary>إزاي أدوّر وأفلتر وأحفظ مفضلة؟</summary><p>اكتب اسم البرنامج أو اللعبة في خانة البحث فوق وهتلاقي النتائج على طول (البحث بيتحمّل اختلاف الهمزات والتاء المربوطة). وتقدر تفلتر: برامج، ألعاب، اللي ليها نسخة ويب، المجاني بالكامل، أو مفضلتك، وترتّب بالاسم أو الحجم. دوس القلب ♥ على أي كارت عشان يتحفظ في مفضلتك.</p></details>
-        <details><summary>تفضيلاتي ومفضلتي بتتحفظ فين؟</summary><p>على جهازك بس، في متصفحك (localStorage): شكل الموقع وحجم الخط والمفضلة. مفيش حساب، ومفيش تتبع، ومفيش أي بيانات بتتبعت للمطور أو لأي حد من الموقع ده.</p></details>
-        <details><summary>دفعت الاشتراك أو حزمة VIP، التفعيل بيتم إزاي؟</summary><p>ابعت صورة إيصال التحويل (Vodafone Cash أو فوري) واتساب للمطور من قسم التواصل تحت، وهيوصلك كود تفعيل تدخّله جوه البرنامج أو اللعبة. التفعيل يدوي بالكود، فممكن يستنى لحد ما المطور يشوف رسالتك — والأساسي شغال مجاناً طول الوقت من غير ما تستنى.</p></details>
-        <details><summary>غيّرت تليفوني، بياناتي هتتنقل معايا؟</summary><p>نزّل البرامج من الموقع على التليفون الجديد وثبّتها عادي. بيانات كل برنامج محفوظة على جهازك نفسه، فنقلها بيختلف من برنامج للتاني: اللي فيه تصدير أو نسخة احتياطية (زي حاسبة المصاريف وبصمة الموظفين) صدّر منه ملف من التليفون القديم واستورده في الجديد، واللي مفيهوش هيبدأ من الأول على الجهاز الجديد. ولو اشتراكك مفعّل وغيّرت جهازك، كلّم المطور واتساب بصورة الإيصال.</p></details>
-        <details><summary>لعبة «بيت مهجور» بتشتغل على إيه؟</summary><p>دي لعبة كمبيوتر ويندوز بس، ملفها حوالي 100 ميجابايت وبتنزل من كارتها في تبويب الألعاب. مفيش منها نسخة أندرويد أو آيفون. باقي الألعاب الخمسة أندرويد، و«أسئلة وذكاء» ليها كمان نسخة ويب بتشتغل من المتصفح على أي جهاز.</p></details>
-        <details><summary>الصور اللي في معرض «من جوه البرامج والألعاب» دي حقيقية؟</summary><p>أيوه، دي صور متاخدة من جوه المنتجات نفسها ومضغوطة عشان الصفحة تفتح بسرعة، ودوس على أي صورة عشان تكبّرها. لسه في منتجات من غير صور في المعرض (زي الرد التلقائي وبصمة الموظفين وبيت مهجور) — تفاصيلها مكتوبة على كروتها، وزر «التفاصيل» في أي كارت بيفتح ملخص المنتج وإصداره وحجمه قبل التنزيل.</p></details>
-        <details><summary>إيه الفرق بين موقع Hamo Dev وبرنامج Hamo Dev؟</summary><p>الموقع هو الصفحة دي اللي بتنزّل منها. البرنامج (الإصدار 2.2، حوالي 75 كيلوبايت) بيحط أيقونة على شاشتك الرئيسية وبيفتح الموقع من جواه، وبينزّل البرامج والألعاب بشريط تقدم وإشعار وإعادة محاولة تلقائية لو النت قطع. هو بيحتاج إنترنت لأنه بيفتح الموقع، وأي تحديث ينزل على الصفحة بيظهر جواه من غير إعادة تثبيت.</p></details>
-        <details><summary>التلاوة في «حفظ القرآن» محتاجة إنترنت؟</summary><p>المصحف والحفظ والمراجعة والاختبارات شغالين على جهازك. التلاوة بصوت الشيوخ بتحتاج إنترنت أول مرة تسمع فيها الآية، وبعدها بتتخزن في الكاش على جهازك فتشتغل من غير نت. والتلاوة مجانية ومش مقفولة بالاشتراك الاختياري.</p></details>
-        <details><summary>عندي عطل أو اقتراح لبرنامج، أبلّغ إزاي؟</summary><p>كلّم المطور محمد أسامة واتساب من قسم «تواصل مع المطور» تحت، وقوله اسم البرنامج ورقم إصداره (مكتوب على كارته في الموقع وجوه البرنامج) وإيه اللي حصل بالظبط. صورة للشاشة اللي فيها المشكلة بتسرّع الإصلاح جداً.</p></details>
-        <details><summary>أقدر أشارك الموقع أو أطبعه؟</summary><p>أيوه، فوق في إجراءات سريعة: «مشاركة الموقع» و«نسخ الرابط» و«طباعة». وتقدر كمان تخصّص شكل الموقع (داكن دافئ أو فاتح عاجي وحجم الخط واللون) من زر «تخصيص الشكل»، واختيارك بيتحفظ على جهازك بس.</p></details>
-      </div>
-      <p class="faq-empty" id="faqEmpty" hidden>🌙 مفيش سؤال مطابق — جرّب كلمة تانية، أو امسح البحث عشان تشوف كل الأسئلة. ولو سؤالك مش موجود، كلّم المطور واتساب من قسم التواصل تحت.</p>
-    </div>
-  </section>
-
-
   <!-- ===== الجولة الخامسة: آراء صادقة + إحصائيات محلية + خريطة أقسام ===== -->
   <section class="r5-sec" id="reviews" aria-labelledby="reviewsTitle">
     <div class="wrap">
@@ -1987,28 +2038,6 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
     </div>
   </section>
 
-  <section class="r5-sec" id="local-stats" aria-labelledby="localStatsTitle">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="localStatsTitle">📊 زيارتك على الجهاز ده</h2>
-        <p>إحصائيات محلية صادقة: بتتحسب وبتتحفظ على جهازك بس (localStorage)، ومش بتتبعت للمطور ولا لأي حد، ومفيهاش أي تتبع أو أرقام مخترعة. تقدر تمسحها في أي وقت.</p>
-      </div>
-      <div class="r5-grid" id="statsGrid">
-        <div class="r5-card r5-stat"><b id="statVisits">—</b><span>زيارة من الجهاز ده</span></div>
-        <div class="r5-card r5-stat"><b id="statSections">—</b><span>قسم شفته هنا</span></div>
-        <div class="r5-card r5-stat"><b id="statProducts">—</b><span>منتج فتحت تفاصيله أو صورته</span></div>
-        <div class="r5-card r5-stat"><b id="statSince">—</b><span>أول زيارة مسجلة على الجهاز</span></div>
-      </div>
-      <div class="r5-card">
-        <h3>الأقسام والمنتجات اللي شفتها هنا</h3>
-        <div id="statsLists"><p class="r5-muted">لسه مفيش حاجة مسجلة — اتصفح الصفحة وافتح تفاصيل أي منتج وهتظهر هنا على جهازك بس.</p></div>
-        <button type="button" class="r5-btn" id="statsClear">🗑️ امسح إحصائياتي من الجهاز ده</button>
-        <p class="r5-muted" id="statsStatus" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== الجولة السادسة: جولة منتج + جديد الأسبوع + عرض تقديمي + نسخ احتياطي ===== -->
   <section class="r6-sec" id="new-this-week" aria-labelledby="newWeekTitle">
     <div class="wrap">
@@ -2019,6 +2048,8 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة العاشرة للموقع (النهارده)</b>
+            <small>تدقيق شامل نهائي: فحص كل الأقسام والأوضاع على عرضين صغيرين، أول شاشة أسرع وأوضح، ترتيب أقسام أنسب لأول زيارة، وإصلاح تباين وأهداف لمس وروابط عميقة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة التاسعة للموقع (النهارده)</b>
             <small>وضع بسيط محفوظ على جهازك: خط وأزرار لمس أكبر، أقسام أقل (المنتجات والبحث والمفضلة بس في الواجهة)، أسماء عربية سهلة، وخروج واضح تحت الشاشة — وأزرار التنزيل عمرها ما بتتخفى. وقسم «أخبار التحديثات» بيجمع إدخالات الصفحة الحقيقية بتواريخها ويفلترها برامج/ألعاب/موقع/صفحة بوت مع بحث وعدّادات، ومشاركة للموقع أو منتج أو حزمة أو مفضلتك مع إعلان عربي جاهز للنسخ من بيانات الكروت، وتحسين أداء بتحميل كسول للأقسام التقيلة.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثامنة للموقع (النهارده)</b>
@@ -2034,162 +2065,6 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السادسة للموقع</b>
             <small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، قسم «جديد هذا الأسبوع» ده، وضع عرض تقديمي بملء الشاشة لعرض الكتالوج على حد، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً — كله في متصفحك، من غير ما أي حاجة تتبعت لأي حد.</small></li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="r6-sec" id="product-tour" aria-labelledby="productTourTitle">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="productTourTitle">🧭 جولة تفاعلية في منتج</h2>
-        <p>اختار منتج وهنمشي معاك خطوة خطوة على كارته الحقيقي ونافذة تفاصيله: الوصف والإصدار والحجم وزر التنزيل الأصلي نفسه. التنقل بالأزرار أو الأسهم أو السحب، وEsc للخروج في أي وقت.</p>
-      </div>
-      <div class="r6-card">
-        <label class="r6-label" for="r6TourSelect">المنتج اللي عايز تلفّ فيه</label>
-        <select class="r6-select" id="r6TourSelect"></select>
-        <button type="button" class="r6-btn r6-btn-primary" id="r6TourStart">▶️ ابدأ الجولة</button>
-        <p class="r6-status" id="r6TourStatus" role="status" aria-live="polite"></p>
-        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان الجولة تشتغل، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <section class="r6-sec" id="presentation" aria-labelledby="presentationTitle">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="presentationTitle">🖥️ وضع العرض التقديمي</h2>
-        <p>عايز توري الكتالوج لحد؟ عرض بملء الشاشة لكل منتج: الاسم والإصدار والحجم والوصف وصورته الحقيقية من جوه لو موجودة في المعرض. تنقّل بالأسهم أو السحب، شغّل العرض التلقائي ووقّفه، وEsc للخروج. زر التنزيل جوه العرض بيضغط زر الكارت الأصلي نفسه.</p>
-      </div>
-      <div class="r6-card">
-        <button type="button" class="r6-btn r6-btn-primary" id="r6PresStart">▶️ ابدأ العرض التقديمي</button>
-        <p class="r6-status" id="r6PresStatus" role="status" aria-live="polite"></p>
-        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان العرض يشتغل، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <section class="r6-sec" id="prefs-backup" aria-labelledby="prefsBackupTitle">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="prefsBackupTitle">💾 نسخ احتياطي لتفضيلاتك هنا</h2>
-        <p>صدّر تفضيلاتك على الموقع ده (الشكل والخط واللون، المفضلة، تقييماتك، آخر ما شفته، اللغة، توفير البيانات، وضع القراءة، وإحصائيات زيارتك المحلية) في ملف JSON على جهازك، واستورده بعد كده على نفس الجهاز أو جهاز تاني. كله بيحصل في متصفحك — مفيش أي حاجة بتترفع أو بتتبعت لأي حد، والملف التالف أو الغريب بيترفض من غير ما يغيّر أي حاجة.</p>
-      </div>
-      <div class="r6-card">
-        <h3>تصدير واستيراد</h3>
-        <button type="button" class="r6-btn r6-btn-primary" id="r6Export">⬇️ صدّر تفضيلاتي (JSON)</button>
-        <label class="r6-file-label">⬆️ اختار ملف نسخة احتياطية<input type="file" id="r6ImportFile" accept=".json,application/json" /></label>
-        <div class="r6-preview" id="r6ImportPreview" hidden></div>
-        <div id="r6ImportActions" hidden>
-          <button type="button" class="r6-btn r6-btn-primary" id="r6ImportApply">✅ طبّق النسخة دي</button>
-          <button type="button" class="r6-btn" id="r6ImportCancel">إلغاء</button>
-        </div>
-        <p class="r6-status" id="r6BackupStatus" role="status" aria-live="polite"></p>
-        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان التصدير والاستيراد يشتغلوا — تفضيلاتك محفوظة على جهازك بس في كل الأحوال.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== الجولة السابعة: لوحة تحكم زائر محلية + تذكير تحديثات محلي + ابدأ حسب جهازك ===== -->
-  <section class="r7-sec" id="visitor-dashboard" aria-labelledby="visitorDashboardTitle">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="visitorDashboardTitle">🧭 لوحتك على الجهاز ده</h2>
-        <p>كل اللي اخترته هنا في مكان واحد: مفضلتك وتقييماتك وآخر ما شفته وإحصائيات زيارتك وتفضيلاتك — من بيانات محفوظة فعلاً في متصفحك على الجهاز ده بس. مفيش حساب، ومفيش تتبع، ومفيش أي رقم مخترع، ومفيش حاجة بتتبعت للمطور ولا لأي حد.</p>
-      </div>
-      <div class="r7-card">
-        <div class="r7-grid">
-          <div class="r7-box"><h4>♥ مفضلتك</h4><div id="r7Favs"><p class="r7-empty">لسه ما حفظتش حاجة في المفضلة — دوس ♡ على أي كارت وهتظهر هنا.</p></div></div>
-          <div class="r7-box"><h4>⭐ تقييماتك انت</h4><div id="r7Ratings"><p class="r7-empty">لسه ما قيّمتش أي منتج — النجوم على كل كارت، وتقييمك بيتحفظ على جهازك بس.</p></div></div>
-          <div class="r7-box"><h4>🕘 آخر ما شفته</h4><div id="r7Recent"><p class="r7-empty">لسه مفيش حاجة — افتح تفاصيل أي منتج وهيظهر هنا.</p></div></div>
-          <div class="r7-box"><h4>📊 زيارتك وتفضيلاتك</h4><div id="r7Stats"><p class="r7-empty">إحصائيات زيارتك المحلية هتظهر هنا.</p></div></div>
-        </div>
-        <div class="r7-share-row">
-          <label for="r7ShareSelect"><b>شارك منتج برابطه المباشر:</b></label>
-          <select id="r7ShareSelect" aria-label="اختر منتجاً لمشاركة رابطه المباشر"></select>
-          <button type="button" class="r7-btn r7-btn-primary" id="r7ShareBtn">↗ شارك المنتج ده</button>
-        </div>
-        <div class="r7-row">
-          <button type="button" class="r7-btn" id="r7ClearFavs">🗑️ امسح مفضلتي</button>
-          <button type="button" class="r7-btn" id="r7ClearRatings">🗑️ امسح تقييماتي</button>
-          <button type="button" class="r7-btn" id="r7ClearRecent">🗑️ امسح آخر ما شفته</button>
-          <button type="button" class="r7-btn" id="r7ClearStats">🗑️ امسح إحصائياتي</button>
-          <a class="r7-btn" href="#prefs-backup">💾 نسخ احتياطي لتفضيلاتي</a>
-        </div>
-        <p class="r7-status" id="r7DashStatus" role="status" aria-live="polite"></p>
-        <noscript><p class="r7-muted">فعّل الجافاسكربت عشان لوحتك المحلية تظهر — بياناتك محفوظة على جهازك بس في كل الأحوال.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <section class="r7-sec" id="update-reminder" aria-labelledby="updateReminderTitle">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="updateReminderTitle">⏰ تذكير تحديثات — محلي وبصراحة</h2>
-        <p>اختار تذكير أسبوعي أو شهري يفكّرك ترجع تشيّك على إصدارات جديدة. بصراحة كاملة: <strong>مفيش إشعارات دفع ومفيش خادم بيبعتلك حاجة</strong> — التذكير بيتحفظ في متصفحك على الجهاز ده، والتنبيه بيظهر جوه الصفحة دي بس لما تفتحها بعد ما ييجي معاده.</p>
-      </div>
-      <div class="r7-card">
-        <div id="r7ReminderDue" hidden></div>
-        <fieldset class="r7-fieldset">
-          <legend>تفكّرني كل قد إيه؟</legend>
-          <label class="r7-radio"><input type="radio" name="r7ReminderFreq" value="off" /> من غير تذكير</label>
-          <label class="r7-radio"><input type="radio" name="r7ReminderFreq" value="weekly" /> كل أسبوع (7 أيام)</label>
-          <label class="r7-radio"><input type="radio" name="r7ReminderFreq" value="monthly" /> كل شهر (30 يوم)</label>
-        </fieldset>
-        <p class="r7-status" id="r7ReminderStatus" role="status" aria-live="polite"></p>
-        <div class="r7-row">
-          <a class="r7-btn" href="#whats-new">🆕 شوف آخر التحديثات</a>
-          <button type="button" class="r7-btn" id="r7ReminderChecked">✅ شيّكت — ابدأ العدّ من النهارده</button>
-          <button type="button" class="r7-btn" id="r7ReminderClear">🗑️ امسح التذكير من الجهاز ده</button>
-        </div>
-        <noscript><p class="r7-muted">فعّل الجافاسكربت عشان التذكير المحلي يشتغل.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <section class="r7-sec" id="start-by-device" aria-labelledby="startByDeviceTitle">
-    <div class="wrap">
-      <div class="sec-head" style="text-align:right">
-        <div class="rule"></div>
-        <h2 id="startByDeviceTitle">📲 ابدأ هنا حسب جهازك</h2>
-        <p>كل جهاز وليه الطريق الصح — من غير وعود مش حقيقية: الأندرويد تنزيل APK مباشر، والآيفون نسخ ويب بتشتغل من المتصفح، والكمبيوتر نسخ ويب ولعبة ويندوز.</p>
-      </div>
-      <div class="r7-grid3">
-        <article class="r7-card">
-          <h3>🤖 أندرويد</h3>
-          <p class="r7-muted">نزّل أي تطبيق أو لعبة من زرار التنزيل على كارته وثبّتها على طول — 8 تطبيقات و5 ألعاب، الأساسي مجاني وبدون إعلانات. «الرد التلقائي» شغال على أندرويد بس لأنه بيقرأ إشعارات برامج المراسلة ويرد منها.</p>
-          <div class="r7-row">
-            <a class="r7-chip" href="#panel-apps" data-nav-cat="apps">📱 التطبيقات</a>
-            <a class="r7-chip" href="#panel-games" data-nav-cat="games">🎮 الألعاب</a>
-            <a class="r7-chip" href="#install">⬇️ طريقة التثبيت</a>
-            <a class="r7-chip" href="#product-auto-reply">💬 الرد التلقائي</a>
-          </div>
-        </article>
-        <article class="r7-card">
-          <h3>🍎 آيفون</h3>
-          <p class="r7-muted">الآيفون ما بيقبلش ملفات APK، فالطريق هنا نسخ الويب (PWA): بتفتح من المتصفح وتقدر تضيفها لشاشتك الرئيسية فتشتغل كبرنامج مستقل. المتاح دلوقتي: حفظ القرآن، أسئلة وذكاء، حاسبة المصاريف، وصور إلى PDF. و«الرد التلقائي» مفيش منه نسخة آيفون ولا ويب — أندرويد فقط.</p>
-          <div class="r7-row">
-            <a class="r7-chip" href="#web-apps">🌐 نسخ الويب</a>
-            <a class="r7-chip" href="quran/">📖 حفظ القرآن (ويب)</a>
-            <a class="r7-chip" href="quiz/">🧠 أسئلة وذكاء (ويب)</a>
-            <a class="r7-chip" href="expenses/">🧮 حاسبة المصاريف (ويب)</a>
-            <a class="r7-chip" href="imgpdf/">🖼️ صور إلى PDF (ويب)</a>
-          </div>
-        </article>
-        <article class="r7-card">
-          <h3>💻 كمبيوتر</h3>
-          <p class="r7-muted">من الكمبيوتر تقدر تستخدم نسخ الويب على طول من المتصفح، وتنزّل لعبة الرعب «بيت مهجور» لويندوز من كارته في تبويب الألعاب. برامج وألعاب الأندرويد نفسها ما بتتثبتش على الكمبيوتر — دي للهاتف الأندرويد.</p>
-          <div class="r7-row">
-            <a class="r7-chip" href="#web-apps">🌐 نسخ الويب</a>
-            <a class="r7-chip" href="#product-haunted-house">👻 بيت مهجور (ويندوز)</a>
-            <a class="r7-chip" href="#panel-games" data-nav-cat="games">🎮 تبويب الألعاب</a>
-            <a class="r7-chip" href="#showcase">📸 من جوه المنتجات</a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -2255,34 +2130,68 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
         <a href="#panel-games" data-nav-cat="games">🎮 الألعاب</a>
         <a href="#hamodev-app">📲 برنامج Hamo Dev</a>
         <a href="#web-apps">🌐 نسخ الويب</a>
-        <a href="#showcase">📸 من جوه البرامج والألعاب</a>
-        <a href="#whats-new">🆕 آخر التحديثات</a>
         <a href="#developer-picks">⭐ اختيارات المطور</a>
-        <a href="#compare">⚖️ قارن بين منتجين</a>
         <a href="#chooser-assistant">🧭 مساعد الاختيار</a>
         <a href="#bundles">🎁 حزم جاهزة</a>
-        <a href="#auto-reply-details">💬 شرح الرد التلقائي</a>
-        <a href="#more-apps">🧩 تطبيقات تانية</a>
-        <a href="#games">🕹️ ألعاب Hamo Dev</a>
-        <a href="#trust">🛡️ ليه تنزّل وانت مطمّن؟</a>
+        <a href="#showcase">📸 من جوه البرامج والألعاب</a>
+        <a href="#whats-new">🆕 آخر التحديثات</a>
+        <a href="#updates-news">📰 أخبار التحديثات</a>
+        <a href="#compare">⚖️ قارن بين منتجين</a>
+        <a href="#start-by-device">📲 ابدأ حسب جهازك</a>
         <a href="#beginner">🌱 أول مرة تنزّل؟</a>
         <a href="#install">⬇️ طريقة التثبيت</a>
         <a href="#faq">❓ الأسئلة الشائعة</a>
+        <a href="#trust">🛡️ ليه تنزّل وانت مطمّن؟</a>
+        <a href="#auto-reply-details">💬 شرح الرد التلقائي</a>
+        <a href="#more-apps">🧩 تطبيقات تانية</a>
+        <a href="#games">🕹️ ألعاب Hamo Dev</a>
         <a href="#reviews">💬 آراء وشهادات</a>
-        <a href="#local-stats">📊 زيارتك على الجهاز ده</a>
         <a href="#new-this-week">🌙 جديد هذا الأسبوع</a>
+        <a href="#global-search">🔎 بحث شامل وملخصي ووضع التركيز</a>
         <a href="#product-tour">🧭 جولة تفاعلية في منتج</a>
         <a href="#presentation">🖥️ وضع العرض التقديمي</a>
-        <a href="#prefs-backup">💾 نسخ احتياطي لتفضيلاتك</a>
+        <a href="#share-tools">↗ شارك Hamo Dev</a>
+        <a href="#local-stats">📊 زيارتك على الجهاز ده</a>
         <a href="#visitor-dashboard">🧭 لوحتك على الجهاز ده</a>
         <a href="#update-reminder">⏰ تذكير التحديثات المحلي</a>
-        <a href="#start-by-device">📲 ابدأ حسب جهازك</a>
-        <a href="#global-search">🔎 بحث شامل وملخصي ووضع التركيز</a>
+        <a href="#prefs-backup">💾 نسخ احتياطي لتفضيلاتك</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
       <p class="r5-muted">وعايز منتج بعينه؟ كل كارت ليه رابط مباشر بصيغة <bdi dir="ltr">#product-…</bdi> من زر مشاركة المنتج في كارته.</p>
     </div>
   </nav>
+
+  <section class="r6-sec" id="product-tour" aria-labelledby="productTourTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="productTourTitle">🧭 جولة تفاعلية في منتج</h2>
+        <p>اختار منتج وهنمشي معاك خطوة خطوة على كارته الحقيقي ونافذة تفاصيله: الوصف والإصدار والحجم وزر التنزيل الأصلي نفسه. التنقل بالأزرار أو الأسهم أو السحب، وEsc للخروج في أي وقت.</p>
+      </div>
+      <div class="r6-card">
+        <label class="r6-label" for="r6TourSelect">المنتج اللي عايز تلفّ فيه</label>
+        <select class="r6-select" id="r6TourSelect"></select>
+        <button type="button" class="r6-btn r6-btn-primary" id="r6TourStart">▶️ ابدأ الجولة</button>
+        <p class="r6-status" id="r6TourStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان الجولة تشتغل، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="r6-sec" id="presentation" aria-labelledby="presentationTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="presentationTitle">🖥️ وضع العرض التقديمي</h2>
+        <p>عايز توري الكتالوج لحد؟ عرض بملء الشاشة لكل منتج: الاسم والإصدار والحجم والوصف وصورته الحقيقية من جوه لو موجودة في المعرض. تنقّل بالأسهم أو السحب، شغّل العرض التلقائي ووقّفه، وEsc للخروج. زر التنزيل جوه العرض بيضغط زر الكارت الأصلي نفسه.</p>
+      </div>
+      <div class="r6-card">
+        <button type="button" class="r6-btn r6-btn-primary" id="r6PresStart">▶️ ابدأ العرض التقديمي</button>
+        <p class="r6-status" id="r6PresStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان العرض يشتغل، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
+      </div>
+    </div>
+  </section>
 
 
   <section class="r9-sec" id="share-tools" aria-labelledby="shareToolsTitle">
@@ -2315,6 +2224,109 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
         </div>
         <p class="r9-status" id="r9ShareStatus" role="status" aria-live="polite"></p>
         <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="r5-sec" id="local-stats" aria-labelledby="localStatsTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="localStatsTitle">📊 زيارتك على الجهاز ده</h2>
+        <p>إحصائيات محلية صادقة: بتتحسب وبتتحفظ على جهازك بس (localStorage)، ومش بتتبعت للمطور ولا لأي حد، ومفيهاش أي تتبع أو أرقام مخترعة. تقدر تمسحها في أي وقت.</p>
+      </div>
+      <div class="r5-grid" id="statsGrid">
+        <div class="r5-card r5-stat"><b id="statVisits">—</b><span>زيارة من الجهاز ده</span></div>
+        <div class="r5-card r5-stat"><b id="statSections">—</b><span>قسم شفته هنا</span></div>
+        <div class="r5-card r5-stat"><b id="statProducts">—</b><span>منتج فتحت تفاصيله أو صورته</span></div>
+        <div class="r5-card r5-stat"><b id="statSince">—</b><span>أول زيارة مسجلة على الجهاز</span></div>
+      </div>
+      <div class="r5-card">
+        <h3>الأقسام والمنتجات اللي شفتها هنا</h3>
+        <div id="statsLists"><p class="r5-muted">لسه مفيش حاجة مسجلة — اتصفح الصفحة وافتح تفاصيل أي منتج وهتظهر هنا على جهازك بس.</p></div>
+        <button type="button" class="r5-btn" id="statsClear">🗑️ امسح إحصائياتي من الجهاز ده</button>
+        <p class="r5-muted" id="statsStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الجولة السابعة: لوحة تحكم زائر محلية + تذكير تحديثات محلي + ابدأ حسب جهازك ===== -->
+  <section class="r7-sec" id="visitor-dashboard" aria-labelledby="visitorDashboardTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="visitorDashboardTitle">🧭 لوحتك على الجهاز ده</h2>
+        <p>كل اللي اخترته هنا في مكان واحد: مفضلتك وتقييماتك وآخر ما شفته وإحصائيات زيارتك وتفضيلاتك — من بيانات محفوظة فعلاً في متصفحك على الجهاز ده بس. مفيش حساب، ومفيش تتبع، ومفيش أي رقم مخترع، ومفيش حاجة بتتبعت للمطور ولا لأي حد.</p>
+      </div>
+      <div class="r7-card">
+        <div class="r7-grid">
+          <div class="r7-box"><h4>♥ مفضلتك</h4><div id="r7Favs"><p class="r7-empty">لسه ما حفظتش حاجة في المفضلة — دوس ♡ على أي كارت وهتظهر هنا.</p></div></div>
+          <div class="r7-box"><h4>⭐ تقييماتك انت</h4><div id="r7Ratings"><p class="r7-empty">لسه ما قيّمتش أي منتج — النجوم على كل كارت، وتقييمك بيتحفظ على جهازك بس.</p></div></div>
+          <div class="r7-box"><h4>🕘 آخر ما شفته</h4><div id="r7Recent"><p class="r7-empty">لسه مفيش حاجة — افتح تفاصيل أي منتج وهيظهر هنا.</p></div></div>
+          <div class="r7-box"><h4>📊 زيارتك وتفضيلاتك</h4><div id="r7Stats"><p class="r7-empty">إحصائيات زيارتك المحلية هتظهر هنا.</p></div></div>
+        </div>
+        <div class="r7-share-row">
+          <label for="r7ShareSelect"><b>شارك منتج برابطه المباشر:</b></label>
+          <select id="r7ShareSelect" aria-label="اختر منتجاً لمشاركة رابطه المباشر"></select>
+          <button type="button" class="r7-btn r7-btn-primary" id="r7ShareBtn">↗ شارك المنتج ده</button>
+        </div>
+        <div class="r7-row">
+          <button type="button" class="r7-btn" id="r7ClearFavs">🗑️ امسح مفضلتي</button>
+          <button type="button" class="r7-btn" id="r7ClearRatings">🗑️ امسح تقييماتي</button>
+          <button type="button" class="r7-btn" id="r7ClearRecent">🗑️ امسح آخر ما شفته</button>
+          <button type="button" class="r7-btn" id="r7ClearStats">🗑️ امسح إحصائياتي</button>
+          <a class="r7-btn" href="#prefs-backup">💾 نسخ احتياطي لتفضيلاتي</a>
+        </div>
+        <p class="r7-status" id="r7DashStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r7-muted">فعّل الجافاسكربت عشان لوحتك المحلية تظهر — بياناتك محفوظة على جهازك بس في كل الأحوال.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="r7-sec" id="update-reminder" aria-labelledby="updateReminderTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="updateReminderTitle">⏰ تذكير تحديثات — محلي وبصراحة</h2>
+        <p>اختار تذكير أسبوعي أو شهري يفكّرك ترجع تشيّك على إصدارات جديدة. بصراحة كاملة: <strong>مفيش إشعارات دفع ومفيش خادم بيبعتلك حاجة</strong> — التذكير بيتحفظ في متصفحك على الجهاز ده، والتنبيه بيظهر جوه الصفحة دي بس لما تفتحها بعد ما ييجي معاده.</p>
+      </div>
+      <div class="r7-card">
+        <div id="r7ReminderDue" hidden></div>
+        <fieldset class="r7-fieldset">
+          <legend>تفكّرني كل قد إيه؟</legend>
+          <label class="r7-radio"><input type="radio" name="r7ReminderFreq" value="off" /> من غير تذكير</label>
+          <label class="r7-radio"><input type="radio" name="r7ReminderFreq" value="weekly" /> كل أسبوع (7 أيام)</label>
+          <label class="r7-radio"><input type="radio" name="r7ReminderFreq" value="monthly" /> كل شهر (30 يوم)</label>
+        </fieldset>
+        <p class="r7-status" id="r7ReminderStatus" role="status" aria-live="polite"></p>
+        <div class="r7-row">
+          <a class="r7-btn" href="#whats-new">🆕 شوف آخر التحديثات</a>
+          <button type="button" class="r7-btn" id="r7ReminderChecked">✅ شيّكت — ابدأ العدّ من النهارده</button>
+          <button type="button" class="r7-btn" id="r7ReminderClear">🗑️ امسح التذكير من الجهاز ده</button>
+        </div>
+        <noscript><p class="r7-muted">فعّل الجافاسكربت عشان التذكير المحلي يشتغل.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="r6-sec" id="prefs-backup" aria-labelledby="prefsBackupTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="prefsBackupTitle">💾 نسخ احتياطي لتفضيلاتك هنا</h2>
+        <p>صدّر تفضيلاتك على الموقع ده (الشكل والخط واللون، المفضلة، تقييماتك، آخر ما شفته، اللغة، توفير البيانات، وضع القراءة، وإحصائيات زيارتك المحلية) في ملف JSON على جهازك، واستورده بعد كده على نفس الجهاز أو جهاز تاني. كله بيحصل في متصفحك — مفيش أي حاجة بتترفع أو بتتبعت لأي حد، والملف التالف أو الغريب بيترفض من غير ما يغيّر أي حاجة.</p>
+      </div>
+      <div class="r6-card">
+        <h3>تصدير واستيراد</h3>
+        <button type="button" class="r6-btn r6-btn-primary" id="r6Export">⬇️ صدّر تفضيلاتي (JSON)</button>
+        <label class="r6-file-label">⬆️ اختار ملف نسخة احتياطية<input type="file" id="r6ImportFile" accept=".json,application/json" /></label>
+        <div class="r6-preview" id="r6ImportPreview" hidden></div>
+        <div id="r6ImportActions" hidden>
+          <button type="button" class="r6-btn r6-btn-primary" id="r6ImportApply">✅ طبّق النسخة دي</button>
+          <button type="button" class="r6-btn" id="r6ImportCancel">إلغاء</button>
+        </div>
+        <p class="r6-status" id="r6BackupStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان التصدير والاستيراد يشتغلوا — تفضيلاتك محفوظة على جهازك بس في كل الأحوال.</p></noscript>
       </div>
     </div>
   </section>
@@ -3620,8 +3632,8 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
   var searchInput = document.getElementById('appSearch');
   var searchPlaceholderAr = searchInput ? searchInput.getAttribute('placeholder') : '';
 
-  var langBtn = el('button', 'tool-btn');
-  langBtn.type = 'button'; langBtn.id = 'langToggle';
+  var langBtn = document.getElementById('langToggle') || el('button', 'tool-btn');
+  langBtn.type = 'button'; langBtn.id = 'langToggle'; langBtn.className = 'tool-btn';
   var quick = document.querySelector('.quick-actions');
   if (quick) quick.appendChild(langBtn);
   var langNote = el('p', 'r3-lang-note');
@@ -3934,7 +3946,7 @@ html[data-theme="light"] .r4-sugs{background:#fff8ec}
   }
 
   /* ---- أدوات تحت البحث: صوت + توفير بيانات ---- */
-  var tools = document.createElement('div'); tools.className = 'r4-tools';
+  var tools = document.getElementById('r4Tools') || document.createElement('div'); tools.className = 'r4-tools';
   var voiceBtn = document.createElement('button'); voiceBtn.type = 'button'; voiceBtn.className = 'r4-btn'; voiceBtn.textContent = '🎙️ بحث صوتي';
   var saverBtn = document.createElement('button'); saverBtn.type = 'button'; saverBtn.className = 'r4-btn';
   var note = document.createElement('p'); note.className = 'r4-note';
@@ -5911,6 +5923,115 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       img.decoding = 'async';
     });
   });
+})();
+</script>
+
+<!-- ===== الجولة العاشرة: تدقيق شامل نهائي (تباين/لمس/روابط عميقة/أول شاشة) ===== -->
+<style>
+  /* روابط عميقة تقف صح: قفز فوري بدل سكرول ناعم عبر صفحة طويلة جداً
+     (الحركات القصيرة جوه الصفحة لسه ناعمة من الجافاسكربت نفسه) */
+  html{scroll-behavior:auto}
+  /* النافبار كان مقصود sticky واتكسر بطبقة ثيم لاحقة position:relative */
+  .topnav{position:sticky;top:0;z-index:100}
+  section[id],nav[id],div[id],article[id]{scroll-margin-top:78px}
+  /* تباين: أبيض على أخضر واتساب كان 1.98:1 — نص غامق على أخضر فاتح الطرفين */
+  .topnav .nav-wa,.btn-whatsapp{background:linear-gradient(135deg,#25d366,#1eb85a);color:#04241a!important}
+  .skip-link{background:#34d399;color:#04241a}
+  html[data-theme="light"] .brand-mark{color:#fbbf24}
+  /* أهداف لمس 44: راديو بصرياً ~26 لكن صندوق اللمس 44 كامل */
+  .r3-opt input[type="radio"],.r3-opt input[type="checkbox"],.r7-radio input[type="radio"]{
+    appearance:none;-webkit-appearance:none;width:44px;height:44px;flex:none;margin:0;cursor:pointer;
+    border-radius:50%;background:radial-gradient(circle,transparent 0 11px,var(--gold) 12px 13.5px,transparent 14.5px)}
+  .r3-opt input[type="radio"]:checked,.r3-opt input[type="checkbox"]:checked,.r7-radio input[type="radio"]:checked{
+    background:radial-gradient(circle,var(--gold) 0 6.5px,transparent 7.5px 11px,var(--gold) 12px 13.5px,transparent 14.5px)}
+  .r3-opt input:focus-visible,.r7-radio input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+  .r7-radio{min-height:60px}
+  @media (forced-colors:active){
+    .r3-opt input[type="radio"],.r3-opt input[type="checkbox"],.r7-radio input[type="radio"]{
+      appearance:auto;-webkit-appearance:auto;width:26px;height:26px;background:none}
+  }
+  .temp-note a,.install-note a{display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
+  /* أدوات مطوية في أول شاشة: الأساسي ظاهر، والباقي بضغطة */
+  .more-tools{flex:0 1 auto;text-align:center}
+  .more-tools[open]{flex:1 1 100%}
+  .more-tools summary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    padding:10px 18px;border-radius:14px;cursor:pointer;font-family:"Cairo",sans-serif;font-weight:800;
+    color:var(--ink);background:var(--panel);border:1px dashed rgba(232,182,76,.55);list-style:none}
+  .more-tools summary::-webkit-details-marker{display:none}
+  .more-tools summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .more-tools-body{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+  /* حجز مكان أدوات البحث المحقونة عشان مفيش إزاحة بعد أول رسم */
+  .r4-tools:empty{min-height:150px}
+  .r4-note{font-size:.8rem;line-height:1.6;flex:1 1 100%}
+  .r4-btn{min-height:44px;padding:8px 14px}
+  /* أقسام تقيلة تحت الشاشة: رسم كسول من المتصفح (زي أقسام الجولة التاسعة) */
+  #web-apps,#whats-new,#auto-reply-details,#more-apps,#games,#trust,#beginner,#install{
+    content-visibility:auto;contain-intrinsic-size:auto 720px}
+  @media (max-width:600px){
+    .home-hero{padding-top:24px}
+    .home-hero h1{margin:10px 0 6px}
+    .home-hero .tagline{font-size:1rem;line-height:1.7}
+    .hero-stats{gap:6px;margin-top:16px}
+    .hero-stats span{padding:6px 12px;font-size:.88rem}
+    .quick-actions{margin-top:16px;gap:8px}
+    .share-status{margin-top:6px}
+    .search-row{margin-top:14px}
+    .cat-tabs{margin-top:16px}
+    .toolbar{margin-top:14px;gap:6px}
+    .filter-btn{min-height:44px;padding:8px 13px;font-size:.92rem}
+    .sort-wrap select{min-height:44px}
+    .chooser{margin-top:20px}
+    .r4-tools:empty{min-height:221px}
+    .filter-btn{padding:8px 10px;font-size:.88rem}
+  }
+  @media (max-width:600px){.tool-btn{padding:10px 12px;font-size:.92rem}}
+  @media (max-width:360px){.r4-tools:empty{min-height:242px}
+    .hero-stats span{padding:5px 10px;font-size:.84rem}}
+  /* أزرار الخروج الثابتة متغطيش آخر الصفحة */
+  html.r9-simple body{padding-bottom:204px}
+  html[data-reading="on"] body,html[data-r8focus="on"] body{padding-bottom:116px}
+  @media print{.more-tools{display:none!important}}
+</style>
+<noscript><style>.r4-tools:empty{display:none}</style></noscript>
+<script>
+(function () {
+  'use strict';
+  /* رابط عميق: صحّح الوقوف بعد ما الأقسام الكسولة تترسم،
+     ومتخليش جولة الترحيب تقاطع اللي جاي برابط لقسم بعينه */
+  var userMoved = false;
+  ['wheel','touchstart','keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { passive: true, once: true });
+  });
+  function fixHash() {
+    if (!location.hash || location.hash.indexOf('#product-') === 0) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var el = document.getElementById(id);
+    if (!el) return;
+    [60, 350, 900].forEach(function (ms) {
+      setTimeout(function () {
+        if (!userMoved && location.hash === '#' + id) {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+      }, ms);
+    });
+  }
+  if (location.hash) {
+    setTimeout(function () {
+      var bd = document.getElementById('tourBackdrop');
+      if (bd && !bd.hidden) bd.hidden = true;
+    }, 800);
+    fixHash();
+  }
+  window.addEventListener('hashchange', function () { userMoved = false; fixHash(); });
+  /* أزرار الأوضاع جوه «أدوات تانية»: اقفل الطية بعد التشغيل عشان الشاشة تفضى */
+  var more = document.getElementById('moreTools');
+  if (more) {
+    ['customToggle','readingBtn','r8FocusBtnTop','r9SimpleBtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function () { more.open = false; });
+    });
+  }
 })();
 </script>
 </body>

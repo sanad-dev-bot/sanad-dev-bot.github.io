@@ -1070,6 +1070,58 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
   @media (forced-colors:active){.r7-card,.r7-box,.r7-btn,.r7-chip,.r7-fieldset{border:1px solid CanvasText}}
   @media print{.r7-sec .r7-row,.r7-sec .r7-btn,.r7-due-banner{display:none!important}}
 </style>
+<style id="r8-style">
+  /* ===== الجولة الثامنة: بحث شامل + ملخص شخصي للطباعة + وضع تركيز ===== */
+  .r8-sec{padding:44px 0 6px;text-align:right}
+  .r8-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;margin:14px 0;max-width:100%;box-sizing:border-box}
+  .r8-card h3{font-size:1.15rem;font-weight:900;margin:0 0 8px;color:var(--ink)}
+  .r8-muted{color:var(--muted);line-height:1.9}
+  .r8-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;margin:6px 0 6px 8px;max-width:100%;box-sizing:border-box}
+  .r8-btn-primary{background:linear-gradient(135deg,#f4cf7d,#e8b64c);color:#2b2118;border-color:transparent}
+  .r8-btn[aria-pressed="true"]{background:linear-gradient(135deg,#f4cf7d,#e8b64c);color:#2b2118;border-color:transparent}
+  .r8-label{display:block;font-weight:900;color:var(--ink);margin:10px 0 6px}
+  .r8-input,.r8-select{width:100%;max-width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:1.05rem}
+  .r8-input:focus-visible,.r8-select:focus-visible,.r8-btn:focus-visible,.r8-hit:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .r8-results{margin-top:14px;display:grid;gap:16px}
+  .r8-group h4{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:var(--ink)}
+  .r8-group h4 .r8-count{color:var(--gold);font-weight:900}
+  .r8-hits{display:grid;gap:8px}
+  .r8-hit{display:block;width:100%;box-sizing:border-box;text-align:right;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;cursor:pointer}
+  .r8-hit b{display:block;font-size:1rem}
+  .r8-hit small{display:block;color:var(--muted);line-height:1.7;margin-top:2px}
+  .r8-hit:hover,.r8-hit.r8-active{border-color:var(--gold)}
+  .r8-status{color:var(--muted);line-height:1.9;min-height:1.9em}
+  .r8-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .r8-row .r8-select{flex:1 1 220px;width:auto}
+  .r8-flash{outline:3px solid var(--gold)!important;outline-offset:4px}
+  /* وضع التركيز: تعتيم بس — مفيش إخفاء لأي زرار تنزيل */
+  .r8-dim{opacity:.16;filter:saturate(.45)}
+  html[data-motion="reduce"] .r8-dim,html[data-motion="reduce"] .r8-hit,html[data-motion="reduce"] .r8-btn{transition:none!important}
+  @media (prefers-reduced-motion:reduce){.r8-dim,.r8-hit,.r8-btn{transition:none!important}}
+  .r8-dim{transition:opacity .25s ease,filter .25s ease}
+  .r8-exit{position:fixed;inset-inline-end:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:260;display:none;min-height:56px;padding:14px 24px;border-radius:999px;cursor:pointer;font-family:inherit;font-weight:900;font-size:1.05rem;color:#2b2118;background:linear-gradient(135deg,#f4cf7d,#e8b64c);border:2px solid #2b2118;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  html[data-r8focus="on"] .r8-exit{display:block}
+  /* الملخص الشخصي */
+  .r8-summary{border:1.5px solid var(--line);border-radius:18px;padding:20px;margin-top:14px;color:var(--ink)}
+  .r8-summary h4{margin:16px 0 6px;font-size:1.05rem;font-weight:900}
+  .r8-summary h4:first-of-type{margin-top:6px}
+  .r8-summary ul{margin:0;padding-inline-start:22px;line-height:2}
+  .r8-summary .r8-sum-head{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:10px}
+  .r8-summary .r8-sum-head b{font-size:1.3rem}
+  @media (max-width:480px){.r8-card{padding:16px}.r8-btn{margin-inline-start:0}}
+  @media (forced-colors:active){.r8-card,.r8-hit,.r8-input,.r8-select,.r8-summary{border:1px solid CanvasText}.r8-dim{opacity:.35;filter:none}}
+  /* طباعة الملخص بس لما الزائر يطلبها من زرار الملخص */
+  @media print{
+    html.r8-print-summary body>*{display:none!important}
+    html.r8-print-summary #global-search{display:block!important;padding:0}
+    html.r8-print-summary #global-search .wrap>*{display:none!important}
+    html.r8-print-summary #global-search .r8-summary-card{display:block!important;border:none;padding:0;margin:0;background:#fff}
+    html.r8-print-summary .r8-summary-card>*{display:none!important}
+    html.r8-print-summary #r8Summary{display:block!important;border:1.5px solid #8a5a00;color:#111;background:#fff}
+    html.r8-print-summary #r8Summary .r8-muted,html.r8-print-summary #r8Summary small{color:#333}
+    html.r8-print-summary .r8-exit{display:none!important}
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#panel-apps">تخطَّ إلى قائمة البرامج</a>
@@ -1112,6 +1164,8 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <button type="button" class="tool-btn" id="tourBtn">🧭 جولة تعريفية</button>
       <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#compare">⚖️ قارن منتجين</a>
       <button type="button" class="tool-btn" id="readingBtn" aria-pressed="false">📖 وضع القراءة</button>
+      <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#global-search">🔎 بحث شامل</a>
+      <button type="button" class="tool-btn" id="r8FocusBtnTop" aria-pressed="false">🎯 وضع التركيز</button>
     </div>
     <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
     <div class="custom-panel" id="customPanel" hidden>
@@ -1408,6 +1462,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
           <li><b>موقع Hamo Dev</b> <span class="wn-ver">تحديث 30 ديسمبر 2026</span><small>معرض صور حقيقية من جوه البرامج والألعاب، وزر «التفاصيل» في كل كارت بيفتح ملخص المنتج وصورته قبل التنزيل، وأسئلة شائعة أغنى فيها بحث، وبحث وفلاتر ومفضلة وتخصيص شكل (داكن دافئ أو فاتح عاجي) بيتحفظوا على جهازك.</small></li>
           <li><b>موقع Hamo Dev — الجولة الرابعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>اقتراحات بحث فورية وبحث صوتي بمتصفحك، وقسم «آخر ما شفته»، وتنبيه محلي لو مفضلتك ليها إصدار أحدث، واختصارات لوحة مفاتيح موثقة، ووضع توفير بيانات — كله بيتحفظ على جهازك بس.</small></li>
           <li><b>موقع Hamo Dev — الجولة الخامسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>مظهر تلقائي مجدول (ليل/نهار + نظامك) مع تحكم يدوي محفوظ، وإحصائيات زيارة محلية على جهازك بس من غير أي تتبع، وقسم آراء صادق من غير شهادات مخترعة، وخريطة أقسام بروابط سريعة، وعارض صور أسرع بلمس وسحب وعدّاد.</small></li>
+          <li><b>موقع Hamo Dev — الجولة الثامنة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>بحث شامل في الموقع كله مجمّع حسب النوع (منتجات وأسئلة وحزم ومجموعات وأقسام) ومتسامح مع الهمزات، وملخص شخصي قابل للطباعة من مفضلتك وتقييماتك وآخر ما شفته وإحصائيات جهازك بس، ووضع تركيز بيعتّم كل حاجة إلا كروت المنتجات أو قسم تختاره — كله محلي من غير تتبع.</small></li>
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
           <li><b>نسخ الويب الأربع</b> <span class="wn-ver">من المتصفح</span><small>حفظ القرآن وأسئلة وذكاء وحاسبة المصاريف وصور إلى PDF بتشتغل على آيفون وكمبيوتر وأندرويد من غير تنزيل، وتتضاف للشاشة الرئيسية.</small></li>
@@ -1938,6 +1993,8 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثامنة للموقع (النهارده)</b>
+            <small>بحث شامل واحد بيدوّر في المنتجات والأسئلة الشائعة والحزم والمجموعات وأقسام الصفحة مجمّعاً حسب النوع وبيوديك للمكان الحقيقي، وملخص شخصي أنيق للطباعة من بيانات جهازك بس بتاريخ الطباعة، ووضع تركيز بيعتّم الباقي ويسيب كروت المنتجات وأزرار تنزيلها واضحة، مع تحسينات أداء ووصولية.</small></li>
           <li><time datetime="2026-12-30">30 ديسمبر 2026</time><b>إصدارات سلسلة برومبتات البرامج والألعاب</b>
             <small>البرامج الثمانية: الرد التلقائي 1.41، أذكار وصلاة 1.34، حاسبة المصاريف 1.35، صور إلى PDF 1.34، تذكير الأدوية 1.34، منظّم واتساب 1.35، حفظ القرآن 1.24، بصمة الموظفين 1.22 — بهوية ليلية دافية وتحديثات من داخل البرنامج من الموقع الرسمي. والألعاب: METRO DASH 4.6، سباق العربيات 2.6، أسئلة وذكاء 2.5، عاصفة القراصنة 1.1، سباق الموتوسيكل 1.5، وبرنامج الموقع Hamo Dev 2.2.</small></li>
           <li><time datetime="2026-12-30">30 ديسمبر 2026</time><b>جولات الموقع الأولى</b>
@@ -2109,6 +2166,55 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
     </div>
   </section>
 
+
+  <!-- ===== الجولة الثامنة: بحث شامل + ملخص شخصي + وضع تركيز (محلي بس) ===== -->
+  <section class="r8-sec" id="global-search" aria-labelledby="globalSearchTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="globalSearchTitle">🔎 بحث شامل في الموقع كله</h2>
+        <p>صندوق واحد بيدوّر في محتوى الصفحة نفسها: المنتجات، أسئلة الأسئلة الشائعة، الحزم، المجموعات، وأقسام الصفحة — مجمّعة حسب النوع وبعدد كل مجموعة. البحث متسامح مع الهمزات والتاء المربوطة والياء، وبيوديك للقسم أو الكارت الحقيقي، من غير أي نتائج مخترعة.</p>
+      </div>
+      <div class="r8-card">
+        <label class="r8-label" for="r8SearchInput">دوّر في الموقع كله</label>
+        <input class="r8-input" type="search" id="r8SearchInput" autocomplete="off"
+               placeholder="مثال: صلاة، تثبيت، حزمة العبادة، مقارنة…"
+               aria-describedby="r8SearchStatus" aria-controls="r8SearchResults" />
+        <p class="r8-status" id="r8SearchStatus" role="status" aria-live="polite">اكتب كلمة وهيظهر لك كل اللي ليه علاقة بيها في الصفحة، مجمّع حسب النوع. التنقل بالأسهم لفوق ولتحت، وEnter للذهاب، وEsc للمسح.</p>
+        <div class="r8-results" id="r8SearchResults"></div>
+        <noscript><p class="r8-muted">البحث الشامل محتاج جافاسكربت — كل المحتوى موجود في أقسامه فوق وتحت عادي.</p></noscript>
+      </div>
+
+      <div class="r8-card" id="r8FocusCard">
+        <h3>🎯 وضع التركيز</h3>
+        <p class="r8-muted">شغّله فيعتّم كل حاجة إلا اللي اخترته: كروت المنتجات (وأزرار تنزيلها شغالة زي ما هي) أو قسم بعينه. اختيارك بيتحفظ على جهازك بس، والخروج بزرار ثابت واضح تحت أو بزر Esc، وبيحترم تقليل الحركة.</p>
+        <label class="r8-label" for="r8FocusTarget">ركّز على</label>
+        <div class="r8-row">
+          <select class="r8-select" id="r8FocusTarget" aria-label="اختيار هدف وضع التركيز">
+            <option value="cards">كروت المنتجات</option>
+            <option value="whats-new">قسم آخر التحديثات</option>
+            <option value="bundles">قسم الحزم الجاهزة</option>
+            <option value="faq">قسم الأسئلة الشائعة</option>
+            <option value="visitor-dashboard">لوحتك على الجهاز ده</option>
+          </select>
+          <button type="button" class="r8-btn r8-btn-primary" id="r8FocusToggle" aria-pressed="false">🎯 شغّل وضع التركيز</button>
+        </div>
+        <p class="r8-status" id="r8FocusStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="r8-card r8-summary-card">
+        <h3>🖨️ ملخصك الشخصي — جاهز للطباعة</h3>
+        <p class="r8-muted">ورقة واحدة أنيقة بتجمع مفضلتك وتقييماتك بالنجوم وآخر ما شفته وإحصائيات زيارتك — كلها من بيانات جهازك انت بس، وبتتطبع بتاريخ الطباعة. مفيش أي حاجة بتتبعت لأي حد.</p>
+        <div class="r8-row">
+          <button type="button" class="r8-btn" id="r8SummaryShow" aria-expanded="false" aria-controls="r8Summary">👀 اعرض ملخصي</button>
+          <button type="button" class="r8-btn r8-btn-primary" id="r8SummaryPrint">🖨️ اطبع ملخصي</button>
+        </div>
+        <p class="r8-status" id="r8SummaryStatus" role="status" aria-live="polite"></p>
+        <div class="r8-summary" id="r8Summary" hidden></div>
+      </div>
+    </div>
+  </section>
+
   <nav class="r5-sec" id="site-map" aria-labelledby="siteMapTitle">
     <div class="wrap">
       <div class="sec-head" style="text-align:right">
@@ -2143,6 +2249,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
         <a href="#visitor-dashboard">🧭 لوحتك على الجهاز ده</a>
         <a href="#update-reminder">⏰ تذكير التحديثات المحلي</a>
         <a href="#start-by-device">📲 ابدأ حسب جهازك</a>
+        <a href="#global-search">🔎 بحث شامل وملخصي ووضع التركيز</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
       <p class="r5-muted">وعايز منتج بعينه؟ كل كارت ليه رابط مباشر بصيغة <bdi dir="ltr">#product-…</bdi> من زر مشاركة المنتج في كارته.</p>
@@ -5013,5 +5120,329 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
 })();
 </script>
 
+
+<!-- ===== الجولة الثامنة: بحث شامل + ملخص شخصي للطباعة + وضع تركيز (محلي بس، بلا تتبع) ===== -->
+<script>
+(function () {
+  'use strict';
+  function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function reduced() {
+    return document.documentElement.dataset.motion === 'reduce' ||
+      (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function norm(t) {
+    return (t || '').toLowerCase()
+      .replace(/[ً-ٰٟـ]/g, '')
+      .replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '')
+      .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+      .replace(/\s+/g, ' ').trim();
+  }
+  function flash(node) {
+    if (!node) return;
+    node.classList.add('r8-flash');
+    setTimeout(function () { node.classList.remove('r8-flash'); }, 2600);
+  }
+  function goTo(node) {
+    if (!node) return;
+    var panel = node.closest ? node.closest('#panel-apps,#panel-games') : null;
+    if (panel && panel.hidden) {
+      var tab = document.getElementById(panel.id === 'panel-games' ? 'tab-games' : 'tab-apps');
+      if (tab) tab.click();
+    }
+    if (node.tagName === 'DETAILS') node.open = true;
+    setTimeout(function () {
+      node.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
+      flash(node);
+      if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
+      try { node.focus({ preventScroll: true }); } catch (e) { node.focus(); }
+    }, 60);
+  }
+
+  /* ---------- 1) البحث الشامل: فهرس كسول من محتوى الصفحة نفسها ---------- */
+  var input = document.getElementById('r8SearchInput');
+  var resultsBox = document.getElementById('r8SearchResults');
+  var status = document.getElementById('r8SearchStatus');
+  var index = null;
+  function buildIndex() {
+    if (index) return index;
+    index = [];
+    function add(type, title, snippet, node, extra) {
+      if (!title || !node) return;
+      index.push({ type: type, title: title, snippet: snippet || '',
+        hay: norm(title + ' ' + (snippet || '') + ' ' + (extra || '')), node: node });
+    }
+    document.querySelectorAll('.chooser-card[data-search]').forEach(function (card) {
+      add('products', text(card.querySelector('h3')),
+        text(card.querySelector('p')), card, card.getAttribute('data-search'));
+    });
+    document.querySelectorAll('#faqList details').forEach(function (d) {
+      add('faq', text(d.querySelector('summary')), text(d.querySelector('p')), d);
+    });
+    document.querySelectorAll('#bundlesGrid .r3-bundle').forEach(function (b) {
+      add('bundles', text(b.querySelector('h3')), text(b.querySelector('p')), b, text(b));
+    });
+    document.querySelectorAll('#picksGrid .pick-card').forEach(function (c) {
+      add('collections', text(c.querySelector('h3')),
+        'من مجموعة «اختيارات المطور» — ' + text(c.querySelector('p')), c);
+    });
+    document.querySelectorAll('#web-apps .web-card').forEach(function (c) {
+      add('collections', text(c.querySelector('h3')),
+        'من مجموعة «نسخ الويب» — ' + text(c.querySelector('p')), c);
+    });
+    document.querySelectorAll('section[id]').forEach(function (sec) {
+      if (sec.id === 'global-search') return;
+      var h = sec.querySelector('h2');
+      if (!h) return;
+      add('sections', text(h), text(sec.querySelector('.sec-head p, p')), sec);
+    });
+    return index;
+  }
+  var GROUPS = [
+    ['products', '📱🎮 المنتجات'], ['faq', '❓ الأسئلة الشائعة'],
+    ['bundles', '🎁 الحزم'], ['collections', '⭐ المجموعات'],
+    ['sections', '🗺️ أقسام الصفحة']
+  ];
+  var hitButtons = [];
+  function renderSearch() {
+    if (!input || !resultsBox) return;
+    var q = norm(input.value);
+    resultsBox.innerHTML = ''; hitButtons = [];
+    if (!q) {
+      status.textContent = 'اكتب كلمة وهيظهر لك كل اللي ليه علاقة بيها في الصفحة، مجمّع حسب النوع. التنقل بالأسهم لفوق ولتحت، وEnter للذهاب، وEsc للمسح.';
+      return;
+    }
+    var tokens = q.split(' ').filter(Boolean);
+    var hits = buildIndex().filter(function (it) {
+      return tokens.every(function (t) { return it.hay.indexOf(t) !== -1; });
+    });
+    if (!hits.length) {
+      status.textContent = 'مفيش نتيجة مطابقة لـ«' + input.value.trim() + '» في أي قسم — جرّب كلمة تانية.';
+      return;
+    }
+    var summary = [];
+    GROUPS.forEach(function (g) {
+      var list = hits.filter(function (h) { return h.type === g[0]; });
+      if (!list.length) return;
+      summary.push(g[1] + ': ' + list.length);
+      var group = el('div', 'r8-group');
+      var head = el('h4', '', g[1] + ' ');
+      head.appendChild(el('span', 'r8-count', '(' + list.length + ')'));
+      group.appendChild(head);
+      var box = el('div', 'r8-hits');
+      list.slice(0, 8).forEach(function (h) {
+        var b = el('button', 'r8-hit');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'روح لـ' + h.title);
+        b.appendChild(el('b', '', h.title));
+        if (h.snippet) b.appendChild(el('small', '', h.snippet.slice(0, 140)));
+        b.addEventListener('click', function () { goTo(h.node); });
+        box.appendChild(b); hitButtons.push(b);
+      });
+      if (list.length > 8) box.appendChild(el('p', 'r8-muted', 'و' + (list.length - 8) + ' نتيجة تانية في المجموعة دي — ضيّق كلمة البحث عشان تشوفها.'));
+      group.appendChild(box);
+      resultsBox.appendChild(group);
+    });
+    status.textContent = 'لقينا ' + hits.length + ' نتيجة: ' + summary.join('، ') + '.';
+  }
+  if (input) {
+    var debounce = null;
+    input.addEventListener('focus', function () { buildIndex(); }, { once: true });
+    input.addEventListener('input', function () {
+      clearTimeout(debounce);
+      debounce = setTimeout(renderSearch, 120);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && hitButtons.length) { e.preventDefault(); hitButtons[0].focus(); }
+      else if (e.key === 'Escape') { if (input.value) { input.value = ''; renderSearch(); } else if (focusState.on) setFocus(false); }
+      else if (e.key === 'Enter' && hitButtons.length) { e.preventDefault(); hitButtons[0].click(); }
+    });
+    resultsBox.addEventListener('keydown', function (e) {
+      var i = hitButtons.indexOf(document.activeElement);
+      if (i === -1) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); (hitButtons[i + 1] || hitButtons[0]).focus(); }
+      else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (i === 0) input.focus(); else hitButtons[i - 1].focus();
+      } else if (e.key === 'Escape') { input.focus(); }
+    });
+  }
+
+  /* ---------- 2) وضع التركيز ---------- */
+  var FOCUS_KEY = 'hamodev-focus';
+  var focusToggle = document.getElementById('r8FocusToggle');
+  var focusTop = document.getElementById('r8FocusBtnTop');
+  var focusTarget = document.getElementById('r8FocusTarget');
+  var focusStatus = document.getElementById('r8FocusStatus');
+  var exitBtn = el('button', 'r8-exit', '✕ اخرج من وضع التركيز');
+  exitBtn.type = 'button';
+  exitBtn.setAttribute('aria-label', 'الخروج من وضع التركيز');
+  document.body.appendChild(exitBtn);
+  var focusState = read(FOCUS_KEY, { on: false, target: 'cards' });
+  if (!focusState || typeof focusState !== 'object') focusState = { on: false, target: 'cards' };
+  function dimUnits() {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('.topnav, section[id], nav#site-map, footer, header.home-hero > .wrap > *:not(section):not(.cat-panel)'));
+  }
+  function applyFocus() {
+    var on = !!focusState.on, target = focusState.target || 'cards';
+    document.documentElement.dataset.r8focus = on ? 'on' : 'off';
+    [focusToggle, focusTop].forEach(function (b) {
+      if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (focusToggle) focusToggle.textContent = on ? '✕ اقفل وضع التركيز' : '🎯 شغّل وضع التركيز';
+    if (focusTarget) focusTarget.value = target;
+    dimUnits().forEach(function (u) {
+      var lit = !on || u.id === 'global-search' ||
+        (target === 'cards'
+          ? !!u.querySelector('.chooser-card[data-search]')
+          : u.id === target);
+      u.classList.toggle('r8-dim', !lit);
+    });
+    if (focusStatus) focusStatus.textContent = on
+      ? 'وضع التركيز شغال — كل حاجة متعتّمة إلا اختيارك، وأزرار التنزيل جوه منطقة التركيز شغالة زي ما هي. الخروج من الزرار الثابت تحت أو Esc.'
+      : '';
+  }
+  function setFocus(on, target) {
+    focusState = { on: !!on, target: target || focusState.target || 'cards' };
+    store(FOCUS_KEY, focusState);
+    applyFocus();
+  }
+  if (focusToggle) focusToggle.addEventListener('click', function () {
+    setFocus(!focusState.on, focusTarget ? focusTarget.value : 'cards');
+  });
+  if (focusTop) focusTop.addEventListener('click', function () {
+    setFocus(!focusState.on, focusState.target);
+  });
+  if (focusTarget) focusTarget.addEventListener('change', function () {
+    if (focusState.on) setFocus(true, focusTarget.value);
+    else { focusState.target = focusTarget.value; store(FOCUS_KEY, focusState); }
+  });
+  exitBtn.addEventListener('click', function () {
+    setFocus(false);
+    if (focusToggle) focusToggle.focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && focusState.on &&
+        !(input && document.activeElement === input)) setFocus(false);
+  }, true);
+  applyFocus();
+
+  /* ---------- 3) الملخص الشخصي القابل للطباعة ---------- */
+  var summaryBox = document.getElementById('r8Summary');
+  var summaryStatus = document.getElementById('r8SummaryStatus');
+  var showBtn = document.getElementById('r8SummaryShow');
+  var printBtn = document.getElementById('r8SummaryPrint');
+  function cardByFavId(id) {
+    var found = null;
+    document.querySelectorAll('.chooser-card[data-search]').forEach(function (c) {
+      var a = c.querySelector('.apk-download');
+      var cid = a ? a.getAttribute('data-apk') : 'haunted-house-pc';
+      if (cid === id) found = c;
+    });
+    return found;
+  }
+  function nameByKey(key) {
+    var found = '';
+    document.querySelectorAll('.chooser-card[data-search]').forEach(function (c) {
+      var a = c.querySelector('.apk-download');
+      var k = a ? (a.getAttribute('data-apk') || '').replace(/-[0-9a-f]{8}$/, '') : 'haunted-house';
+      if (k === key) found = text(c.querySelector('h3'));
+    });
+    return found;
+  }
+  function listOrEmpty(items, emptyText) {
+    if (!items.length) return el('p', 'r8-muted', emptyText);
+    var ul = el('ul');
+    items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    return ul;
+  }
+  function buildSummary() {
+    if (!summaryBox) return;
+    summaryBox.innerHTML = '';
+    var head = el('div', 'r8-sum-head');
+    head.appendChild(el('b', '', 'ملخصي الشخصي — Hamo Dev'));
+    var dateText = '';
+    try {
+      dateText = new Date().toLocaleDateString('ar-EG',
+        { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    } catch (e) { dateText = new Date().toISOString().slice(0, 10); }
+    head.appendChild(el('p', 'r8-muted', 'تاريخ الطباعة: ' + dateText));
+    head.appendChild(el('p', 'r8-muted',
+      'الملخص ده متجمع من بيانات محفوظة على جهازك انت بس (المتصفح ده) — مش بيانات من خادم، ومش بيتبعت لأي حد.'));
+    summaryBox.appendChild(head);
+
+    var favs = read('hamodev-favs', []); if (!Array.isArray(favs)) favs = [];
+    var favNames = favs.map(function (id) {
+      var c = cardByFavId(id);
+      return c ? text(c.querySelector('h3')) : null;
+    }).filter(Boolean);
+    summaryBox.appendChild(el('h4', '', '♥ مفضلتي (' + favNames.length + ')'));
+    summaryBox.appendChild(listOrEmpty(favNames,
+      'لسه مفيش مفضلة على الجهاز ده — دوس القلب على أي كارت منتج عشان يظهر هنا.'));
+
+    var ratings = read('hamodev-ratings', {});
+    if (!ratings || typeof ratings !== 'object' || Array.isArray(ratings)) ratings = {};
+    var ratingLines = Object.keys(ratings).map(function (k) {
+      var name = nameByKey(k), n = Math.max(0, Math.min(5, Number(ratings[k]) || 0));
+      if (!name || !n) return null;
+      return name + ': ' + '★'.repeat(n) + '☆'.repeat(5 - n) + ' (' + n + ' من 5)';
+    }).filter(Boolean);
+    summaryBox.appendChild(el('h4', '', '⭐ تقييماتي بالنجوم (' + ratingLines.length + ')'));
+    summaryBox.appendChild(listOrEmpty(ratingLines,
+      'لسه ما قيّمتش أي منتج على الجهاز ده — التقييم على كارت كل منتج وبيتحفظ عندك بس.'));
+
+    var recent = read('hamodev-recent', []); if (!Array.isArray(recent)) recent = [];
+    var recentLines = recent.map(function (r) { return r && r.name ? r.name : null; }).filter(Boolean);
+    summaryBox.appendChild(el('h4', '', '🕘 آخر ما شفته (' + recentLines.length + ')'));
+    summaryBox.appendChild(listOrEmpty(recentLines, 'لسه مفيش منتجات اتشافت على الجهاز ده.'));
+
+    var stats = read('hamodev-stats', null);
+    summaryBox.appendChild(el('h4', '', '📊 إحصائيات زيارتي على الجهاز ده'));
+    if (stats && typeof stats === 'object' && stats.visits) {
+      var lines = ['عدد الزيارات من الجهاز ده: ' + stats.visits];
+      if (stats.first) lines.push('أول زيارة مسجلة: ' + stats.first);
+      if (stats.last) lines.push('آخر زيارة مسجلة: ' + stats.last);
+      var secCount = stats.sections ? Object.keys(stats.sections).length : 0;
+      var prodCount = stats.products ? Object.keys(stats.products).length : 0;
+      lines.push('أقسام اتشافت: ' + secCount + ' — منتجات اتفاعل معاها: ' + prodCount);
+      summaryBox.appendChild(listOrEmpty(lines, ''));
+    } else {
+      summaryBox.appendChild(el('p', 'r8-muted', 'لسه مفيش إحصائيات زيارة محفوظة على الجهاز ده.'));
+    }
+  }
+  if (showBtn) showBtn.addEventListener('click', function () {
+    var open = summaryBox.hidden;
+    if (open) buildSummary();
+    summaryBox.hidden = !open;
+    showBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    showBtn.textContent = open ? '🙈 اخفي ملخصي' : '👀 اعرض ملخصي';
+    if (summaryStatus) summaryStatus.textContent = open
+      ? 'ده ملخصك من بيانات جهازك بس — تقدر تطبعه من زرار «اطبع ملخصي».' : '';
+  });
+  if (printBtn) printBtn.addEventListener('click', function () {
+    buildSummary();
+    summaryBox.hidden = false;
+    if (showBtn) { showBtn.setAttribute('aria-expanded', 'true'); showBtn.textContent = '🙈 اخفي ملخصي'; }
+    document.documentElement.classList.add('r8-print-summary');
+    setTimeout(function () { window.print(); }, 60);
+  });
+  window.addEventListener('afterprint', function () {
+    document.documentElement.classList.remove('r8-print-summary');
+  });
+
+  /* ---------- 4) أداء ووصولية: شغل كسول آمن ---------- */
+  function lazyImages() {
+    document.querySelectorAll('img:not([loading])').forEach(function (img, i) {
+      if (i > 2) { img.loading = 'lazy'; img.decoding = 'async'; }
+    });
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(lazyImages, { timeout: 3000 });
+  else setTimeout(lazyImages, 1200);
+})();
+</script>
 </body>
 </html>

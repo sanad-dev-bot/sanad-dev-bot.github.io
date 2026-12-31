@@ -184,11 +184,17 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 .week-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .adv-search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
 .adv-search .field{flex:1 1 200px}
+/* round8: server template library + recommended settings */
+.tpl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tpl-actions .copy-btn{flex:1 1 auto}
+.rec-card ul{margin:8px 0;padding-inline-start:22px}
+.rec-card li{margin:6px 0;overflow-wrap:anywhere}
+@media print{.tpl-actions{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#week-planner">مخطط الأسبوع</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -638,6 +644,195 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 </div>
 </section>
 
+
+<section id="server-templates" aria-labelledby="server-templates-h" class="reveal">
+<h2 id="server-templates-h">مكتبة قوالب سيرفر كاملة 🗂️<a class="h-anchor" href="#server-templates" aria-label="رابط مباشر لقسم مكتبة قوالب السيرفر" title="رابط مباشر لقسم مكتبة قوالب السيرفر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">أربعة قوالب جاهزة للنسخ أو التنزيل: ألعاب، مجتمع، دراسة، وسيرفر صحاب صغير — كل قالب فيه اقتراحات قنوات <strong>ورولز</strong> وأول أوامر تجربها، مبنية بس على محتوى الصفحة دي. دي قوالب مقترحة للتنظيم بس: <strong>بتنشئها بنفسك يدويًا في ديسكورد</strong> وتعدّلها على ذوقك، وسند مش بينشئها لك — الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بأمر <code>/ai setup</code>. قوالب القنوات المختصرة اللي فوق في مولّد الإعداد زي ما هي، ودول النسخة الكاملة بالرولز.</p>
+<div class="grid">
+<article class="card" data-server-template="gaming"><span class="example-tag">قالب مقترح — بتنشئه يدويًا</span><h3>🎮 قالب سيرفر ألعاب كامل</h3>
+<p>لصحاب بيتجمعوا يلعبوا ويسهروا: تنسيق لعب ولقطات وروم لعب وروم موسيقى، مع مشرف يساعد وقت الزحمة.</p>
+<pre class="tpl-pre" id="tpl-text-gaming">قالب سيرفر ألعاب كامل — قنوات ورولز
+قالب مقترح للتنظيم بس: بتنشئ القنوات والرولز بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند مش بينشئها لك — الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بأمر /ai setup.
+
+القنوات المقترحة:
+📢 الأساسيات
+#إعلانات
+#ترحيب
+
+💬 الدردشة والأوامر
+#دردشة-عامة
+#أوامر-البوت
+#🤖-ai (تتجهز بأمر /ai setup)
+
+🎮 اللعب
+#تنسيق-اللعب
+#لقطات-ولحظات
+
+🔊 رومات صوتية
+روم-لعب
+روم-موسيقى
+
+الرولز المقترحة (بتنشئها وترتبها بنفسك يدويًا، من الأعلى للأقل):
+- صاحب السيرفر (إنت)
+- مشرف — يساعدك في الإدارة وقت الزحمة
+- رول سند — حطه فوق رولات الأعضاء اللي عايزه يتحكم فيها؛ سند ما يلمسش روله هو ولا أي رول أعلى منه ولا صاحب السيرفر
+- عضو
+- رتب تلقائية من نظام XP والمستويات الموجود في سند
+
+أول أوامر تجربها بعد ما تنشئ القالب:
+- /help — كل الأوامر بالعربي
+- /ai setup — تجهيز قناة 🤖-ai (لصاحب السيرفر، وهي الاستثناء الوحيد اللي سند بينشئه)
+- /welcome set-channel — تحديد قناة الترحيب
+- ادخل روم صوتية واكتب: شغل واسم مغني — وسند يكمل بالمشابه، و«التالي» للتخطي و«وقف» للإيقاف
+- /channel lock — قفل القناة الحالية وقت سبام
+- /level rank — مستواك ونقاطك</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-server-template-copy="gaming">انسخ القالب كله</button><button type="button" class="copy-btn" data-server-template-export="gaming">⬇️ نزّله ملف نصي</button></div></article>
+<article class="card" data-server-template="community"><span class="example-tag">قالب مقترح — بتنشئه يدويًا</span><h3>💬 قالب سيرفر مجتمع كامل</h3>
+<p>لمجتمع عربي بيكبر: ترحيب واقتراحات أعضاء ومناسبات وسهرة صوتية، مع مشرف يساعد في الإدارة بالعربي.</p>
+<pre class="tpl-pre" id="tpl-text-community">قالب سيرفر مجتمع كامل — قنوات ورولز
+قالب مقترح للتنظيم بس: بتنشئ القنوات والرولز بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند مش بينشئها لك — الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بأمر /ai setup.
+
+القنوات المقترحة:
+📢 الأساسيات
+#إعلانات
+#ترحيب
+
+💬 الدردشة والأوامر
+#دردشة-عامة
+#أوامر-البوت
+#🤖-ai (تتجهز بأمر /ai setup)
+
+🌙 المجتمع
+#اقتراحات-الأعضاء
+#مناسبات-وإعلانات-الأعضاء
+
+🔊 رومات صوتية
+سهرة-صوتية
+روم-موسيقى
+
+الرولز المقترحة (بتنشئها وترتبها بنفسك يدويًا، من الأعلى للأقل):
+- صاحب السيرفر (إنت)
+- مشرف — يساعدك في الإدارة وقت الزحمة
+- رول سند — حطه فوق رولات الأعضاء اللي عايزه يتحكم فيها؛ سند ما يلمسش روله هو ولا أي رول أعلى منه ولا صاحب السيرفر
+- عضو
+- رتب تلقائية من نظام XP والمستويات الموجود في سند
+
+أول أوامر تجربها بعد ما تنشئ القالب:
+- /help — كل الأوامر بالعربي
+- /ai setup — تجهيز قناة 🤖-ai (لصاحب السيرفر، وهي الاستثناء الوحيد اللي سند بينشئه)
+- /welcome set-channel — تحديد قناة الترحيب
+- ادخل روم صوتية واكتب: شغل واسم مغني — وسند يكمل بالمشابه، و«التالي» للتخطي و«وقف» للإيقاف
+- /channel lock — قفل القناة الحالية وقت سبام
+- /level rank — مستواك ونقاطك</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-server-template-copy="community">انسخ القالب كله</button><button type="button" class="copy-btn" data-server-template-export="community">⬇️ نزّله ملف نصي</button></div></article>
+<article class="card" data-server-template="study"><span class="example-tag">قالب مقترح — بتنشئه يدويًا</span><h3>📚 قالب سيرفر دراسة كامل</h3>
+<p>لمجموعة بتذاكر: أسئلة مذاكرة ومواعيد ومصادر ومذاكرة هادية وموسيقى تركيز، وقناة AI ترد على الأسئلة.</p>
+<pre class="tpl-pre" id="tpl-text-study">قالب سيرفر دراسة كامل — قنوات ورولز
+قالب مقترح للتنظيم بس: بتنشئ القنوات والرولز بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند مش بينشئها لك — الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بأمر /ai setup.
+
+القنوات المقترحة:
+📢 الأساسيات
+#إعلانات
+#ترحيب
+
+📚 المذاكرة والأوامر
+#أسئلة-المذاكرة
+#أوامر-البوت
+#🤖-ai (تتجهز بأمر /ai setup)
+
+🗓️ التنظيم
+#مواعيد-وتنبيهات
+#مصادر-وملخصات
+
+🔊 رومات صوتية
+مذاكرة-هادية
+موسيقى-تركيز
+
+الرولز المقترحة (بتنشئها وترتبها بنفسك يدويًا، من الأعلى للأقل):
+- صاحب السيرفر (إنت)
+- مشرف — يساعدك في الإدارة وقت الزحمة
+- رول سند — حطه فوق رولات الأعضاء اللي عايزه يتحكم فيها؛ سند ما يلمسش روله هو ولا أي رول أعلى منه ولا صاحب السيرفر
+- عضو
+- رتب تلقائية من نظام XP والمستويات الموجود في سند
+
+أول أوامر تجربها بعد ما تنشئ القالب:
+- /help — كل الأوامر بالعربي
+- /ai setup — تجهيز قناة 🤖-ai (لصاحب السيرفر، وهي الاستثناء الوحيد اللي سند بينشئه)
+- /welcome set-channel — تحديد قناة الترحيب
+- ادخل روم صوتية واكتب: شغل واسم مغني — وسند يكمل بالمشابه، و«التالي» للتخطي و«وقف» للإيقاف
+- /channel lock — قفل القناة الحالية وقت سبام
+- /level rank — مستواك ونقاطك</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-server-template-copy="study">انسخ القالب كله</button><button type="button" class="copy-btn" data-server-template-export="study">⬇️ نزّله ملف نصي</button></div></article>
+<article class="card" data-server-template="friends"><span class="example-tag">قالب مقترح — بتنشئه يدويًا</span><h3>🏠 قالب سيرفر صحاب صغير</h3>
+<p>لسيرفر صغير على قد الصحاب: قنوات قليلة ورولز بسيطة من غير تعقيد، وتكبره بنفسك لو احتجت بعدين.</p>
+<pre class="tpl-pre" id="tpl-text-friends">قالب سيرفر صحاب صغير كامل — قنوات ورولز
+قالب مقترح للتنظيم بس: بتنشئ القنوات والرولز بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند مش بينشئها لك — الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بأمر /ai setup.
+
+القنوات المقترحة (قليلة على قد الصحاب):
+💬 الدردشة والأوامر
+#دردشة-عامة
+#ترحيب
+#أوامر-البوت
+#🤖-ai (تتجهز بأمر /ai setup)
+
+🔊 رومات صوتية
+سهرة-صوتية
+روم-موسيقى
+
+الرولز المقترحة (بتنشئها وترتبها بنفسك يدويًا، من الأعلى للأقل):
+- صاحب السيرفر (إنت)
+- رول سند — حطه فوق رولات الأعضاء اللي عايزه يتحكم فيها؛ سند ما يلمسش روله هو ولا أي رول أعلى منه ولا صاحب السيرفر
+- عضو
+- رتب تلقائية من نظام XP والمستويات الموجود في سند
+(لو السيرفر كبر بعدين، زوّد رول مشرف بنفسك فوق رول الأعضاء.)
+
+أول أوامر تجربها بعد ما تنشئ القالب:
+- /help — كل الأوامر بالعربي
+- /ai setup — تجهيز قناة 🤖-ai (لصاحب السيرفر، وهي الاستثناء الوحيد اللي سند بينشئه)
+- /welcome set-channel — تحديد قناة الترحيب
+- ادخل روم صوتية واكتب: شغل واسم مغني — وسند يكمل بالمشابه، و«التالي» للتخطي و«وقف» للإيقاف
+- /channel lock — قفل القناة الحالية وقت سبام
+- /level rank — مستواك ونقاطك</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-server-template-copy="friends">انسخ القالب كله</button><button type="button" class="copy-btn" data-server-template-export="friends">⬇️ نزّله ملف نصي</button></div></article>
+</div>
+<p class="status" id="tpl-status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="recommended-settings" aria-labelledby="recommended-settings-h" class="reveal">
+<h2 id="recommended-settings-h">إعدادات مقترحة حسب نوع سيرفرك 🎛️<a class="h-anchor" href="#recommended-settings" aria-label="رابط مباشر لقسم الإعدادات المقترحة" title="رابط مباشر لقسم الإعدادات المقترحة">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">ترتيب تفعيل مقترح لكل نوع سيرفر — موسيقى وقناة ذكاء اصطناعي وإدارة وترحيب ومستويات — مبني بس على المميزات الموصوفة أصلًا في الصفحة دي. دي اقتراحات تنظيم من الصفحة، مش أزرار إعدادات جديدة جوه سند ولا أرقام ولا وعود بنتائج: اللي يشتغل فعليًا بيتوقف على الصلاحيات اللي تفعّلها ومكان رول سند.</p>
+<div class="warn">
+<p style="margin:0"><strong>بصراحة:</strong> زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية. <a href="#perms">حاسبة الصلاحيات</a> هي اللي بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p>
+</div>
+<div class="grid" style="margin-top:16px">
+<article class="card rec-card" data-rec-settings="gaming"><span class="example-tag">اقتراح توضيحي</span><h3>🎮 سيرفر ألعاب</h3><ul>
+<li><strong>🎧 موسيقى:</strong> ادخل روم-موسيقى أو روم-لعب الأول، واكتب <code>شغل</code> واسم مغني مرة واحدة وسيبه يكمل بالمشابه طول السهرة؛ <code>التالي</code> للتخطي و<code>وقف</code> لآخر الليل، وتحكم كامل بـ <code>/play</code> و<code>/music</code>. اتأكد إن <code>Connect</code> و<code>Speak</code> مفعّلين لرول سند في الروم.</li>
+<li><strong>🤖 ذكاء اصطناعي:</strong> صاحب السيرفر يكتب <code>/ai setup</code> مرة واحدة؛ القناة ترد على كل الأعضاء، وتنفيذ الأوامر لصاحب السيرفر بس.</li>
+<li><strong>🛡️ إدارة:</strong> حط رول سند فوق رولات الأعضاء، وجرّب <code>/channel lock</code> في قناة تجريبية الأول قبل ما تحتاجه وقت سبام حقيقي في ماتش.</li>
+<li><strong>👋 ترحيب ومستويات:</strong> حدد قناة الترحيب بـ <code>/welcome set-channel</code>، وسيب نظام XP والمستويات يكافئ النشيطين، وكل واحد يشوف مستواه بـ <code>/level rank</code>.</li>
+</ul></article>
+<article class="card rec-card" data-rec-settings="community"><span class="example-tag">اقتراح توضيحي</span><h3>💬 سيرفر مجتمع</h3><ul>
+<li><strong>🎧 موسيقى:</strong> سهرة-صوتية وروم-موسيقى للسهرات؛ واحد يكتب <code>شغل</code> واسم مغني وسند يكمل بالمشابه، مع <code>Connect</code> و<code>Speak</code> مفعّلين لرول سند.</li>
+<li><strong>🤖 ذكاء اصطناعي:</strong> <code>/ai setup</code> من صاحب السيرفر عشان الأعضاء يسألوا في قناة 🤖-ai، وتنفيذ الأوامر يفضل لصاحب السيرفر بس عشان الأمان.</li>
+<li><strong>🛡️ إدارة:</strong> إدارة وحماية بأوامر عربية واضحة — قفل قنوات وكتم وحظر وتنظيف ورتب وفحص أمان — ورول سند فوق الرولات اللي عايزه يتحكم فيها، لأنه ما يلمسش روله أو الأعلى منه أو صاحب السيرفر.</li>
+<li><strong>👋 ترحيب ومستويات:</strong> <code>/welcome set-channel</code> لقناة ترحيب معروفة للجدد، وXP ومستويات ورتب تلقائية تشجع النشاط، و<code>/level rank</code> لكل عضو يعرف مستواه ونقاطه.</li>
+</ul></article>
+<article class="card rec-card" data-rec-settings="study"><span class="example-tag">اقتراح توضيحي</span><h3>📚 سيرفر دراسة</h3><ul>
+<li><strong>🎧 موسيقى:</strong> في موسيقى-تركيز اكتب <code>شغل</code> واسم مغني مرة واحدة وخلي التكملة بالمشابه تمشي وانت مركز، و<code>وقف</code> لما تخلصوا؛ واتأكد من <code>Connect</code> و<code>Speak</code> في الروم.</li>
+<li><strong>🤖 ذكاء اصطناعي:</strong> <code>/ai setup</code> من صاحب السيرفر، وأي عضو يسأل في قناة 🤖-ai وسند يرد عليه، من غير ما حد ينفّذ أوامر على السيرفر من ورا صاحبه.</li>
+<li><strong>🛡️ إدارة:</strong> وقت التركيز أو الامتحانات اقفل قناة الدردشة بـ <code>/channel lock</code> عشان التشتيت يقل، وافتحها بعد ما تخلصوا.</li>
+<li><strong>👋 ترحيب ومستويات:</strong> <code>/welcome set-channel</code> لاستقبال اللي ينضموا جديد، ونظام XP والمستويات بيشجع الاستمرارية، و<code>/level rank</code> يوري كل واحد تقدمه.</li>
+</ul></article>
+<article class="card rec-card" data-rec-settings="friends"><span class="example-tag">اقتراح توضيحي</span><h3>🏠 سيرفر صحاب صغير</h3><ul>
+<li><strong>🎧 موسيقى:</strong> سهرة صوتية واحدة تكفي: ادخلها واكتب <code>شغل</code> واسم مغني وسيب سند يكمل بالمشابه، و<code>التالي</code> و<code>وقف</code> على قد السهرة.</li>
+<li><strong>🤖 ذكاء اصطناعي:</strong> لو عايزينه، صاحب السيرفر يكتب <code>/ai setup</code> مرة واحدة وخلاص؛ ولو مش محتاجينه دلوقتي سيبه لبعدين.</li>
+<li><strong>🛡️ إدارة:</strong> من غير تعقيد: رول سند فوق رول الأعضاء، و<code>/channel lock</code> موجود لو قناة ولّعت في أي وقت، وكل الأوامر تشوفها بـ <code>/help</code>.</li>
+<li><strong>👋 ترحيب ومستويات:</strong> قناة ترحيب صغيرة بـ <code>/welcome set-channel</code> لو صحاب جدد بيدخلوا، وXP والمستويات شغالة لوحدها و<code>/level rank</code> للمقارنة الخفيفة بين الصحاب.</li>
+</ul></article>
+</div>
+<p style="text-align:center;color:var(--muted)">مش متأكد تبدأ بإيه؟ جرّب <a href="#generator">مولّد خطة الإعداد</a> أو <a href="#week-planner">مخطط الأسبوع الأول</a>، وراجع <a href="#perms">حاسبة الصلاحيات</a> قبل ما تقلل أي صلاحية.</p>
+</section>
+
 <section aria-labelledby="game-h" class="reveal"><h2 id="game-h">👻 لعبة بيت مهجور</h2><p>لعبة رعب 3D من منظور الشخص الأول من تطوير HAMO Dev: استكشف بيتًا مهجورًا من طابقين بكشافك، اجمع 5 مفاتيح واهرب قبل أن تمسكك ليلى. التحكم: WASD والماوس، Shift للجري، E للتفاعل، F للكشاف. للويندوز، حوالي 100MB.</p><p><a class="btn" href="https://github.com/sanad-dev-bot/sanad-dev-bot.github.io/releases/download/haunted-house-v1/HauntedHouse3D.exe">⬇️ حمّل اللعبة مجانًا</a></p></section>
 
 <section id="week-planner" aria-labelledby="week-planner-h" class="reveal">
@@ -731,6 +926,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🗂️ قوالب سيرفر كاملة وإعدادات مقترحة</h3><p>الجولة الثامنة لصفحة سند: مكتبة قوالب سيرفر كاملة قابلة للنسخ والتنزيل — ألعاب ومجتمع ودراسة وسيرفر صحاب صغير — فيها اقتراحات قنوات ورولز وأول أوامر، موسومة بوضوح إنك بتنشئها بنفسك يدويًا في ديسكورد وسند مش بينشئها لك ما عدا قناة 🤖-ai بـ <code>/ai setup</code>، وقسم إعدادات مقترحة لكل نوع سيرفر (موسيقى وذكاء اصطناعي وإدارة وترحيب ومستويات) من محتوى الصفحة الموجود بس، مع صراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🗓️ مخطط أسبوع أول وأسئلة متقدمة</h3><p>الجولة السابعة لصفحة سند: مخطط أسبوع أول تفاعلي يوم بيوم قابل للتخصيص حسب نوع السيرفر، بمهام محفوظة على جهازك وتقدّم وتصدير أو نسخ للخطة، وقسم أسئلة متقدمة صادقة عن الصلاحيات والرولات والصوت والخصوصية وحدود البوت مع بحث فوري — كل ده من محتوى الصفحة الموجود بس وبصراحة أن زر الإضافة يطلب Administrator والحاسبة توضح الحد الأدنى. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🎯 اختبار أوامر وقصص توضيحية</h3><p>الجولة السادسة لصفحة سند: اختبار أوامر تفاعلي كلعبة تعليمية بمواقف واختيارات من الأوامر الموجودة أصلًا في الصفحة بس، مع شرح فوري ونتيجة وإعادة، وقصص استخدام توضيحية موسومة صراحة إنها مش سيرفرات حقيقية ولا شهادات مستخدمين. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📚 مكتبة أمثلة ومقارنة صادقة</h3><p>الجولة الخامسة لصفحة سند: مكتبة أمثلة أوامر بمواقف توضيحية موسومة وبحث وتصنيفات ونسخ بضغطة، مبنية بس على الأوامر الموجودة أصلًا في الصفحة، وقسم مقارنة صادقة قدام بوت عام من غير أسماء منافسين ولا أرقام، بيبين حدود سند بصراحة ومنها أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى.</p></div>
@@ -773,7 +969,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -1305,6 +1501,36 @@ function runAdv(){
 if(search){search.addEventListener("input",runAdv);
  document.getElementById("adv-clear").addEventListener("click",function(){search.value="";runAdv();search.focus();});
  runAdv();}
+})();
+</script>
+<script>
+/* round8: server template library copy + export (page content only, browser only) */
+(function(){
+"use strict";
+var status=document.getElementById("tpl-status");
+if(!status)return;
+function tplText(key){var el=document.getElementById("tpl-text-"+key);return el?el.textContent.trim():"";}
+function copyTpl(key){
+ var text=tplText(key);if(!text)return;
+ function done(){status.textContent="اتنسخ القالب كله ✅ أنشئ القنوات والرولز بنفسك يدويًا في ديسكورد وعدّلها على ذوقك — سند مش بينشئها لك، ما عدا قناة 🤖-ai بـ /ai setup.";}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){status.textContent="النسخ ما اشتغلش هنا، نزّل القالب كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function exportTpl(key){
+ var text=tplText(key);if(!text)return;
+ try{var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download="sanad-server-template-"+key+".txt";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  status.textContent="نزل القالب كملف نصي (sanad-server-template-"+key+".txt) ✅ من متصفحك على طول، من غير أي سيرفر. أنشئه بنفسك يدويًا في ديسكورد.";
+ }catch(e){status.textContent="التنزيل ما اشتغلش هنا، انسخ القالب بزر «انسخ القالب كله» والصقه في ملف عندك.";}
+}
+document.querySelectorAll("[data-server-template-copy]").forEach(function(b){
+ b.addEventListener("click",function(){copyTpl(b.dataset.serverTemplateCopy);});});
+document.querySelectorAll("[data-server-template-export]").forEach(function(b){
+ b.addEventListener("click",function(){exportTpl(b.dataset.serverTemplateExport);});});
 })();
 </script>
 </body>

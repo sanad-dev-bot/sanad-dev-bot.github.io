@@ -242,11 +242,19 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 .mistake-card p{overflow-wrap:anywhere}
 .mistake-fix{border-top:1px dashed var(--border);padding-top:8px}
 @media print{.month-actions,.mistake-search{display:none!important}}
+
+/* round13: welcome planner + server rules */
+.welcome-msg{min-height:150px}
+#welcome-planner .step-check input{width:44px;height:44px;accent-color:var(--accent)}
+#welcome-planner .week-types input{width:44px;height:44px;accent-color:var(--accent);flex:none}
+.rules-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.rules-search .field{flex:1 1 220px}
+@media print{.welcome-actions,.rules-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#start">ابدأ في دقيقة</a><a href="#perms">الصلاحيات</a><a href="#plan">خطة الإعداد</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#server-tips">نصائح الإدارة</a><a href="#common-mistakes">أخطاء شائعة</a><a href="#growth">حاسبة النمو</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#start">ابدأ في دقيقة</a><a href="#perms">الصلاحيات</a><a href="#plan">خطة الإعداد</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط الترحيب</a><a href="#server-rules">قواعد السيرفر</a><a href="#server-tips">نصائح الإدارة</a><a href="#common-mistakes">أخطاء شائعة</a><a href="#growth">حاسبة النمو</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -890,6 +898,141 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 </section>
 
+
+<section id="welcome-planner" aria-labelledby="welcome-planner-h" class="reveal">
+<h2 id="welcome-planner-h">مخطط ترحيب الأعضاء الجدد 👋<a class="h-anchor" href="#welcome-planner" aria-label="رابط مباشر لقسم مخطط ترحيب الأعضاء" title="رابط مباشر لقسم مخطط ترحيب الأعضاء">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br>أداة تساعدك تجهّز استقبال الأعضاء الجداد: رسالة ترحيب تخصصها وتنسخها، وخطوات أول يوم للعضو، ورولز مقترحة — مبنية بس على مميزات سند الموصوفة أصلًا في الصفحة دي: الترحيب والمستويات والموسيقى اللي بتكمل بالمشابه وقناة الذكاء الاصطناعي. <strong>ده مش إعداد تلقائي جوه البوت:</strong> المخطط ما بيغيّرش أي حاجة في سيرفرك، وإنت اللي بتنفّذ كل خطوة بنفسك. اختياراتك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان.</p>
+<div class="panel">
+<div class="controls">
+<div class="field"><label for="welcome-server-name">اسم سيرفرك (اختياري)</label><input type="text" id="welcome-server-name" maxlength="60" placeholder="مثال: سيرفر الصحاب" autocomplete="off"></div>
+</div>
+<p style="margin:14px 0 0"><strong>نوع سيرفرك</strong> — بيغيّر نبرة رسالة الترحيب وتركيز أول يوم:</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط الترحيب">
+<label><input type="radio" name="welcome-type" value="games" checked> 🎮 ألعاب</label>
+<label><input type="radio" name="welcome-type" value="community"> 💬 مجتمع</label>
+<label><input type="radio" name="welcome-type" value="study"> 📚 دراسة</label>
+<label><input type="radio" name="welcome-type" value="friends"> 🏠 صحاب</label>
+</div>
+<div class="field"><label for="welcome-msg">رسالة الترحيب — عدّلها على ذوقك وبعدين انسخها</label>
+<textarea id="welcome-msg" class="welcome-msg" rows="7"></textarea></div>
+<p style="color:var(--muted)">الرسالة دي نص جاهز تنشره أو تثبّته بنفسك في قناة الترحيب، وتبدّل «[اسم العضو]» باسم العضو الجديد يدويًا لو حبيت — المخطط ما بيضبطهاش جوه سند، وتحديد قناة الترحيب نفسه بيكون بأمر <code>/welcome set-channel</code> زي ما هو موصوف في الصفحة.</p>
+<div class="tpl-actions welcome-actions">
+<button type="button" class="copy-btn" id="welcome-regen">🔄 ولّد رسالة من اختياراتي</button>
+<button type="button" class="copy-btn" id="welcome-copy-msg">انسخ رسالة الترحيب</button>
+<button type="button" class="copy-btn" id="welcome-copy-plan">انسخ خطة الترحيب كلها</button>
+<button type="button" class="copy-btn" id="welcome-download">⬇️ نزّل الخطة ملف نصي</button>
+<button type="button" class="copy-btn" id="welcome-reset">ابدأ من جديد</button>
+</div>
+<p class="status" id="welcome-status" role="status" aria-live="polite"></p>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="welcome-progress-label">تقدّم تجهيز الترحيب: 0 من 8 خطوات</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم تجهيز ترحيب الأعضاء" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="welcome-progress"><div class="progress-fill" id="welcome-progress-fill"></div></div>
+</div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card plan-card step-card"><p class="plan-when">أول يوم للعضو الجديد — خطواتك إنت كصاحب سيرفر</p><h3>جهّز الاستقبال خطوة خطوة</h3>
+<label class="step-check"><input type="checkbox" class="welcome-task"> حددت قناة ترحيب واحدة واضحة بـ <code>/welcome set-channel</code></label>
+<label class="step-check"><input type="checkbox" class="welcome-task"> نشرت أو ثبّت رسالة الترحيب بنفسي في قناة الترحيب</label>
+<label class="step-check"><input type="checkbox" class="welcome-task"> فعّلت قناة 🤖-ai بـ <code>/ai setup</code> (لصاحب السيرفر) عشان الجدد يسألوا فيها</label>
+<label class="step-check"><input type="checkbox" class="welcome-task"> جرّبت <code>/help</code> بنفسي عشان أعرف أوجّه الجدد لكل الأوامر بالعربي</label>
+<label class="step-check"><input type="checkbox" class="welcome-task"> دخلت روم صوتية وجرّبت «شغل» واسم مغني، و«التالي» و«وقف»</label>
+<label class="step-check"><input type="checkbox" class="welcome-task"> جرّبت <code>/level rank</code> وفهمت نقاط XP والمستويات اللي هتشجع الجدد</label>
+<label class="step-check"><input type="checkbox" class="welcome-task"> رتبت الرولز وحطيت رول سند فوق الرولات اللي عايزه يتحكم فيها</label>
+<label class="step-check"><input type="checkbox" class="welcome-task"> راجعت الصلاحيات: زر الإضافة بيطلب Administrator، وقللتها للحد الأدنى من حاسبة الصلاحيات</label>
+</div>
+<div class="card plan-card"><p class="plan-when">رولز مقترحة — بتنشئها وترتبها بنفسك يدويًا</p><h3>ترتيب رولز بسيط للبداية</h3>
+<ul>
+<li><strong>صاحب السيرفر (إنت)</strong> — صاحب القرار، ووحده اللي ينفّذ أوامر الإعداد زي <code>/ai setup</code>.</li>
+<li><strong>مشرف</strong> — يساعدك في الإدارة والحماية بالعربي وقت الزحمة.</li>
+<li><strong>رول سند</strong> — حطه فوق رولات الأعضاء اللي عايزه يتحكم فيها؛ سند ما يلمسش روله هو ولا أي رول أعلى منه ولا صاحب السيرفر.</li>
+<li><strong>عضو</strong> — الرول الأساسي لكل عضو جديد بعد الترحيب.</li>
+<li><strong>رتب المستويات</strong> — رتب تلقائية من نظام XP والمستويات الموجود في سند، تشجع النشاط من غير ضغط.</li>
+</ul>
+<p>دي اقتراحات تنظيم بس: سند مش بينشئ الرولز دي لك، وإنت اللي بتنشئها وترتبها في ديسكورد وتعدّلها على ذوقك. وبصراحة: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا عشان تقللها بعد الإضافة للحد اللي يناسبك.</p>
+</div>
+</div>
+</section>
+
+
+<section id="server-rules" aria-labelledby="server-rules-h" class="reveal">
+<h2 id="server-rules-h">قواعد سيرفر جاهزة للنسخ 📜<a class="h-anchor" href="#server-rules" aria-label="رابط مباشر لقسم قواعد السيرفر الجاهزة" title="رابط مباشر لقسم قواعد السيرفر الجاهزة">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بتنشرها يدويًا</span><br>أربعة قوالب قواعد جاهزة للنسخ أو التنزيل: عام، ألعاب، دراسة، ومجتمع. <strong>إنت اللي بتنشرها بنفسك يدويًا في ديسكورد</strong> في قناة القواعد عندك وتعدّلها على ذوق سيرفرك — <strong>سند لا ينشئها ولا ينشرها تلقائيًا</strong>، وذكر أوامر سند جواها (زي <code>/help</code> وقناة 🤖-ai والمستويات) بس عشان توجّه أعضاءك للمميزات الموصوفة أصلًا في الصفحة دي.</p>
+<p style="text-align:center;color:var(--muted)">وبصراحة في الصلاحيات: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا — فبعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p>
+<div class="rules-search">
+<div class="field"><label for="rules-search">ابحث في قوالب القواعد</label><input type="search" id="rules-search" placeholder="مثال: سبام، مذاكرة، موسيقى…" autocomplete="off"></div>
+<button type="button" class="copy-btn" id="rules-clear">مسح البحث</button>
+</div>
+<p class="status" id="rules-status" role="status" aria-live="polite"></p>
+<div class="grid" id="rules-grid">
+<article class="card" data-rules-card="general"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>📜 قواعد عامة لأي سيرفر</h3>
+<p>الأساسيات اللي تنفع أي سيرفر: احترام وخصوصية ومنع سبام وإعلانات، وتوجيه الأعضاء لأوامر سند.</p>
+<pre class="tpl-pre" id="rules-text-general">📜 قواعد السيرفر
+قواعد مقترحة للتنظيم بس: بتنشرها بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند لا ينشئها ولا ينشرها تلقائيًا.
+
+1) الاحترام قبل أي حاجة: ممنوع الشتيمة والتنمر والتمييز ضد أي عضو.
+2) ممنوع نشر أي بيانات شخصية لحد تاني (رقم تليفون، عنوان، صور خاصة) من غير إذنه.
+3) ممنوع السبام: تكرار نفس الرسالة أو الروابط أو المنشنات الكتير من غير سبب.
+4) ممنوع الإعلانات والدعوات لسيرفرات تانية من غير إذن صاحب السيرفر.
+5) خليك في موضوع القناة: كل قناة ليها غرضها، والأسئلة مكانها قنوات الأسئلة.
+6) أوامر سند في قناة الأوامر، واسأل في قناة 🤖-ai لو محتاج مساعدة — واكتب /help عشان تشوف كل الأوامر بالعربي.
+7) ممنوع المحتوى المخالف لقوانين ديسكورد أو القانون.
+8) لو حصلت مشكلة، كلّم المشرفين في الخاص بدل الخناق في القنوات العامة.
+9) إدارة السيرفر ليها حق تعديل القواعد، وأي تعديل هيتعلن هنا.
+مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="general">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="general">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card" data-rules-card="games"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🎮 قواعد سيرفر ألعاب</h3>
+<p>لعب نضيف من غير غش، وآداب الرومات الصوتية والموسيقى اللي بتكمل بالمشابه، والمستويات.</p>
+<pre class="tpl-pre" id="rules-text-games">🎮 قواعد سيرفر الألعاب
+قواعد مقترحة للتنظيم بس: بتنشرها بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند لا ينشئها ولا ينشرها تلقائيًا.
+
+1) اللعب النضيف: ممنوع الغش والهاكات واستغلال الثغرات في أي لعبة بنلعبها مع بعض.
+2) الاحترام في اللعب والصوت: ممنوع الشتيمة والصراخ وإزعاج اللي في الروم الصوتية.
+3) تنسيق اللعب في قناة تنسيق اللعب، واللقطات واللحظات في قناتها المخصصة.
+4) الموسيقى في روم الموسيقى: ادخل الروم واكتب «شغل» واسم مغني وسند هيكمل بالمشابه، و«التالي» للتخطي و«وقف» للإيقاف — وما تغيّرش أغنية شغالة من غير ما تستأذن اللي مشغّلها.
+5) ممنوع السبام والمنشنات الكتير وقت الماتشات.
+6) اكتب /help عشان تشوف أوامر سند بالعربي، و/level rank عشان تعرف نقاطك ومستواك.
+7) ممنوع نشر روابط تحميل مشبوهة أو برامج غش.
+8) المشاكل والخلافات على المشرفين، مش في قنوات اللعب.
+مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="games">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="games">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card" data-rules-card="study"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>📚 قواعد سيرفر دراسة</h3>
+<p>هدوء المذاكرة، وأسئلة في مكانها وقناة 🤖-ai، ومنع الغش، وموسيقى تركيز من غير إزعاج.</p>
+<pre class="tpl-pre" id="rules-text-study">📚 قواعد سيرفر الدراسة
+قواعد مقترحة للتنظيم بس: بتنشرها بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند لا ينشئها ولا ينشرها تلقائيًا.
+
+1) الهدوء في رومات المذاكرة الصوتية: الكلام للضرورة، والمايك مقفول وانت مش بتتكلم.
+2) أسئلة المذاكرة في قناة أسئلة المذاكرة، واسأل في قناة 🤖-ai لو محتاج شرح سريع.
+3) ممنوع نشر حلول امتحانات مسربة أو الغش الجماعي؛ نساعد بعض نفهم، مش نغش.
+4) المصادر والملخصات في قناتها المخصصة، واذكر مصدر أي ملخص بتنشره.
+5) ممنوع السبام والدردشة الجانبية وقت جلسات المذاكرة المعلنة.
+6) موسيقى التركيز في رومها المخصص: اكتب «شغل» واسم مغني وسند هيكمل بالمشابه، وبصوت يناسب اللي معاك.
+7) اكتب /help عشان تشوف أوامر سند بالعربي، و/level rank عشان تتابع نقاطك ومستواك.
+8) الاحترام أساسي: ممنوع السخرية من سؤال أي حد، كلنا بنتعلم.
+مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="study">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="study">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card" data-rules-card="community"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>💬 قواعد سيرفر مجتمع</h3>
+<p>ترحيب بالجدد واحترام وخصوصية واقتراحات منظمة، وتشجيع النشاط بالمستويات من غير سبام.</p>
+<pre class="tpl-pre" id="rules-text-community">💬 قواعد سيرفر المجتمع
+قواعد مقترحة للتنظيم بس: بتنشرها بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك، وسند لا ينشئها ولا ينشرها تلقائيًا.
+
+1) أهلًا بالكل: رحّب بالأعضاء الجداد وخليك لطيف، وعرّفهم بقناة الترحيب و/help عشان يشوفوا أوامر سند بالعربي.
+2) الاحترام قبل أي حاجة: ممنوع الشتيمة والتنمر والتمييز والخوض في خصوصيات الأعضاء.
+3) ممنوع نشر بيانات شخصية لأي حد من غير إذنه.
+4) الاقتراحات في قناة اقتراحات الأعضاء، والمناسبات والإعلانات الشخصية في قناتها المخصصة وبإذن الإدارة.
+5) ممنوع السبام والإعلانات والدعوات لسيرفرات تانية من غير إذن صاحب السيرفر.
+6) اسأل في قناة 🤖-ai لو محتاج مساعدة، وفي السهرة الصوتية اكتب «شغل» واسم مغني وسند هيكمل بالمشابه.
+7) نشاطك بيتحسب نقاط ومستويات: اكتب /level rank عشان تعرف مستواك، من غير سبام عشان النقاط.
+8) الخلافات تتحل بهدوء مع المشرفين، مش في القنوات العامة.
+مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="community">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="community">⬇️ نزّلها ملف نصي</button></div></article>
+
+</div>
+<p class="empty" id="rules-empty">مفيش قالب قواعد مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
+</section>
+
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
 <h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -1130,6 +1273,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>👋 مخطط ترحيب وقواعد سيرفر جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثالثة عشرة لصفحة سند (31 ديسمبر 2026): مخطط ترحيب أعضاء جدد في الصفحة — رسالة ترحيب تخصصها وتنسخها وخطوات أول يوم للعضو ورولز مقترحة، مبني بس على مميزات الصفحة الموجودة (الترحيب بـ <code>/welcome set-channel</code> والمستويات والموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code>)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط مش إعداد تلقائي جوه البوت وإنت اللي بتنفّذ كل خطوة — وقسم قواعد سيرفر جاهزة للنسخ (عام وألعاب ودراسة ومجتمع) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشئها ولا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📅 مخطط محتوى شهري وأخطاء شائعة — 31 ديسمبر 2026</h3><p>الجولة الثانية عشرة لصفحة سند (31 ديسمبر 2026): مخطط محتوى شهري توضيحي من 4 أسابيع حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب)، مبني بس على المميزات الموصوفة أصلًا في الصفحة — موسيقى بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> وإدارة وحماية بالعربي وترحيب ومستويات — بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة جوه البوت وإنت اللي بتنفّذ كل أسبوع، وقسم أخطاء شائعة صادقة لأصحاب السيرفرات الجداد (ترتيب الرولات، وإعطاء Administrator بسهولة، والروم الصوتية الغلط، وتوقّع إن البوت يبني كل حاجة) بحلول من محتوى الصفحة بس وبحث عربي فوري وعدّاد — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📈 حاسبة نمو توضيحية وأسئلة مجتمع — 31 ديسمبر 2026</h3><p>الجولة الحادية عشرة لصفحة سند (31 ديسمبر 2026): حاسبة نمو سيرفر توضيحية بمؤشرات لعدد الأعضاء الحالي والجدد يوميًا ومستوى النشاط، بتقدّر العدد بعد 30 و90 يوم بمعادلة معلنة وافتراضات إنت بتختارها — تقدير حسابي مش وعد ولا ضمان نمو — ونصائحها من مميزات الصفحة الموجودة بس (الترحيب والمستويات والموسيقى اللي بتكمل بالمشابه وقناة الذكاء الاصطناعي)، وقسم أسئلة مجتمع لصاحب سيرفر ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس عن البداية والموسيقى و<code>/ai setup</code> والإدارة بالعربي والصلاحيات — بصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى — والخصوصية والحدود، من غير شهادات أو أرقام مستخدمين مخترعة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 
@@ -1178,7 +1322,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -1984,6 +2128,151 @@ if(q){q.addEventListener("input",runMistakes);
  var clear=document.getElementById("mistake-clear");
  if(clear)clear.addEventListener("click",function(){q.value="";runMistakes();q.focus();});
  runMistakes();}
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var KEY="sanad-welcome-planner-v1";
+var nameEl=document.getElementById("welcome-server-name");
+var msgEl=document.getElementById("welcome-msg");
+var status=document.getElementById("welcome-status");
+var tasks=Array.prototype.slice.call(document.querySelectorAll(".welcome-task"));
+if(!nameEl||!msgEl||!tasks.length)return;
+var focus={
+ games:"ادخل روم صوتية واكتب «شغل» واسم مغني، وسند هيكمل بأغاني شبهها لوحده — و«التالي» للتخطي و«وقف» للإيقاف.",
+ community:"عرّفنا بنفسك في الدردشة العامة، واسأل في قناة 🤖-ai لو محتاج أي حاجة، ونشاطك بيتحسب نقاط ومستويات.",
+ study:"اسأل في قناة 🤖-ai لو وقفت معاك حاجة في المذاكرة، وادخل روم المذاكرة الهادية وقت التركيز.",
+ friends:"ادخل الروم الصوتية معانا واكتب «شغل» واسم مغني، وسند هيكمل بالمشابه — واسأل في قناة 🤖-ai لو احتجت حاجة."
+};
+function type(){var r=document.querySelector('input[name="welcome-type"]:checked');return r?r.value:"games";}
+function buildMsg(){
+ var n=nameEl.value.trim();
+ var head=n?("أهلًا بيك في "+n+" 👋"): "أهلًا بيك معانا 👋";
+ return head+"\nنورت السيرفر يا [اسم العضو]! هنا هتلاقي سند، بوت عربي بيساعدنا في الموسيقى والإدارة والترفيه.\n"+
+ "• اكتب /help عشان تشوف كل الأوامر بالعربي.\n"+
+ "• "+focus[type()]+"\n"+
+ "• اكتب /level rank عشان تعرف نقاطك ومستواك، وكل ما تشارك مستواك يعلى.\n"+
+ "خليك لطيف مع الكل، ولو احتجت مساعدة اسأل المشرفين. استمتع بوقتك معانا 🎧";
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({name:nameEl.value,type:type(),msg:msgEl.value,
+  checks:tasks.map(function(t){return t.checked;})}));}catch(e){}
+}
+function progress(){
+ var done=tasks.filter(function(t){return t.checked;}).length;
+ document.getElementById("welcome-progress-label").textContent="تقدّم تجهيز الترحيب: "+done+" من "+tasks.length+" خطوات";
+ var bar=document.getElementById("welcome-progress");
+ bar.setAttribute("aria-valuemax",String(tasks.length));
+ bar.setAttribute("aria-valuenow",String(done));
+ document.getElementById("welcome-progress-fill").style.width=(tasks.length?Math.round(done/tasks.length*100):0)+"%";
+}
+function planText(){
+ var labels=tasks.map(function(t){
+   var txt=t.parentNode.textContent.replace(/\s+/g," ").trim();
+   return (t.checked?"[x] ":"[ ] ")+txt;});
+ return "مخطط ترحيب الأعضاء الجدد"+(nameEl.value.trim()?(" — "+nameEl.value.trim()):"")+"\n"+
+ "مساعد تخطيط من صفحة سند بس، مش إعداد تلقائي جوه البوت: إنت اللي بتنفّذ كل خطوة بنفسك، ورسالة الترحيب بتنشرها أو تثبّتها يدويًا في قناة الترحيب.\n\n"+
+ "رسالة الترحيب:\n"+msgEl.value+"\n\n"+
+ "خطوات أول يوم:\n"+labels.join("\n")+"\n\n"+
+ "رولز مقترحة (بتنشئها وترتبها بنفسك يدويًا، وسند مش بينشئها لك):\n"+
+ "- صاحب السيرفر (إنت) — وحده اللي ينفّذ أوامر الإعداد زي /ai setup\n"+
+ "- مشرف — يساعد في الإدارة والحماية بالعربي\n"+
+ "- رول سند — فوق رولات الأعضاء اللي عايزه يتحكم فيها؛ سند ما يلمسش روله ولا أي رول أعلى منه ولا صاحب السيرفر\n"+
+ "- عضو — الرول الأساسي لكل عضو جديد\n"+
+ "- رتب تلقائية من نظام XP والمستويات الموجود في سند\n\n"+
+ "بصراحة: زر إضافة سند بيطلب Administrator حاليًا وهي أوسع صلاحية، وحاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة عشان تقللها بعد الإضافة.";
+}
+function copyText(text,msg){
+ function done(){status.textContent=msg;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}
+  catch(e){status.textContent="النسخ ما اشتغلش هنا، نزّل الخطة كملف نصي بدل كده.";}ta.remove();}
+}
+try{
+ var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(saved){
+  if(saved.name)nameEl.value=saved.name;
+  if(saved.type){var r=document.querySelector('input[name="welcome-type"][value="'+saved.type+'"]');if(r)r.checked=true;}
+  if(saved.msg)msgEl.value=saved.msg;
+  if(saved.checks)tasks.forEach(function(t,i){t.checked=!!saved.checks[i];});
+ }
+}catch(e){}
+if(!msgEl.value)msgEl.value=buildMsg();
+nameEl.addEventListener("input",save);
+msgEl.addEventListener("input",save);
+document.querySelectorAll('input[name="welcome-type"]').forEach(function(r){
+ r.addEventListener("change",function(){save();status.textContent="غيّرت نوع السيرفر — دوس «ولّد رسالة من اختياراتي» لو عايز رسالة جديدة بالنبرة دي، أو سيب رسالتك زي ما هي.";});});
+tasks.forEach(function(t){t.addEventListener("change",function(){save();progress();});});
+document.getElementById("welcome-regen").addEventListener("click",function(){
+ msgEl.value=buildMsg();save();status.textContent="اتولدت رسالة ترحيب جديدة من اختياراتك ✅ عدّلها على ذوقك وبعدين انسخها.";});
+document.getElementById("welcome-copy-msg").addEventListener("click",function(){
+ copyText(msgEl.value,"اتنسخت رسالة الترحيب ✅ انشرها أو ثبّتها بنفسك في قناة الترحيب.");});
+document.getElementById("welcome-copy-plan").addEventListener("click",function(){
+ copyText(planText(),"اتنسخت خطة الترحيب كلها ✅ الصقها في أي مكان يعجبك.");});
+document.getElementById("welcome-download").addEventListener("click",function(){
+ var blob=new Blob([planText()],{type:"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sanad-welcome-plan.txt";
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+ status.textContent="نزّلت خطة الترحيب ملف نصي ✅";});
+document.getElementById("welcome-reset").addEventListener("click",function(){
+ nameEl.value="";tasks.forEach(function(t){t.checked=false;});
+ var g=document.querySelector('input[name="welcome-type"][value="games"]');if(g)g.checked=true;
+ msgEl.value=buildMsg();save();progress();
+ status.textContent="بدأنا من جديد: اتمسحت اختياراتك المحفوظة على الجهاز ده بس.";});
+progress();
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var status=document.getElementById("rules-status");
+var cards=Array.prototype.slice.call(document.querySelectorAll("[data-rules-card]"));
+if(!cards.length)return;
+function norm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+function copyText(text,msg){
+ function done(){if(status)status.textContent=msg;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}
+  catch(e){if(status)status.textContent="النسخ ما اشتغلش هنا، نزّل القواعد كملف نصي بدل كده.";}ta.remove();}
+}
+function rulesText(key){var el=document.getElementById("rules-text-"+key);return el?el.textContent.trim():"";}
+document.querySelectorAll("[data-rules-copy]").forEach(function(b){
+ b.addEventListener("click",function(){
+  copyText(rulesText(b.dataset.rulesCopy),"اتنسخت القواعد ✅ انشرها بنفسك يدويًا في قناة القواعد عندك وعدّلها على ذوقك.");});});
+document.querySelectorAll("[data-rules-export]").forEach(function(b){
+ b.addEventListener("click",function(){
+  var blob=new Blob([rulesText(b.dataset.rulesExport)],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="sanad-server-rules-"+b.dataset.rulesExport+".txt";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  if(status)status.textContent="نزّلت القواعد ملف نصي ✅ انشرها بنفسك يدويًا في ديسكورد.";});});
+var q=document.getElementById("rules-search");
+var empty=document.getElementById("rules-empty");
+function run(){
+ var needle=norm(q?q.value.trim():"");
+ var shown=0;
+ cards.forEach(function(card){
+  var hit=!needle||norm(card.textContent).indexOf(needle)>-1;
+  card.hidden=!hit;if(hit)shown++;});
+ if(empty)empty.style.display=shown?"none":"block";
+ if(status)status.textContent=needle?("ظاهرة "+shown+" من "+cards.length+" قوالب قواعد مطابقة لبحثك."):
+  (cards.length+" قوالب قواعد جاهزة للنسخ — بتنشرها بنفسك يدويًا، وسند لا ينشئها تلقائيًا.");
+}
+if(q){q.addEventListener("input",run);
+ var clear=document.getElementById("rules-clear");
+ if(clear)clear.addEventListener("click",function(){q.value="";run();q.focus();});
+ run();}
 })();
 </script>
 </body>

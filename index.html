@@ -1222,6 +1222,24 @@ html[data-theme="light"] .r12-ghost,html[data-theme="light"] .r12-tab[aria-press
 html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!important}
 @media (prefers-reduced-motion:reduce){.r12-bar i{transition:none}}
 @media (max-width:480px){.r12-panel{padding:20px 14px}.r12-row .r12-btn,.r12-tabs .r12-btn{flex:1 1 100%}}
+/* ===== الجولة الثالثة عشرة: تحدي 7 أيام + حسب مزاجك + أدوات إضافية + أداء كسول ===== */
+#seven-day-challenge,#by-your-mood{content-visibility:auto;contain-intrinsic-size:auto 980px}
+#free-tools{content-visibility:auto;contain-intrinsic-size:auto 1400px}
+@media print{#seven-day-challenge,#by-your-mood,#free-tools{content-visibility:visible}}
+.r13-days{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.r13-day{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.r13-day .r13-check{display:inline-flex;align-items:center;gap:10px;min-height:48px;flex:1 1 220px;cursor:pointer;color:var(--ink);font-weight:700;margin:0}
+.r13-day input[type="checkbox"]{width:26px;height:26px;flex:none;accent-color:#0aa877}
+.r13-day.done .r13-day-text{text-decoration:line-through;color:var(--muted)}
+.r13-daynum{font-size:.85rem;font-weight:800;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 12px;flex:none}
+.r13-mood-panel[hidden]{display:none}
+.r13-timer{font-size:2.7rem;font-weight:900;color:var(--ink);text-align:center;direction:ltr;font-variant-numeric:tabular-nums;line-height:1.2;margin:8px 0}
+.r11-tool input[type="date"]{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(7,21,39,.55);color:#eef5ff;padding:12px;font-family:inherit;font-size:1rem}
+.r11-tool input[type="date"]:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+html[data-theme="light"] .r11-tool input[type="date"]{background:#fff8ea;color:#241703;border-color:#8a5a00}
+.r13-out-num{font-size:1.25rem;font-weight:900;overflow-wrap:anywhere}
+html[data-theme="light"] .r12-tag{color:#6b4400}
+html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!important}
 </style>
 </head>
 <body>
@@ -1574,6 +1592,83 @@ html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!im
       </div>
       <p class="r12-status" id="r12TimeStatus" role="status" aria-live="polite"></p>
     </section>
+        <!-- ===== الجولة الثالثة عشرة 1: تحدي 7 أيام محلي ===== -->
+    <section class="r12-sec r12-panel" id="seven-day-challenge" aria-labelledby="challengeTitle">
+      <span class="r12-tag">📅 تحديك انت — على جهازك بس</span>
+      <h2 id="challengeTitle">📅 تحدي 7 أيام — خطوة صغيرة كل يوم</h2>
+      <p>اختار تحدياً من أربعة، كل واحد مربوط بمنتج حقيقي من كروت الموقع، وعلّم على كل يوم تخلصه. تقدمك بيتحفظ في متصفحك على الجهاز ده فقط (localStorage) — مفيش تتبع ومفيش حاجة بتتبعت للمطور ولا لأي حد، ومفيش إنجازات مخترعة: اللي يتحسب هو بس اللي انت علّمت عليه بنفسك. تقدر تنسخ تقدمك أو تصدّره ملفاً نصياً، وتمسحه في أي وقت.</p>
+      <div class="r12-form" style="grid-template-columns:1fr">
+        <div><label for="r13ChallengeSelect">اختار التحدي</label>
+        <select id="r13ChallengeSelect">
+            <option value="expenses" selected>💰 تحدي المصاريف — مع حاسبة المصاريف</option>
+            <option value="quran">📖 تحدي حفظ القرآن — مع حفظ القرآن</option>
+            <option value="meds">💊 تحدي تنظيم الأدوية — مع تذكير الأدوية</option>
+            <option value="prayer">🕌 تحدي الأذكار والصلاة — مع أذكار وصلاة</option>
+        </select></div>
+      </div>
+      <div class="r12-suggest" id="r13ChallengeWhy" aria-live="polite">
+        <p>يساعدك في التحدي ده: حاسبة المصاريف — من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول». الأساسي مجاني.</p>
+        <button type="button" class="r12-btn" id="r13ChallengeDownload" data-r13-download="expenses">⬇️ تنزيل حاسبة المصاريف</button>
+      </div>
+      <ul class="r13-days" id="r13DayList">
+          <li class="r13-day"><span class="r13-daynum">اليوم 1</span><label class="r13-check"><input type="checkbox" data-r13-day="0"> <span class="r13-day-text">سجّل كل مصروف صرفته النهارده في حاسبة المصاريف</span></label></li>
+          <li class="r13-day"><span class="r13-daynum">اليوم 2</span><label class="r13-check"><input type="checkbox" data-r13-day="1"> <span class="r13-day-text">راجع أكبر مصروف صرفته امبارح واكتب سببه لنفسك</span></label></li>
+          <li class="r13-day"><span class="r13-daynum">اليوم 3</span><label class="r13-check"><input type="checkbox" data-r13-day="2"> <span class="r13-day-text">حدّد سقفاً لمصروف بكره والتزم بيه على قد ما تقدر</span></label></li>
+          <li class="r13-day"><span class="r13-daynum">اليوم 4</span><label class="r13-check"><input type="checkbox" data-r13-day="3"> <span class="r13-day-text">سجّل أي دخل دخلك النهارده، أو راجع دخلك الشهري</span></label></li>
+          <li class="r13-day"><span class="r13-daynum">اليوم 5</span><label class="r13-check"><input type="checkbox" data-r13-day="4"> <span class="r13-day-text">قارن مصروف النهارده بمصروف امبارح وشوف الفرق</span></label></li>
+          <li class="r13-day"><span class="r13-daynum">اليوم 6</span><label class="r13-check"><input type="checkbox" data-r13-day="5"> <span class="r13-day-text">راجع صافي الشهر لحد دلوقتي في البرنامج</span></label></li>
+          <li class="r13-day"><span class="r13-daynum">اليوم 7</span><label class="r13-check"><input type="checkbox" data-r13-day="6"> <span class="r13-day-text">راجع أسبوعك كله واكتب ملحوظة واحدة لنفسك للأسبوع الجاي</span></label></li>
+      </ul>
+      <div class="r12-progress">
+        <p class="r12-status" id="r13ChallengeProgress" role="status" aria-live="polite">علّم على الأيام اللي خلصتها وهيظهر تقدمك الحقيقي هنا.</p>
+        <div class="r12-bar" aria-hidden="true"><i id="r13ChallengeBar"></i></div>
+      </div>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r13ChallengeCopy">📋 انسخ تقدمي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r13ChallengeExport">⬇️ صدّره ملفاً نصياً</button>
+        <button type="button" class="r12-btn r12-ghost" id="r13ChallengeClear">🗑️ امسح تقدم التحدي ده</button>
+        <button type="button" class="r12-btn r12-ghost" id="r13ChallengeShare">↗ شارك قسم التحدي</button>
+      </div>
+      <p class="r12-status" id="r13ChallengeStatus" role="status" aria-live="polite"></p>
+      <noscript><p>قسم التحدي محتاج جافاسكربت عشان يعلّم ويحفظ على جهازك — من غيره مفيش أي بيانات بتتخزن أصلاً، وقائمة الأيام اللي فوق للقراءة بس.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة الثالثة عشرة 2: حسب مزاجك ===== -->
+    <section class="r12-sec r12-panel" id="by-your-mood" aria-labelledby="moodTitle">
+      <span class="r12-tag">🎭 ترشيحات على حسب مزاجك</span>
+      <h2 id="moodTitle">🎭 حسب مزاجك — مزاجك إيه النهارده؟</h2>
+      <p>اختار مزاجك وهنرشح لك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. دي اقتراحات للترتيب بس، مش قياس لمزاجك ولا وعد إن المنتج هيغيّره — ذوقك انت هو الحكم. الأساسي في كل منتج مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته. وكل مزاج ليه رابط مباشر ينفع يتبعت لحد.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار مزاجك">
+        <button type="button" class="r12-btn r12-tab" data-r13-mood="calm" aria-pressed="true">🌙 هادي</button>
+        <button type="button" class="r12-btn r12-tab" data-r13-mood="excited" aria-pressed="false">🔥 متحمس</button>
+        <button type="button" class="r12-btn r12-tab" data-r13-mood="focused" aria-pressed="false">🎯 مركّز</button>
+        <button type="button" class="r12-btn r12-tab" data-r13-mood="laugh" aria-pressed="false">😄 عايز يضحك</button>
+      </div>
+      <div class="r12-grid r13-mood-panel" id="mood-calm" data-r13-mood-panel="calm">
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — ورد هادي بعدّاده.</p><button type="button" class="r12-btn" data-r13-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ بتكرار للحفظ» — جلسة هادية على مهلك، والتلاوة مجانية.</p><button type="button" class="r12-btn" data-r13-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>🧹 منظّم واتساب</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — ترتيب على رواقة وانت اللي تقرر.</p><button type="button" class="r12-btn" data-r13-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+      </div>
+      <div class="r12-grid r13-mood-panel" id="mood-excited" data-r13-mood-panel="excited" hidden>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل: اهرب من درون الأمن وحارسه، فعّل الهوفر بورد، واجري فوق أسطح القطارات، وعدّاد الحماس 🔥» — حماس على طول.</p><button type="button" class="r12-btn" data-r13-download="runner">⬇️ تنزيل METRO DASH</button></div>
+        <div class="r12-card"><h3>🏎️ سباق العربيات</h3><p>من وصف كارته: «سباق سريع، بمراحل وعملات وعربيات مطوّرة، ومراحل زومبي لازم تدهسهم قبل النهاية» — سرعة ومراحل ورا بعض.</p><button type="button" class="r12-btn" data-r13-download="racing">⬇️ تنزيل سباق العربيات</button></div>
+        <div class="r12-card"><h3>🏴‍☠️ عاصفة القراصنة</h3><p>من وصف كارته: «معركة سفن قراصنة في عاصفة وموج عالي: 10 مراحل ومدافع وكنوز وترقيات» — معارك وكنوز تستاهل الحماس.</p><button type="button" class="r12-btn" data-r13-download="pirates">⬇️ تنزيل عاصفة القراصنة</button></div>
+      </div>
+      <div class="r12-grid r13-mood-panel" id="mood-focused" data-r13-mood-panel="focused" hidden>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — تركيز تحت مؤقّت.</p><button type="button" class="r12-btn" data-r13-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>🖼️ صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — خلّص ورق المذاكرة وانت مركّز.</p><button type="button" class="r12-btn" data-r13-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — قعدة حسابات مركّزة.</p><button type="button" class="r12-btn" data-r13-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+      </div>
+      <div class="r12-grid r13-mood-panel" id="mood-laugh" data-r13-mood-panel="laugh" hidden>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>بصراحة: مفيش منتج كوميدي مخصوص في الكروت، فمش هنخترع واحد. أقرب حاجة خفيفة من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة» — تحدّي صاحبك وشوف مين يغلط الأول.</p><button type="button" class="r12-btn" data-r13-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>🏎️ سباق العربيات</h3><p>من وصف كارته: «سباق سريع، بمراحل وعملات وعربيات مطوّرة، ومراحل زومبي لازم تدهسهم قبل النهاية» — مراحل الزومبي هي الجزء الخفيف هنا.</p><button type="button" class="r12-btn" data-r13-download="racing">⬇️ تنزيل سباق العربيات</button></div>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «اهرب من درون الأمن وحارسه، واجمع مفاتيح الإنقاذ وافتح الصندوق الغامض والمهام» — مطاردة خفيفة وصندوق غامض.</p><button type="button" class="r12-btn" data-r13-download="runner">⬇️ تنزيل METRO DASH</button></div>
+      </div>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r13MoodShare">↗ شارك ترشيحات مزاجك</button>
+      </div>
+      <p class="r12-status" id="r13MoodStatus" role="status" aria-live="polite"></p>
+    </section>
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -1737,6 +1832,7 @@ html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!im
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
           <li><b>موقع Hamo Dev — الجولة العاشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>تدقيق شامل نهائي للموقع نفسه: أول شاشة أسرع وأوضح (المنتجات والبحث أقرب، والأدوات الإضافية مطوية)، ترتيب أقسام أنسب لأول زيارة (المساعدة والتحديثات أسهل، والأقسام المتقدمة والمحلية بعدين)، وإصلاح تباين وأهداف لمس وروابط عميقة كانت بتقف في مكان غلط — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
+          <li><b>موقع Hamo Dev — الجولة الثالثة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «تحدي 7 أيام» محلي على جهازك بس بتحديات مربوطة بمنتجات حقيقية وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب مزاجك» بترشيحات من وصف الكروت وروابط مباشرة لكل مزاج، وأدوات إضافية في المتصفح من غير سيرفر (مؤقّت تركيز بومودورو ومحوّل أرقام عربية وإنجليزية وحاسبة أيام وعمر)، وأداء أخف بتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الثانية عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>أهداف 2027 محلية على جهازك بس بتصنيفات مربوطة بمنتجات حقيقية وتقدم صادق وتصدير ومسح، وقسم «على قد وقتك» بترشيحات من وصف الكروت، وأدوات مجانية إضافية في المتصفح (خصم ووحدات واختيار عشوائي)، ومشاركة أغنى للأقسام الجديدة، وتدقيق نهائي — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
           <li><b>نسخ الويب الأربع</b> <span class="wn-ver">من المتصفح</span><small>حفظ القرآن وأسئلة وذكاء وحاسبة المصاريف وصور إلى PDF بتشتغل على آيفون وكمبيوتر وأندرويد من غير تنزيل، وتتضاف للشاشة الرئيسية.</small></li>
@@ -2247,6 +2343,8 @@ html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!im
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثالثة عشرة للموقع (النهارده)</b>
+            <small>قسم «تحدي 7 أيام» تختار فيه تحدياً مربوطاً بمنتج حقيقي (مصاريف أو قرآن أو أدوية أو أذكار) وتعلّم على كل يوم وتشوف تقدمك الحقيقي وتنسخه أو تصدّره أو تمسحه — محفوظ على جهازك بس من غير تتبع ولا إنجازات مخترعة. وقسم «حسب مزاجك» بيرشح منتجات حقيقية حسب مزاجك بأسباب من وصف الكروت وروابط مباشرة، والاقتراحات مش وعود. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين)، وتحميل كسول للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثانية عشرة للموقع (النهارده)</b>
             <small>قسم «أهداف 2027» تكتب فيه أهدافك وتصنيفها وتعلّم عليها وتشوف تقدمك الحقيقي وتصدّرها أو تمسحها — محفوظة على جهازك بس من غير تتبع، وكل تصنيف مربوط بمنتج حقيقي من الكروت حيث يناسب بصدق. وقسم «على قد وقتك» بيرشح منتجات حقيقية حسب وقتك (5 دقائق / نص ساعة / سهرة) بأسباب من وصف الكروت والأوقات اقتراحات مش وعود مقاسة. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة نسبة وخصم، ومحوّل وحدات، واختيار عشوائي من قائمتك)، ومشاركة أغنى للأقسام الجديدة بروابط مباشرة وإعلان جاهز للنسخ، وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الحادية عشرة للموقع (النهارده)</b>
@@ -2360,6 +2458,8 @@ html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!im
         <a href="#prefs-backup">💾 نسخ احتياطي لتفضيلاتك</a>
         <a href="#new-year-goals-2027">🎯 أهداف 2027</a>
         <a href="#by-your-time">⏱️ على قد وقتك</a>
+        <a href="#seven-day-challenge">📅 تحدي 7 أيام</a>
+        <a href="#by-your-mood">🎭 حسب مزاجك</a>
         <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
@@ -2576,7 +2676,7 @@ html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!im
   <section class="r11-sec" id="free-tools" aria-labelledby="freeToolsTitle">
     <div class="wrap"><div class="r11-tools-wrap">
       <h2 id="freeToolsTitle">🧰 أدوات مجانية سريعة</h2>
-      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح.</p>
+      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين.</p>
       <div class="r11-grid">
         <div class="r11-tool">
           <h3>🔢 عدّاد النص العربي</h3>
@@ -2656,6 +2756,47 @@ html.r9-simple #new-year-goals-2027,html.r9-simple #by-your-time{display:none!im
             <button type="button" class="r11-btn r11-ghost" id="r12PickClear">🧹 امسح القائمة</button>
           </div>
           <div class="r12-out" id="r12PickOut" role="status" aria-live="polite">اكتب اختياراتك ودوس «اختار لي واحداً».</div>
+        </div>
+        <div class="r11-tool" id="focus-timer-tool">
+          <h3>🍅 مؤقّت تركيز بومودورو</h3>
+          <p>ركّز 25 دقيقة وبعدين خد راحة — المؤقّت بيشتغل في متصفحك بس، من غير سيرفر ومن غير تخزين. لو قفلت الصفحة المؤقّت بيقف، فخليها مفتوحة.</p>
+          <label for="r13PomoMinutes">المدة</label>
+          <select id="r13PomoMinutes">
+            <option value="25" selected>🍅 تركيز 25 دقيقة</option>
+            <option value="15">🎯 تركيز 15 دقيقة</option>
+            <option value="5">☕ راحة 5 دقائق</option>
+            <option value="1">⏱️ دقيقة واحدة للتجربة</option>
+          </select>
+          <div class="r13-timer" id="r13PomoDisplay" role="timer" aria-label="الوقت المتبقي">25:00</div>
+          <div class="r12-bar" aria-hidden="true"><i id="r13PomoBar"></i></div>
+          <div class="r11-row">
+            <button type="button" class="r11-btn" id="r13PomoToggle">▶️ ابدأ</button>
+            <button type="button" class="r11-btn r11-ghost" id="r13PomoReset">↺ صفّر المؤقّت</button>
+          </div>
+          <p class="r11-status" id="r13PomoStatus" role="status" aria-live="polite">اختار المدة ودوس «ابدأ».</p>
+        </div>
+        <div class="r11-tool" id="numeral-converter-tool">
+          <h3>🔢 محوّل أرقام عربية وإنجليزية</h3>
+          <p>اكتب أي نص فيه أرقام وهيتحوّل لحظياً بين الأرقام الإنجليزية (0123) والعربية (٠١٢٣) على جهازك بس — من غير سيرفر ومن غير تخزين.</p>
+          <label for="r13NumInput">النص أو الرقم</label>
+          <input type="text" id="r13NumInput" placeholder="مثال: السعر 250 جنيهاً سنة 2027" autocomplete="off">
+          <div class="r12-out"><span>بالأرقام العربية: </span><span class="r13-out-num" id="r13NumArabic">—</span></div>
+          <div class="r12-out"><span>بالأرقام الإنجليزية: </span><span class="r13-out-num" id="r13NumWestern">—</span></div>
+          <div class="r11-row">
+            <button type="button" class="r11-btn r11-ghost" id="r13NumCopyArabic">📋 انسخ العربية</button>
+            <button type="button" class="r11-btn r11-ghost" id="r13NumCopyWestern">📋 انسخ الإنجليزية</button>
+          </div>
+          <p class="r11-status" id="r13NumStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="r11-tool" id="date-days-tool">
+          <h3>📆 حاسبة الأيام والعمر</h3>
+          <p>احسب الفرق بالأيام بين تاريخين، ولو التاريخ الأول تاريخ ميلادك هنحسب عمرك بالسنين والشهور والأيام عند التاريخ التاني — كله على جهازك بس من غير تخزين.</p>
+          <label for="r13DateFrom">التاريخ الأول (أو تاريخ ميلادك)</label>
+          <input type="date" id="r13DateFrom">
+          <label for="r13DateTo">التاريخ التاني</label>
+          <input type="date" id="r13DateTo">
+          <div class="r11-row"><button type="button" class="r11-btn" id="r13DateCalc">📆 احسب</button></div>
+          <div class="r12-out" id="r13DateOut" role="status" aria-live="polite">اختار التاريخين ودوس «احسب».</div>
         </div>
       </div>
     </div></div>
@@ -5602,7 +5743,8 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       if (sec.id === 'global-search') return;
       var h = sec.querySelector('h2');
       if (!h) return;
-      add('sections', text(h), text(sec.querySelector('.sec-head p, p')), sec);
+      add('sections', text(h), text(sec.querySelector('.sec-head p, p')), sec,
+        Array.prototype.map.call(sec.querySelectorAll('h3'), function (x) { return text(x); }).join(' '));
     });
     return index;
   }
@@ -6789,6 +6931,374 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       pickOut.textContent = 'اتمسحت القائمة — ما اتخزنتش في أي مكان.';
     });
   }
+})();
+</script>
+<script>
+/* ===== الجولة الثالثة عشرة: تحدي 7 أيام + حسب مزاجك + أدوات إضافية (كله محلي، تهيئة كسولة) ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = null;
+    if (key === 'haunted-house') {
+      var card = document.getElementById('product-haunted-house');
+      orig = card ? card.querySelector('a.btn-download') : null;
+    } else {
+      orig = document.querySelector('a.apk-download[data-apk^="' + key + '-"]');
+    }
+    if (orig) orig.click();
+    return !!orig;
+  }
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  function shareOrCopy(title, text, url, statusEl) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { if (statusEl) statusEl.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+        function (err) { if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, statusEl, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+    } else {
+      copyText(text + ' ' + url, statusEl, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+
+  var CHALLENGES = {"expenses": {"label": "💰 تحدي المصاريف", "product": "expenses", "name": "حاسبة المصاريف", "why": "من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول».", "days": ["سجّل كل مصروف صرفته النهارده في حاسبة المصاريف", "راجع أكبر مصروف صرفته امبارح واكتب سببه لنفسك", "حدّد سقفاً لمصروف بكره والتزم بيه على قد ما تقدر", "سجّل أي دخل دخلك النهارده، أو راجع دخلك الشهري", "قارن مصروف النهارده بمصروف امبارح وشوف الفرق", "راجع صافي الشهر لحد دلوقتي في البرنامج", "راجع أسبوعك كله واكتب ملحوظة واحدة لنفسك للأسبوع الجاي"]}, "quran": {"label": "📖 تحدي حفظ القرآن", "product": "quran", "name": "حفظ القرآن", "why": "من وصف كارته: «حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ بتكرار للحفظ» — التلاوة مجانية، وتحتاج إنترنت أول مرة لكل آية وبعدها تشتغل من الكاش.", "days": ["راجع صفحة أو مقطع حفظته قبل كده", "احفظ آيات جديدة على قدك من غير ما تضغط على نفسك", "سمّع على نفسك بالإخفاء التدريجي في البرنامج", "اسمع تلاوة بتكرار للمقطع اللي بتحفظه", "راجع اللي حفظته في أول الأسبوع ده", "اعمل اختباراً قصيراً من البرنامج على اللي حفظته", "راجع أسبوعك وحدّد ورد الحفظ للأسبوع الجاي"]}, "meds": {"label": "💊 تحدي تنظيم الأدوية", "product": "meds", "name": "تذكير الأدوية", "why": "من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — مساعد تذكير بس، ولا يغني عن تعليمات الطبيب، وما تغيّرش أي جرعة أو ميعاد من نفسك.", "days": ["تأكد إن أدويتك كلها مضافة في البرنامج بمواعيدها", "راجع مواعيد جرعات النهارده في البرنامج", "علّم على جرعاتك بعد ما تاخدها زي ما طبيبك قالك بالظبط", "راجع مخزون أدويتك وشوف إيه قرب يخلص", "تأكد إن تنبيهات البرنامج شغالة على تليفونك", "راجع مواعيد جرعات بكره قبل ما تنام", "راجع أسبوعك: هل فاتتك جرعة؟ ولو فاتت، اسأل طبيبك أو الصيدلي تعمل إيه"]}, "prayer": {"label": "🕌 تحدي الأذكار والصلاة", "product": "prayer", "name": "أذكار وصلاة", "why": "من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد».", "days": ["قول أذكار الصباح بعدّاد البرنامج", "قول أذكار المساء بعدّاد البرنامج", "راجع مواقيت صلاة مدينتك وتأكد إن التنبيه شغال", "خد ورد أذكار قصير بعد صلاة من صلوات النهارده", "قول أذكار الصباح والمساء الاتنين النهارده", "راجع وردك الأسبوع ده وشوف أنهي يوم كان أصعب", "حدّد ورد الأذكار اللي هتكمل بيه الأسبوع الجاي"]}};
+  var CH_KEY = 'hamodev-challenge7-v1';
+  var MOODS = { calm: 'هادي 🌙', excited: 'متحمس 🔥', focused: 'مركّز 🎯', laugh: 'عايز يضحك 😄' };
+  var currentMood = 'calm';
+
+  function loadChallenge() {
+    var fallback = { current: 'expenses', states: {} };
+    try {
+      var v = JSON.parse(localStorage.getItem(CH_KEY) || 'null');
+      if (!v || typeof v !== 'object') return fallback;
+      if (!CHALLENGES[v.current]) v.current = 'expenses';
+      if (!v.states || typeof v.states !== 'object') v.states = {};
+      Object.keys(v.states).forEach(function (k) {
+        if (!CHALLENGES[k] || !Array.isArray(v.states[k])) { delete v.states[k]; return; }
+        v.states[k] = v.states[k].slice(0, 7).map(function (x) { return !!x; });
+        while (v.states[k].length < 7) v.states[k].push(false);
+      });
+      return v;
+    } catch (e) { return fallback; }
+  }
+  function saveChallenge(state) { try { localStorage.setItem(CH_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function initChallenge() {
+    var select = $('r13ChallengeSelect'), list = $('r13DayList');
+    if (!select || !list) return;
+    var state = loadChallenge();
+    select.value = state.current;
+    function days() {
+      if (!state.states[state.current]) state.states[state.current] = [false,false,false,false,false,false,false];
+      return state.states[state.current];
+    }
+    function render() {
+      var ch = CHALLENGES[state.current], checked = days();
+      var why = $('r13ChallengeWhy');
+      why.innerHTML = '';
+      var p = document.createElement('p');
+      p.textContent = 'يساعدك في التحدي ده: ' + ch.name + ' — ' + ch.why + ' الأساسي مجاني.';
+      why.appendChild(p);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'r12-btn'; b.id = 'r13ChallengeDownload';
+      b.setAttribute('data-r13-download', ch.product);
+      b.textContent = '⬇️ تنزيل ' + ch.name;
+      b.addEventListener('click', function () { pressOriginal(ch.product); });
+      why.appendChild(b);
+      list.innerHTML = '';
+      ch.days.forEach(function (dayText, i) {
+        var li = document.createElement('li');
+        li.className = 'r13-day' + (checked[i] ? ' done' : '');
+        var num = document.createElement('span'); num.className = 'r13-daynum';
+        num.textContent = 'اليوم ' + (i + 1); li.appendChild(num);
+        var label = document.createElement('label'); label.className = 'r13-check';
+        var box = document.createElement('input'); box.type = 'checkbox';
+        box.checked = !!checked[i]; box.setAttribute('data-r13-day', String(i));
+        box.setAttribute('aria-label', 'اليوم ' + (i + 1) + ': ' + dayText);
+        box.addEventListener('change', function () {
+          days()[i] = box.checked; saveChallenge(state); render();
+          var st = $('r13ChallengeStatus');
+          if (st) st.textContent = box.checked
+            ? 'اتعلّم على اليوم ' + (i + 1) + ' واتحفظ على جهازك بس ✅'
+            : 'اتشال التعليم عن اليوم ' + (i + 1) + ' واتحفظ على جهازك بس.';
+        });
+        var span = document.createElement('span'); span.className = 'r13-day-text';
+        span.textContent = dayText;
+        label.appendChild(box); label.appendChild(span); li.appendChild(label);
+        list.appendChild(li);
+      });
+      var done = checked.filter(Boolean).length;
+      var pct = Math.round(done * 100 / 7);
+      $('r13ChallengeBar').style.width = pct + '%';
+      $('r13ChallengeProgress').textContent = done === 7
+        ? 'خلصت الأيام السبعة اللي علّمت عليهم بنفسك في ' + ch.label + ' 🎉 تقدر تبدأ تحدياً تانياً أو تمسح وتبدأ من جديد.'
+        : 'تقدمك الحقيقي من تعليمك انت: خلصت ' + done + ' من 7 أيام في ' + ch.label + ' (' + pct + '٪).';
+      var clearBtn = $('r13ChallengeClear');
+      if (clearBtn) { clearBtn.textContent = '🗑️ امسح تقدم التحدي ده'; clearBtn.removeAttribute('data-armed'); }
+    }
+    select.addEventListener('change', function () {
+      state.current = CHALLENGES[select.value] ? select.value : 'expenses';
+      saveChallenge(state); render();
+      var st = $('r13ChallengeStatus');
+      if (st) st.textContent = 'اخترت ' + CHALLENGES[state.current].label + ' — تقدمك في كل تحدي محفوظ لوحده على جهازك.';
+    });
+    function progressText() {
+      var ch = CHALLENGES[state.current], checked = days();
+      var done = checked.filter(Boolean).length;
+      var lines = ['📅 ' + ch.label + ' — تحدي 7 أيام من Hamo Dev (المطور: محمد أسامة)',
+        'تقدمي: ' + done + ' من 7 أيام'];
+      ch.days.forEach(function (d, i) { lines.push((checked[i] ? '☑' : '☐') + ' اليوم ' + (i + 1) + ': ' + d); });
+      lines.push('المنتج المرتبط: ' + ch.name + ' — نزّله من هنا: ' + SITE + '#seven-day-challenge');
+      return lines.join('\n');
+    }
+    $('r13ChallengeCopy').addEventListener('click', function () {
+      copyText(progressText(), $('r13ChallengeStatus'), 'اتنسخ تقدمك ✅ الصقه في أي مكان.');
+    });
+    $('r13ChallengeExport').addEventListener('click', function () {
+      var blob = new Blob([progressText()], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamodev-7day-challenge.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      $('r13ChallengeStatus').textContent = 'اتصدّر تقدمك ملفاً نصياً على جهازك ✅';
+    });
+    $('r13ChallengeClear').addEventListener('click', function () {
+      var btn = $('r13ChallengeClear');
+      if (!btn.getAttribute('data-armed')) {
+        btn.setAttribute('data-armed', '1');
+        btn.textContent = 'متأكد؟ دوس تاني عشان تمسح تقدم التحدي ده';
+        setTimeout(function () { if (btn.getAttribute('data-armed')) render(); }, 5000);
+        return;
+      }
+      state.states[state.current] = [false,false,false,false,false,false,false];
+      saveChallenge(state); render();
+      $('r13ChallengeStatus').textContent = 'اتمسح تقدم التحدي ده من جهازك — باقي التحديات زي ما هي.';
+    });
+    $('r13ChallengeShare').addEventListener('click', function () {
+      shareOrCopy('تحدي 7 أيام — Hamo Dev',
+        '📅 جرّب تحدي 7 أيام على جهازك بس من موقع Hamo Dev من المطور محمد أسامة — مصاريف أو قرآن أو أدوية أو أذكار، من هنا:',
+        SITE + '#seven-day-challenge', $('r13ChallengeStatus'));
+    });
+    render();
+  }
+
+  function selectMood(key, updateHash) {
+    if (!MOODS[key]) key = 'calm';
+    currentMood = key;
+    document.querySelectorAll('[data-r13-mood]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r13-mood') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r13-mood-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r13-mood-panel') !== key;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#mood-' + key); } catch (e) {}
+    }
+  }
+  function initMood() {
+    document.querySelectorAll('[data-r13-mood]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectMood(btn.getAttribute('data-r13-mood'), true);
+        var st = $('r13MoodStatus');
+        if (st) st.textContent = 'دي ترشيحات مزاج «' + MOODS[currentMood] + '» من وصف الكروت — اقتراحات بس، وذوقك هو الحكم. الرابط المباشر: ' + SITE + '#mood-' + currentMood;
+      });
+    });
+    document.querySelectorAll('#by-your-mood [data-r13-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r13-download')); });
+    });
+    var shareBtn = $('r13MoodShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('حسب مزاجك — Hamo Dev',
+        '🎭 مزاجك ' + MOODS[currentMood] + '؟ شوف ترشيحات «حسب مزاجك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة — من هنا:',
+        SITE + '#mood-' + currentMood, $('r13MoodStatus'));
+    });
+    var m = /^#mood-(calm|excited|focused|laugh)$/.exec(location.hash || '');
+    selectMood(m ? m[1] : 'calm', false);
+    if (m) {
+      var sec = $('by-your-mood');
+      if (sec) setTimeout(function () { sec.scrollIntoView(); }, 60);
+    }
+  }
+
+  function initTools() {
+    /* 1) مؤقّت تركيز بومودورو */
+    var pomoSel = $('r13PomoMinutes'), pomoDisp = $('r13PomoDisplay'),
+        pomoBar = $('r13PomoBar'), pomoToggle = $('r13PomoToggle'),
+        pomoReset = $('r13PomoReset'), pomoStatus = $('r13PomoStatus');
+    if (pomoSel && pomoDisp) {
+      var totalMs = Number(pomoSel.value) * 60000, remainMs = totalMs,
+          endAt = 0, timerId = null, running = false;
+      function paint() {
+        var sec = Math.max(0, Math.ceil(remainMs / 1000));
+        var mm = Math.floor(sec / 60), ss = sec % 60;
+        pomoDisp.textContent = (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+        pomoBar.style.width = (totalMs ? Math.round((totalMs - remainMs) * 100 / totalMs) : 0) + '%';
+      }
+      function beep() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          var ctx = new AC(), osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.frequency.value = 880; osc.connect(gain); gain.connect(ctx.destination);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.start(); osc.stop(ctx.currentTime + 0.65);
+        } catch (e) {}
+        if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
+      }
+      function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } running = false; }
+      function tick() {
+        remainMs = Math.max(0, endAt - Date.now());
+        paint();
+        if (remainMs <= 0) {
+          stopTimer(); remainMs = 0; paint();
+          pomoToggle.textContent = '▶️ ابدأ من جديد';
+          pomoStatus.textContent = 'خلص الوقت ✅ خد راحة أو ابدأ جولة جديدة.';
+          beep();
+        }
+      }
+      pomoToggle.addEventListener('click', function () {
+        if (running) {
+          remainMs = Math.max(0, endAt - Date.now());
+          stopTimer(); paint();
+          pomoToggle.textContent = '▶️ كمّل';
+          pomoStatus.textContent = 'المؤقّت واقف مؤقتاً — دوس «كمّل» لما ترجع.';
+          return;
+        }
+        if (remainMs <= 0) remainMs = totalMs;
+        endAt = Date.now() + remainMs; running = true;
+        timerId = setInterval(tick, 250); tick();
+        pomoToggle.textContent = '⏸️ وقّف مؤقتاً';
+        pomoStatus.textContent = 'المؤقّت شغال — ركّز، وسيب الصفحة مفتوحة.';
+      });
+      pomoReset.addEventListener('click', function () {
+        stopTimer(); totalMs = Number(pomoSel.value) * 60000; remainMs = totalMs; paint();
+        pomoToggle.textContent = '▶️ ابدأ';
+        pomoStatus.textContent = 'اتصفّر المؤقّت — اختار المدة ودوس «ابدأ».';
+      });
+      pomoSel.addEventListener('change', function () {
+        stopTimer(); totalMs = Number(pomoSel.value) * 60000; remainMs = totalMs; paint();
+        pomoToggle.textContent = '▶️ ابدأ';
+        pomoStatus.textContent = 'المدة بقت ' + pomoSel.value + ' دقيقة — دوس «ابدأ» لما تجهز.';
+      });
+      paint();
+    }
+    /* 2) محوّل أرقام عربية وإنجليزية */
+    var numIn = $('r13NumInput'), numAr = $('r13NumArabic'), numWest = $('r13NumWestern'),
+        numStatus = $('r13NumStatus');
+    if (numIn && numAr && numWest) {
+      var AR = '٠١٢٣٤٥٦٧٨٩';
+      function paintNum() {
+        var v = numIn.value;
+        numAr.textContent = v ? v.replace(/[0-9]/g, function (d) { return AR[Number(d)]; }) : '—';
+        numWest.textContent = v ? v.replace(/[٠-٩۰-۹]/g, function (d) {
+          var i = AR.indexOf(d); return i >= 0 ? String(i) : String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+        }) : '—';
+      }
+      numIn.addEventListener('input', paintNum);
+      $('r13NumCopyArabic').addEventListener('click', function () {
+        if (!numIn.value) { numStatus.textContent = 'اكتب رقماً أو نصاً الأول.'; return; }
+        copyText(numAr.textContent, numStatus, 'اتنسخت النسخة بالأرقام العربية ✅');
+      });
+      $('r13NumCopyWestern').addEventListener('click', function () {
+        if (!numIn.value) { numStatus.textContent = 'اكتب رقماً أو نصاً الأول.'; return; }
+        copyText(numWest.textContent, numStatus, 'اتنسخت النسخة بالأرقام الإنجليزية ✅');
+      });
+      paintNum();
+    }
+    /* 3) حاسبة الأيام والعمر */
+    var dFrom = $('r13DateFrom'), dTo = $('r13DateTo'), dOut = $('r13DateOut');
+    if (dFrom && dTo && dOut) {
+      function parseDate(v) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+        if (!m) return null;
+        var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+        return isNaN(d.getTime()) ? null : d;
+      }
+      function fmtDate(d) {
+        return d.getUTCDate() + '/' + (d.getUTCMonth() + 1) + '/' + d.getUTCFullYear();
+      }
+      function calc() {
+        var a = parseDate(dFrom.value), b = parseDate(dTo.value);
+        if (!a || !b) { dOut.textContent = 'اختار التاريخين الاتنين الأول وبعدين دوس «احسب».'; return; }
+        var diffDays = Math.round((b - a) / 86400000);
+        if (diffDays < 0) {
+          dOut.textContent = 'التاريخ التاني (' + fmtDate(b) + ') قبل التاريخ الأول (' + fmtDate(a) + ') بـ' +
+            Math.abs(diffDays) + ' يوم — بدّل التاريخين لو عايز تحسب العمر.';
+          return;
+        }
+        var years = b.getUTCFullYear() - a.getUTCFullYear();
+        var months = b.getUTCMonth() - a.getUTCMonth();
+        var days = b.getUTCDate() - a.getUTCDate();
+        if (days < 0) {
+          months--;
+          var prevMonthDays = new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate();
+          days += prevMonthDays;
+        }
+        if (months < 0) { years--; months += 12; }
+        var weeks = Math.floor(diffDays / 7), rest = diffDays % 7;
+        dOut.textContent = 'بين ' + fmtDate(a) + ' و' + fmtDate(b) + ' فيه ' + diffDays + ' يوم' +
+          (weeks ? ' (' + weeks + ' أسبوع' + (rest ? ' و' + rest + ' يوم' : '') + ')' : '') +
+          '. ولو التاريخ الأول تاريخ ميلادك، عمرك عند التاريخ التاني: ' +
+          years + ' سنة و' + months + ' شهر و' + days + ' يوم.';
+      }
+      var today = new Date();
+      dTo.value = today.getFullYear() + '-' +
+        String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      $('r13DateCalc').addEventListener('click', calc);
+      dFrom.addEventListener('change', calc);
+      dTo.addEventListener('change', calc);
+    }
+  }
+
+  /* تهيئة كسولة: الأقسام الجديدة ما تتهيأش إلا لما تقرب من الشاشة أو تتلمس أو ييجي رابطها المباشر */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    initChallenge(); initMood(); initTools();
+  }
+  var watched = ['seven-day-challenge', 'by-your-mood', 'free-tools']
+    .map(function (id) { return $(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); init(); }
+    }, { rootMargin: '900px' });
+    watched.forEach(function (el) { io.observe(el); });
+  } else if (window.requestIdleCallback) {
+    requestIdleCallback(init, { timeout: 3000 });
+  } else {
+    setTimeout(init, 800);
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inited && e.target && e.target.closest &&
+          e.target.closest('#seven-day-challenge,#by-your-mood,#free-tools')) init();
+    }, true);
+  });
+  function hashInit() {
+    if (/^#(seven-day-challenge|by-your-mood|free-tools|mood-(calm|excited|focused|laugh)|focus-timer-tool|numeral-converter-tool|date-days-tool)$/.test(location.hash || '')) {
+      init();
+      var m = /^#mood-(calm|excited|focused|laugh)$/.exec(location.hash || '');
+      if (m) selectMood(m[1], false);
+    }
+  }
+  window.addEventListener('hashchange', hashInit);
+  hashInit();
 })();
 </script>
 </body>

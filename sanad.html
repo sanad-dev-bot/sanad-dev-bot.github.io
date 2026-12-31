@@ -219,11 +219,25 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
  section{padding:24px 14px}
  .card,.panel{padding:16px}
 }
+
+/* round11: illustrative growth calculator + community questions */
+.growth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+.growth-field{display:flex;flex-direction:column;gap:6px}
+.growth-field label{font-weight:800;display:flex;align-items:center;min-height:44px}
+.growth-field input[type="range"]{width:100%;min-height:44px;accent-color:var(--accent)}
+.growth-field input[type="number"]{min-height:48px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit}
+.growth-field select{min-height:48px}
+.growth-result{text-align:center}
+.growth-result .big{font-size:2em;font-weight:900;color:var(--accent);line-height:1.3;overflow-wrap:anywhere}
+.growth-formula{overflow-wrap:anywhere}
+.comm-search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.comm-search .field{flex:1 1 200px}
+@media print{.comm-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#start">ابدأ في دقيقة</a><a href="#perms">الصلاحيات</a><a href="#plan">خطة الإعداد</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#server-tips">نصائح الإدارة</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#start">ابدأ في دقيقة</a><a href="#perms">الصلاحيات</a><a href="#plan">خطة الإعداد</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#server-tips">نصائح الإدارة</a><a href="#growth">حاسبة النمو</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -858,6 +872,32 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p id="tip-empty" hidden style="text-align:center;color:var(--muted)">مفيش نصيحة مطابقة لبحثك هنا. جرّب كلمة أقصر زي «رول» أو «ترحيب» أو «سبام»، أو امسح البحث عشان تشوف كل النصائح.</p>
 </section>
 
+<section id="growth" aria-labelledby="growth-h" class="reveal">
+<h2 id="growth-h">حاسبة نمو سيرفرك التوضيحية 📈<a class="h-anchor" href="#growth" aria-label="رابط مباشر لقسم حاسبة النمو التوضيحية" title="رابط مباشر لقسم حاسبة النمو التوضيحية">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">جرّب أرقامك بنفسك: حرّك المؤشرات وشوف تقدير عدد الأعضاء بعد 30 و90 يوم. دي حاسبة توضيحية في الصفحة دي بس، والحساب بيحصل في متصفحك.</p>
+<div class="warn"><strong>بصراحة:</strong> الناتج ده <strong>تقدير حسابي توضيحي، مش وعد ولا ضمان نمو</strong>. النمو الحقيقي بيتوقف على نشاط أعضائك ومحتوى سيرفرك ودعواتك، ومفيش بوت يقدر يضمنه. المعادلة معلنة تحت عشان تشوف الحساب بنفسك.</div>
+<div class="panel">
+<div class="growth-grid">
+<div class="growth-field"><label for="growth-current">عدد الأعضاء الحالي</label><input type="range" id="growth-current" min="0" max="10000" step="10" value="100"><input type="number" id="growth-current-num" min="0" max="1000000" step="1" value="100" aria-label="عدد الأعضاء الحالي بالأرقام"></div>
+<div class="growth-field"><label for="growth-daily">أعضاء جدد كل يوم (تقديرك إنت)</label><input type="range" id="growth-daily" min="0" max="100" step="1" value="3"><input type="number" id="growth-daily-num" min="0" max="10000" step="1" value="3" aria-label="أعضاء جدد كل يوم بالأرقام"></div>
+<div class="growth-field"><label for="growth-activity">مستوى نشاط السيرفر</label><select id="growth-activity"><option value="0.6">هادي — افتراض توضيحي: 60٪ من الجدد بيكملوا</option><option value="0.8" selected>متوسط — افتراض توضيحي: 80٪ من الجدد بيكملوا</option><option value="0.95">نشيط — افتراض توضيحي: 95٪ من الجدد بيكملوا</option></select><p style="color:var(--muted);margin:0">النسبة دي افتراض إنت بتختاره للحساب التوضيحي، مش رقم مقاس من سيرفرات حقيقية.</p></div>
+</div>
+<div class="growth-grid" aria-live="polite">
+<div class="card growth-result"><h3>بعد 30 يوم (تقدير)</h3><p class="big" id="growth-30">—</p><p id="growth-30-add"></p></div>
+<div class="card growth-result"><h3>بعد 90 يوم (تقدير)</h3><p class="big" id="growth-90">—</p><p id="growth-90-add"></p></div>
+</div>
+<p class="growth-formula" id="growth-formula"></p>
+</div>
+<h3 style="text-align:center">نصائح من مميزات سند الموجودة في الصفحة دي أصلًا</h3>
+<div class="grid">
+<div class="card"><h3>👋 رحّب بالجدد</h3><p>حدد قناة الترحيب بـ <code>/welcome set-channel</code> عشان العضو الجديد يلاقي ترحيب واضح أول ما يدخل، زي ما هو مشروح في الصفحة دي.</p></div>
+<div class="card"><h3>⭐ كافئ النشاط بالمستويات</h3><p>نظام XP والمستويات بيكافئ النشيطين تلقائيًا، وكل عضو يقدر يشوف مستواه ونقاطه بـ <code>/level rank</code>.</p></div>
+<div class="card"><h3>🎧 موسيقى بتكمل بالمشابه</h3><p>ادخل روم صوتية واكتب <code>شغل</code> واسم أغنية أو مغني، وسند هيكمل لوحده بأغاني شبهها — و<code>التالي</code> للي بعدها و<code>وقف</code> للإيقاف.</p></div>
+<div class="card"><h3>🤖 قناة ذكاء اصطناعي</h3><p>جهّز قناة 🤖-ai بـ <code>/ai setup</code> (لصاحب السيرفر) عشان سند يرد على كل الأعضاء فيها، وتنفيذ الأوامر لصاحب السيرفر بس.</p></div>
+</div>
+<p style="text-align:center;color:var(--muted)">النصائح دي استخدام لمميزات موجودة أصلًا في الصفحة، مش وعد إنها هتزود عدد أعضاء سيرفرك برقم معين.</p>
+</section>
+
 <section id="examples" aria-labelledby="examples-h" class="reveal">
 <h2 id="examples-h">سند يفيد سيرفرك إزاي؟ 🏠<a class="h-anchor" href="#examples" aria-label="رابط مباشر لقسم أمثلة السيرفرات" title="رابط مباشر لقسم أمثلة السيرفرات">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">ثلاثة أمثلة توضيحية لأنواع سيرفرات مختلفة — دي مش سيرفرات حقيقية ولا أسماء ناس، وكل اللي فيها مبني بس على المميزات النادرة المكتوبة في الصفحة دي.</p>
@@ -981,6 +1021,29 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p id="adv-empty" hidden>مفيش سؤال متقدم مطابق لبحثك. جرّب كلمة تانية زي «رول» أو «صلاحيات»، أو امسح البحث عشان تشوف كل الأسئلة.</p>
 </section>
 
+<section id="community" aria-labelledby="community-h" class="reveal">
+<h2 id="community-h">أسئلة المجتمع: صاحب سيرفر بيسأل 💬<a class="h-anchor" href="#community" aria-label="رابط مباشر لقسم أسئلة المجتمع" title="رابط مباشر لقسم أسئلة المجتمع">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">أسئلة ممكن تسألها كصاحب سيرفر قبل ما تضيف سند أو وانت بتظبطه — إجاباتها من محتوى الصفحة دي بس، من غير شهادات مخترعة ولا أرقام مستخدمين.</p>
+<div class="comm-search">
+<div class="field"><label for="comm-search">ابحث في أسئلة المجتمع</label><input type="search" id="comm-search" placeholder="مثال: موسيقى، ترحيب، صلاحيات، خصوصية" autocomplete="off"></div>
+<button type="button" class="btn alt" id="comm-clear">امسح البحث</button>
+</div>
+<p class="status" id="comm-count" role="status" aria-live="polite"></p>
+<div id="comm-list">
+<details data-comm><summary>أبدأ منين؟ وإيه أول خطوات؟</summary><p>من قسم <a href="#start">ابدأ في دقيقة</a>: ضيف سند بزر «ضيف سند لسيرفرك» (لازم يكون عندك صلاحية إدارة السيرفر <code>Manage Server</code>، وده شرط ديسكورد لأي بوت)، وبعدين اكتب <code>/ai setup</code> لتجهيز قناة 🤖-ai، وادخل روم صوتية واكتب <code>شغل</code> واسم مغني. ولو عايز كل الأوامر اكتب <code>/help</code> جوه سيرفرك.</p></details>
+<details data-comm><summary>الموسيقى بتكمل لوحدها إزاي؟ ولازم أكتب كل أغنية؟</summary><p>لا. ادخل روم صوتية واكتب في قناة الأوامر <code>شغل</code> واسم أغنية أو مغني مرة واحدة، وسند هيشغّل ويكمل تلقائيًا بأغاني شبه اللي اخترتها. عايز اللي بعدها اكتب <code>التالي</code>، وعايز تقفل اكتب <code>وقف</code>. لو دخل الروم وسكت، راجع صلاحيتي <code>Connect</code> و<code>Speak</code> لرول سند.</p></details>
+<details data-comm><summary>إزاي أجهّز قناة الذكاء الاصطناعي؟ ومين يقدر يستخدمها؟</summary><p>صاحب السيرفر بيكتب <code>/ai setup</code> مرة واحدة فتتجهز قناة 🤖-ai تلقائيًا. سند بيرد فيها على كل الأعضاء، لكن تنفيذ الأوامر من خلالها لصاحب السيرفر بس عشان الأمان، وبأمان وتأكيد قبل الإجراءات الحساسة. لو القناة ما اتجهزتش، اتأكد إن اللي كتب الأمر هو صاحب السيرفر وإن سند يقدر يدير القنوات (<code>Manage Channels</code>).</p></details>
+<details data-comm><summary>الإدارة بالعربي تشمل إيه؟ والترحيب والمستويات؟</summary><p>حسب الصفحة دي: قفل قنوات وكتم وحظر وتنظيف ورتب وفحص أمان بأوامر عربية واضحة — مثلًا <code>/channel lock</code> بيقفل القناة الحالية وقت السبام أو الخناقة. والترحيب بتحدد قناته بـ <code>/welcome set-channel</code>، ونظام XP والمستويات بيكافئ النشيطين وكل عضو يشوف مستواه بـ <code>/level rank</code>.</p></details>
+<details data-comm><summary>ليه زر الإضافة بيطلب Administrator؟ وإيه الحد الأدنى؟</summary><p>بصراحة: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، وهي أوسع صلاحية. <a href="#perms">حاسبة الصلاحيات</a> في الصفحة دي بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p></details>
+<details data-comm><summary>رول سند لازم يكون فين؟ وإيه اللي ما يقدرش يعمله؟</summary><p>حط رول سند فوق الرولات اللي عايزه يتحكم فيها. وحدوده واضحة: ما يقدرش يلمس روله هو، ولا أي رول أعلى منه، ولا صاحب السيرفر — دي حدود ديسكورد نفسه لأي بوت. فلو أمر إدارة ما اشتغلش على عضو معين، راجع ترتيب الرولات الأول.</p></details>
+<details data-comm><summary>الصفحة دي بتجمع بياناتي؟ وإيه اللي ما أبعتوش أبدًا؟</summary><p>لا. تفضيلات التخصيص وتقدّم خطوات التشغيل وقوائم التحقق والمخططات بتتحفظ على جهازك بس (<code>localStorage</code>)، ومفيش تتبع أو إرسال لبياناتك من الصفحة دي، وحاسبة النمو التوضيحية بتحسب في متصفحك. ومتّبعتش أبدًا كلمة سرك أو توكن أي بوت لأي حد — المطوّر مش هيطلبهم منك.</p></details>
+<details data-comm><summary>هل سند أو حاسبة النمو بيضمنوا نمو سيرفري؟</summary><p>لا. <a href="#growth">حاسبة النمو</a> تقدير حسابي توضيحي بمعادلة معلنة وافتراضات إنت بتختارها، مش وعد. وخطط الإعداد والأسبوع الأول تنظيم لوقتك وخطواتك بس — اللي يتحقق فعليًا بيتوقف على نشاط أعضائك ومحتوى سيرفرك والصلاحيات اللي تفعّلها.</p></details>
+<details data-comm><summary>القوالب المقترحة سند بينشئها لي؟</summary><p>لا. قوالب القنوات والرولز المقترحة في الصفحة دي بتنشئها بنفسك يدويًا في ديسكورد وتعدّلها على ذوقك — الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بـ <code>/ai setup</code>.</p></details>
+<details data-comm><summary>أمر ما اشتغلش، أراجع إيه قبل ما أطلب دعم؟</summary><p>اتأكد إن سند موجود في السيرفر، وإن عنده صلاحية يشوف القناة اللي بتكتب فيها ويرد فيها، وإن روله فوق الرولات اللي بيتحكم فيها. وفي الموسيقى اتأكد إنك داخل روم صوتية وإن <code>Speak</code> مفعّلة. وبعدين جرّب <code>/help</code> عشان تتأكد من صيغة الأمر الصح بالعربي، وقسم <a href="#support">الدعم وحل المشاكل</a> في الصفحة دي فيه خطوات أكتر.</p></details>
+</div>
+<p class="status" id="comm-empty" hidden>مفيش سؤال مطابق لبحثك. جرّب كلمة تانية زي موسيقى أو صلاحيات أو ترحيب، أو امسح البحث عشان تشوف كل الأسئلة.</p>
+</section>
+
 <section id="support" aria-labelledby="support-h" class="reveal">
 <h2 id="support-h">الدعم وحل المشاكل 🛠️<a class="h-anchor" href="#support" aria-label="رابط مباشر لقسم الدعم وحل المشاكل" title="رابط مباشر لقسم الدعم وحل المشاكل">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">حاجة وقفت معاك؟ جرّب الحلول الشائعة دي الأول، ولو لسه واقفة كلّم المطوّر على طول.</p>
@@ -1005,6 +1068,8 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>📈 حاسبة نمو توضيحية وأسئلة مجتمع — 31 ديسمبر 2026</h3><p>الجولة الحادية عشرة لصفحة سند (31 ديسمبر 2026): حاسبة نمو سيرفر توضيحية بمؤشرات لعدد الأعضاء الحالي والجدد يوميًا ومستوى النشاط، بتقدّر العدد بعد 30 و90 يوم بمعادلة معلنة وافتراضات إنت بتختارها — تقدير حسابي مش وعد ولا ضمان نمو — ونصائحها من مميزات الصفحة الموجودة بس (الترحيب والمستويات والموسيقى اللي بتكمل بالمشابه وقناة الذكاء الاصطناعي)، وقسم أسئلة مجتمع لصاحب سيرفر ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس عن البداية والموسيقى و<code>/ai setup</code> والإدارة بالعربي والصلاحيات — بصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى — والخصوصية والحدود، من غير شهادات أو أرقام مستخدمين مخترعة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
+
 <div class="card"><h3>🔎 تدقيق شامل وترتيب أوضح — 31 ديسمبر 2026</h3><p>الجولة العاشرة لصفحة سند (31 ديسمبر 2026): تدقيق شامل نهائي لكل الأقسام والمحاكاة وحاسبة الصلاحيات والاختبار والمخططات والقوالب على عرضي 320 و412 بكسل، وإصلاح روابط داخلية كان تباينها ضعيفًا وهدف لمسها صغيرًا، وأول شاشة أوضح فيها المميزات النادرة الثلاث وزر الإضافة بدري من غير جولة ترحيبية تغطيها، وإعادة ترتيب الأقسام لصاحب سيرفر جديد: المميزات النادرة والإعداد أولًا، ثم الأدوات والقوالب، والدعم والأسئلة في مكان سهل الوصول — من غير حذف أي ميزة ولا كسر روابط الأقسام، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى، والمحاكاة والقصص والأمثلة موسومة توضيحية زي ما هي. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🎉 مخطط فعاليات ونصائح إدارة</h3><p>الجولة التاسعة لصفحة سند: مخطط فعاليات أسبوعي توضيحي — ليلة موسيقى وأسئلة وفيلم أو مسلسل وجلسة مذاكرة وترحيب بالجدد — حسب نوع سيرفرك، بقائمة تحقق محفوظة على جهازك ونسخ أو تنزيل للخطة، موسوم بوضوح إنه أداة تخطيط في الصفحة وإنت اللي بتنفّذ الفعاليات، وقسم نصائح إدارة سيرفر عملية ببحث عربي فوري — كل ده من محتوى الصفحة الموجود بس، من غير أوامر أو مميزات مخترعة، ومع صراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🗂️ قوالب سيرفر كاملة وإعدادات مقترحة</h3><p>الجولة الثامنة لصفحة سند: مكتبة قوالب سيرفر كاملة قابلة للنسخ والتنزيل — ألعاب ومجتمع ودراسة وسيرفر صحاب صغير — فيها اقتراحات قنوات ورولز وأول أوامر، موسومة بوضوح إنك بتنشئها بنفسك يدويًا في ديسكورد وسند مش بينشئها لك ما عدا قناة 🤖-ai بـ <code>/ai setup</code>، وقسم إعدادات مقترحة لكل نوع سيرفر (موسيقى وذكاء اصطناعي وإدارة وترحيب ومستويات) من محتوى الصفحة الموجود بس، مع صراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1050,7 +1115,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -1713,6 +1778,48 @@ if(q){q.addEventListener("input",runTips);
  var clear=document.getElementById("tip-clear");
  if(clear)clear.addEventListener("click",function(){q.value="";runTips();q.focus();});
  runTips();}
+})();
+</script>
+
+<script>
+/* round11: illustrative growth calculator + community questions search (page content only, browser only) */
+(function(){
+"use strict";
+function fmt(n){return Math.round(n).toLocaleString("ar-EG");}
+var cur=document.getElementById("growth-current"),curNum=document.getElementById("growth-current-num"),
+daily=document.getElementById("growth-daily"),dailyNum=document.getElementById("growth-daily-num"),
+act=document.getElementById("growth-activity");
+function clamp(v,min,max){v=parseFloat(v);if(isNaN(v))v=0;return Math.min(max,Math.max(min,v));}
+function calc(){
+ if(!cur)return;
+ var c=clamp(curNum.value,0,1000000),d=clamp(dailyNum.value,0,10000),r=parseFloat(act.value)||0.8;
+ var add30=d*30*r,add90=d*90*r;
+ document.getElementById("growth-30").textContent=fmt(c+add30)+" عضو (تقدير)";
+ document.getElementById("growth-90").textContent=fmt(c+add90)+" عضو (تقدير)";
+ document.getElementById("growth-30-add").textContent="زيادة تقديرية: +"+fmt(add30)+" عضو في 30 يوم";
+ document.getElementById("growth-90-add").textContent="زيادة تقديرية: +"+fmt(add90)+" عضو في 90 يوم";
+ document.getElementById("growth-formula").textContent="المعادلة التوضيحية: العدد الحالي ("+fmt(c)+") + الجدد يوميًا ("+fmt(d)+") × عدد الأيام × نسبة الاستمرار الافتراضية ("+Math.round(r*100)+"٪). مثال 30 يوم: "+fmt(c)+" + "+fmt(d)+" × 30 × "+Math.round(r*100)+"٪ = "+fmt(c+add30)+" تقريبًا. ده تقدير حسابي بافتراضاتك إنت، مش وعد بنمو.";
+}
+function syncRange(){curNum.value=cur.value;dailyNum.value=daily.value;calc();}
+function syncNum(){cur.value=Math.min(10000,clamp(curNum.value,0,1000000));daily.value=Math.min(100,clamp(dailyNum.value,0,10000));calc();}
+if(cur){[cur,daily].forEach(function(el){el.addEventListener("input",syncRange);});
+ [curNum,dailyNum].forEach(function(el){el.addEventListener("input",syncNum);});
+ act.addEventListener("change",calc);calc();}
+var search=document.getElementById("comm-search"),count=document.getElementById("comm-count"),
+empty=document.getElementById("comm-empty"),items=[].slice.call(document.querySelectorAll("[data-comm]"));
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim();}
+function runComm(){
+ var q=norm(search.value),shown=0;
+ items.forEach(function(it){var hit=!q||norm(it.textContent).indexOf(q)!==-1;
+  it.hidden=!hit;if(hit)shown++;});
+ empty.hidden=shown!==0;
+ count.textContent=q?("لقينا "+shown+" من "+items.length+" سؤال مجتمع مطابق لبحثك.")
+  :("كل أسئلة المجتمع: "+items.length+" سؤال. ابحث بكلمة زي موسيقى أو صلاحيات أو خصوصية.");
+}
+if(search){search.addEventListener("input",runComm);
+ document.getElementById("comm-clear").addEventListener("click",function(){search.value="";runComm();search.focus();});
+ runComm();}
 })();
 </script>
 </body>

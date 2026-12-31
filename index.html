@@ -1292,6 +1292,18 @@ html[data-theme="light"] .r15-preset{color:#241703;border-color:#8a5a00}
 html[data-theme="light"] .r15-mini.ghost{color:#241703;border-color:#8a5a00}
 html[data-theme="light"] .r11-tool input[type="datetime-local"]{background:#fff8ea;color:#241703;border-color:#8a5a00}
 html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!important}
+<style>
+/* ===== الجولة السادسة عشرة: مراجعة شهر محلية + حسب شغلك + أدوات إضافية ===== */
+#monthly-review,#by-your-job{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+@media print{#monthly-review,#by-your-job{content-visibility:visible}}
+.r16-form{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:700px){.r16-form{grid-template-columns:1fr 1fr}.r16-form>div:first-child,.r16-form>div:last-child{grid-column:1/-1}}
+.r16-sub{color:var(--ink);margin:20px 0 4px;font-size:1.08rem}
+.r16-note{color:var(--muted);line-height:1.9;margin-top:12px;font-size:.95rem}
+.r16-note strong{color:var(--ink)}
+.r16-job-panel[hidden]{display:none}
+#monthly-review .r12-card input[type="number"]{margin-bottom:4px}
+html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!important}
 </style>
 </head>
 <body>
@@ -1904,6 +1916,111 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
       <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل فئة ليها رابط مباشر بصيغة ‎#age-…‎</p></noscript>
     </section>
 
+    <!-- ===== الجولة السادسة عشرة 1: مراجعة شهرك الشخصية المحلية ===== -->
+    <section class="r12-sec r12-panel" id="monthly-review" aria-labelledby="monthlyReviewTitle">
+      <span class="r12-tag">🗓️ مراجعة شهرك — على جهازك بس</span>
+      <h2 id="monthlyReviewTitle">🗓️ مراجعة شهرك — إيه اللي مشي كويس وإيه اللي جاي؟</h2>
+      <p>راجع شهرك بكلامك انت: إيه اللي مشي كويس، وإيه اللي عايز تحسّنه، وتركيز واحد بس للشهر الجاي، وعدّادات بسيطة بتكتبها بنفسك لأربع حاجات (تسجيل المصاريف، ورد القرآن، الالتزام بمواعيد الأدوية، والأذكار). كل اللي تكتبه بيتحفظ في متصفحك على الجهاز ده فقط (localStorage) — مفيش تتبع، ومفيش أي حاجة بتتبعت للمطور ولا لأي حد، ومفيش إنجازات ولا إحصائيات مخترعة: الأرقام اللي هتشوفها هي أرقامك انت بس، ولو سبت خانة فاضية هتفضل فاضية. تقدر تنسخ مراجعتك أو تصدّرها ملفاً نصياً أو تمسحها كلها في أي وقت. وكل منطقة مربوطة بمنتج حقيقي من كروت الموقع، وزرار تنزيله بيضغط زرار الكارت الأصلي نفسه. الأساسي في كل منتج مجاني، والاشتراك الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته.</p>
+      <div class="r16-form">
+        <div><label for="r16MonthLabel">الشهر اللي بتراجعه</label>
+        <input type="text" id="r16MonthLabel" maxlength="40" placeholder="مثال: ديسمبر 2026" autocomplete="off"></div>
+        <div><label for="r16MonthGood">✅ إيه اللي مشي كويس الشهر ده؟</label>
+        <textarea id="r16MonthGood" maxlength="600" placeholder="اكتب بصراحة ولو حاجة واحدة صغيرة…" autocomplete="off"></textarea></div>
+        <div><label for="r16MonthImprove">🔧 إيه اللي عايز تحسّنه؟</label>
+        <textarea id="r16MonthImprove" maxlength="600" placeholder="من غير لوم — حاجة واحدة قابلة للتنفيذ…" autocomplete="off"></textarea></div>
+        <div><label for="r16MonthFocus">🎯 تركيز واحد بس للشهر الجاي</label>
+        <input type="text" id="r16MonthFocus" maxlength="120" placeholder="مثال: أسجّل مصاريفي كل يوم" autocomplete="off"></div>
+      </div>
+      <h3 class="r16-sub">🔢 عدّاداتك انت — اكتب أرقامك بنفسك</h3>
+      <p class="r16-note">دي مش قياسات من الموقع ولا من البرامج — دي أرقام بتكتبها انت من ذاكرتك أو من سجلاتك، وسيب أي خانة فاضية لو مش عارف أو مش عايز.</p>
+      <div class="r12-grid">
+        <div class="r12-card"><h3>💰 أيام سجّلت فيها مصاريفك</h3><p>من وصف كارت حاسبة المصاريف: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — وليها نسخة ويب.</p>
+          <label for="r16CountExpenses">عدد الأيام (من كتابتك انت)</label>
+          <input type="number" id="r16CountExpenses" min="0" max="31" step="1" inputmode="numeric" placeholder="مثال: 12" autocomplete="off">
+          <div class="r12-row"><button type="button" class="r12-btn" data-r16-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div></div>
+        <div class="r12-card"><h3>📖 أيام ورد القرآن (حفظ أو مراجعة)</h3><p>من وصف كارت حفظ القرآن: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ» — وليه نسخة ويب، والتلاوة مجانية لا يقفلها الاشتراك زي ما هو مكتوب على كارته.</p>
+          <label for="r16CountQuran">عدد الأيام (من كتابتك انت)</label>
+          <input type="number" id="r16CountQuran" min="0" max="31" step="1" inputmode="numeric" placeholder="مثال: 8" autocomplete="off">
+          <div class="r12-row"><button type="button" class="r12-btn" data-r16-download="quran">⬇️ تنزيل حفظ القرآن</button></div></div>
+        <div class="r12-card"><h3>💊 أيام التزمت فيها بمواعيد أدويتك</h3><p>من وصف كارت تذكير الأدوية: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — مساعد تذكير بس، لا يغني عن الطبيب ولا عن تعليماته، وما تغيّرش أي جرعة أو ميعاد من نفسك، ولو حاجة مش واضحة اسأل الطبيب أو الصيدلي.</p>
+          <label for="r16CountMeds">عدد الأيام (من كتابتك انت)</label>
+          <input type="number" id="r16CountMeds" min="0" max="31" step="1" inputmode="numeric" placeholder="مثال: 30" autocomplete="off">
+          <div class="r12-row"><button type="button" class="r12-btn" data-r16-download="meds">⬇️ تنزيل تذكير الأدوية</button></div></div>
+        <div class="r12-card"><h3>🤲 أيام قلت فيها أذكار الصباح والمساء</h3><p>من وصف كارت أذكار وصلاة: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد».</p>
+          <label for="r16CountAdhkar">عدد الأيام (من كتابتك انت)</label>
+          <input type="number" id="r16CountAdhkar" min="0" max="31" step="1" inputmode="numeric" placeholder="مثال: 20" autocomplete="off">
+          <div class="r12-row"><button type="button" class="r12-btn" data-r16-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div></div>
+      </div>
+      <p class="r12-status" id="r16MonthSummary" role="status" aria-live="polite">لسه مفيش مراجعة محفوظة على الجهاز ده — اكتب أول حاجة فوق وهتتحفظ هنا على طول.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r16MonthCopy">📋 انسخ مراجعتي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r16MonthExport">⬇️ صدّرها ملفاً نصياً</button>
+        <button type="button" class="r12-btn r12-ghost" id="r16MonthClear">🗑️ امسح المراجعة كلها</button>
+        <button type="button" class="r12-btn r12-ghost" id="r16MonthShare">↗ شارك قسم المراجعة</button>
+        <button type="button" class="r12-btn r12-ghost" id="r16MonthCopyLink">🔗 انسخ رابط القسم</button>
+      </div>
+      <p class="r12-status" id="r16MonthStatus" role="status" aria-live="polite"></p>
+      <noscript><p>مراجعة الشهر محتاجة جافاسكربت عشان تكتب وتحفظ على جهازك — من غيره مفيش أي بيانات بتتخزن أصلاً، وكروت المنتجات فوق شغالة عادي.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة السادسة عشرة 2: حسب شغلك ===== -->
+    <section class="r12-sec r12-panel" id="by-your-job" aria-labelledby="jobTitle">
+      <span class="r12-tag">💼 ترشيحات حسب شغلك</span>
+      <h2 id="jobTitle">💼 حسب شغلك — إيه الأنسب ليك؟</h2>
+      <p>اختار نوع شغلك وهنرشح لك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. بصراحة: دي اقتراحات للترتيب بس، مش قياس ولا وعد إن المنتج مناسب لكل شخص في الشغلانة — احتياجك انت هو الحكم، وجرّب بنفسك. ولو مفيش منتج يناسب شغلانة بصدق هنقول كده بدل ما نخترع. الأساسي في كل منتج مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته. وكل شغلانة ليها رابط مباشر ينفع يتبعت لحد.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار نوع شغلك">
+        <button type="button" class="r12-btn r12-tab" data-r16-job="employee" aria-pressed="true">🧑‍💼 موظف / مكتب</button>
+        <button type="button" class="r12-btn r12-tab" data-r16-job="shop" aria-pressed="false">🏪 صاحب محل</button>
+        <button type="button" class="r12-btn r12-tab" data-r16-job="student" aria-pressed="false">🎓 طالب</button>
+        <button type="button" class="r12-btn r12-tab" data-r16-job="driver" aria-pressed="false">🚗 سواق / توصيل</button>
+        <button type="button" class="r12-btn r12-tab" data-r16-job="homemaker" aria-pressed="false">🏠 ست بيت / إدارة البيت</button>
+        <button type="button" class="r12-btn r12-tab" data-r16-job="freelancer" aria-pressed="false">💻 شغل حر</button>
+      </div>
+      <div class="r12-grid r16-job-panel" id="job-employee" data-r16-job-panel="employee">
+        <div class="r12-card"><h3>💬 الرد التلقائي</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — ينفع وانت في اجتماع أو شغل مركز. أندرويد فقط بطبيعته، ومفيش منه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>📄 صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — للمستندات والورق اللي بيتصور في الشغل، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — عشان المرتب ما يخلصش من غير ما تعرف راح فين، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — تنبيه قبل كل صلاة عشان ترتّب بريكك.</p><button type="button" class="r12-btn" data-r16-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+      </div>
+      <div class="r12-grid r16-job-panel" id="job-shop" data-r16-job-panel="shop" hidden>
+        <div class="r12-card"><h3>👥 بصمة الموظفين</h3><p>من وصف كارته: «حضور وانصراف الموظفين على تليفون واحد ببصمة التليفون أو PIN كل موظف، مع ساعات وتأخير وإضافي وتقارير وتصدير CSV» — لو عندك عمال في المحل، على تليفون واحد من غير جهاز بصمة خارجي.</p><button type="button" class="r12-btn" data-r16-download="attendance">⬇️ تنزيل بصمة الموظفين</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — متابعة بسيطة للدخل والمصروف، وليها نسخة ويب. بصراحة: دي حاسبة مصاريف شخصية، مش برنامج حسابات أو مخزون للمحلات.</p><button type="button" class="r12-btn" data-r16-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>💬 الرد التلقائي</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — وانت مشغول مع زبون في المحل. أندرويد فقط بطبيعته، ومفيش منه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>🧹 منظّم واتساب</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — صور وفيديوهات الشغل بتاكل المساحة، وانت اللي تقرر إيه يتحذف.</p><button type="button" class="r12-btn" data-r16-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+      </div>
+      <div class="r12-grid r16-job-panel" id="job-student" data-r16-job-panel="student" hidden>
+        <div class="r12-card"><h3>📄 صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — للمحاضرات والملخصات، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — تدريب معلومات عامة في بريك المذاكرة، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ» — ورد صغير جنب المذاكرة، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — لمصروف الجامعة والمواصلات، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+      </div>
+      <div class="r12-grid r16-job-panel" id="job-driver" data-r16-job-panel="driver" hidden>
+        <div class="r12-card"><h3>بصراحة الأول</h3><p>مفيش على الموقع منتج خرائط أو ملاحة أو تتبع مشاوير للسواقين — مش هنخترع لك منتج مش موجود. اللي تحت ده أنسب الموجود فعلاً لشغلانة على الطريق طول اليوم.</p></div>
+        <div class="r12-card"><h3>💬 الرد التلقائي</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — وانت سايق ما تمسكش التليفون أصلاً، وخلي الرد يوصّل إنك مشغول. أندرويد فقط بطبيعته، ومفيش منه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — بنزين وصيانة ودخل المشاوير في مكان واحد، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — عشان ترتّب وقفاتك على مواعيد الصلاة.</p><button type="button" class="r12-btn" data-r16-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+      </div>
+      <div class="r12-grid r16-job-panel" id="job-homemaker" data-r16-job-panel="homemaker" hidden>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — لميزانية البيت والمشتريات، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>💊 تذكير الأدوية</h3><p>من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — ليك أو لحد من العيلة بيتابع معاك. مساعد تذكير بس، لا يغني عن الطبيب ولا عن تعليماته، وما تغيّرش أي جرعة أو ميعاد من نفسك.</p><button type="button" class="r12-btn" data-r16-download="meds">⬇️ تنزيل تذكير الأدوية</button></div>
+        <div class="r12-card"><h3>🤲 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد».</p><button type="button" class="r12-btn" data-r16-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ» — ورد على قد وقتك، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+      </div>
+      <div class="r12-grid r16-job-panel" id="job-freelancer" data-r16-job-panel="freelancer" hidden>
+        <div class="r12-card"><h3>💬 الرد التلقائي</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — وانت مركز في شغل عميل. أندرويد فقط بطبيعته، ومفيش منه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>📄 صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — للمستندات والعقود المصورة، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — دخل الشغل الحر مش ثابت، فصافي الشهر بيفرق، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r16-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>🧹 منظّم واتساب</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — ملفات العملاء بتتراكم، وانت اللي تقرر إيه يتحذف.</p><button type="button" class="r12-btn" data-r16-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+      </div>
+      <p class="r16-note"><strong>ملحوظة صادقة:</strong> الترشيحات دي من وصف الكروت بس، ومفيش قياس لشغلك ولا تتبع — والرد التلقائي أندرويد فقط في كل مكان يظهر فيه هنا.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r16JobShare">↗ شارك ترشيحات شغلانتك</button>
+        <button type="button" class="r12-btn r12-ghost" id="r16JobCopyLink">🔗 انسخ رابط الشغلانة دي</button>
+      </div>
+      <p class="r12-status" id="r16JobStatus" role="status" aria-live="polite"></p>
+      <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل شغلانة ليها رابط مباشر بصيغة ‎#job-…‎</p></noscript>
+    </section>
+
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -2067,6 +2184,7 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
           <li><b>موقع Hamo Dev — الجولة العاشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>تدقيق شامل نهائي للموقع نفسه: أول شاشة أسرع وأوضح (المنتجات والبحث أقرب، والأدوات الإضافية مطوية)، ترتيب أقسام أنسب لأول زيارة (المساعدة والتحديثات أسهل، والأقسام المتقدمة والمحلية بعدين)، وإصلاح تباين وأهداف لمس وروابط عميقة كانت بتقف في مكان غلط — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
+          <li><b>موقع Hamo Dev — الجولة السادسة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «مراجعة شهرك» محلي على جهازك بس بكلامك وعدّادات بتكتبها بنفسك ونسخ وتصدير ومسح، وقسم «حسب شغلك» بترشيحات من وصف الكروت وروابط مباشرة لكل شغلانة، وأدوات إضافية في المتصفح من غير سيرفر (تقسيم فاتورة وبقشيش ونمو بسيط ومركّب توضيحي ومقدّر وقت قراءة عربي وإنجليزي) — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الخامسة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «مخططك الأسبوعي» محلي على جهازك بس بمهام مربوطة بمنتجات حقيقية وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب عمرك» بترشيحات من وصف الكروت وروابط مباشرة لكل فئة، وأدوات إضافية في المتصفح من غير سيرفر (حاسبة زكاة مال تقديرية وحاسبة مساحة وحجم وعدّاد تنازلي)، وتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الرابعة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «عادة يومية صغيرة» محلي على جهازك بس بسلسلة حقيقية وآخر 7 أيام ونسخ وتصدير ومسح، وقسم «على حسب احتياجك» بترشيحات من وصف الكروت وروابط مباشرة لكل احتياج، وأدوات إضافية في المتصفح من غير سيرفر (حاسبة قسط توضيحية ومؤشر كتلة جسم غير طبي ومنظّف نص وحروف)، ومشاركة أغنى للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الثالثة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «تحدي 7 أيام» محلي على جهازك بس بتحديات مربوطة بمنتجات حقيقية وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب مزاجك» بترشيحات من وصف الكروت وروابط مباشرة لكل مزاج، وأدوات إضافية في المتصفح من غير سيرفر (مؤقّت تركيز بومودورو ومحوّل أرقام عربية وإنجليزية وحاسبة أيام وعمر)، وأداء أخف بتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
@@ -2580,6 +2698,8 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السادسة عشرة للموقع (النهارده)</b>
+            <small>قسم «مراجعة شهرك» تراجع فيه شهرك بكلامك انت (اللي مشي كويس، واللي عايز تحسّنه، وتركيز واحد للشهر الجاي) وعدّادات بتكتبها بنفسك لأيام تسجيل المصاريف وورد القرآن والالتزام بمواعيد الأدوية والأذكار، مربوطة بمنتجات حقيقية من الكروت وتنسخها أو تصدّرها أو تمسحها — محفوظة على جهازك بس من غير تتبع ولا إنجازات ولا إحصائيات مخترعة، وتذكير الأدوية مساعد تذكير لا يغني عن الطبيب. وقسم «حسب شغلك» بيرشح منتجات حقيقية للموظف وصاحب المحل والطالب والسواق وست البيت وصاحب الشغل الحر بأسباب من وصف الكروت وروابط مباشرة لكل شغلانة، والاقتراحات مش قياس، والرد التلقائي أندرويد فقط، وبصراحة مفيش منتج خرائط أو ملاحة للسواقين على الموقع. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة تقسيم فاتورة وبقشيش، ومقارنة نمو بسيط ومركّب توضيحية مش نصيحة استثمار، ومقدّر وقت قراءة للنص العربي والإنجليزي)، ومشاركة أغنى للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الخامسة عشرة للموقع (النهارده)</b>
             <small>قسم «مخططك الأسبوعي» تخطط فيه 7 أيام بمهام تكتبها أو تختارها مربوطة بمنتجات حقيقية (مصاريف أو قرآن أو أدوية أو أذكار أو صلاة أو صور PDF) وتعلّم على اللي خلصته وتشوف تقدمك الحقيقي وتنسخه أو تصدّره أو تمسحه — محفوظ على جهازك بس من غير تتبع ولا إنجازات مخترعة، وتذكير الأدوية مساعد تذكير لا يغني عن الطبيب. وقسم «حسب عمرك» بيرشح منتجات حقيقية للأطفال والشباب والكبار وكبار السن بأسباب من وصف الكروت وروابط مباشرة لكل فئة، والاقتراحات مش قياس، وبصراحة مفيش منتج مخصوص للأطفال فالأنسب الموجود أسئلة وذكاء بإشراف الأهل. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة زكاة مال تقديرية 2.5٪ فوق النصاب اللي تكتبه وغير ملزمة شرعياً، وحاسبة مساحة وحجم، وعدّاد تنازلي لتاريخ تختاره)، وتحميل كسول للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الرابعة عشرة للموقع (النهارده)</b>
@@ -2705,6 +2825,8 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
         <a href="#by-your-need">🧭 على حسب احتياجك</a>
         <a href="#weekly-planner">🗓️ مخططك الأسبوعي</a>
         <a href="#by-your-age">🎂 حسب عمرك</a>
+        <a href="#monthly-review">🗓️ مراجعة شهرك</a>
+        <a href="#by-your-job">💼 حسب شغلك</a>
         <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
@@ -2806,6 +2928,23 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
             <button type="button" class="r9-btn r9-btn-primary" id="r14CopyAnnouncement">📋 انسخ إعلان الجولة الرابعة عشرة</button>
           </div>
           <p class="r9-status" id="r14ShareStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="r12-sharebox">
+          <h3>🗓️ شارك مراجعة الشهر و«حسب شغلك»</h3>
+          <p class="r9-muted">شارك قسم «مراجعة شهرك» أو قسم «حسب شغلك» برابطه المباشر — بمشاركة متصفحك لو موجودة، ولو مش موجودة بيتنسخ النص والرابط على طول.</p>
+          <div class="r9-row">
+            <button type="button" class="r9-btn" data-r16-share="monthly">↗ شارك مراجعة الشهر</button>
+            <button type="button" class="r9-btn" data-r16-share="job">↗ شارك «حسب شغلك»</button>
+            <button type="button" class="r9-btn" data-r16-copy-link="monthly">🔗 انسخ رابط مراجعة الشهر</button>
+            <button type="button" class="r9-btn" data-r16-copy-link="job">🔗 انسخ رابط «حسب شغلك»</button>
+          </div>
+          <label class="r9-label" for="r16Announcement">📣 إعلان جاهز للنسخ عن أقسام الجولة السادسة عشرة</label>
+          <textarea class="r9-textarea" id="r16Announcement" readonly aria-label="نص إعلان أقسام الجولة السادسة عشرة الجاهز للنسخ">🗓️ جديد على موقع Hamo Dev من المطور محمد أسامة: راجع شهرك بكلامك وعدّاداتك انت محفوظة على جهازك بس من غير تتبع، وشوف ترشيحات «حسب شغلك» من برامج وألعاب عربية الأساسي فيها مجاني، وأدوات مجانية جديدة في المتصفح (تقسيم فاتورة وبقشيش، ونمو بسيط ومركّب توضيحي، ومقدّر وقت قراءة) — جرّب من هنا: https://sanad-dev-bot.github.io/#monthly-review</textarea>
+          <div class="r9-row">
+            <button type="button" class="r9-btn r9-btn-primary" id="r16CopyAnnouncement">📋 انسخ إعلان الجولة السادسة عشرة</button>
+          </div>
+          <p class="r9-status" id="r16ShareStatus" role="status" aria-live="polite"></p>
         </div>
 
         <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
@@ -2938,7 +3077,7 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
   <section class="r11-sec" id="free-tools" aria-labelledby="freeToolsTitle">
     <div class="wrap"><div class="r11-tools-wrap">
       <h2 id="freeToolsTitle">🧰 أدوات مجانية سريعة</h2>
-      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين. والجديد في الجولة الرابعة عشرة: حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي. والجديد في الجولة الخامسة عشرة: حاسبة زكاة مال تقديرية غير ملزمة شرعياً، وحاسبة مساحة وحجم، وعدّاد تنازلي لتاريخ تختاره.</p>
+      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين. والجديد في الجولة الرابعة عشرة: حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي. والجديد في الجولة الخامسة عشرة: حاسبة زكاة مال تقديرية غير ملزمة شرعياً، وحاسبة مساحة وحجم، وعدّاد تنازلي لتاريخ تختاره. والجديد في الجولة السادسة عشرة: حاسبة تقسيم فاتورة وبقشيش، ومقارنة نمو بسيط ومركّب توضيحية، ومقدّر وقت قراءة للنص العربي والإنجليزي.</p>
       <div class="r11-grid">
         <div class="r11-tool">
           <h3>🔢 عدّاد النص العربي</h3>
@@ -3134,6 +3273,37 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
           <input type="datetime-local" id="r15CountWhen" autocomplete="off">
           <div class="r11-row"><button type="button" class="r11-btn r11-ghost" id="r15CountClear">🧹 امسح ووقّف العدّاد</button></div>
           <div class="r12-out" id="r15CountOut" role="status" aria-live="polite">اختار التاريخ والوقت وهيبدأ العدّ التنازلي هنا.</div>
+        </div>
+        <div class="r11-tool" id="split-bill-tool">
+          <h3>🧾 حاسبة تقسيم فاتورة وبقشيش</h3>
+          <p>اكتب قيمة الفاتورة ونسبة البقشيش وعدد الأشخاص، وهيتحسب البقشيش والإجمالي ونصيب كل واحد على جهازك بس — من غير سيرفر ومن غير تخزين.</p>
+          <label for="r16BillAmount">قيمة الفاتورة (جنيه)</label>
+          <input type="number" id="r16BillAmount" min="0" step="any" inputmode="decimal" placeholder="مثال: 200" autocomplete="off">
+          <label for="r16BillTip">البقشيش (٪)</label>
+          <input type="number" id="r16BillTip" min="0" step="any" inputmode="decimal" placeholder="مثال: 10" autocomplete="off">
+          <label for="r16BillPeople">عدد الأشخاص</label>
+          <input type="number" id="r16BillPeople" min="1" step="1" inputmode="numeric" placeholder="مثال: 4" autocomplete="off">
+          <div class="r12-out" id="r16BillOut" role="status" aria-live="polite">اكتب الفاتورة والبقشيش وعدد الأشخاص وهيظهر التقسيم هنا.</div>
+        </div>
+        <div class="r11-tool" id="growth-tool">
+          <h3>📈 نمو بسيط ولا مركّب؟ (توضيحي)</h3>
+          <p>حساب توضيحي بحت بيوريك الفرق بين الفايدة البسيطة والمركبة على نفس الأرقام: البسيطة = الأصل × (1 + النسبة × السنين)، والمركبة = الأصل × (1 + النسبة)<sup>السنين</sup> بتركيب سنوي. دي رياضيات للتوضيح بس، مش عرض بنكي ولا نصيحة استثمار، ومفيش أي عائد مضمون في الحقيقة.</p>
+          <label for="r16GrowPrincipal">المبلغ الأصلي (جنيه)</label>
+          <input type="number" id="r16GrowPrincipal" min="0" step="any" inputmode="decimal" placeholder="مثال: 10000" autocomplete="off">
+          <label for="r16GrowRate">النسبة السنوية (٪)</label>
+          <input type="number" id="r16GrowRate" min="0" step="any" inputmode="decimal" placeholder="مثال: 10" autocomplete="off">
+          <label for="r16GrowYears">عدد السنين</label>
+          <input type="number" id="r16GrowYears" min="0" step="any" inputmode="decimal" placeholder="مثال: 2" autocomplete="off">
+          <div class="r12-out" id="r16GrowOut" role="status" aria-live="polite">اكتب المبلغ والنسبة والسنين وهيظهر الفرق التوضيحي هنا.</div>
+        </div>
+        <div class="r11-tool" id="reading-time-tool">
+          <h3>📖 مقدّر وقت القراءة (عربي وإنجليزي)</h3>
+          <p>الصق أي نص عربي أو إنجليزي وهنعدّ كلماته ونقدّر وقت قراءته على سرعتك انت (كلمة في الدقيقة). التقدير تقريبي لأن سرعة القراءة بتختلف من شخص لشخص ومن نص لنص، وكل حاجة على جهازك بس من غير تخزين.</p>
+          <label for="r16ReadText">النص</label>
+          <textarea id="r16ReadText" placeholder="الصق النص هنا…" autocomplete="off"></textarea>
+          <label for="r16ReadWpm">سرعتك (كلمة في الدقيقة)</label>
+          <input type="number" id="r16ReadWpm" min="1" step="1" inputmode="numeric" value="200" autocomplete="off">
+          <div class="r12-out" id="r16ReadOut" role="status" aria-live="polite">الصق نصاً وهيظهر عدد كلماته ووقت قراءته التقديري هنا.</div>
         </div>
     </div></div>
   </section>
@@ -8441,6 +8611,322 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       init();
       var m = /^#age-(kids|youth|adults|seniors)$/.exec(hash);
       if (m) selectAge(m[1], false);
+    }
+  }
+  window.addEventListener('hashchange', hashInit);
+  hashInit();
+})();
+</script>
+<script>
+/* ===== الجولة السادسة عشرة: مراجعة شهر محلية + حسب شغلك + أدوات إضافية + مشاركة (كله محلي، تهيئة كسولة) ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = document.querySelector('a.apk-download[data-apk^="' + key + '-"]');
+    if (orig) orig.click();
+    return !!orig;
+  }
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  function shareOrCopy(title, text, url, statusEl) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { if (statusEl) statusEl.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+        function (err) { if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, statusEl, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+    } else {
+      copyText(text + ' ' + url, statusEl, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+
+  /* ---------- 1) مراجعة شهرك الشخصية المحلية ---------- */
+  var MONTH_KEY = 'hamodev-monthly-review-v1';
+  var MONTH_FIELDS = [
+    ['label', 'r16MonthLabel'], ['good', 'r16MonthGood'], ['improve', 'r16MonthImprove'],
+    ['focus', 'r16MonthFocus'], ['expenses', 'r16CountExpenses'], ['quran', 'r16CountQuran'],
+    ['meds', 'r16CountMeds'], ['adhkar', 'r16CountAdhkar']
+  ];
+  function monthData() {
+    var d = {};
+    MONTH_FIELDS.forEach(function (f) { var el = $(f[1]); d[f[0]] = el ? el.value.trim() : ''; });
+    return d;
+  }
+  function monthText(d) {
+    var lines = ['🗓️ مراجعة شهري' + (d.label ? ' — ' + d.label : '') + ' (من موقع Hamo Dev، محفوظة على جهازي بس)'];
+    if (d.good) lines.push('✅ اللي مشي كويس: ' + d.good);
+    if (d.improve) lines.push('🔧 اللي عايز أحسّنه: ' + d.improve);
+    if (d.focus) lines.push('🎯 تركيزي الشهر الجاي: ' + d.focus);
+    var counts = [];
+    if (d.expenses !== '') counts.push('أيام تسجيل المصاريف: ' + d.expenses);
+    if (d.quran !== '') counts.push('أيام ورد القرآن: ' + d.quran);
+    if (d.meds !== '') counts.push('أيام الالتزام بمواعيد الأدوية: ' + d.meds);
+    if (d.adhkar !== '') counts.push('أيام أذكار الصباح والمساء: ' + d.adhkar);
+    if (counts.length) lines.push('🔢 عدّاداتي (أنا اللي كاتبها): ' + counts.join('، '));
+    return lines.join('\n');
+  }
+  function monthSummary(d) {
+    var filled = MONTH_FIELDS.filter(function (f) { return d[f[0]] !== ''; }).length;
+    var el = $('r16MonthSummary');
+    if (!el) return;
+    if (!filled) {
+      el.textContent = 'لسه مفيش مراجعة محفوظة على الجهاز ده — اكتب أول حاجة فوق وهتتحفظ هنا على طول.';
+      return;
+    }
+    var counts = [];
+    if (d.expenses !== '') counts.push('مصاريف ' + d.expenses + ' يوم');
+    if (d.quran !== '') counts.push('قرآن ' + d.quran + ' يوم');
+    if (d.meds !== '') counts.push('أدوية ' + d.meds + ' يوم');
+    if (d.adhkar !== '') counts.push('أذكار ' + d.adhkar + ' يوم');
+    el.textContent = 'مراجعتك محفوظة على الجهاز ده بس' + (d.label ? ' (' + d.label + ')' : '') +
+      (counts.length ? ' — عدّاداتك زي ما كتبتها انت: ' + counts.join('، ') + '.' : '.') +
+      (d.focus ? ' وتركيزك الجاي: ' + d.focus : '');
+  }
+  function initMonthly() {
+    var status = $('r16MonthStatus');
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(MONTH_KEY) || 'null'); } catch (e) { saved = null; }
+    if (saved && typeof saved === 'object') {
+      MONTH_FIELDS.forEach(function (f) {
+        var el = $(f[1]);
+        if (el && typeof saved[f[0]] === 'string') el.value = saved[f[0]];
+      });
+    }
+    monthSummary(monthData());
+    MONTH_FIELDS.forEach(function (f) {
+      var el = $(f[1]);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        var d = monthData();
+        var any = MONTH_FIELDS.some(function (x) { return d[x[0]] !== ''; });
+        try {
+          if (any) localStorage.setItem(MONTH_KEY, JSON.stringify(d));
+          else localStorage.removeItem(MONTH_KEY);
+        } catch (e) {}
+        monthSummary(d);
+        if (status) status.textContent = any ? 'اتحفظت على جهازك بس ✅' : '';
+      });
+    });
+    document.querySelectorAll('#monthly-review [data-r16-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r16-download')); });
+    });
+    var copyBtn = $('r16MonthCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(monthText(monthData()), status, 'اتنسخت مراجعتك كاملة ✅ الصقها في أي مكان.');
+    });
+    var exportBtn = $('r16MonthExport');
+    if (exportBtn) exportBtn.addEventListener('click', function () {
+      var blob = new Blob([monthText(monthData()) + '\n'], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamo-dev-monthly-review.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      if (status) status.textContent = 'اتصدّرت مراجعتك ملفاً نصياً على جهازك ✅';
+    });
+    var clearBtn = $('r16MonthClear');
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      MONTH_FIELDS.forEach(function (f) { var el = $(f[1]); if (el) el.value = ''; });
+      try { localStorage.removeItem(MONTH_KEY); } catch (e) {}
+      monthSummary(monthData());
+      if (status) status.textContent = 'اتمسحت المراجعة كلها من الجهاز ده 🗑️';
+    });
+    var shareBtn = $('r16MonthShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('مراجعة شهرك — Hamo Dev',
+        '🗓️ راجع شهرك على موقع Hamo Dev من المطور محمد أسامة: إيه اللي مشي كويس وإيه اللي جاي، محفوظة على جهازك بس من غير تتبع، من هنا:',
+        SITE + '#monthly-review', status);
+    });
+    var linkBtn = $('r16MonthCopyLink');
+    if (linkBtn) linkBtn.addEventListener('click', function () {
+      copyText(SITE + '#monthly-review', status, 'اتنسخ رابط قسم مراجعة الشهر ✅');
+    });
+  }
+
+  /* ---------- 2) حسب شغلك ---------- */
+  var JOBS = {
+    employee: 'موظف / مكتب 🧑‍💼', shop: 'صاحب محل 🏪', student: 'طالب 🎓',
+    driver: 'سواق / توصيل 🚗', homemaker: 'ست بيت / إدارة البيت 🏠', freelancer: 'شغل حر 💻'
+  };
+  var currentJob = 'employee';
+  function selectJob(key, updateHash) {
+    if (!JOBS[key]) key = 'employee';
+    currentJob = key;
+    document.querySelectorAll('[data-r16-job]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r16-job') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r16-job-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r16-job-panel') !== key;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#job-' + key); } catch (e) {}
+    }
+  }
+  function initJob() {
+    document.querySelectorAll('[data-r16-job]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectJob(btn.getAttribute('data-r16-job'), true);
+        var st = $('r16JobStatus');
+        if (st) st.textContent = 'دي ترشيحات «' + JOBS[currentJob] +
+          '» من وصف الكروت — اقتراحات بس مش قياس، واحتياجك هو الحكم. الرابط المباشر: ' + SITE + '#job-' + currentJob;
+      });
+    });
+    document.querySelectorAll('#by-your-job [data-r16-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r16-download')); });
+    });
+    var shareBtn = $('r16JobShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('حسب شغلك — Hamo Dev',
+        '💼 ترشيحات «حسب شغلك» لـ' + JOBS[currentJob] + ' من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        SITE + '#job-' + currentJob, $('r16JobStatus'));
+    });
+    var copyBtn = $('r16JobCopyLink');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(SITE + '#job-' + currentJob, $('r16JobStatus'), 'اتنسخ رابط الشغلانة دي ✅');
+    });
+  }
+
+  /* ---------- 3) أدوات إضافية محلية ---------- */
+  function fmtNum(n) {
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function initTools() {
+    /* تقسيم فاتورة وبقشيش */
+    var bill = $('r16BillAmount'), tip = $('r16BillTip'), people = $('r16BillPeople'), billOut = $('r16BillOut');
+    if (bill && tip && people && billOut) {
+      var calcBill = function () {
+        var amount = parseFloat(bill.value), tipPct = parseFloat(tip.value), n = parseInt(people.value, 10);
+        if (!(amount >= 0) || !(tipPct >= 0) || !(n >= 1)) {
+          billOut.textContent = 'اكتب قيمة فاتورة (صفر أو أكتر) ونسبة بقشيش (صفر أو أكتر) وعدد أشخاص واحد على الأقل، وهيظهر التقسيم هنا.';
+          return;
+        }
+        var tipVal = amount * tipPct / 100, total = amount + tipVal;
+        billOut.textContent = 'البقشيش: ' + fmtNum(tipVal) + ' جنيه (' + fmtNum(tipPct) + '٪ من ' + fmtNum(amount) +
+          ' جنيه) — الإجمالي: ' + fmtNum(total) + ' جنيه — نصيب كل واحد من ' + n + ': ' + fmtNum(total / n) + ' جنيه.';
+      };
+      [bill, tip, people].forEach(function (el) { el.addEventListener('input', calcBill); });
+    }
+    /* نمو بسيط مقابل مركّب (توضيحي) */
+    var principal = $('r16GrowPrincipal'), rate = $('r16GrowRate'), years = $('r16GrowYears'), growOut = $('r16GrowOut');
+    if (principal && rate && years && growOut) {
+      var calcGrow = function () {
+        var p = parseFloat(principal.value), r = parseFloat(rate.value), y = parseFloat(years.value);
+        if (!(p >= 0) || !(r >= 0) || !(y >= 0)) {
+          growOut.textContent = 'اكتب مبلغاً ونسبة سنوية وعدد سنين (كلها صفر أو أكتر) وهيظهر الفرق التوضيحي هنا.';
+          return;
+        }
+        var simple = p * (1 + r / 100 * y);
+        var compound = p * Math.pow(1 + r / 100, y);
+        growOut.textContent = 'توضيحي بس: بالبسيطة يبقى ' + fmtNum(simple) + ' جنيه، وبالمركبة (تركيب سنوي) يبقى ' +
+          fmtNum(compound) + ' جنيه — الفرق ' + fmtNum(compound - simple) + ' جنيه على ' + fmtNum(p) +
+          ' جنيه بنسبة ' + fmtNum(r) + '٪ لمدة ' + y + ' سنة. دي رياضيات للتوضيح، مش عرض ولا نصيحة استثمار.';
+      };
+      [principal, rate, years].forEach(function (el) { el.addEventListener('input', calcGrow); });
+    }
+    /* مقدّر وقت القراءة عربي/إنجليزي */
+    var readText = $('r16ReadText'), readWpm = $('r16ReadWpm'), readOut = $('r16ReadOut');
+    if (readText && readWpm && readOut) {
+      var calcRead = function () {
+        var text = readText.value.trim();
+        var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        var wpm = parseFloat(readWpm.value);
+        if (!words) {
+          readOut.textContent = 'الصق نصاً وهيظهر عدد كلماته ووقت قراءته التقديري هنا.';
+          return;
+        }
+        if (!(wpm > 0)) {
+          readOut.textContent = 'النص ' + words + ' كلمة — اكتب سرعتك (كلمة في الدقيقة، أكبر من صفر) عشان نقدّر الوقت.';
+          return;
+        }
+        var minutes = words / wpm;
+        var wholeMin = Math.floor(minutes), sec = Math.round((minutes - wholeMin) * 60);
+        if (sec === 60) { wholeMin += 1; sec = 0; }
+        var timeLabel = wholeMin > 0
+          ? wholeMin + ' دقيقة' + (sec ? ' و' + sec + ' ثانية' : '')
+          : sec + ' ثانية';
+        readOut.textContent = 'النص ' + words + ' كلمة — وقت قراءته التقديري على سرعتك (' + wpm +
+          ' كلمة/دقيقة): حوالي ' + timeLabel + '. تقدير تقريبي، سرعة القراءة بتختلف من شخص لشخص.';
+      };
+      [readText, readWpm].forEach(function (el) { el.addEventListener('input', calcRead); });
+    }
+  }
+
+  /* ---------- 4) مشاركة الأقسام الجديدة من قسم المشاركة ---------- */
+  function initShare() {
+    var status = $('r16ShareStatus');
+    var targets = {
+      monthly: {
+        title: 'مراجعة شهرك — Hamo Dev',
+        text: '🗓️ راجع شهرك على موقع Hamo Dev من المطور محمد أسامة: إيه اللي مشي كويس وإيه اللي جاي، محفوظة على جهازك بس من غير تتبع، من هنا:',
+        url: SITE + '#monthly-review'
+      },
+      job: {
+        title: 'حسب شغلك — Hamo Dev',
+        text: '💼 ترشيحات «حسب شغلك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        url: SITE + '#by-your-job'
+      }
+    };
+    document.querySelectorAll('[data-r16-share]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r16-share')];
+        if (t) shareOrCopy(t.title, t.text, t.url, status);
+      });
+    });
+    document.querySelectorAll('[data-r16-copy-link]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r16-copy-link')];
+        if (t) copyText(t.url, status, 'اتنسخ الرابط المباشر ✅');
+      });
+    });
+    var copyAnn = $('r16CopyAnnouncement');
+    if (copyAnn) copyAnn.addEventListener('click', function () {
+      copyText($('r16Announcement').value, status, 'اتنسخ إعلان الجولة السادسة عشرة كامل ✅ الصقه في أي مكان.');
+    });
+  }
+
+  /* تهيئة كسولة: الأقسام الجديدة ما تتهيأش إلا لما تقرب من الشاشة أو تتلمس أو ييجي رابطها المباشر */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    initMonthly(); initJob(); initTools(); initShare();
+  }
+  var watched = ['monthly-review', 'by-your-job', 'free-tools', 'share-tools']
+    .map(function (id) { return $(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); init(); }
+    }, { rootMargin: '900px' });
+    watched.forEach(function (el) { io.observe(el); });
+  } else if (window.requestIdleCallback) {
+    requestIdleCallback(init, { timeout: 3000 });
+  } else {
+    setTimeout(init, 800);
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inited && e.target && e.target.closest &&
+          e.target.closest('#monthly-review,#by-your-job,#free-tools,#share-tools')) init();
+    }, true);
+  });
+  function hashInit() {
+    var hash = location.hash || '';
+    if (/^#(monthly-review|by-your-job|free-tools|share-tools|job-(employee|shop|student|driver|homemaker|freelancer)|split-bill-tool|growth-tool|reading-time-tool)$/.test(hash)) {
+      init();
+      var m = /^#job-(employee|shop|student|driver|homemaker|freelancer)$/.exec(hash);
+      if (m) selectJob(m[1], false);
     }
   }
   window.addEventListener('hashchange', hashInit);

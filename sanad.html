@@ -271,6 +271,16 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
  .mod-search .field{flex:1 1 220px}
  .mod-card p{overflow-wrap:anywhere}
  @media print{.support-actions,.mod-search{display:none!important}}
+ /* round16: server partnership planner + thank-you templates */
+ .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+ .partner-focus{color:var(--muted);overflow-wrap:anywhere}
+ .partner-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+ #partner-planner .step-check input{width:44px;height:44px;accent-color:var(--accent)}
+ #partner-planner .week-types input{width:44px;height:44px;accent-color:var(--accent);flex:none}
+ .thanks-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+ .thanks-search .field{flex:1 1 220px}
+ .thanks-card p{overflow-wrap:anywhere}
+ @media print{.partner-actions,.thanks-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
@@ -1266,6 +1276,117 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p class="status" id="mod-empty" hidden>مفيش قالب رسالة مشرف مطابق لبحثك. جرّب كلمة زي تنبيه أو قواعد أو نقاش أو شكر.</p>
 </section>
 
+
+<section id="partner-planner" aria-labelledby="partner-planner-h" class="reveal">
+<h2 id="partner-planner-h">مخطط شراكات بين السيرفرات 🤝<a class="h-anchor" href="#partner-planner" aria-label="رابط مباشر لقسم مخطط شراكات السيرفرات" title="رابط مباشر لقسم مخطط شراكات السيرفرات">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط توضيحي في الصفحة دي بس — مش إدارة شراكات تلقائية جوه البوت.</strong> سند ما بيدوّرش على سيرفرات شريكة ولا بيبعت عروض شراكة ولا بينشر إعلانات متبادلة ولا بيتابع الاتفاقات لوحده؛ إنت صاحب السيرفر اللي بيختار الشريك وبيكلّمه وبيتفق معاه وبينشر الإعلان بنفسه يدويًا في ديسكورد. الخطوات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات شراكة مخترعة، ومفيش وعد بأعضاء جدد أو نمو — نتيجة أي شراكة بتتوقف عليك وعلى السيرفر الشريك وأعضائكم.</p>
+<div class="panel">
+<p style="margin:0"><strong>نوع سيرفرك</strong> — بيغيّر تركيز كل خطوة شراكة تحت، واختيارك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان.</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط الشراكات">
+<label><input type="radio" name="partner-type" value="games" checked> 🎮 سيرفر ألعاب</label>
+<label><input type="radio" name="partner-type" value="community"> 💬 سيرفر مجتمع</label>
+<label><input type="radio" name="partner-type" value="study"> 📚 سيرفر دراسة</label>
+<label><input type="radio" name="partner-type" value="friends"> 🏠 سيرفر صحاب</label>
+</div>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="partner-progress-label">تقدّم مخطط شراكات السيرفرات: 0 من 12 خطوة</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم مخطط شراكات السيرفرات" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="partner-progress"><div class="progress-fill" id="partner-progress-fill"></div></div>
+<p class="status" id="partner-status" role="status" aria-live="polite"></p>
+</div>
+<div class="partner-grid">
+<div class="card plan-card step-card"><p class="plan-when">خطوة 1 — 🎯 اختار شريك مناسب وجهّز سيرفرك</p><h3>دوّر على سيرفر شبهك قبل ما تكلّم حد</h3><p>إنت اللي بتدوّر بنفسك على سيرفرات قريبة من اهتمام أعضائك وبتزورها كضيف محترم الأول: شوف نشاطها وقواعدها وجوّها، ومتدخلش تعلن عن سيرفرك من غير إذن — ده سبام وممكن يبوّظ العلاقة قبل ما تبدأ. قبل التواصل جهّز بيتك: قناة ترحيب واضحة بـ <code>/welcome set-channel</code> تستقبل اللي جايين من الشريك، و<code>/help</code> يعرض كل أوامر سند بالعربي لأي زائر جديد، وقناة 🤖-ai بـ <code>/ai setup</code> ترد على أسئلتهم العامة — تنفيذ الأوامر من القناة لصاحب السيرفر بس.</p><p class="partner-focus" data-partner-focus="1"></p><label class="step-check"><input type="checkbox" class="partner-task"> حدّدت سيرفرات شريكة محتملة بنفسي وزارتّها كضيف</label><label class="step-check"><input type="checkbox" class="partner-task"> راجعت قناة الترحيب بـ /welcome set-channel</label><label class="step-check"><input type="checkbox" class="partner-task"> جهّزت قناة 🤖-ai بـ /ai setup لأسئلة الزوار</label></div>
+<div class="card plan-card step-card"><p class="plan-when">خطوة 2 — ✉️ ابعت اقتراح شراكة محترم</p><h3>كلّم صاحب السيرفر في الخاص، مش في العام</h3><p>التواصل شغلك إنت يدويًا: كلّم صاحب السيرفر الشريك أو مشرف عنده في الخاص، عرّف بنفسك وبسيرفرك باختصار، واقترح فايدة متبادلة واضحة من غير ضغط ولا إلحاح، ولو رفض أو ما ردّش اقبل ده باحترام ومتكررش الرسالة. القالب اللي تحت جاهز للنسخ أو التنزيل — املأ اللي بين القوسين وعدّله على ذوقك، وإنت اللي بتبعته بنفسك، وسند لا يبعته تلقائيًا.</p>
+<pre class="tpl-pre" id="partner-proposal-text">🤝 اقتراح شراكة بين سيرفرين
+رسالة بيبعتها صاحب السيرفر بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا يبعتها تلقائيًا.
+
+أهلًا [اسم صاحب السيرفر الشريك]، أنا [اسمك] صاحب سيرفر [اسم سيرفرك]، وهو سيرفر [نوع سيرفرك واهتمامه باختصار].
+زُرت سيرفركم [اسم السيرفر الشريك] وعجبني [حاجة حقيقية عجبتك فيه]، وحاسس إن أعضاءنا ممكن يستفيدوا من بعض.
+اقتراحي شراكة بسيطة ومتبادلة:
+- كل سيرفر ينشر إعلان تعريف بالتاني في [قناة الإعلانات أو الشراكات] في ميعاد نتفق عليه.
+- فعالية مشتركة خفيفة من اختيارنا، زي ليلة موسيقى أو أسئلة، وكل واحد يعلن عنها عند أعضائه بنفسه.
+- احترام قواعد السيرفرين: ممنوع السبام أو الإعلان من غير إذن، وأي مشكلة تتحل بين الإدارتين في الخاص.
+لو الفكرة مناسبة لك نتفق على التفاصيل والمواعيد، ولو مش مناسبة دلوقتي مفيش أي مشكلة، وشكرًا لوقتك على أي حال!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-partner-copy="proposal">انسخ رسالة الاقتراح</button><button type="button" class="copy-btn" data-partner-export="proposal">⬇️ نزّلها ملف نصي</button></div>
+<p class="partner-focus" data-partner-focus="2"></p><label class="step-check"><input type="checkbox" class="partner-task"> ملأت قالب الاقتراح بمعلومات حقيقية عن سيرفري</label><label class="step-check"><input type="checkbox" class="partner-task"> بعتّ الاقتراح بنفسي لصاحب السيرفر الشريك في الخاص</label><label class="step-check"><input type="checkbox" class="partner-task"> اتفقت على حدود الشراكة وقواعدها بوضوح</label></div>
+<div class="card plan-card step-card"><p class="plan-when">خطوة 3 — 📣 خطة إعلان متبادل</p><h3>كل واحد يعلن عند أعضائه بنفسه</h3><p>اتفقوا على نص الإعلان وميعاده وقناته، وكل صاحب سيرفر ينشر إعلان الشريك بنفسه يدويًا في سيرفره — سند لا ينشر الإعلانات المتبادلة تلقائيًا. خلي الإعلان صادق وقصير: السيرفر التاني بيقدّم إيه فعلًا، من غير أرقام أعضاء أو وعود مش حقيقية. ولو عملتوا فعالية مشتركة، الموسيقى اللي بتكمل بالمشابه بـ <code>شغل</code> واسم مغني تنفع ليلة سمع مشتركة في روم صوتية، ونظام XP والمستويات بـ <code>/level rank</code> يشجّع الجدد يشاركوا — تشجيع عام، مش وعد بنتيجة معينة.</p><p class="partner-focus" data-partner-focus="3"></p><label class="step-check"><input type="checkbox" class="partner-task"> اتفقت على نص الإعلان المتبادل وميعاده وقناته</label><label class="step-check"><input type="checkbox" class="partner-task"> نشرت إعلان الشريك بنفسي يدويًا في سيرفري</label><label class="step-check"><input type="checkbox" class="partner-task"> رحّبت بالجايين من الشريك وعرّفتهم بـ /help</label></div>
+<div class="card plan-card step-card"><p class="plan-when">خطوة 4 — 🔁 متابعة ومراجعة الشراكة</p><h3>تابع بهدوء وراجع كل فترة</h3><p>المتابعة يدوية بينك وبين الشريك: اسأل كل فترة إذا الإعلان لسه موجود والفعاليات شغالة، واشكره على التعاون، ولو ظهر سبام أو خناقة بسبب زوار جدد فالإدارة والحماية بالعربي فيها <code>/channel lock</code> يقفل القناة الحالية لحد ما تهدى — جرّبه الأول في قناة تجريبية واتأكد إن رول سند فوق الرولات اللي هيتحكم فيها. ولو الشراكة ما نفعش الطرفين، انهوها باحترام وبكلمة شكر، من غير ما حد يعلن عن التاني بالسلب.</p><p class="partner-focus" data-partner-focus="4"></p><label class="step-check"><input type="checkbox" class="partner-task"> حدّدت ميعاد متابعة دورية مع السيرفر الشريك</label><label class="step-check"><input type="checkbox" class="partner-task"> شكرت الشريك على التعاون بنفسي</label><label class="step-check"><input type="checkbox" class="partner-task"> راجعت إن الشراكة نافعة الطرفين ولا محتاجة تعديل</label></div>
+</div>
+<div class="partner-actions">
+<button type="button" class="btn" id="partner-download">⬇️ نزّل مخطط الشراكات ملف نصي</button>
+<button type="button" class="btn alt" id="partner-copy">انسخ مخطط الشراكات</button>
+<button type="button" class="btn alt" id="partner-reset">ابدأ المخطط من الأول</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش إدارة شراكات جوه البوت، وإنت اللي بتختار الشريك وبتكلّمه وبتعلن وبتتابع بنفسك. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
+</div>
+</section>
+
+<section id="thank-you" aria-labelledby="thank-you-h" class="reveal">
+<h2 id="thank-you-h">رسائل شكر وتقدير جاهزة 💛<a class="h-anchor" href="#thank-you" aria-label="رابط مباشر لقسم رسائل الشكر والتقدير" title="رابط مباشر لقسم رسائل الشكر والتقدير">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بينشرها صاحب السيرفر يدويًا</span><br>خمسة قوالب شكر وتقدير جاهزة للنسخ أو التنزيل: شكر للأعضاء النشيطين، وشكر للمشرفين، وشكر لسيرفر شريك، واحتفال بإنجاز أو مرحلة، وشكر لعضو ساعد غيره. <strong>صاحب السيرفر هو اللي بينشرها بنفسه يدويًا في ديسكورد</strong> بعد ما يملأ اللي بين القوسين ويعدّلها على ذوق الموقف — <strong>سند لا ينشرها ولا يبعتها تلقائيًا</strong>. القوالب مفيهاش أرقام أعضاء ولا شهادات ولا أسماء مخترعة: اللي بين القوسين أماكن فاضية إنت بتملأها بمعلومات حقيقية من سيرفرك، وذكر أوامر سند جواها (زي <code>/level rank</code> و<code>/help</code>) بس عشان توجّه الأعضاء للمميزات الموصوفة أصلًا في الصفحة دي.</p>
+<p style="text-align:center;color:var(--muted)">وبصراحة في الصلاحيات: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا — فبعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p>
+<div class="thanks-search">
+<div class="field"><label for="thanks-search">ابحث في قوالب رسائل الشكر</label><input type="search" id="thanks-search" placeholder="مثال: أعضاء، مشرفين، شريك، إنجاز…" autocomplete="off"></div>
+<button type="button" class="copy-btn" id="thanks-clear">مسح البحث</button>
+</div>
+<p class="status" id="thanks-status" role="status" aria-live="polite"></p>
+<div class="grid" id="thanks-grid">
+<article class="card thanks-card" data-thanks-card="active"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🌟 شكر للأعضاء النشيطين</h3>
+<p>شكر علني للأعضاء اللي بيحرّكوا السيرفر وبيخلوا جوّه حلو.</p>
+<pre class="tpl-pre" id="thanks-text-active">🌟 شكر كبير لأعضاء [اسم السيرفر] النشيطين!
+رسالة بينشرها صاحب السيرفر بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا ينشرها تلقائيًا.
+
+شكرًا لكل عضو بيشارك وبيساعد وبيخلي السيرفر ده مكان حلو نقضي فيه وقتنا، وخصوصًا [أسماء أو منشنات الأعضاء اللي عايز تشكرهم].
+نشاطكم في [القنوات أو الفعاليات اللي شاركوا فيها] هو اللي بيحرّك المكان فعلًا.
+اللي عايز يشوف مستواه ونقاطه يكتب /level rank، واللي تايه في الأوامر يكتب /help ويشوفها كلها بالعربي.
+فخورين بيكم، وكمّلوا على كده يا أبطال!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="active">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="active">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card thanks-card" data-thanks-card="mods"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🧑‍✈️ شكر للمشرفين</h3>
+<p>تقدير لفريق الإشراف على شغلهم اللي غالبًا بيحصل ورا الكواليس.</p>
+<pre class="tpl-pre" id="thanks-text-mods">🧑‍✈️ شكر وتقدير لفريق إشراف [اسم السيرفر]
+رسالة بينشرها صاحب السيرفر بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا ينشرها تلقائيًا.
+
+شكرًا يا فريق على مجهودكم في [الفترة أو الموقف اللي بتشكرهم عليه]: استقبال الجدد، وتهدئة النقاشات، ومتابعة طلبات الأعضاء أول بأول.
+الشغل اللي بتعملوه ورا الكواليس هو اللي مخلي السيرفر منظم وآمن للكل، وخصوصًا [أسماء أو منشنات المشرفين].
+خدوا وقتكم وارتاحوا، ولو حد محتاج إجازة أو تبديل وردية يقولنا في الخاص.
+ممتن ليكم واحد واحد!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="mods">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="mods">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card thanks-card" data-thanks-card="partner"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🤝 شكر لسيرفر شريك</h3>
+<p>شكر علني لسيرفر شريك على تعاون أو فعالية مشتركة.</p>
+<pre class="tpl-pre" id="thanks-text-partner">🤝 شكر كبير لسيرفر [اسم السيرفر الشريك] وإدارته!
+رسالة بينشرها صاحب السيرفر بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا ينشرها تلقائيًا.
+
+شكرًا على التعاون في [الفعالية أو الشراكة اللي بتشكرهم عليها]، وعلى استقبال أعضائنا عندكم بالترحاب.
+التعاون المحترم بين السيرفرات بيخلي التجربة أحلى للكل، وسعداء إننا اشتغلنا معاكم.
+أهلًا بأعضاء [اسم السيرفر الشريك] عندنا في أي وقت، واللي جديد يكتب /help عشان يشوف أوامر سند بالعربي.
+لتعاون جاي أجمل بإذن الله!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="partner">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="partner">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card thanks-card" data-thanks-card="milestone"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🎉 احتفال بإنجاز أو مرحلة</h3>
+<p>احتفال بمرحلة وصلها السيرفر — إنت بتملأ الإنجاز الحقيقي بنفسك.</p>
+<pre class="tpl-pre" id="thanks-text-milestone">🎉 وصلنا لمرحلة جديدة في [اسم السيرفر]!
+رسالة بينشرها صاحب السيرفر بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا ينشرها تلقائيًا.
+
+النهاردة بنحتفل بـ [الإنجاز أو المرحلة الحقيقية اللي وصلتوا لها]، وده ما حصلش غير بيكم وبمشاركتكم.
+شكرًا لكل عضو كان جزء من الرحلة دي، من أول يوم لحد النهاردة.
+هنحتفل بـ [طريقة الاحتفال اللي اخترتها، زي ليلة موسيقى أو فعالية] في [الميعاد]، وأهلًا بالكل.
+اللي جاي أحلى بيكم، كمّلوا معانا!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="milestone">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="milestone">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card thanks-card" data-thanks-card="helper"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🫶 شكر لعضو ساعد غيره</h3>
+<p>تقدير لعضو وقف جنب زميله أو ساعد عضو جديد من غير ما يُطلب منه.</p>
+<pre class="tpl-pre" id="thanks-text-helper">🫶 شكر خاص لـ [اسم العضو أو منشنه]!
+رسالة بينشرها صاحب السيرفر بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا ينشرها تلقائيًا.
+
+شكرًا إنك ساعدت [اسم العضو اللي اتساعد أو وصف الموقف] في [الموقف اللي حصل] من غير ما حد يطلب منك.
+الروح دي هي اللي بتخلي [اسم السيرفر] مكان الناس تحب ترجع له.
+ربنا يجازيك خير، وخلّيك دايمًا كده يا بطل!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="helper">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="helper">⬇️ نزّلها ملف نصي</button></div></article>
+</div>
+<p class="status" id="thanks-empty" hidden>مفيش قالب رسالة شكر مطابق لبحثك. جرّب كلمة زي أعضاء أو مشرفين أو شريك أو إنجاز.</p>
+</section>
+
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
 <h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -1506,6 +1627,8 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🤝 مخطط شراكات سيرفرات ورسائل شكر جاهزة — 31 ديسمبر 2026</h3><p>الجولة السادسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط شراكات بين السيرفرات توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — اختيار شريك مناسب وتجهيز سيرفرك، ورسالة اقتراح شراكة جاهزة للنسخ تبعتها بنفسك في الخاص، وخطة إعلان متبادل كل صاحب سيرفر ينشرها يدويًا، ومتابعة ومراجعة وشكر — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش إدارة شراكات تلقائية جوه البوت وإنت اللي بتختار الشريك وبتكلّمه وبتعلن وبتتابع بنفسك، من غير أوامر أو مميزات شراكة مخترعة — وقسم رسائل شكر وتقدير جاهزة للنسخ (للأعضاء النشيطين والمشرفين وسيرفر شريك واحتفال بإنجاز وعضو ساعد غيره) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن صاحب السيرفر بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، ومن غير أرقام أعضاء أو شهادات مخترعة — اللي بين القوسين أماكن بتملأها بنفسك — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
+
 <div class="card"><h3>🛟 مخطط دعم أعضاء ورسائل مشرفين جاهزة — 31 ديسمبر 2026</h3><p>الجولة الخامسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط دعم أعضاء توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — قناة ورول دعم تجهّزهم بنفسك، واستقبال طلبات بترتيب، ومتابعة وتهدئة وقت الزحمة، وإغلاق وشكر ومراجعة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش نظام تذاكر تلقائي جوه البوت وإنت وفريقك اللي بتستقبلوا وبتتابعوا وبتحسموا كل طلب بنفسكم، من غير أوامر أو مميزات دعم مخترعة — وقسم رسائل جاهزة للمشرفين (تنبيه هادي وتذكير بالقواعد وإغلاق نقاش محتدم وترحيب بمشرف جديد وشكر للفريق) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن المشرف بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🏆 مخطط مسابقات وإعلانات جاهزة — 31 ديسمبر 2026</h3><p>الجولة الرابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مسابقات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — ليلة أسئلة وتخمين موسيقى وسباق مستويات وتحدي تعريف للجدد — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش مسابقات بتشتغل تلقائيًا جوه البوت وإنت اللي بتدير وبتحسم كل مسابقة بنفسك، من غير أوامر أو جوائز أو مميزات مخترعة — وقسم إعلانات جاهزة للنسخ (ترحيب وليلة فعالية ومسابقة وصيانة وتذكير بالقواعد) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>👋 مخطط ترحيب وقواعد سيرفر جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثالثة عشرة لصفحة سند (31 ديسمبر 2026): مخطط ترحيب أعضاء جدد في الصفحة — رسالة ترحيب تخصصها وتنسخها وخطوات أول يوم للعضو ورولز مقترحة، مبني بس على مميزات الصفحة الموجودة (الترحيب بـ <code>/welcome set-channel</code> والمستويات والموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code>)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط مش إعداد تلقائي جوه البوت وإنت اللي بتنفّذ كل خطوة — وقسم قواعد سيرفر جاهزة للنسخ (عام وألعاب ودراسة ومجتمع) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشئها ولا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1557,7 +1680,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#partner-planner">مخطط شراكات السيرفرات</a><a href="#thank-you">رسائل شكر وتقدير</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -2752,6 +2875,136 @@ if(mq){mq.addEventListener("input",runMod);
  var modClear=document.getElementById("mod-clear");
  if(modClear)modClear.addEventListener("click",function(){mq.value="";runMod();mq.focus();});
  runMod();}
+}
+
+/* round16: server partnership planner (planning aid only, not in-bot partnership management) */
+var partnerStatus=document.getElementById("partner-status");
+var partnerBoxes=Array.prototype.slice.call(document.querySelectorAll(".partner-task"));
+var partnerRadios=Array.prototype.slice.call(document.querySelectorAll('input[name="partner-type"]'));
+if(partnerBoxes.length&&partnerRadios.length){
+var PKEY="sanad-partner-plan-v1";
+var partnerFocus={
+ games:["تركيز ألعاب: دوّر على سيرفرات لعب قريبة من ألعاب أعضائك، وجهّز قناة ترحيب تستقبل اللي جايين من الشريك.","تركيز ألعاب: اقترح ماتشات أو ليالي لعب مشتركة خفيفة، من غير ما تعد بنتائج أو أعضاء جدد.","تركيز ألعاب: إعلان متبادل قبل ليلة لعب مشتركة، وموسيقى بتكمل بالمشابه في الروم الصوتية.","تركيز ألعاب: راجع مع الشريك بعد كل فعالية مشتركة إيه اللي نجح وإيه اللي يتحسّن."],
+ community:["تركيز مجتمع: دوّر على مجتمعات شبه اهتمامات أعضائك وجوّها محترم وقواعدها واضحة.","تركيز مجتمع: اقترح فعالية نقاش أو ليلة أسئلة مشتركة تنفع أعضاء السيرفرين.","تركيز مجتمع: إعلان تعريف متبادل صادق، وترحيب بالجدد وتوجيههم لقناة 🤖-ai.","تركيز مجتمع: متابعة ودية كل فترة وشكر علني على التعاون لما يستاهل."],
+ study:["تركيز دراسة: دوّر على سيرفرات دراسة أو مواد قريبة، وجهّز قنوات مذاكرة هادية للزوار.","تركيز دراسة: اقترح جلسات مذاكرة مشتركة أو تبادل ملخصات بموافقة الإدارتين.","تركيز دراسة: إعلان متبادل قبل موسم امتحانات أو جلسة مراجعة مشتركة.","تركيز دراسة: راجع الشراكة بعد الامتحانات واشكر الشريك على التعاون."],
+ friends:["تركيز صحاب: شراكة خفيفة مع سيرفر صحاب تانيين تعرفوهم أصلًا، من غير تعقيد.","تركيز صحاب: رسالة قصيرة وودية تكفي، واقترح سهرة مشتركة بدل اتفاقات رسمية.","تركيز صحاب: إعلان بسيط عند الطرفين وليلة موسيقى بتكمل بالمشابه مع بعض.","تركيز صحاب: شكر خفيف ومتابعة على حسب المزاج، والشراكة تفضل اختيارية."]
+};
+var partnerTypeNames={games:"سيرفر ألعاب",community:"سيرفر مجتمع",study:"سيرفر دراسة",friends:"سيرفر صحاب"};
+function partnerType(){var r=partnerRadios.filter(function(x){return x.checked;})[0];return r?r.value:"games";}
+function applyPartnerFocus(){var list=partnerFocus[partnerType()]||partnerFocus.games;
+ document.querySelectorAll("[data-partner-focus]").forEach(function(el){
+  var i=parseInt(el.getAttribute("data-partner-focus"),10)-1;el.textContent=list[i]||"";});}
+function updatePartner(){
+ var done=partnerBoxes.filter(function(b){return b.checked;}).length;
+ var label=document.getElementById("partner-progress-label");
+ if(label)label.textContent="تقدّم مخطط شراكات السيرفرات: "+done+" من "+partnerBoxes.length+" خطوة";
+ var bar=document.getElementById("partner-progress");
+ if(bar)bar.setAttribute("aria-valuenow",String(done));
+ var fill=document.getElementById("partner-progress-fill");
+ if(fill)fill.style.width=(partnerBoxes.length?Math.round(done*100/partnerBoxes.length):0)+"%";
+ try{localStorage.setItem(PKEY,JSON.stringify({type:partnerType(),checks:partnerBoxes.map(function(b){return b.checked;})}));}catch(e){}
+}
+function partnerProposalText(){var el=document.getElementById("partner-proposal-text");return el?el.textContent.trim():"";}
+function partnerPlanText(){
+ var lines=["مخطط شراكات بين السيرفرات توضيحي مع سند — مساعد تخطيط من صفحة سند بس، مش إدارة شراكات تلقائية جوه البوت، وإنت اللي بتختار الشريك وبتكلّمه وبتعلن وبتتابع بنفسك",
+ "نوع السيرفر: "+(partnerTypeNames[partnerType()]||partnerType()),""];
+ var cards=document.querySelectorAll("#partner-planner .partner-grid .card");
+ cards.forEach(function(card,i){
+  var when=card.querySelector(".plan-when");var h=card.querySelector("h3");
+  var foc=card.querySelector("[data-partner-focus]");
+  lines.push((when?when.textContent.trim():"خطوة "+(i+1))+" — "+(h?h.textContent.trim():""));
+  if(foc&&foc.textContent.trim())lines.push(foc.textContent.trim());
+  card.querySelectorAll(".partner-task").forEach(function(b){
+   lines.push((b.checked?"[x] ":"[ ] ")+b.parentNode.textContent.trim());});
+  lines.push("");});
+ lines.push("رسالة اقتراح الشراكة (املأ اللي بين القوسين وابعتها بنفسك يدويًا):","");
+ lines.push(partnerProposalText(),"");
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ lines.push("المميزات المستخدمة من صفحة سند بس: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ /ai setup، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات شراكة مخترعة.");
+ return lines.join("\n");
+}
+function partnerCopyText(text,msg){
+ function done(){if(partnerStatus)partnerStatus.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){if(partnerStatus)partnerStatus.textContent="النسخ ما اشتغلش هنا، نزّل النص كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function exportPartnerText(text,name,msg){
+ try{var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  if(partnerStatus)partnerStatus.textContent=msg;
+ }catch(e){if(partnerStatus)partnerStatus.textContent="التنزيل ما اشتغلش هنا، انسخ النص بزر النسخ والصقه في ملف عندك.";}
+}
+document.querySelectorAll("[data-partner-copy]").forEach(function(b){
+ b.addEventListener("click",function(){
+  partnerCopyText(partnerProposalText(),"اتنسخت رسالة اقتراح الشراكة ✅ املأ اللي بين القوسين وابعتها بنفسك يدويًا لصاحب السيرفر الشريك، وسند ما بيبعتهاش تلقائيًا.");});});
+document.querySelectorAll("[data-partner-export]").forEach(function(b){
+ b.addEventListener("click",function(){
+  exportPartnerText(partnerProposalText(),"sanad-partnership-proposal.txt","نزلت رسالة اقتراح الشراكة كملف نصي (sanad-partnership-proposal.txt) ✅ ابعتها بنفسك يدويًا بعد ما تملأ اللي بين القوسين.");});});
+try{var savedPartner=JSON.parse(localStorage.getItem(PKEY)||"null");
+ if(savedPartner){partnerRadios.forEach(function(r){r.checked=(r.value===savedPartner.type);});
+  if(!partnerRadios.some(function(r){return r.checked;}))partnerRadios[0].checked=true;
+  if(Array.isArray(savedPartner.checks))partnerBoxes.forEach(function(b,i){b.checked=!!savedPartner.checks[i];});}
+}catch(e){}
+partnerRadios.forEach(function(r){r.addEventListener("change",function(){applyPartnerFocus();updatePartner();
+ if(partnerStatus)partnerStatus.textContent="اتغيّر تركيز خطوات الشراكة حسب نوع سيرفرك، واختيارك اتحفظ على جهازك بس.";});});
+partnerBoxes.forEach(function(b){b.addEventListener("change",updatePartner);});
+var pdl=document.getElementById("partner-download");
+if(pdl)pdl.addEventListener("click",function(){exportPartnerText(partnerPlanText(),"sanad-partnership-plan.txt","نزل مخطط الشراكات كملف نصي (sanad-partnership-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.");});
+var pcp=document.getElementById("partner-copy");
+if(pcp)pcp.addEventListener("click",function(){partnerCopyText(partnerPlanText(),"اتنسخ مخطط الشراكات ✅ الصقه في أي مكان عندك، وافتكر إن دي خطة تنظيم في الصفحة وإنت اللي بتدير الشراكة بنفسك.");});
+var prs=document.getElementById("partner-reset");
+if(prs)prs.addEventListener("click",function(){partnerBoxes.forEach(function(b){b.checked=false;});updatePartner();
+ if(partnerStatus)partnerStatus.textContent="بدأت مخطط الشراكات من الأول، واتمسحت علامات التحقق من جهازك.";});
+applyPartnerFocus();updatePartner();
+}
+
+/* round16: thank-you templates: instant Arabic search + copy/export */
+var thanksStatus=document.getElementById("thanks-status");
+var thanksCards=Array.prototype.slice.call(document.querySelectorAll("[data-thanks-card]"));
+if(thanksCards.length){
+function thanksNorm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+function thanksCopyText(text,msg){
+ function done(){if(thanksStatus)thanksStatus.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}
+  catch(e){if(thanksStatus)thanksStatus.textContent="النسخ ما اشتغلش هنا، نزّل الرسالة كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function thanksText(key){var el=document.getElementById("thanks-text-"+key);return el?el.textContent.trim():"";}
+document.querySelectorAll("[data-thanks-copy]").forEach(function(b){
+ b.addEventListener("click",function(){
+  thanksCopyText(thanksText(b.dataset.thanksCopy),"اتنسخت رسالة الشكر ✅ انشرها بنفسك يدويًا في ديسكورد بعد ما تملأ اللي بين القوسين، وسند ما بينشرهاش تلقائيًا.");});});
+document.querySelectorAll("[data-thanks-export]").forEach(function(b){
+ b.addEventListener("click",function(){
+  var blob=new Blob(["\ufeff"+thanksText(b.dataset.thanksExport)],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="sanad-thank-you-"+b.dataset.thanksExport+".txt";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  if(thanksStatus)thanksStatus.textContent="نزّلت رسالة الشكر ملف نصي ✅ انشرها بنفسك يدويًا في ديسكورد.";});});
+var tq=document.getElementById("thanks-search");
+var thanksEmpty=document.getElementById("thanks-empty");
+function runThanks(){
+ var needle=thanksNorm(tq?tq.value.trim():"");
+ var shown=0;
+ thanksCards.forEach(function(card){
+  var hit=!needle||thanksNorm(card.textContent).indexOf(needle)>-1;
+  card.hidden=!hit;if(hit)shown++;});
+ if(thanksEmpty)thanksEmpty.hidden=shown>0;
+ if(thanksStatus)thanksStatus.textContent=needle?("ظاهرة "+shown+" من "+thanksCards.length+" قوالب رسائل شكر مطابقة لبحثك."):
+  (thanksCards.length+" قوالب رسائل شكر جاهزة للنسخ — بتنشرها بنفسك يدويًا، وسند لا ينشرها تلقائيًا.");
+}
+if(tq){tq.addEventListener("input",runThanks);
+ var thanksClear=document.getElementById("thanks-clear");
+ if(thanksClear)thanksClear.addEventListener("click",function(){tq.value="";runThanks();tq.focus();});
+ runThanks();}
 }
 })();
 </script>

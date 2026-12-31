@@ -1305,6 +1305,38 @@ html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!importan
 #monthly-review .r12-card input[type="number"]{margin-bottom:4px}
 html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!important}
 </style>
+<style>
+/* ===== الجولة السابعة عشرة: قائمة مهام محلية + حسب يومك + أدوات إضافية ===== */
+#local-todo,#by-your-day{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+@media print{#local-todo,#by-your-day{content-visibility:visible}}
+.r17-form{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:700px){.r17-form{grid-template-columns:2fr 1fr 1fr auto;align-items:end}}
+.r17-form .r12-btn{min-height:48px}
+.r17-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.r17-task{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:0}
+.r17-task label{display:inline-flex;align-items:center;gap:10px;min-height:48px;flex:1 1 180px;cursor:pointer;color:var(--ink);font-weight:700;line-height:1.6;margin:0;min-width:0;overflow-wrap:anywhere}
+.r17-task input[type="checkbox"]{width:26px;height:26px;flex:none;accent-color:#0aa877}
+.r17-task.done label span{text-decoration:line-through;color:var(--muted)}
+.r17-pri{font-size:.85rem;font-weight:900;border-radius:999px;padding:4px 12px;flex:none}
+.r17-pri-high{background:#7a1f1f;color:#ffffff}
+.r17-pri-medium{background:#f2c14e;color:#241703}
+.r17-pri-low{background:#0b3d2c;color:#b9f4dc}
+.r17-prod{font-size:.88rem;font-weight:800;color:var(--ink);flex:none}
+.r17-mini{min-height:48px;min-width:48px;padding:8px 14px}
+.r17-empty{color:var(--muted);line-height:1.9;margin-top:14px}
+.r17-note{color:var(--muted);line-height:1.9;margin-top:12px;font-size:.95rem}
+.r17-note strong{color:var(--ink)}
+.r17-day-panel[hidden]{display:none}
+.r17-ltr{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace}
+.r17-swatch{height:56px;border-radius:14px;border:1px solid var(--line);margin-top:12px;background:#e8b64c}
+.r11-tool input[type="color"]{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;padding:4px;cursor:pointer}
+.r11-tool input[type="color"]:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+#json-tool,#color-tool,#base64-tool{content-visibility:auto;contain-intrinsic-size:auto 520px}
+@media print{#json-tool,#color-tool,#base64-tool{content-visibility:visible}}
+html[data-theme="light"] #local-todo .r12-status,html[data-theme="light"] #by-your-day .r12-status{color:#065f46}
+html[data-theme="light"] .r17-empty,html[data-theme="light"] .r17-note{color:#5b4a2a}
+html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
+</style>
 </head>
 <body>
 <script>try{if(localStorage.getItem('hamodev-simple-mode')==='1')document.documentElement.classList.add('r9-simple');}catch(e){}</script>
@@ -2021,6 +2053,105 @@ html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!importan
       <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل شغلانة ليها رابط مباشر بصيغة ‎#job-…‎</p></noscript>
     </section>
 
+
+    <!-- ===== الجولة السابعة عشرة 1: قائمة مهام محلية ===== -->
+    <section class="r12-sec r12-panel" id="local-todo" aria-labelledby="localTodoTitle">
+      <span class="r12-tag">✅ قائمة مهامك — على جهازك بس</span>
+      <h2 id="localTodoTitle">✅ قائمة مهامك المحلية — اكتب وعلّم بنفسك</h2>
+      <p>اكتب مهامك انت بأولوية تختارها، ولو حابب اربط كل مهمة بمنتج حقيقي من كروت الموقع، وعلّم على اللي خلصته وفلتر الكل / المفتوح / اللي خلص. كل اللي تكتبه بيتحفظ في متصفحك على الجهاز ده فقط (localStorage) — مفيش تتبع، ومفيش أي حاجة بتتبعت للمطور ولا لأي حد، ومفيش إنجازات ولا نقاط مخترعة: التقدم اللي هتشوفه هو عدد مهامك اللي علّمت عليها بنفسك بس. تقدر تنسخ قائمتك أو تصدّرها ملفاً نصياً أو تمسحها كلها في أي وقت. وزرار تنزيل أي منتج مرتبط بيضغط زرار الكارت الأصلي نفسه. الأساسي في كل منتج مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته، والرد التلقائي أندرويد فقط و«بيت مهجور» ويندوز فقط.</p>
+      <form class="r17-form" id="r17TodoForm">
+        <div><label for="r17TodoText">المهمة</label>
+        <input type="text" id="r17TodoText" maxlength="160" placeholder="مثال: أسجّل مصاريف الأسبوع" autocomplete="off"></div>
+        <div><label for="r17TodoPriority">الأولوية</label>
+        <select id="r17TodoPriority">
+          <option value="high">🔴 عالية</option>
+          <option value="medium" selected>🟡 متوسطة</option>
+          <option value="low">🟢 منخفضة</option>
+        </select></div>
+        <div><label for="r17TodoProduct">منتج مرتبط (اختياري)</label>
+        <select id="r17TodoProduct">
+            <option value="">من غير منتج مرتبط</option>
+            <option value="auto-reply">الرد التلقائي (أندرويد فقط)</option>
+            <option value="prayer">أذكار وصلاة</option>
+            <option value="expenses">حاسبة المصاريف</option>
+            <option value="imgpdf">صور إلى PDF</option>
+            <option value="meds">تذكير الأدوية</option>
+            <option value="wacleaner">منظّم واتساب</option>
+            <option value="quran">حفظ القرآن</option>
+            <option value="attendance">بصمة الموظفين</option>
+            <option value="runner">METRO DASH</option>
+            <option value="racing">سباق العربيات</option>
+            <option value="quiz">أسئلة وذكاء</option>
+            <option value="pirates">عاصفة القراصنة</option>
+            <option value="motorcycle">سباق الموتوسيكل</option>
+            <option value="haunted-house">بيت مهجور — رعب 3D (ويندوز فقط)</option>
+        </select></div>
+        <button type="submit" class="r12-btn" id="r17TodoAdd">➕ ضيف المهمة</button>
+      </form>
+      <div class="r12-tabs" role="group" aria-label="فلترة المهام">
+        <button type="button" class="r12-btn r12-tab" data-r17-filter="all" aria-pressed="true">الكل</button>
+        <button type="button" class="r12-btn r12-tab" data-r17-filter="open" aria-pressed="false">المفتوح</button>
+        <button type="button" class="r12-btn r12-tab" data-r17-filter="done" aria-pressed="false">اللي خلص</button>
+      </div>
+      <div class="r12-progress" aria-hidden="true"><div class="r12-bar"><i id="r17TodoBar"></i></div></div>
+      <p class="r12-status" id="r17TodoProgress" role="status" aria-live="polite">لسه مفيش مهام محفوظة على الجهاز ده — ضيف أول مهمة فوق.</p>
+      <ul class="r17-list" id="r17TodoList"></ul>
+      <p class="r17-empty" id="r17TodoEmpty">القائمة فاضية دلوقتي — ده مش حكم عليك، دي بس قائمة مستنية أول مهمة منك.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r17TodoCopy">📋 انسخ قائمتي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r17TodoExport">⬇️ صدّرها ملفاً نصياً</button>
+        <button type="button" class="r12-btn r12-ghost" id="r17TodoClear">🗑️ امسح القائمة كلها</button>
+        <button type="button" class="r12-btn r12-ghost" id="r17TodoShare">↗ شارك قسم المهام</button>
+        <button type="button" class="r12-btn r12-ghost" id="r17TodoCopyLink">🔗 انسخ رابط القسم</button>
+      </div>
+      <p class="r12-status" id="r17TodoStatus" role="status" aria-live="polite"></p>
+      <noscript><p>قائمة المهام محتاجة جافاسكربت عشان تكتب وتحفظ على جهازك — من غيره مفيش أي بيانات بتتخزن أصلاً، وكروت المنتجات فوق شغالة عادي.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة السابعة عشرة 2: حسب يومك ===== -->
+    <section class="r12-sec r12-panel" id="by-your-day" aria-labelledby="dayTitle">
+      <span class="r12-tag">🌅 ترشيحات حسب وقت يومك</span>
+      <h2 id="dayTitle">🌅 حسب يومك — إيه الأنسب دلوقتي؟</h2>
+      <p>اختار وقت يومك وهنرشح لك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. بصراحة: دي اقتراحات للترتيب بس، مش قياس ولا وعد إن المنتج مناسب لكل شخص في الوقت ده — يومك انت هو الحكم، وجرّب بنفسك. الأساسي في كل منتج مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته. الرد التلقائي أندرويد فقط ومفيش منه نسخة ويب، و«بيت مهجور» لعبة كمبيوتر ويندوز فقط. وكل وقت ليه رابط مباشر ينفع يتبعت لحد.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار وقت يومك">
+        <button type="button" class="r12-btn r12-tab" data-r17-day="morning" aria-pressed="true">🌅 الصبح</button>
+        <button type="button" class="r12-btn r12-tab" data-r17-day="workday" aria-pressed="false">💼 يوم الشغل</button>
+        <button type="button" class="r12-btn r12-tab" data-r17-day="evening" aria-pressed="false">🌙 بالليل</button>
+        <button type="button" class="r12-btn r12-tab" data-r17-day="weekend" aria-pressed="false">🎮 الويك إند</button>
+      </div>
+      <div class="r12-grid r17-day-panel" id="day-morning" data-r17-day-panel="morning">
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — أذكار الصباح وتنبيه صلاة الفجر والظهر من أول اليوم.</p><button type="button" class="r12-btn" data-r17-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>💊 تذكير الأدوية</h3><p>من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — لو عندك جرعة صبح، التنبيه بيوصلك في ميعادها. مساعد تذكير بس، لا يغني عن الطبيب ولا عن تعليماته، وما تغيّرش أي جرعة أو ميعاد من نفسك، ولو حاجة مش واضحة اسأل الطبيب أو الصيدلي.</p><button type="button" class="r12-btn" data-r17-download="meds">⬇️ تنزيل تذكير الأدوية</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ (الحصري والمنشاوي وغيرهما)» — ورد حفظ أو مراجعة صغير على رواقة الصبح، وليه نسخة ويب، والتلاوة مجانية لا يقفلها الاشتراك زي ما هو مكتوب على كارته.</p><button type="button" class="r12-btn" data-r17-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — بصّة سريعة على مصاريف امبارح قبل ما اليوم يبدأ، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r17-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+      </div>
+      <div class="r12-grid r17-day-panel" id="day-workday" data-r17-day-panel="workday" hidden>
+        <div class="r12-card"><h3>💬 الرد التلقائي</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — وانت مركز في الشغل أو في اجتماع. أندرويد فقط بطبيعته، ومفيش منه نسخة ويب.</p><button type="button" class="r12-btn" data-r17-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>📄 صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — لورق الشغل والمستندات المصورة، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r17-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+        <div class="r12-card"><h3>👥 بصمة الموظفين</h3><p>من وصف كارته: «حضور وانصراف الموظفين على تليفون واحد ببصمة التليفون أو PIN كل موظف، مع ساعات وتأخير وإضافي وتقارير وتصدير CSV» — أول اليوم وآخره لو عندك فريق أو محل، على تليفون واحد من غير جهاز بصمة خارجي.</p><button type="button" class="r12-btn" data-r17-download="attendance">⬇️ تنزيل بصمة الموظفين</button></div>
+        <div class="r12-card"><h3>🧹 منظّم واتساب</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — تنضيفة سريعة في بريك، وانت اللي تقرر إيه يتحذف.</p><button type="button" class="r12-btn" data-r17-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+      </div>
+      <div class="r12-grid r17-day-panel" id="day-evening" data-r17-day-panel="evening" hidden>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — أذكار المساء وتنبيه المغرب والعشاء.</p><button type="button" class="r12-btn" data-r17-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ (الحصري والمنشاوي وغيرهما)» — مراجعة هادية قبل النوم، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r17-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — سجّل مصاريف اليوم قبل ما تنساها، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r17-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — جولة معلومات خفيفة آخر اليوم، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r17-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+      </div>
+      <div class="r12-grid r17-day-panel" id="day-weekend" data-r17-day-panel="weekend" hidden>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل: اهرب من درون الأمن وحارسه، فعّل الهوفر بورد بضغطة مزدوجة، اجري فوق أسطح القطارات» — سهرة جري على قد ما تقدر تكمل.</p><button type="button" class="r12-btn" data-r17-download="runner">⬇️ تنزيل METRO DASH</button></div>
+        <div class="r12-card"><h3>🏴‍☠️ عاصفة القراصنة</h3><p>من وصف كارته: «معركة سفن قراصنة في عاصفة وموج عالي: 10 مراحل ومدافع وكنوز وترقيات، بإضاءة وانعكاسات ومطر GPU» — مراحل كاملة لوقت أطول في الويك إند.</p><button type="button" class="r12-btn" data-r17-download="pirates">⬇️ تنزيل عاصفة القراصنة</button></div>
+        <div class="r12-card"><h3>🏍️ سباق الموتوسيكل</h3><p>من وصف كارته: «سباق موتوسيكل ليلي في مدينة مبلولة: انعكاسات حقيقية في البرك ومطر ورشاش عجلات وتوهج وإضاءة حجمية وجودة تكيفية للموبايل» — سباق ليلي على رواقة.</p><button type="button" class="r12-btn" data-r17-download="motorcycle">⬇️ تنزيل سباق الموتوسيكل</button></div>
+        <div class="r12-card"><h3>👻 بيت مهجور — رعب 3D (كمبيوتر ويندوز فقط)</h3><p>من وصف كارته: «لعبة رعب من منظور الشخص الأول: استكشف بيتًا مهجورًا من طابقين بكشافك، اجمع 5 مفاتيح واهرب قبل أن تمسكك ليلى» — سهرة رعب كاملة على الكمبيوتر. ويندوز فقط، ومفيش منها نسخة أندرويد ولا ويب.</p><button type="button" class="r12-btn" data-r17-download="haunted-house">⬇️ تنزيل بيت مهجور لويندوز فقط</button></div>
+      </div>
+      <p class="r17-note"><strong>ملحوظة صادقة:</strong> الترشيحات دي من وصف الكروت بس، ومفيش قياس ليومك ولا تتبع — والرد التلقائي أندرويد فقط و«بيت مهجور» ويندوز فقط في كل مكان يظهروا فيه هنا.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r17DayShare">↗ شارك ترشيحات وقتك</button>
+        <button type="button" class="r12-btn r12-ghost" id="r17DayCopyLink">🔗 انسخ رابط الوقت ده</button>
+      </div>
+      <p class="r12-status" id="r17DayStatus" role="status" aria-live="polite"></p>
+      <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل وقت ليه رابط مباشر بصيغة ‎#day-…‎</p></noscript>
+    </section>
+
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -2184,6 +2315,7 @@ html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!importan
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
           <li><b>موقع Hamo Dev — الجولة العاشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>تدقيق شامل نهائي للموقع نفسه: أول شاشة أسرع وأوضح (المنتجات والبحث أقرب، والأدوات الإضافية مطوية)، ترتيب أقسام أنسب لأول زيارة (المساعدة والتحديثات أسهل، والأقسام المتقدمة والمحلية بعدين)، وإصلاح تباين وأهداف لمس وروابط عميقة كانت بتقف في مكان غلط — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
+          <li><b>موقع Hamo Dev — الجولة السابعة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «قائمة مهامك المحلية» بمهام تكتبها بنفسك بأولوية ومنتج مرتبط اختياري من الكروت وفلترة وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب يومك» بترشيحات للصبح ويوم الشغل وبالليل والويك إند من وصف الكروت وروابط مباشرة لكل وقت، وأدوات إضافية في المتصفح من غير سيرفر (منسّق ومدقّق JSON ومحوّل ألوان HEX/RGB/HSL ومحوّل Base64 يدعم العربي UTF-8)، وتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة السادسة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «مراجعة شهرك» محلي على جهازك بس بكلامك وعدّادات بتكتبها بنفسك ونسخ وتصدير ومسح، وقسم «حسب شغلك» بترشيحات من وصف الكروت وروابط مباشرة لكل شغلانة، وأدوات إضافية في المتصفح من غير سيرفر (تقسيم فاتورة وبقشيش ونمو بسيط ومركّب توضيحي ومقدّر وقت قراءة عربي وإنجليزي) — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الخامسة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «مخططك الأسبوعي» محلي على جهازك بس بمهام مربوطة بمنتجات حقيقية وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب عمرك» بترشيحات من وصف الكروت وروابط مباشرة لكل فئة، وأدوات إضافية في المتصفح من غير سيرفر (حاسبة زكاة مال تقديرية وحاسبة مساحة وحجم وعدّاد تنازلي)، وتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الرابعة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «عادة يومية صغيرة» محلي على جهازك بس بسلسلة حقيقية وآخر 7 أيام ونسخ وتصدير ومسح، وقسم «على حسب احتياجك» بترشيحات من وصف الكروت وروابط مباشرة لكل احتياج، وأدوات إضافية في المتصفح من غير سيرفر (حاسبة قسط توضيحية ومؤشر كتلة جسم غير طبي ومنظّف نص وحروف)، ومشاركة أغنى للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
@@ -2698,6 +2830,8 @@ html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!importan
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السابعة عشرة للموقع (النهارده)</b>
+            <small>قسم «قائمة مهامك المحلية» تكتب فيه مهامك بنفسك بأولوية ومنتج مرتبط اختياري من كروت الموقع الحقيقية، وتعلّم على اللي خلصته وتفلتر الكل والمفتوح واللي خلص وتشوف تقدمك الحقيقي وتنسخه أو تصدّره أو تمسحه — محفوظة على جهازك بس من غير تتبع ولا إنجازات مخترعة. وقسم «حسب يومك» بيرشح منتجات حقيقية للصبح ويوم الشغل وبالليل والويك إند بأسباب من وصف الكروت وروابط مباشرة لكل وقت، والاقتراحات مش قياس، والرد التلقائي أندرويد فقط و«بيت مهجور» ويندوز فقط. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (منسّق ومدقّق JSON، ومحوّل ألوان HEX وRGB وHSL، ومحوّل Base64 يدعم العربي UTF-8 وهو ترميز مش تشفير)، وتحميل كسول للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السادسة عشرة للموقع (النهارده)</b>
             <small>قسم «مراجعة شهرك» تراجع فيه شهرك بكلامك انت (اللي مشي كويس، واللي عايز تحسّنه، وتركيز واحد للشهر الجاي) وعدّادات بتكتبها بنفسك لأيام تسجيل المصاريف وورد القرآن والالتزام بمواعيد الأدوية والأذكار، مربوطة بمنتجات حقيقية من الكروت وتنسخها أو تصدّرها أو تمسحها — محفوظة على جهازك بس من غير تتبع ولا إنجازات ولا إحصائيات مخترعة، وتذكير الأدوية مساعد تذكير لا يغني عن الطبيب. وقسم «حسب شغلك» بيرشح منتجات حقيقية للموظف وصاحب المحل والطالب والسواق وست البيت وصاحب الشغل الحر بأسباب من وصف الكروت وروابط مباشرة لكل شغلانة، والاقتراحات مش قياس، والرد التلقائي أندرويد فقط، وبصراحة مفيش منتج خرائط أو ملاحة للسواقين على الموقع. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة تقسيم فاتورة وبقشيش، ومقارنة نمو بسيط ومركّب توضيحية مش نصيحة استثمار، ومقدّر وقت قراءة للنص العربي والإنجليزي)، ومشاركة أغنى للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الخامسة عشرة للموقع (النهارده)</b>
@@ -2827,6 +2961,8 @@ html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!importan
         <a href="#by-your-age">🎂 حسب عمرك</a>
         <a href="#monthly-review">🗓️ مراجعة شهرك</a>
         <a href="#by-your-job">💼 حسب شغلك</a>
+        <a href="#local-todo">✅ قائمة مهامك المحلية</a>
+        <a href="#by-your-day">🌅 حسب يومك</a>
         <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
@@ -2945,6 +3081,24 @@ html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!importan
             <button type="button" class="r9-btn r9-btn-primary" id="r16CopyAnnouncement">📋 انسخ إعلان الجولة السادسة عشرة</button>
           </div>
           <p class="r9-status" id="r16ShareStatus" role="status" aria-live="polite"></p>
+        </div>
+
+
+        <div class="r12-sharebox">
+          <h3>✅ شارك قائمة المهام و«حسب يومك»</h3>
+          <p class="r9-muted">شارك قسم «قائمة مهامك المحلية» أو قسم «حسب يومك» برابطه المباشر — بمشاركة متصفحك لو موجودة، ولو مش موجودة بيتنسخ النص والرابط على طول. مهامك نفسها ما بتتشاركش، دي على جهازك بس.</p>
+          <div class="r9-row">
+            <button type="button" class="r9-btn" data-r17-share="todo">↗ شارك قائمة المهام</button>
+            <button type="button" class="r9-btn" data-r17-share="day">↗ شارك «حسب يومك»</button>
+            <button type="button" class="r9-btn" data-r17-copy-link="todo">🔗 انسخ رابط قائمة المهام</button>
+            <button type="button" class="r9-btn" data-r17-copy-link="day">🔗 انسخ رابط «حسب يومك»</button>
+          </div>
+          <label class="r9-label" for="r17Announcement">📣 إعلان جاهز للنسخ عن أقسام الجولة السابعة عشرة</label>
+          <textarea class="r9-textarea" id="r17Announcement" readonly aria-label="نص إعلان أقسام الجولة السابعة عشرة الجاهز للنسخ">✅ جديد على موقع Hamo Dev من المطور محمد أسامة: قائمة مهام محلية تكتبها بنفسك بأولوية ومنتج مرتبط وتعلّم على اللي خلصته، محفوظة على جهازك بس من غير تتبع، وترشيحات «حسب يومك» للصبح والشغل وبالليل والويك إند من برامج وألعاب عربية الأساسي فيها مجاني، وأدوات مجانية جديدة في المتصفح (JSON وألوان HEX/RGB/HSL وBase64 يدعم العربي) — جرّب من هنا: https://sanad-dev-bot.github.io/#local-todo</textarea>
+          <div class="r9-row">
+            <button type="button" class="r9-btn r9-btn-primary" id="r17CopyAnnouncement">📋 انسخ إعلان الجولة السابعة عشرة</button>
+          </div>
+          <p class="r9-status" id="r17ShareStatus" role="status" aria-live="polite"></p>
         </div>
 
         <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
@@ -3304,6 +3458,45 @@ html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!importan
           <label for="r16ReadWpm">سرعتك (كلمة في الدقيقة)</label>
           <input type="number" id="r16ReadWpm" min="1" step="1" inputmode="numeric" value="200" autocomplete="off">
           <div class="r12-out" id="r16ReadOut" role="status" aria-live="polite">الصق نصاً وهيظهر عدد كلماته ووقت قراءته التقديري هنا.</div>
+        </div>
+
+        <div class="r11-tool" id="json-tool">
+          <h3>🧾 منسّق ومدقّق JSON</h3>
+          <p>الصق أي JSON وهننسّقه بمسافات واضحة أو نضغطه في سطر واحد، ولو فيه غلطة هنقولك رسالة المتصفح نفسها عشان تصلّحها. كل حاجة في متصفحك على جهازك بس، من غير سيرفر ومن غير تخزين.</p>
+          <label for="r17JsonIn">نص JSON</label>
+          <textarea class="r17-ltr" id="r17JsonIn" placeholder='{"name":"Hamo Dev","free":true}' autocomplete="off" spellcheck="false"></textarea>
+          <div class="r12-row">
+            <button type="button" class="r12-btn" id="r17JsonFormat">نسّق واتأكد</button>
+            <button type="button" class="r12-btn r12-ghost" id="r17JsonMinify">اضغط في سطر</button>
+            <button type="button" class="r12-btn r12-ghost" id="r17JsonCopy">📋 انسخ الناتج</button>
+          </div>
+          <label for="r17JsonOut">الناتج</label>
+          <textarea class="r17-ltr" id="r17JsonOut" readonly placeholder="الناتج المنسّق هيظهر هنا…" autocomplete="off" spellcheck="false"></textarea>
+          <div class="r12-out" id="r17JsonStatus" role="status" aria-live="polite">الصق JSON ودوس «نسّق واتأكد» وهيظهر هنا هل هو صالح ولا فيه غلطة.</div>
+        </div>
+        <div class="r11-tool" id="color-tool">
+          <h3>🎨 محوّل ألوان HEX / RGB / HSL</h3>
+          <p>اختار لون من المنتقي أو اكتبه بصيغة HEX زي ‎#e8b64c‎ أو RGB زي ‎rgb(232, 182, 76)‎ أو HSL زي ‎hsl(41, 77%, 60%)‎، وهنحوّله للصيغ التلاتة على طول في متصفحك، من غير سيرفر ومن غير تخزين.</p>
+          <label for="r17ColorPick">اختار لون</label>
+          <input type="color" id="r17ColorPick" value="#e8b64c">
+          <label for="r17ColorIn">أو اكتب اللون (HEX أو RGB أو HSL)</label>
+          <input type="text" class="r17-ltr" id="r17ColorIn" value="#e8b64c" placeholder="#e8b64c" autocomplete="off" spellcheck="false">
+          <div class="r17-swatch" id="r17ColorSwatch" aria-hidden="true"></div>
+          <div class="r12-out r17-ltr" id="r17ColorOut" role="status" aria-live="polite">HEX #E8B64C · RGB rgb(232, 182, 76) · HSL hsl(41, 77%, 60%)</div>
+        </div>
+        <div class="r11-tool" id="base64-tool">
+          <h3>🔤 محوّل Base64 (يدعم العربي UTF-8)</h3>
+          <p>حوّل أي نص — والعربي بالذات — لBase64 وارجع بيه تاني، بترميز UTF-8 سليم فالحروف العربية ما تبوظش. كل حاجة في متصفحك على جهازك بس، من غير سيرفر ومن غير تخزين. بصراحة: Base64 ترميز مش تشفير، فما تستخدموش لحماية كلمات سر أو أسرار.</p>
+          <label for="r17B64In">النص أو نص Base64</label>
+          <textarea id="r17B64In" placeholder="مثال: أهلاً بيك في Hamo Dev" autocomplete="off" spellcheck="false"></textarea>
+          <div class="r12-row">
+            <button type="button" class="r12-btn" id="r17B64Encode">حوّل لBase64</button>
+            <button type="button" class="r12-btn r12-ghost" id="r17B64Decode">فكّ Base64</button>
+            <button type="button" class="r12-btn r12-ghost" id="r17B64Copy">📋 انسخ الناتج</button>
+          </div>
+          <label for="r17B64Out">الناتج</label>
+          <textarea class="r17-ltr" id="r17B64Out" readonly placeholder="الناتج هيظهر هنا…" autocomplete="off" spellcheck="false"></textarea>
+          <div class="r12-out" id="r17B64Status" role="status" aria-live="polite">اكتب نصاً ودوس «حوّل لBase64»، أو الصق Base64 ودوس «فكّ Base64».</div>
         </div>
     </div></div>
   </section>
@@ -8927,6 +9120,494 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       init();
       var m = /^#job-(employee|shop|student|driver|homemaker|freelancer)$/.exec(hash);
       if (m) selectJob(m[1], false);
+    }
+  }
+  window.addEventListener('hashchange', hashInit);
+  hashInit();
+})();
+</script>
+
+<script>
+/* ===== الجولة السابعة عشرة: مهام محلية + حسب يومك + أدوات إضافية + مشاركة (كله محلي، تهيئة كسولة) ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = null;
+    if (key === 'haunted-house') {
+      orig = document.querySelector('a.btn-download[href$="HauntedHouse3D.exe"]');
+    } else {
+      orig = document.querySelector('a.apk-download[data-apk^="' + key + '-\"]');
+    }
+    if (orig) orig.click();
+    return !!orig;
+  }
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  function shareOrCopy(title, text, url, statusEl) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { if (statusEl) statusEl.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+        function (err) { if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, statusEl, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+    } else {
+      copyText(text + ' ' + url, statusEl, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+
+  /* ---------- 1) قائمة مهام محلية ---------- */
+  var TODO_KEY = 'hamodev-local-todo-v1';
+  var PRODUCTS = {
+    'auto-reply': 'الرد التلقائي (أندرويد فقط)', 'prayer': 'أذكار وصلاة',
+    'expenses': 'حاسبة المصاريف', 'imgpdf': 'صور إلى PDF', 'meds': 'تذكير الأدوية',
+    'wacleaner': 'منظّم واتساب', 'quran': 'حفظ القرآن', 'attendance': 'بصمة الموظفين',
+    'runner': 'METRO DASH', 'racing': 'سباق العربيات', 'quiz': 'أسئلة وذكاء',
+    'pirates': 'عاصفة القراصنة', 'motorcycle': 'سباق الموتوسيكل',
+    'haunted-house': 'بيت مهجور — رعب 3D (ويندوز فقط)'
+  };
+  var PRIORITIES = { high: 'أولوية عالية', medium: 'أولوية متوسطة', low: 'أولوية منخفضة' };
+  var todoFilter = 'all';
+  function loadTodos() {
+    try {
+      var raw = localStorage.getItem(TODO_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (t) { return t && typeof t.text === 'string' && t.text; })
+        .map(function (t) {
+          return {
+            id: String(t.id || ''), text: t.text.slice(0, 160),
+            priority: PRIORITIES[t.priority] ? t.priority : 'medium',
+            product: PRODUCTS[t.product] ? t.product : '', done: !!t.done
+          };
+        });
+    } catch (e) { return []; }
+  }
+  function saveTodos(list) {
+    try { localStorage.setItem(TODO_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function todoText(list) {
+    var lines = ['✅ قائمة مهامي (من موقع Hamo Dev، محفوظة على جهازي بس)'];
+    if (!list.length) lines.push('لسه مفيش مهام.');
+    list.forEach(function (t) {
+      lines.push((t.done ? '☑' : '☐') + ' ' + t.text + ' — ' + PRIORITIES[t.priority] +
+        (t.product ? ' — مرتبط بـ' + PRODUCTS[t.product] : ''));
+    });
+    var done = list.filter(function (t) { return t.done; }).length;
+    lines.push('خلصت ' + done + ' من ' + list.length + ' مهمة (بتعليمي أنا).');
+    return lines.join('\n');
+  }
+  function renderTodos() {
+    var list = loadTodos();
+    var ul = $('r17TodoList'), empty = $('r17TodoEmpty'),
+        progress = $('r17TodoProgress'), bar = $('r17TodoBar');
+    if (!ul) return;
+    var doneCount = list.filter(function (t) { return t.done; }).length;
+    var pct = list.length ? Math.round(doneCount * 100 / list.length) : 0;
+    if (bar) bar.style.width = pct + '%';
+    if (progress) {
+      progress.textContent = list.length
+        ? 'خلصت ' + doneCount + ' من ' + list.length + ' مهمة (' + pct + '٪) — ده تقدمك من تعليمك انت بس، مفيش نقاط ولا إنجازات مخترعة.'
+        : 'لسه مفيش مهام محفوظة على الجهاز ده — ضيف أول مهمة فوق.';
+    }
+    document.querySelectorAll('[data-r17-filter]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r17-filter') === todoFilter ? 'true' : 'false');
+    });
+    var shown = list.filter(function (t) {
+      return todoFilter === 'all' || (todoFilter === 'done' ? t.done : !t.done);
+    });
+    ul.innerHTML = '';
+    shown.forEach(function (t) {
+      var li = document.createElement('li');
+      li.className = 'r17-task' + (t.done ? ' done' : '');
+      var label = document.createElement('label');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = t.done;
+      cb.setAttribute('aria-label', 'علّم على مهمة: ' + t.text);
+      cb.addEventListener('change', function () {
+        var cur = loadTodos();
+        cur.forEach(function (x) { if (x.id === t.id) x.done = cb.checked; });
+        saveTodos(cur); renderTodos();
+        var st = $('r17TodoStatus');
+        if (st) st.textContent = cb.checked ? 'تمام، علّمت على «' + t.text + '» ✅' : 'رجّعت «' + t.text + '» للمفتوح.';
+      });
+      var span = document.createElement('span'); span.textContent = t.text;
+      label.appendChild(cb); label.appendChild(span); li.appendChild(label);
+      var pri = document.createElement('span');
+      pri.className = 'r17-pri r17-pri-' + t.priority;
+      pri.textContent = PRIORITIES[t.priority]; li.appendChild(pri);
+      if (t.product) {
+        var prod = document.createElement('span');
+        prod.className = 'r17-prod'; prod.textContent = '🔗 ' + PRODUCTS[t.product];
+        li.appendChild(prod);
+        var dl = document.createElement('button');
+        dl.type = 'button'; dl.className = 'r12-btn r17-mini';
+        dl.textContent = '⬇️ تنزيل ' + PRODUCTS[t.product];
+        dl.setAttribute('data-r17-todo-download', t.product);
+        dl.addEventListener('click', function () { pressOriginal(t.product); });
+        li.appendChild(dl);
+      }
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'r12-btn r12-ghost r17-mini';
+      del.textContent = '🗑️ احذف';
+      del.setAttribute('aria-label', 'احذف مهمة: ' + t.text);
+      del.addEventListener('click', function () {
+        saveTodos(loadTodos().filter(function (x) { return x.id !== t.id; }));
+        renderTodos();
+        var st = $('r17TodoStatus');
+        if (st) st.textContent = 'اتحذفت «' + t.text + '» من قائمتك على الجهاز ده.';
+      });
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+    if (empty) {
+      empty.hidden = shown.length > 0;
+      empty.textContent = !list.length
+        ? 'القائمة فاضية دلوقتي — ده مش حكم عليك، دي بس قائمة مستنية أول مهمة منك.'
+        : (todoFilter === 'done' ? 'لسه مفيش مهام مخلصة معلّم عليها — علّم على أول مهمة تخلصها.'
+          : 'مفيش مهام مفتوحة دلوقتي — كل اللي في قائمتك مخلّص ومعلّم عليه.');
+    }
+  }
+  function initTodo() {
+    var form = $('r17TodoForm');
+    if (!form) return;
+    renderTodos();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var textEl = $('r17TodoText'), priEl = $('r17TodoPriority'), prodEl = $('r17TodoProduct');
+      var text = textEl.value.trim();
+      var st = $('r17TodoStatus');
+      if (!text) { if (st) st.textContent = 'اكتب المهمة الأول وبعدين دوس «ضيف المهمة».'; textEl.focus(); return; }
+      var list = loadTodos();
+      list.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        text: text.slice(0, 160),
+        priority: PRIORITIES[priEl.value] ? priEl.value : 'medium',
+        product: PRODUCTS[prodEl.value] ? prodEl.value : '', done: false
+      });
+      saveTodos(list);
+      textEl.value = '';
+      if (todoFilter === 'done') todoFilter = 'all';
+      renderTodos();
+      if (st) st.textContent = 'اتضافت «' + text + '» لقائمتك على الجهاز ده ✅';
+      textEl.focus();
+    });
+    document.querySelectorAll('[data-r17-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        todoFilter = btn.getAttribute('data-r17-filter'); renderTodos();
+      });
+    });
+    var copyBtn = $('r17TodoCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(todoText(loadTodos()), $('r17TodoStatus'), 'اتنسخت قائمتك كاملة ✅ الصقها في أي مكان.');
+    });
+    var exportBtn = $('r17TodoExport');
+    if (exportBtn) exportBtn.addEventListener('click', function () {
+      var blob = new Blob([todoText(loadTodos())], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamo-dev-my-todo.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      var st = $('r17TodoStatus');
+      if (st) st.textContent = 'اتصدّرت قائمتك ملفاً نصياً على جهازك ✅';
+    });
+    var clearBtn = $('r17TodoClear'), clearArmed = false, clearTimer = null;
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      var st = $('r17TodoStatus');
+      if (!loadTodos().length) { if (st) st.textContent = 'القائمة أصلاً فاضية، مفيش حاجة تتمسح.'; return; }
+      if (!clearArmed) {
+        clearArmed = true;
+        clearBtn.textContent = '⚠️ متأكد؟ دوس تاني للمسح النهائي';
+        if (st) st.textContent = 'المسح نهائي ومفيش نسخة عندنا — لو متأكد دوس زرار المسح تاني.';
+        clearTimer = setTimeout(function () {
+          clearArmed = false; clearBtn.textContent = '🗑️ امسح القائمة كلها';
+        }, 6000);
+        return;
+      }
+      clearTimeout(clearTimer); clearArmed = false;
+      clearBtn.textContent = '🗑️ امسح القائمة كلها';
+      try { localStorage.removeItem(TODO_KEY); } catch (e) {}
+      todoFilter = 'all'; renderTodos();
+      if (st) st.textContent = 'اتمسحت قائمتك كلها من الجهاز ده.';
+    });
+    var shareBtn = $('r17TodoShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('قائمة مهامك المحلية — Hamo Dev',
+        '✅ قائمة مهام محلية على موقع Hamo Dev من المطور محمد أسامة: اكتب مهامك بأولوية ومنتج مرتبط وعلّم على اللي خلصته، محفوظة على جهازك بس من غير تتبع، من هنا:',
+        SITE + '#local-todo', $('r17TodoStatus'));
+    });
+    var copyLink = $('r17TodoCopyLink');
+    if (copyLink) copyLink.addEventListener('click', function () {
+      copyText(SITE + '#local-todo', $('r17TodoStatus'), 'اتنسخ رابط قسم المهام ✅');
+    });
+  }
+
+  /* ---------- 2) حسب يومك ---------- */
+  var DAYS = { morning: 'الصبح 🌅', workday: 'يوم الشغل 💼', evening: 'بالليل 🌙', weekend: 'الويك إند 🎮' };
+  var currentDay = 'morning';
+  function selectDay(key, updateHash) {
+    if (!DAYS[key]) key = 'morning';
+    currentDay = key;
+    document.querySelectorAll('[data-r17-day]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r17-day') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r17-day-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r17-day-panel') !== key;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#day-' + key); } catch (e) {}
+    }
+  }
+  function initDay() {
+    document.querySelectorAll('[data-r17-day]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectDay(btn.getAttribute('data-r17-day'), true);
+        var st = $('r17DayStatus');
+        if (st) st.textContent = 'دي ترشيحات «' + DAYS[currentDay] +
+          '» من وصف الكروت — اقتراحات بس مش قياس، ويومك هو الحكم. الرابط المباشر: ' + SITE + '#day-' + currentDay;
+      });
+    });
+    document.querySelectorAll('#by-your-day [data-r17-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r17-download')); });
+    });
+    var shareBtn = $('r17DayShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('حسب يومك — Hamo Dev',
+        '🌅 ترشيحات «حسب يومك» لـ' + DAYS[currentDay] + ' من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        SITE + '#day-' + currentDay, $('r17DayStatus'));
+    });
+    var copyLink = $('r17DayCopyLink');
+    if (copyLink) copyLink.addEventListener('click', function () {
+      copyText(SITE + '#day-' + currentDay, $('r17DayStatus'), 'اتنسخ رابط الوقت ده ✅');
+    });
+  }
+
+  /* ---------- 3) أدوات إضافية محلية ---------- */
+  function initTools() {
+    /* منسّق ومدقّق JSON */
+    var jsonIn = $('r17JsonIn'), jsonOut = $('r17JsonOut'), jsonStatus = $('r17JsonStatus');
+    function jsonKind(v) {
+      if (Array.isArray(v)) return 'مصفوفة فيها ' + v.length + ' عنصر';
+      if (v && typeof v === 'object') return 'كائن فيه ' + Object.keys(v).length + ' مفتاح';
+      return 'قيمة ' + (v === null ? 'null' : typeof v);
+    }
+    function runJson(minify) {
+      if (!jsonIn || !jsonOut || !jsonStatus) return;
+      var raw = jsonIn.value.trim();
+      if (!raw) {
+        jsonOut.value = '';
+        jsonStatus.textContent = 'الصق JSON الأول — الخانة فاضية دلوقتي.';
+        return;
+      }
+      try {
+        var parsed = JSON.parse(raw);
+        jsonOut.value = minify ? JSON.stringify(parsed) : JSON.stringify(parsed, null, 2);
+        jsonStatus.textContent = '✅ JSON صالح — ' + jsonKind(parsed) +
+          (minify ? '، واتضغط في سطر واحد.' : '، واتنسّق بمسافتين.') +
+          ' كل حاجة حصلت في متصفحك بس.';
+      } catch (err) {
+        jsonOut.value = '';
+        jsonStatus.textContent = '❌ JSON مش صالح — رسالة المتصفح: ' + err.message +
+          ' — راجع الأقواس والفواصل وعلامات التنصيص المزدوجة.';
+      }
+    }
+    var jf = $('r17JsonFormat'), jm = $('r17JsonMinify'), jc = $('r17JsonCopy');
+    if (jf) jf.addEventListener('click', function () { runJson(false); });
+    if (jm) jm.addEventListener('click', function () { runJson(true); });
+    if (jc) jc.addEventListener('click', function () {
+      if (!jsonOut.value) { jsonStatus.textContent = 'مفيش ناتج يتنسخ لسه — نسّق JSON صالح الأول.'; return; }
+      copyText(jsonOut.value, jsonStatus, 'اتنسخ ناتج JSON ✅');
+    });
+
+    /* محوّل ألوان HEX / RGB / HSL */
+    var colorPick = $('r17ColorPick'), colorIn = $('r17ColorIn'),
+        colorOut = $('r17ColorOut'), swatch = $('r17ColorSwatch');
+    function clamp255(n) { return Math.max(0, Math.min(255, Math.round(n))); }
+    function hslToRgb(h, sPct, lPct) {
+      var s = sPct / 100, l = lPct / 100;
+      h = ((h % 360) + 360) % 360 / 360;
+      if (s === 0) { var v = clamp255(l * 255); return [v, v, v]; }
+      var q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+      function hue(t) {
+        if (t < 0) t += 1; if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      }
+      return [clamp255(hue(h + 1 / 3) * 255), clamp255(hue(h) * 255), clamp255(hue(h - 1 / 3) * 255)];
+    }
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+      if (max === min) return [0, 0, Math.round(l * 100)];
+      var d = max - min;
+      var s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      var h;
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      return [Math.round(h * 60) % 360, Math.round(s * 100), Math.round(l * 100)];
+    }
+    function parseColor(raw) {
+      var t = (raw || '').trim().toLowerCase(), m;
+      if ((m = /^#?([0-9a-f]{3})$/.exec(t))) {
+        return m[1].split('').map(function (c) { return parseInt(c + c, 16); });
+      }
+      if ((m = /^#?([0-9a-f]{6})$/.exec(t))) {
+        return [0, 2, 4].map(function (i) { return parseInt(m[1].slice(i, i + 2), 16); });
+      }
+      if ((m = /^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/.exec(t))) {
+        var rgb = [ +m[1], +m[2], +m[3] ];
+        return rgb.every(function (n) { return n <= 255; }) ? rgb : null;
+      }
+      if ((m = /^hsl\(\s*(\d{1,3})\s*,\s*(\d{1,3})%\s*,\s*(\d{1,3})%\s*\)$/.exec(t))) {
+        if (+m[2] > 100 || +m[3] > 100) return null;
+        return hslToRgb(+m[1], +m[2], +m[3]);
+      }
+      return null;
+    }
+    function showColor(rgb, syncInput) {
+      if (!colorOut) return;
+      if (!rgb) {
+        colorOut.textContent = 'اللون ده مش مفهوم — اكتبه HEX زي #e8b64c أو RGB زي rgb(232, 182, 76) أو HSL زي hsl(41, 77%, 60%).';
+        return;
+      }
+      var hex = '#' + rgb.map(function (n) {
+        return n.toString(16).padStart(2, '0');
+      }).join('').toUpperCase();
+      var hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+      colorOut.textContent = 'HEX ' + hex + ' · RGB rgb(' + rgb.join(', ') +
+        ') · HSL hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)';
+      if (swatch) swatch.style.background = hex;
+      if (colorPick) colorPick.value = hex.toLowerCase();
+      if (syncInput && colorIn) colorIn.value = hex;
+    }
+    if (colorPick) colorPick.addEventListener('input', function () {
+      showColor(parseColor(colorPick.value), true);
+    });
+    if (colorIn) colorIn.addEventListener('input', function () {
+      showColor(parseColor(colorIn.value), false);
+    });
+    if (colorIn && colorIn.value) showColor(parseColor(colorIn.value), false);
+
+    /* محوّل Base64 آمن للعربي UTF-8 */
+    var b64In = $('r17B64In'), b64Out = $('r17B64Out'), b64Status = $('r17B64Status');
+    function encodeB64(text) {
+      var bytes = new TextEncoder().encode(text), bin = '', CH = 0x8000;
+      for (var i = 0; i < bytes.length; i += CH) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+      }
+      return btoa(bin);
+    }
+    function decodeB64(text) {
+      var clean = text.replace(/\s+/g, '');
+      if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean) || clean.length % 4 === 1) {
+        throw new Error('invalid base64 characters');
+      }
+      while (clean.length % 4) clean += '=';
+      var bin = atob(clean), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    }
+    var be = $('r17B64Encode'), bd = $('r17B64Decode'), bc = $('r17B64Copy');
+    if (be) be.addEventListener('click', function () {
+      if (!b64In.value) { b64Out.value = ''; b64Status.textContent = 'اكتب نصاً الأول — الخانة فاضية دلوقتي.'; return; }
+      b64Out.value = encodeB64(b64In.value);
+      b64Status.textContent = '✅ اتحوّل لBase64 بترميز UTF-8 — العربي محفوظ زي ما هو لما تفكّه تاني. وفاكر: ده ترميز مش تشفير.';
+    });
+    if (bd) bd.addEventListener('click', function () {
+      if (!b64In.value.trim()) { b64Out.value = ''; b64Status.textContent = 'الصق نص Base64 الأول — الخانة فاضية دلوقتي.'; return; }
+      try {
+        b64Out.value = decodeB64(b64In.value);
+        b64Status.textContent = '✅ اتفكّ Base64 ورجع نصاً بترميز UTF-8.';
+      } catch (err) {
+        b64Out.value = '';
+        b64Status.textContent = '❌ ده مش Base64 صالح بترميز UTF-8 — راجع النص المنسوخ، يمكن ناقص أو فيه حروف زيادة.';
+      }
+    });
+    if (bc) bc.addEventListener('click', function () {
+      if (!b64Out.value) { b64Status.textContent = 'مفيش ناتج يتنسخ لسه — حوّل أو فكّ الأول.'; return; }
+      copyText(b64Out.value, b64Status, 'اتنسخ الناتج ✅');
+    });
+  }
+
+  /* ---------- 4) مشاركة الأقسام الجديدة من قسم المشاركة ---------- */
+  function initShare() {
+    var status = $('r17ShareStatus');
+    var targets = {
+      todo: {
+        title: 'قائمة مهامك المحلية — Hamo Dev',
+        text: '✅ قائمة مهام محلية على موقع Hamo Dev من المطور محمد أسامة: اكتب مهامك بأولوية ومنتج مرتبط وعلّم على اللي خلصته، محفوظة على جهازك بس من غير تتبع، من هنا:',
+        url: SITE + '#local-todo'
+      },
+      day: {
+        title: 'حسب يومك — Hamo Dev',
+        text: '🌅 ترشيحات «حسب يومك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        url: SITE + '#by-your-day'
+      }
+    };
+    document.querySelectorAll('[data-r17-share]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r17-share')];
+        if (t) shareOrCopy(t.title, t.text, t.url, status);
+      });
+    });
+    document.querySelectorAll('[data-r17-copy-link]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r17-copy-link')];
+        if (t) copyText(t.url, status, 'اتنسخ الرابط المباشر ✅');
+      });
+    });
+    var copyAnn = $('r17CopyAnnouncement');
+    if (copyAnn) copyAnn.addEventListener('click', function () {
+      copyText($('r17Announcement').value, status, 'اتنسخ إعلان الجولة السابعة عشرة كامل ✅ الصقه في أي مكان.');
+    });
+  }
+
+  /* تهيئة كسولة: الأقسام الجديدة ما تتهيأش إلا لما تقرب من الشاشة أو تتلمس أو ييجي رابطها المباشر */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    initTodo(); initDay(); initTools(); initShare();
+  }
+  var watched = ['local-todo', 'by-your-day', 'free-tools', 'share-tools']
+    .map(function (id) { return $(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); init(); }
+    }, { rootMargin: '900px' });
+    watched.forEach(function (el) { io.observe(el); });
+  } else if (window.requestIdleCallback) {
+    requestIdleCallback(init, { timeout: 3000 });
+  } else {
+    setTimeout(init, 800);
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inited && e.target && e.target.closest &&
+          e.target.closest('#local-todo,#by-your-day,#free-tools,#share-tools')) init();
+    }, true);
+  });
+  function hashInit() {
+    var hash = location.hash || '';
+    if (/^#(local-todo|by-your-day|free-tools|share-tools|day-(morning|workday|evening|weekend)|json-tool|color-tool|base64-tool)$/.test(hash)) {
+      init();
+      var m = /^#day-(morning|workday|evening|weekend)$/.exec(hash);
+      if (m) selectDay(m[1], false);
     }
   }
   window.addEventListener('hashchange', hashInit);

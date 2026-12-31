@@ -281,6 +281,16 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
  .thanks-search .field{flex:1 1 220px}
  .thanks-card p{overflow-wrap:anywhere}
  @media print{.partner-actions,.thanks-search{display:none!important}}
+/* round17: server-seasons planner + events questions */
+.season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+.season-focus{color:var(--muted);overflow-wrap:anywhere}
+.season-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.season-card.is-current{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+#seasons-planner .step-check input{width:44px;height:44px;accent-color:var(--accent)}
+#seasons-planner .week-types input{width:44px;height:44px;accent-color:var(--accent);flex:none}
+.evtq-search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.evtq-search .field{flex:1 1 220px}
+@media print{.season-actions,.evtq-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
@@ -1387,6 +1397,68 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p class="status" id="thanks-empty" hidden>مفيش قالب رسالة شكر مطابق لبحثك. جرّب كلمة زي أعضاء أو مشرفين أو شريك أو إنجاز.</p>
 </section>
 
+
+<section id="seasons-planner" aria-labelledby="seasons-planner-h" class="reveal">
+<h2 id="seasons-planner-h">مخطط مواسم سيرفرك 🗓️<a class="h-anchor" href="#seasons-planner" aria-label="رابط مباشر لقسم مخطط مواسم السيرفر" title="رابط مباشر لقسم مخطط مواسم السيرفر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط مواسم توضيحي في الصفحة دي بس — مش جدولة أو إدارة مواسم تلقائية جوه البوت.</strong> سند ما بيبدّلش مواسم ولا بيجدول فعاليات ولا بيعلن عنها ولا بيغيّر إعدادات سيرفرك لوحده مع تغيّر الوقت؛ إنت صاحب السيرفر اللي بيختار الموسم وبيجهّز وبيعلن وبينفّذ كل خطوة بنفسه يدويًا في ديسكورد. المواسم اللي تحت أمثلة تنظيمية (بداية دراسة، إجازة، فعاليات، نهاية سنة) تكيّفها على تقويم أعضائك الحقيقي، والخطوات مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات مواسم مخترعة، ومفيش وعد بنشاط أو نمو — اللي يتحقق بيتوقف عليك وعلى أعضائك.</p>
+<div class="panel">
+<p style="margin:0"><strong>نوع سيرفرك</strong> — بيغيّر تركيز كل موسم تحت، واختيارك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان.</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط المواسم">
+<label><input type="radio" name="season-type" value="games" checked> 🎮 سيرفر ألعاب</label>
+<label><input type="radio" name="season-type" value="community"> 💬 سيرفر مجتمع</label>
+<label><input type="radio" name="season-type" value="study"> 📚 سيرفر دراسة</label>
+<label><input type="radio" name="season-type" value="friends"> 🏠 سيرفر صحاب</label>
+</div>
+<p style="margin:0"><strong>الموسم اللي بتخطط له دلوقتي</strong> — بيعلّم على كارت الموسم تحت وبيتكتب في النسخ والتنزيل، وإنت اللي بتنفّذه يدويًا.</p>
+<div class="week-types" role="radiogroup" aria-label="الموسم الحالي في مخطط المواسم">
+<label><input type="radio" name="season-kind" value="study-start" checked> 📚 موسم بداية دراسة</label>
+<label><input type="radio" name="season-kind" value="holiday"> 🌙 موسم إجازة</label>
+<label><input type="radio" name="season-kind" value="events"> 🎉 موسم فعاليات</label>
+<label><input type="radio" name="season-kind" value="year-end"> 🏁 موسم نهاية سنة</label>
+</div>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="season-progress-label">تقدّم مخطط مواسم السيرفر: 0 من 12 خطوة</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم مخطط مواسم السيرفر" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="season-progress"><div class="progress-fill" id="season-progress-fill"></div></div>
+<p class="status" id="season-status" role="status" aria-live="polite"></p>
+</div>
+<div class="season-grid">
+<div class="card plan-card step-card season-card" data-season-card="study-start"><p class="plan-when">موسم 1 — 📚 بداية دراسة أو بداية مرحلة جديدة</p><h3>رتّب البيت قبل الزحمة</h3><p>في بداية مرحلة جديدة أعضاء جدد ممكن يدخلوا وأسئلة البداية بتكتر: حدّد قناة ترحيب واضحة بـ <code>/welcome set-channel</code>، واكتب بوست تعريف صغير بنفسك فيه إن <code>/help</code> بيعرض كل أوامر سند بالعربي، وجهّز قناة 🤖-ai بـ <code>/ai setup</code> ترد على الأسئلة العامة — تنفيذ الأوامر من القناة لصاحب السيرفر بس. الإعلان عن بداية الموسم ومواعيده شغلك إنت يدويًا، وسند لا يعلنه تلقائيًا.</p><p class="season-focus" data-season-focus="1"></p><label class="step-check"><input type="checkbox" class="season-task"> راجعت قناة الترحيب بـ /welcome set-channel</label><label class="step-check"><input type="checkbox" class="season-task"> جهّزت قناة 🤖-ai بـ /ai setup لأسئلة البداية</label><label class="step-check"><input type="checkbox" class="season-task"> نشرت إعلان بداية الموسم بنفسي يدويًا</label></div>
+<div class="card plan-card step-card season-card" data-season-card="holiday"><p class="plan-when">موسم 2 — 🌙 إجازة وعطلات</p><h3>جو أهدى وسهرات خفيفة</h3><p>في الإجازات الإيقاع بيهدى عند ناس وبيزيد عند ناس تانية، فخلي خطتك خفيفة واختيارية: سهرة موسيقى في روم صوتية بـ <code>شغل</code> واسم مغني وسند يكمل بالمشابه لوحده، ورسالة تهنئة أو شكر تكتبها وتنشرها بنفسك. ولو الإشراف أقل في الإجازة، افتكر إن الإدارة والحماية بالعربي فيها <code>/channel lock</code> يقفل القناة الحالية لحد ما تهدى — جرّبه الأول في قناة تجريبية واتأكد إن رول سند فوق الرولات اللي هيتحكم فيها.</p><p class="season-focus" data-season-focus="2"></p><label class="step-check"><input type="checkbox" class="season-task"> حدّدت سهرات خفيفة اختيارية في الإجازة</label><label class="step-check"><input type="checkbox" class="season-task"> اتفقت مع المشرفين على تغطية الإجازة</label><label class="step-check"><input type="checkbox" class="season-task"> جرّبت /channel lock في قناة تجريبية</label></div>
+<div class="card plan-card step-card season-card" data-season-card="events"><p class="plan-when">موسم 3 — 🎉 فعاليات ونشاط</p><h3>فعاليات إنت اللي بتديرها</h3><p>موسم الفعاليات ترتيبه عليك: إنت اللي بتختار الفعالية وميعادها وبتعلن عنها وبتديرها بنفسك، وسند لا يجدولها ولا يديرها تلقائيًا. اللي يساعدك من الموصوف في الصفحة: موسيقى بتكمل بالمشابه لليالي السمع، ونظام XP والمستويات بـ <code>/level rank</code> يشجّع المشاركين تشجيعًا عامًا من غير وعد بنتيجة، وقناة 🤖-ai ترد على أسئلة الأعضاء العامة. أي جوائز أو قواعد مسابقة قرارك إنت وتعلنه بنفسك، ومفيش جوائز مخترعة في الصفحة دي.</p><p class="season-focus" data-season-focus="3"></p><label class="step-check"><input type="checkbox" class="season-task"> اخترت فعاليات الموسم ومواعيدها بنفسي</label><label class="step-check"><input type="checkbox" class="season-task"> أعلنت عن كل فعالية بنفسي يدويًا</label><label class="step-check"><input type="checkbox" class="season-task"> عرّفت الأعضاء بـ /level rank و/help</label></div>
+<div class="card plan-card step-card season-card" data-season-card="year-end"><p class="plan-when">موسم 4 — 🏁 نهاية سنة وختام مرحلة</p><h3>اشكر وراجع وجهّز اللي جاي</h3><p>في ختام مرحلة، الشكر والمراجعة أهم من فعالية كبيرة: اكتب رسالة شكر للأعضاء والمشرفين وانشرها بنفسك يدويًا، وراجع إيه اللي نجح وإيه اللي يتحسّن، وحدّث بوست التعريف والقواعد لو احتاجت. المستويات بـ <code>/level rank</code> تخلي كل عضو يشوف مستواه ونقاطه، من غير أرقام أو إنجازات مخترعة — اللي تحتفل بيه لازم يكون حقيقيًا من سيرفرك وإنت اللي بتكتبه.</p><p class="season-focus" data-season-focus="4"></p><label class="step-check"><input type="checkbox" class="season-task"> نشرت رسالة شكر الختام بنفسي يدويًا</label><label class="step-check"><input type="checkbox" class="season-task"> راجعت إيه نجح وإيه يتحسّن الموسم الجاي</label><label class="step-check"><input type="checkbox" class="season-task"> حدّثت بوست التعريف والقواعد لو لزم</label></div>
+</div>
+<div class="season-actions">
+<button type="button" class="btn" id="season-download">⬇️ نزّل مخطط المواسم ملف نصي</button>
+<button type="button" class="btn alt" id="season-copy">انسخ مخطط المواسم</button>
+<button type="button" class="btn alt" id="season-reset">ابدأ المخطط من الأول</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش جدولة مواسم جوه البوت، وإنت اللي بتختار الموسم وبتعلن وبتنفّذ بنفسك. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
+</div>
+</section>
+
+<section id="events-questions" aria-labelledby="events-questions-h" class="reveal">
+<h2 id="events-questions-h">أسئلة الفعاليات: صاحب سيرفر بيسأل 🎉<a class="h-anchor" href="#events-questions" aria-label="رابط مباشر لقسم أسئلة الفعاليات" title="رابط مباشر لقسم أسئلة الفعاليات">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">أسئلة شائعة عن تشغيل الفعاليات — ليلة موسيقى، وليلة أسئلة، ومسابقات، وترحيب وقت الفعالية، وإدارة وقت الزحمة — إجاباتها من محتوى الصفحة دي بس، من غير أوامر أو جوائز أو مميزات أو شهادات مخترعة. الفعاليات نفسها إنت اللي بتختارها وبتعلن عنها وبتديرها يدويًا؛ سند لا يجدولها ولا يديرها تلقائيًا.</p>
+<p style="text-align:center;color:var(--muted)">وبصراحة في الصلاحيات: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا — فبعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p>
+<div class="evtq-search">
+<div class="field"><label for="evtq-search">ابحث في أسئلة الفعاليات بالعربي</label><input type="search" id="evtq-search" placeholder="مثال: موسيقى، أسئلة، مسابقات، ترحيب، زحمة…" autocomplete="off"></div>
+<button type="button" class="btn alt" id="evtq-clear">امسح البحث</button>
+</div>
+<p class="status" id="evtq-status" role="status" aria-live="polite"></p>
+<div id="evtq-list">
+<details data-evtq><summary>أبدأ ليلة موسيقى إزاي؟</summary><p>ادخل روم صوتية الأول، وبعدين اكتب في قناة الأوامر <code>شغل</code> واسم أغنية أو مغني مرة واحدة، وسند هيشغّل ويكمل تلقائيًا بأغاني شبه اللي اخترتها. عايز اللي بعدها اكتب <code>التالي</code>، وعايز تقفل اكتب <code>وقف</code>. لو دخل الروم وسكت، راجع صلاحيتي <code>Connect</code> و<code>Speak</code> لرول سند في الروم دي. الإعلان عن الليلة وميعادها شغلك إنت يدويًا، وسند لا يجدولها.</p></details>
+<details data-evtq><summary>لازم أجهّز قائمة أغاني كاملة لليلة الموسيقى؟</summary><p>لا، حسب الموصوف في الصفحة: بتختار أغنية أو مغني مرة واحدة وسند يكمل لوحده بأغاني شبهها، من غير ما تكتب كل أغنية بنفسك. ولو حابب تغيّر الاتجاه في نص الليلة اكتب <code>التالي</code> أو ابدأ اختيار جديد بـ <code>شغل</code> واسم تاني.</p></details>
+<details data-evtq><summary>ليلة أسئلة: سند بيديرها لوحده؟</summary><p>لا. الصفحة ما بتوصفش إدارة تلقائية لليالي الأسئلة، فإنت اللي بتجهّز أسئلتك وبتعلن عن الليلة وبتديرها بنفسك. اللي يقدر يساعد من الموصوف: قناة 🤖-ai بـ <code>/ai setup</code> ترد على أسئلة الأعضاء العامة — تنفيذ الأوامر من القناة لصاحب السيرفر بس — و<code>/help</code> يعرض كل أوامر سند بالعربي لأي حد تايه.</p></details>
+<details data-evtq><summary>مسابقات وجوائز: إيه اللي سند بيقدّمه فعلًا؟</summary><p>بصراحة: مفيش جوائز أو إدارة مسابقات تلقائية موصوفة في الصفحة دي، وأي جائزة أو قاعدة مسابقة قرارك إنت وتعلنه بنفسك وتتحمل تنفيذه. اللي موصوف وينفع تشجيعًا عامًا: نظام XP والمستويات، وكل عضو يشوف مستواه ونقاطه بـ <code>/level rank</code> — ده تشجيع على المشاركة، مش وعد بفائز أو نتيجة معينة.</p></details>
+<details data-evtq><summary>أعضاء جدد دخلوا وقت الفعالية، أرحّب بيهم إزاي؟</summary><p>حدّد قناة ترحيب واحدة واضحة بـ <code>/welcome set-channel</code> قبل الفعالية عشان كل جديد يتلقى ترحيب في مكانه بدل ما يضيع وسط الزحمة، واكتب بوست تعريف صغير بنفسك فيه مكان الفعالية وإن <code>/help</code> بيعرض الأوامر بالعربي وفين قناة 🤖-ai. الترحيب في قناته، وباقي التعريف والاستقبال شغلك إنت وفريقك.</p></details>
+<details data-evtq><summary>الفعالية زحمة وحصل سبام أو خناقة، أعمل إيه؟</summary><p>الإدارة والحماية بالعربي موصوفة في الصفحة، وفيها <code>/channel lock</code> بيقفل القناة الحالية وقت السبام أو الخناقة لحد ما تهدى — جرّبه الأول في قناة تجريبية قبل أي فعالية. وحط رول سند فوق الرولات اللي عايزه يتحكم فيها، وافتكر حدوده: ما يقدرش يلمس روله هو ولا أي رول أعلى منه ولا صاحب السيرفر، دي حدود ديسكورد نفسه لأي بوت.</p></details>
+<details data-evtq><summary>أراجع إيه في الصلاحيات قبل فعالية كبيرة؟</summary><p>بصراحة: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، وهي أوسع صلاحية. <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، فقلّل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك، واتأكد إن <code>Connect</code> و<code>Speak</code> مفعّلتين لو الفعالية فيها موسيقى، وإن رول سند فوق الرولات اللي هيتحكم فيها.</p></details>
+<details data-evtq><summary>مين يقدر ينفّذ أوامر من قناة الذكاء الاصطناعي وقت الفعالية؟</summary><p>قناة 🤖-ai بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر مرة واحدة، وسند بيرد فيها على كل الأعضاء، لكن تنفيذ الأوامر من خلالها لصاحب السيرفر بس عشان الأمان، وبأمان وتأكيد قبل الإجراءات الحساسة. فالأعضاء يسألوا ويترد عليهم، والتنفيذ يفضل في إيدك إنت.</p></details>
+<details data-evtq><summary>سند بيعلن عن الفعالية أو بيجدولها لوحده؟</summary><p>لا. الإعلان والجدولة شغلك إنت يدويًا في ديسكورد، والمخططات في الصفحة دي — زي <a href="#events-planner">مخطط فعاليات سيرفرك</a> و<a href="#seasons-planner">مخطط مواسم سيرفرك</a> — مساعدات تخطيط في الصفحة بس، مش جدولة جوه البوت. إنت اللي بتختار الميعاد وبتعلن وبتدير الفعالية بنفسك.</p></details>
+</div>
+<p class="status" id="evtq-empty" hidden>مفيش سؤال فعاليات مطابق لبحثك. جرّب كلمة زي موسيقى أو أسئلة أو مسابقات أو ترحيب أو زحمة.</p>
+</section>
+
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
 <h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -1627,6 +1699,8 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🗓️ مخطط مواسم سيرفر وأسئلة فعاليات — 31 ديسمبر 2026</h3><p>الجولة السابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مواسم سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) والموسم اللي بتخطط له (بداية دراسة أو إجازة أو فعاليات أو نهاية سنة) — ترتيب البيت قبل الزحمة، وسهرات إجازة خفيفة، وفعاليات إنت اللي بتديرها، وشكر ومراجعة في الختام — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة أو إدارة مواسم تلقائية جوه البوت وإنت اللي بتختار الموسم وبتعلن وبتنفّذ بنفسك، من غير أوامر أو مميزات مواسم مخترعة — وقسم أسئلة فعاليات لصاحب سيرفر (ليلة موسيقى وليلة أسئلة ومسابقات وترحيب وقت الفعالية وإدارة وقت الزحمة وصلاحيات قبل فعالية كبيرة) ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس ومن غير أوامر أو جوائز أو مميزات أو شهادات مخترعة، وصريح إن الفعاليات إنت اللي بتعلن عنها وبتديرها يدويًا وسند لا يجدولها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
+
 <div class="card"><h3>🤝 مخطط شراكات سيرفرات ورسائل شكر جاهزة — 31 ديسمبر 2026</h3><p>الجولة السادسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط شراكات بين السيرفرات توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — اختيار شريك مناسب وتجهيز سيرفرك، ورسالة اقتراح شراكة جاهزة للنسخ تبعتها بنفسك في الخاص، وخطة إعلان متبادل كل صاحب سيرفر ينشرها يدويًا، ومتابعة ومراجعة وشكر — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش إدارة شراكات تلقائية جوه البوت وإنت اللي بتختار الشريك وبتكلّمه وبتعلن وبتتابع بنفسك، من غير أوامر أو مميزات شراكة مخترعة — وقسم رسائل شكر وتقدير جاهزة للنسخ (للأعضاء النشيطين والمشرفين وسيرفر شريك واحتفال بإنجاز وعضو ساعد غيره) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن صاحب السيرفر بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، ومن غير أرقام أعضاء أو شهادات مخترعة — اللي بين القوسين أماكن بتملأها بنفسك — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 
 <div class="card"><h3>🛟 مخطط دعم أعضاء ورسائل مشرفين جاهزة — 31 ديسمبر 2026</h3><p>الجولة الخامسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط دعم أعضاء توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — قناة ورول دعم تجهّزهم بنفسك، واستقبال طلبات بترتيب، ومتابعة وتهدئة وقت الزحمة، وإغلاق وشكر ومراجعة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش نظام تذاكر تلقائي جوه البوت وإنت وفريقك اللي بتستقبلوا وبتتابعوا وبتحسموا كل طلب بنفسكم، من غير أوامر أو مميزات دعم مخترعة — وقسم رسائل جاهزة للمشرفين (تنبيه هادي وتذكير بالقواعد وإغلاق نقاش محتدم وترحيب بمشرف جديد وشكر للفريق) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن المشرف بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1680,7 +1754,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#partner-planner">مخطط شراكات السيرفرات</a><a href="#thank-you">رسائل شكر وتقدير</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#partner-planner">مخطط شراكات السيرفرات</a><a href="#thank-you">رسائل شكر وتقدير</a><a href="#seasons-planner">مخطط مواسم السيرفر</a><a href="#events-questions">أسئلة الفعاليات</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -3005,6 +3079,117 @@ if(tq){tq.addEventListener("input",runThanks);
  var thanksClear=document.getElementById("thanks-clear");
  if(thanksClear)thanksClear.addEventListener("click",function(){tq.value="";runThanks();tq.focus();});
  runThanks();}
+}
+
+/* round17: server-seasons planner (planning aid only, not in-bot scheduling) */
+var seasonStatus=document.getElementById("season-status");
+var seasonBoxes=Array.prototype.slice.call(document.querySelectorAll(".season-task"));
+var seasonTypeRadios=Array.prototype.slice.call(document.querySelectorAll('input[name="season-type"]'));
+var seasonKindRadios=Array.prototype.slice.call(document.querySelectorAll('input[name="season-kind"]'));
+if(seasonBoxes.length&&seasonTypeRadios.length&&seasonKindRadios.length){
+var SKEY="sanad-seasons-plan-v1";
+var seasonFocus={
+ games:["تركيز ألعاب: جهّز قنوات اللعب والترحيب قبل ما الجدد يدخلوا مع بداية المرحلة.","تركيز ألعاب: سهرات لعب وموسيقى خفيفة اختيارية، من غير ضغط على اللي مسافر أو مشغول.","تركيز ألعاب: ليالي لعب وموسيقى إنت اللي بتنظمها، والمستويات تشجّع المشاركين.","تركيز ألعاب: اشكر اللاعبين والمشرفين وراجع إيه اللي نجح في فعاليات السنة."],
+ community:["تركيز مجتمع: بوست تعريف واضح وقناة ترحيب تستقبل الجدد بهدوء.","تركيز مجتمع: نقاشات وسهرات خفيفة على حسب مزاج الأعضاء في الإجازة.","تركيز مجتمع: ليلة أسئلة أو نقاش إنت اللي بتديرها، وقناة 🤖-ai لأسئلة الأعضاء.","تركيز مجتمع: شكر علني ومراجعة لجو السيرفر وقواعده قبل المرحلة الجاية."],
+ study:["تركيز دراسة: قنوات مذاكرة هادية وبوست تعريف بمواعيد الجلسات اللي إنت بتحددها.","تركيز دراسة: إجازة أخف بجد، وسهرة موسيقى اختيارية من غير مذاكرة إجبارية.","تركيز دراسة: جلسات مراجعة أو أسئلة إنت اللي بتديرها، من غير وعد بنتائج.","تركيز دراسة: اشكر اللي ساعدوا غيرهم وراجع خطة المذاكرة للمرحلة الجاية."],
+ friends:["تركيز صحاب: بداية خفيفة، قناة ترحيب وبوست تعريف بسيط لو دخل صحاب جدد.","تركيز صحاب: سهرات موسيقى على حسب المزاج، والموسيقى بتكمل بالمشابه لوحدها.","تركيز صحاب: فعالية خفيفة من اختياركم، من غير تعقيد أو قواعد تقيلة.","تركيز صحاب: شكر خفيف وذكريات حقيقية من السنة، وخطط بسيطة للي جاي."]
+};
+var seasonTypeNames={games:"سيرفر ألعاب",community:"سيرفر مجتمع",study:"سيرفر دراسة",friends:"سيرفر صحاب"};
+var seasonKindNames={"study-start":"موسم بداية دراسة",holiday:"موسم إجازة",events:"موسم فعاليات","year-end":"موسم نهاية سنة"};
+function seasonType(){var r=seasonTypeRadios.filter(function(x){return x.checked;})[0];return r?r.value:"games";}
+function seasonKind(){var r=seasonKindRadios.filter(function(x){return x.checked;})[0];return r?r.value:"study-start";}
+function applySeasonFocus(){var list=seasonFocus[seasonType()]||seasonFocus.games;
+ document.querySelectorAll("[data-season-focus]").forEach(function(el){
+  var i=parseInt(el.getAttribute("data-season-focus"),10)-1;el.textContent=list[i]||"";});
+ document.querySelectorAll("[data-season-card]").forEach(function(card){
+  card.classList.toggle("is-current",card.getAttribute("data-season-card")===seasonKind());});}
+function updateSeason(){
+ var done=seasonBoxes.filter(function(b){return b.checked;}).length;
+ var label=document.getElementById("season-progress-label");
+ if(label)label.textContent="تقدّم مخطط مواسم السيرفر: "+done+" من "+seasonBoxes.length+" خطوة";
+ var bar=document.getElementById("season-progress");
+ if(bar)bar.setAttribute("aria-valuenow",String(done));
+ var fill=document.getElementById("season-progress-fill");
+ if(fill)fill.style.width=(seasonBoxes.length?Math.round(done*100/seasonBoxes.length):0)+"%";
+ try{localStorage.setItem(SKEY,JSON.stringify({type:seasonType(),season:seasonKind(),checks:seasonBoxes.map(function(b){return b.checked;})}));}catch(e){}
+}
+function seasonPlanText(){
+ var lines=["مخطط مواسم سيرفر توضيحي مع سند — مساعد تخطيط من صفحة سند بس، مش جدولة أو إدارة مواسم تلقائية جوه البوت، وإنت اللي بتختار الموسم وبتعلن وبتنفّذ بنفسك",
+ "نوع السيرفر: "+(seasonTypeNames[seasonType()]||seasonType()),
+ "الموسم اللي بتخطط له دلوقتي: "+(seasonKindNames[seasonKind()]||seasonKind()),""];
+ var cards=document.querySelectorAll("#seasons-planner .season-grid .card");
+ cards.forEach(function(card,i){
+  var when=card.querySelector(".plan-when");var h=card.querySelector("h3");
+  var foc=card.querySelector("[data-season-focus]");
+  lines.push((when?when.textContent.trim():"موسم "+(i+1))+" — "+(h?h.textContent.trim():""));
+  if(foc&&foc.textContent.trim())lines.push(foc.textContent.trim());
+  card.querySelectorAll(".season-task").forEach(function(b){
+   lines.push((b.checked?"[x] ":"[ ] ")+b.parentNode.textContent.trim());});
+  lines.push("");});
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ lines.push("المميزات المستخدمة من صفحة سند بس: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ /ai setup، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات مواسم مخترعة.");
+ return lines.join("\n");
+}
+function seasonCopyText(text,msg){
+ function done(){if(seasonStatus)seasonStatus.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){if(seasonStatus)seasonStatus.textContent="النسخ ما اشتغلش هنا، نزّل النص كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function exportSeasonText(text,name,msg){
+ try{var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  if(seasonStatus)seasonStatus.textContent=msg;
+ }catch(e){if(seasonStatus)seasonStatus.textContent="التنزيل ما اشتغلش هنا، انسخ النص بزر النسخ والصقه في ملف عندك.";}
+}
+try{var savedSeason=JSON.parse(localStorage.getItem(SKEY)||"null");
+ if(savedSeason){seasonTypeRadios.forEach(function(r){r.checked=(r.value===savedSeason.type);});
+  if(!seasonTypeRadios.some(function(r){return r.checked;}))seasonTypeRadios[0].checked=true;
+  seasonKindRadios.forEach(function(r){r.checked=(r.value===savedSeason.season);});
+  if(!seasonKindRadios.some(function(r){return r.checked;}))seasonKindRadios[0].checked=true;
+  if(Array.isArray(savedSeason.checks))seasonBoxes.forEach(function(b,i){b.checked=!!savedSeason.checks[i];});}
+}catch(e){}
+seasonTypeRadios.forEach(function(r){r.addEventListener("change",function(){applySeasonFocus();updateSeason();
+ if(seasonStatus)seasonStatus.textContent="اتغيّر تركيز المواسم حسب نوع سيرفرك، واختيارك اتحفظ على جهازك بس.";});});
+seasonKindRadios.forEach(function(r){r.addEventListener("change",function(){applySeasonFocus();updateSeason();
+ if(seasonStatus)seasonStatus.textContent="الموسم الحالي: "+(seasonKindNames[seasonKind()]||seasonKind())+" — اتعلّم على كارته واتحفظ اختيارك على جهازك بس، والتنفيذ يدويًا عليك.";});});
+seasonBoxes.forEach(function(b){b.addEventListener("change",updateSeason);});
+var sdl=document.getElementById("season-download");
+if(sdl)sdl.addEventListener("click",function(){exportSeasonText(seasonPlanText(),"sanad-seasons-plan.txt","نزل مخطط المواسم كملف نصي (sanad-seasons-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.");});
+var scp=document.getElementById("season-copy");
+if(scp)scp.addEventListener("click",function(){seasonCopyText(seasonPlanText(),"اتنسخ مخطط المواسم ✅ الصقه في أي مكان عندك، وافتكر إن دي خطة تنظيم في الصفحة وإنت اللي بتنفّذ الموسم بنفسك.");});
+var srs=document.getElementById("season-reset");
+if(srs)srs.addEventListener("click",function(){seasonBoxes.forEach(function(b){b.checked=false;});updateSeason();
+ if(seasonStatus)seasonStatus.textContent="بدأت مخطط المواسم من الأول، واتمسحت علامات التحقق من جهازك.";});
+applySeasonFocus();updateSeason();
+}
+
+/* round17: events questions: instant Arabic search + counter */
+var evtqStatus=document.getElementById("evtq-status");
+var evtqItems=Array.prototype.slice.call(document.querySelectorAll("[data-evtq]"));
+if(evtqItems.length){
+function evtqNorm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+var eq=document.getElementById("evtq-search");
+var evtqEmpty=document.getElementById("evtq-empty");
+function runEvtq(){
+ var needle=evtqNorm(eq?eq.value.trim():"");
+ var shown=0;
+ evtqItems.forEach(function(item){
+  var hit=!needle||evtqNorm(item.textContent).indexOf(needle)>-1;
+  item.hidden=!hit;if(hit)shown++;});
+ if(evtqEmpty)evtqEmpty.hidden=shown>0;
+ if(evtqStatus)evtqStatus.textContent=needle?("ظاهرة "+shown+" من "+evtqItems.length+" أسئلة فعاليات مطابقة لبحثك."):
+  (evtqItems.length+" أسئلة فعاليات — إجاباتها من محتوى الصفحة دي بس، والفعاليات إنت اللي بتديرها يدويًا.");
+}
+if(eq){eq.addEventListener("input",runEvtq);
+ var evtqClear=document.getElementById("evtq-clear");
+ if(evtqClear)evtqClear.addEventListener("click",function(){eq.value="";runEvtq();eq.focus();});
+ runEvtq();}
 }
 })();
 </script>

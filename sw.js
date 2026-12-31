@@ -1,6 +1,6 @@
 /* Hamo Dev — Service Worker خفيف للموقع الرئيسي.
    مهم: لا يلمس تنزيلات APK المجزأة ولا مجلدات نسخ الويب (لكل منها SW خاص). */
-const CACHE = "hamo-site-own-v18";
+const CACHE = "hamo-site-own-v19";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./sanad.html"];
 
 self.addEventListener("install", (event) => {

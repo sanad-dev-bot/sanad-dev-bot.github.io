@@ -320,7 +320,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 .rolename-set[hidden],.rolename-list li[hidden]{display:none!important}
 @media print{.role-actions,.rolename-search{display:none!important}}
 </style>
-</head>
+<style id="perf-fix">/* إصلاح سرعة 2026-12-31: الأقسام البعيدة ما تترسمش إلا لما تقرب من الشاشة */main>section{content-visibility:auto;contain-intrinsic-size:auto 1400px}@media print{main>section{content-visibility:visible}}</style></head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#start">ابدأ في دقيقة</a><a href="#perms">الصلاحيات</a><a href="#plan">خطة الإعداد</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط الترحيب</a><a href="#contest-planner">مخطط المسابقات</a><a href="#server-rules">قواعد السيرفر</a><a href="#announcements">إعلانات جاهزة</a><a href="#server-tips">نصائح الإدارة</a><a href="#common-mistakes">أخطاء شائعة</a><a href="#growth">حاسبة النمو</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
@@ -403,7 +403,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="card"><h3>⚡ خفيف وسريع</h3><p>الموسيقى بتشتغل عبر خدمة خارجية، فالبوت يفضل خفيف ومستقر حتى على استضافة صغيرة.</p></div>
 </div>
 </section>
-
 <section id="start" aria-labelledby="start-h" class="reveal">
 <h2 id="start-h">ابدأ في دقيقة 🚀<a class="h-anchor" href="#start" aria-label="رابط مباشر لقسم ابدأ في دقيقة" title="رابط مباشر لقسم ابدأ في دقيقة">🔗</a></h2>
 <div class="progress-wrap">
@@ -418,7 +417,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p style="text-align:center"><button type="button" class="btn alt" id="setup-reset">ابدأ الخطوات من الأول</button></p>
 </section>
-
 <section id="perms" aria-labelledby="perms-h" class="reveal">
 <h2 id="perms-h">حاسبة الصلاحيات 🔐<a class="h-anchor" href="#perms" aria-label="رابط مباشر لقسم حاسبة الصلاحيات" title="رابط مباشر لقسم حاسبة الصلاحيات">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">علّم على اللي عايز سند يعمله في سيرفرك، وهنوريك الصلاحيات اللي غالبًا هتحتاج تفعّلها له يدويًا في ديسكورد. دي إرشادات عامة من طبيعة كل ميزة، مش وعد إن كل سيرفر هيحتاج نفس الإعداد بالحرف.</p>
@@ -436,7 +434,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 </div>
 </section>
-
 <section id="plan" aria-labelledby="plan-h" class="reveal">
 <h2 id="plan-h">خطة إعداد كاملة: من الإضافة لأول أسبوع 🗓️<a class="h-anchor" href="#plan" aria-label="رابط مباشر لقسم خطة الإعداد" title="رابط مباشر لقسم خطة الإعداد">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">خطة عملية خطوة بخطوة عشان تجهّز سند في سيرفرك على مهلك. دي خطة تنظيم لوقتك بس، مش وعد بنمو السيرفر أو نتائج معينة — اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -474,7 +471,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p style="text-align:center"><button type="button" class="btn alt" id="plan-reset">ابدأ الخطة من الأول</button></p>
 <p style="text-align:center;color:var(--muted)">قائمة التحقق دي بتتحفظ على جهازك بس (localStorage) عشان ترجع تكمل من مكان ما وقفت، ومفيش حاجة بتتبعت لأي مكان.</p>
 </section>
-
 <section id="fit" aria-labelledby="fit-h" class="reveal">
 <h2 id="fit-h">سند ينفع سيرفرك؟ 🤔<a class="h-anchor" href="#fit" aria-label="رابط مباشر لقسم سند ينفع سيرفرك" title="رابط مباشر لقسم سند ينفع سيرفرك">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">أربع أسئلة سريعة، والنتيجة مبنية بس على اللي الصفحة دي بتقوله فعلًا عن سند — من غير وعود زيادة.</p>
@@ -501,7 +497,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="perm-out" id="fit-out" role="status" aria-live="polite" hidden></div>
 </form>
 </section>
-
 <section id="commands" aria-labelledby="commands-h" class="reveal">
 <h2 id="commands-h">أهم الأوامر 📜<a class="h-anchor" href="#commands" aria-label="رابط مباشر لقسم أهم الأوامر" title="رابط مباشر لقسم أهم الأوامر">🔗</a></h2>
 <div class="panel searchbox">
@@ -532,7 +527,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="empty" id="cmd-empty"><p>مفيش أمر مطابق لبحثك هنا. جرّب كلمة أقصر، أو شوف كل الأوامر بـ <code>/help</code> جوه السيرفر.</p><button type="button" class="copy-btn" id="cmd-clear">امسح البحث والفلاتر</button></div>
 <p class="status" id="copy-status" role="status" aria-live="polite"></p>
 </section>
-
 <section id="library" aria-labelledby="library-h" class="reveal">
 <h2 id="library-h">مكتبة أمثلة الأوامر 📚<a class="h-anchor" href="#library" aria-label="رابط مباشر لقسم مكتبة أمثلة الأوامر" title="رابط مباشر لقسم مكتبة أمثلة الأوامر">🔗</a></h2>
 <p>مواقف من سيرفرك وازاي تتحل بأمر من أوامر سند الموجودة أصلًا في قسم «أهم الأوامر» فوق — من غير أي أوامر جديدة. كل بطاقة <strong>مثال توضيحي</strong> لموقف ممكن يحصل، مش محادثة حقيقية ولا وعد بنتيجة بره اللي الصفحة بتوصفه. دوس على الأمر أو زرار النسخ عشان تنسخه وتجرّبه في سيرفرك.</p>
@@ -561,7 +555,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="empty" id="lib-empty"><p>مفيش مثال مطابق لبحثك هنا. جرّب كلمة أقصر، أو شوف كل الأوامر بـ <code>/help</code> جوه السيرفر.</p><button type="button" class="copy-btn" id="lib-clear">امسح البحث والفلاتر</button></div>
 <p class="status" id="lib-status" role="status" aria-live="polite"></p>
 </section>
-
 <section id="try" aria-labelledby="try-h" class="reveal">
 <h2 id="try-h">جرّب الأوامر هنا 🎮<a class="h-anchor" href="#try" aria-label="رابط مباشر لقسم جرّب الأوامر" title="رابط مباشر لقسم جرّب الأوامر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">شات تجريبي جوه الصفحة: اكتب أمر من الأوامر الموجودة أصلًا في قسم «أهم الأوامر» فوق، وهتشوف ردًا تجريبيًا يوضّح فكرته. <strong>دي محاكاة للتوضيح بس، مش سند الحقيقي، ومفيش أي حاجة بتتبعت لأي مكان.</strong></p>
@@ -583,7 +576,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p class="status" id="sim-status" role="status" aria-live="polite"></p>
 </div>
 </section>
-
 <section id="quiz" aria-labelledby="quiz-h" class="reveal">
 <h2 id="quiz-h">اختبار الأوامر التفاعلي 🎯<a class="h-anchor" href="#quiz" aria-label="رابط مباشر لقسم اختبار الأوامر" title="رابط مباشر لقسم اختبار الأوامر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">لعبة تعليمية قصيرة: موقف من سيرفرك، وانت تختار الأمر الصح. كل الاختيارات من الأوامر الموجودة أصلًا في مستكشف الأوامر فوق، من غير أي أوامر أو مميزات جديدة.</p>
@@ -595,7 +587,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p><button type="button" class="btn" id="quiz-start">ابدأ الاختبار 🎯</button> <button type="button" class="btn alt" id="quiz-next" hidden>السؤال اللي بعده ←</button> <button type="button" class="btn alt" id="quiz-restart" hidden>العب من الأول 🔁</button></p>
 </div>
 </section>
-
 <section id="generator" aria-labelledby="generator-h" class="reveal">
 <h2 id="generator-h">مولّد خطة إعداد سيرفرك 🧭<a class="h-anchor" href="#generator" aria-label="رابط مباشر لقسم مولّد خطة الإعداد" title="رابط مباشر لقسم مولّد خطة الإعداد">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">اختار نوع سيرفرك والمميزات اللي عايزها من سند، وهنولّد لك خطة إعداد مخصصة من محتوى الصفحة دي بس — من غير أوامر أو مميزات مخترعة. كل ده بيحصل في متصفحك بس: مفيش حاجة بتتبعت أو بتتحفظ في أي مكان.</p>
@@ -626,7 +617,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p style="margin:0"><strong>بصراحة:</strong> زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية. الخطة المولّدة وحاسبة الصلاحيات اللي فوق بيوضحوا الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p>
 </div>
 </div>
-
 <h3 style="text-align:center;color:var(--accent);margin-top:34px">قوالب قنوات مقترحة 🗂️</h3>
 <p style="text-align:center;color:var(--muted)">قوالب مقترحة لتنظيم أسماء وترتيب القنوات بس — بتنشئها بنفسك يدويًا في ديسكورد، وسند مش بينشئها لك (الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بـ <code>/ai setup</code>). انسخ القالب اللي يناسبك وعدّله على ذوقك، وهو بيظهر كمان جوه خطتك المولّدة فوق حسب نوع سيرفرك.</p>
 <div class="grid">
@@ -680,7 +670,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 موسيقى-تركيز</pre><button type="button" class="copy-btn" data-template="study">انسخ القالب</button></article>
 </div>
 </section>
-
 <section id="server-templates" aria-labelledby="server-templates-h" class="reveal">
 <h2 id="server-templates-h">مكتبة قوالب سيرفر كاملة 🗂️<a class="h-anchor" href="#server-templates" aria-label="رابط مباشر لقسم مكتبة قوالب السيرفر" title="رابط مباشر لقسم مكتبة قوالب السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">أربعة قوالب جاهزة للنسخ أو التنزيل: ألعاب، مجتمع، دراسة، وسيرفر صحاب صغير — كل قالب فيه اقتراحات قنوات <strong>ورولز</strong> وأول أوامر تجربها، مبنية بس على محتوى الصفحة دي. دي قوالب مقترحة للتنظيم بس: <strong>بتنشئها بنفسك يدويًا في ديسكورد</strong> وتعدّلها على ذوقك، وسند مش بينشئها لك — الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بأمر <code>/ai setup</code>. قوالب القنوات المختصرة اللي فوق في مولّد الإعداد زي ما هي، ودول النسخة الكاملة بالرولز.</p>
@@ -833,7 +822,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p class="status" id="tpl-status" role="status" aria-live="polite"></p>
 </section>
-
 <section id="recommended-settings" aria-labelledby="recommended-settings-h" class="reveal">
 <h2 id="recommended-settings-h">إعدادات مقترحة حسب نوع سيرفرك 🎛️<a class="h-anchor" href="#recommended-settings" aria-label="رابط مباشر لقسم الإعدادات المقترحة" title="رابط مباشر لقسم الإعدادات المقترحة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">ترتيب تفعيل مقترح لكل نوع سيرفر — موسيقى وقناة ذكاء اصطناعي وإدارة وترحيب ومستويات — مبني بس على المميزات الموصوفة أصلًا في الصفحة دي. دي اقتراحات تنظيم من الصفحة، مش أزرار إعدادات جديدة جوه سند ولا أرقام ولا وعود بنتائج: اللي يشتغل فعليًا بيتوقف على الصلاحيات اللي تفعّلها ومكان رول سند.</p>
@@ -868,7 +856,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p style="text-align:center;color:var(--muted)">مش متأكد تبدأ بإيه؟ جرّب <a href="#generator">مولّد خطة الإعداد</a> أو <a href="#week-planner">مخطط الأسبوع الأول</a>، وراجع <a href="#perms">حاسبة الصلاحيات</a> قبل ما تقلل أي صلاحية.</p>
 </section>
-
 <section id="week-planner" aria-labelledby="week-planner-h" class="reveal">
 <h2 id="week-planner-h">مخطط أسبوعك الأول مع سند 🗓️<a class="h-anchor" href="#week-planner" aria-label="رابط مباشر لقسم مخطط الأسبوع الأول" title="رابط مباشر لقسم مخطط الأسبوع الأول">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">مخطط يوم بيوم لأول 7 أيام، مبني بس على محتوى الصفحة دي ومن غير أوامر أو مميزات مخترعة. دي خطة تنظيم لوقتك بس، مش وعد بنمو السيرفر أو نتائج معينة — اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -901,7 +888,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية. المخطط ده وحاسبة الصلاحيات بيوضحوا الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p></div>
 </div>
 </section>
-
 <section id="events-planner" aria-labelledby="events-planner-h" class="reveal">
 <h2 id="events-planner-h">مخطط فعاليات سيرفرك 🎉<a class="h-anchor" href="#events-planner" aria-label="رابط مباشر لقسم مخطط فعاليات السيرفر" title="رابط مباشر لقسم مخطط فعاليات السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><strong>أداة تخطيط توضيحية في الصفحة دي بس</strong> — مش ميزة جدولة جوه البوت، وسند مش بينظّم الفعاليات لوحده. إنت اللي بتعلن وبتنفّذ، والمخطط بيساعدك ترتّب أسبوع فعاليات بأمثلة جاهزة مبنية بس على المميزات المكتوبة أصلًا في الصفحة: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات مخترعة، ومفيش وعد بحضور أو نمو — اللي يحصل فعليًا بيتوقف على نشاط أعضائك.</p>
@@ -935,7 +921,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية. المخطط ده وحاسبة الصلاحيات بيوضحوا الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p></div>
 </div>
 </section>
-
 <section id="month-planner" aria-labelledby="month-planner-h" class="reveal">
 <h2 id="month-planner-h">مخطط محتوى شهري توضيحي 📅<a class="h-anchor" href="#month-planner" aria-label="رابط مباشر لقسم مخطط المحتوى الشهري" title="رابط مباشر لقسم مخطط المحتوى الشهري">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><strong>مساعد تخطيط توضيحي في الصفحة دي بس</strong> — مش جدولة جوه البوت، وسند مش بينشر أو ينظّم المحتوى لوحده. إنت اللي بتعلن وبتنفّذ كل أسبوع، والمخطط بيرتّب لك 4 أسابيع بأمثلة مبنية بس على المميزات الموصوفة أصلًا في الصفحة: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات مخترعة، ومفيش وعد بحضور أو نمو.</p>
@@ -966,8 +951,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش جدولة جوه البوت، وإنت اللي بتنفّذ كل أسبوع بنفسك. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p></div>
 </div>
 </section>
-
-
 <section id="welcome-planner" aria-labelledby="welcome-planner-h" class="reveal">
 <h2 id="welcome-planner-h">مخطط ترحيب الأعضاء الجدد 👋<a class="h-anchor" href="#welcome-planner" aria-label="رابط مباشر لقسم مخطط ترحيب الأعضاء" title="رابط مباشر لقسم مخطط ترحيب الأعضاء">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br>أداة تساعدك تجهّز استقبال الأعضاء الجداد: رسالة ترحيب تخصصها وتنسخها، وخطوات أول يوم للعضو، ورولز مقترحة — مبنية بس على مميزات سند الموصوفة أصلًا في الصفحة دي: الترحيب والمستويات والموسيقى اللي بتكمل بالمشابه وقناة الذكاء الاصطناعي. <strong>ده مش إعداد تلقائي جوه البوت:</strong> المخطط ما بيغيّرش أي حاجة في سيرفرك، وإنت اللي بتنفّذ كل خطوة بنفسك. اختياراتك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان.</p>
@@ -1021,9 +1004,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 </div>
 </section>
-
-
-
 <section id="contest-planner" aria-labelledby="contest-planner-h" class="reveal">
 <h2 id="contest-planner-h">مخطط مسابقات سيرفرك 🏆<a class="h-anchor" href="#contest-planner" aria-label="رابط مباشر لقسم مخطط مسابقات السيرفر" title="رابط مباشر لقسم مخطط مسابقات السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط توضيحي في الصفحة دي بس — مش مسابقات بتشتغل تلقائيًا جوه البوت.</strong> سند ما بيديرش المسابقة ولا بيحسب النتائج ولا بيعلن فائز لوحده؛ إنت صاحب السيرفر اللي بيجهّز وبيعلن وبيدير وبيحسم بنفسك. الأفكار اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو جوائز أو مميزات مخترعة، ومفيش وعد بحضور أو تفاعل — اللي يحصل فعليًا بيتوقف على أعضائك.</p>
@@ -1054,7 +1034,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش مسابقات جوه البوت، وإنت اللي بتنفّذ وبتحسم كل مسابقة بنفسك. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
 </div>
 </section>
-
 <section id="server-rules" aria-labelledby="server-rules-h" class="reveal">
 <h2 id="server-rules-h">قواعد سيرفر جاهزة للنسخ 📜<a class="h-anchor" href="#server-rules" aria-label="رابط مباشر لقسم قواعد السيرفر الجاهزة" title="رابط مباشر لقسم قواعد السيرفر الجاهزة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بتنشرها يدويًا</span><br>أربعة قوالب قواعد جاهزة للنسخ أو التنزيل: عام، ألعاب، دراسة، ومجتمع. <strong>إنت اللي بتنشرها بنفسك يدويًا في ديسكورد</strong> في قناة القواعد عندك وتعدّلها على ذوق سيرفرك — <strong>سند لا ينشئها ولا ينشرها تلقائيًا</strong>، وذكر أوامر سند جواها (زي <code>/help</code> وقناة 🤖-ai والمستويات) بس عشان توجّه أعضاءك للمميزات الموصوفة أصلًا في الصفحة دي.</p>
@@ -1081,7 +1060,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 9) إدارة السيرفر ليها حق تعديل القواعد، وأي تعديل هيتعلن هنا.
 مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="general">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="general">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card" data-rules-card="games"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🎮 قواعد سيرفر ألعاب</h3>
 <p>لعب نضيف من غير غش، وآداب الرومات الصوتية والموسيقى اللي بتكمل بالمشابه، والمستويات.</p>
 <pre class="tpl-pre" id="rules-text-games">🎮 قواعد سيرفر الألعاب
@@ -1097,7 +1075,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 8) المشاكل والخلافات على المشرفين، مش في قنوات اللعب.
 مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="games">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="games">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card" data-rules-card="study"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>📚 قواعد سيرفر دراسة</h3>
 <p>هدوء المذاكرة، وأسئلة في مكانها وقناة 🤖-ai، ومنع الغش، وموسيقى تركيز من غير إزعاج.</p>
 <pre class="tpl-pre" id="rules-text-study">📚 قواعد سيرفر الدراسة
@@ -1113,7 +1090,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 8) الاحترام أساسي: ممنوع السخرية من سؤال أي حد، كلنا بنتعلم.
 مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="study">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="study">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card" data-rules-card="community"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>💬 قواعد سيرفر مجتمع</h3>
 <p>ترحيب بالجدد واحترام وخصوصية واقتراحات منظمة، وتشجيع النشاط بالمستويات من غير سبام.</p>
 <pre class="tpl-pre" id="rules-text-community">💬 قواعد سيرفر المجتمع
@@ -1129,12 +1105,9 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 8) الخلافات تتحل بهدوء مع المشرفين، مش في القنوات العامة.
 مخالفة القواعد ممكن توصل لتحذير أو كتم أو طرد حسب حجم المخالفة، وقرار الإدارة نهائي.</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-rules-copy="community">انسخ القواعد</button><button type="button" class="copy-btn" data-rules-export="community">⬇️ نزّلها ملف نصي</button></div></article>
-
 </div>
 <p class="empty" id="rules-empty">مفيش قالب قواعد مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
 </section>
-
-
 <section id="announcements" aria-labelledby="announcements-h" class="reveal">
 <h2 id="announcements-h">إعلانات جاهزة للنسخ 📣<a class="h-anchor" href="#announcements" aria-label="رابط مباشر لقسم الإعلانات الجاهزة للنسخ" title="رابط مباشر لقسم الإعلانات الجاهزة للنسخ">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بتنشرها يدويًا</span><br>خمسة قوالب إعلانات جاهزة للنسخ أو التنزيل: ترحيب، ليلة فعالية، مسابقة، صيانة، وتذكير بالقواعد. <strong>إنت صاحب السيرفر اللي بتنشرها بنفسك يدويًا في ديسكورد</strong> بعد ما تملأ اللي بين القوسين وتعدّلها على ذوق سيرفرك — <strong>سند لا ينشرها ولا يبعتها تلقائيًا</strong>. ذكر أوامر سند جواها (زي <code>شغل</code> و<code>/help</code> وقناة 🤖-ai) بس عشان توجّه أعضاءك للمميزات الموصوفة أصلًا في الصفحة دي.</p>
@@ -1158,7 +1131,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 - شوف مستواك ونقاطك بـ /level rank.
 اقرا قواعد السيرفر في [قناة القواعد]، ولو احتجت حاجة كلّم المشرفين. أهلًا بيك وسطنا!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="welcome">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="welcome">⬇️ نزّله ملف نصي</button></div></article>
-
 <article class="card ann-card" data-ann-card="event"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🎉 إعلان ليلة فعالية</h3>
 <p>إعلان عن سهرة أو فعالية بتنظمها بنفسك، بالموسيقى اللي بتكمل بالمشابه.</p>
 <pre class="tpl-pre" id="ann-text-event">🎉 ليلة فعالية في [اسم السيرفر]!
@@ -1170,7 +1142,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 أسئلة أو اقتراحات؟ اسأل في قناة 🤖-ai، واكتب /help لو عايز تشوف كل أوامر سند بالعربي.
 مستنيينكم، والدعوة لكل الأعضاء!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="event">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="event">⬇️ نزّله ملف نصي</button></div></article>
-
 <article class="card ann-card" data-ann-card="contest"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🏆 إعلان مسابقة</h3>
 <p>إعلان عن مسابقة بتديرها وبتحسمها بنفسك — سند ما بيديرش المسابقة تلقائيًا.</p>
 <pre class="tpl-pre" id="ann-text-contest">🏆 مسابقة جديدة في [اسم السيرفر]!
@@ -1183,7 +1154,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 لو المسابقة موسيقى، هنشغّل بـ شغل وسند هيكمل بالمشابه. ولو سباق مستويات، شوف مستواك بـ /level rank في الأول والآخر.
 النتيجة هيعلنها صاحب السيرفر بنفسه بعد المسابقة. بالتوفيق للكل!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="contest">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="contest">⬇️ نزّله ملف نصي</button></div></article>
-
 <article class="card ann-card" data-ann-card="maintenance"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🛠️ إعلان صيانة أو توقف مؤقت</h3>
 <p>تنبيه عن صيانة أو تعديلات في السيرفر بتعلنه بنفسك قبل ما تبدأ.</p>
 <pre class="tpl-pre" id="ann-text-maintenance">🛠️ تنبيه صيانة في [اسم السيرفر]
@@ -1194,7 +1164,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 هنعلن هنا أول ما نخلص ونرجع كل حاجة لطبيعتها.
 شكرًا لصبركم، ولو عندك سؤال كلّم المشرفين في الخاص.</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="maintenance">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="maintenance">⬇️ نزّله ملف نصي</button></div></article>
-
 <article class="card ann-card" data-ann-card="rules"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>📜 تذكير بالقواعد</h3>
 <p>تذكير ودي بقواعد السيرفر واحترام الأعضاء ومنع السبام.</p>
 <pre class="tpl-pre" id="ann-text-rules">📜 تذكير سريع بقواعد [اسم السيرفر]
@@ -1210,8 +1179,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p class="status" id="ann-empty" hidden>مفيش قالب إعلان مطابق لبحثك. جرّب كلمة زي ترحيب أو مسابقة أو صيانة أو قواعد.</p>
 </section>
-
-
 <section id="support-planner" aria-labelledby="support-planner-h" class="reveal">
 <h2 id="support-planner-h">مخطط دعم أعضاء سيرفرك 🛟<a class="h-anchor" href="#support-planner" aria-label="رابط مباشر لقسم مخطط دعم الأعضاء" title="رابط مباشر لقسم مخطط دعم الأعضاء">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط توضيحي في الصفحة دي بس — مش نظام تذاكر تلقائي جوه البوت.</strong> سند ما بيفتحش تذاكر ولا بيستقبل طلبات دعم ولا بيتابعها ولا بيقفلها لوحده؛ إنت صاحب السيرفر اللي بيجهّز قناة ورول الدعم بنفسه في ديسكورد، وبيستقبل الطلبات وبيتابعها وبيحسمها يدويًا مع فريقك. الخطوات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات دعم مخترعة، ومفيش وعد بزمن رد أو رضا أعضاء — اللي يحصل فعليًا بيتوقف عليك وعلى فريقك.</p>
@@ -1242,7 +1209,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش نظام تذاكر أو دعم جوه البوت، وإنت وفريقك اللي بتستقبلوا وبتتابعوا وبتحسموا كل طلب بنفسكم. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
 </div>
 </section>
-
 <section id="mod-messages" aria-labelledby="mod-messages-h" class="reveal">
 <h2 id="mod-messages-h">رسائل جاهزة للمشرفين 🧑‍✈️<a class="h-anchor" href="#mod-messages" aria-label="رابط مباشر لقسم رسائل المشرفين الجاهزة" title="رابط مباشر لقسم رسائل المشرفين الجاهزة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بينشرها المشرف يدويًا</span><br>خمسة قوالب رسائل للمشرفين جاهزة للنسخ أو التنزيل: تنبيه هادي، تذكير بالقواعد، إغلاق نقاش محتدم، ترحيب بمشرف جديد، وشكر للفريق. <strong>المشرف هو اللي بينشرها بنفسه يدويًا في ديسكورد</strong> بعد ما يملأ اللي بين القوسين ويعدّلها على ذوق الموقف — <strong>سند لا ينشرها ولا يبعتها تلقائيًا</strong>، ومفيش في الصفحة ما يقول إنه بيراقب النقاشات أو بيتدخل فيها لوحده. ذكر أوامر سند جواها (زي <code>/channel lock</code> و<code>/help</code> وقناة 🤖-ai) بس عشان توجّه الأعضاء للمميزات الموصوفة أصلًا في الصفحة دي.</p>
@@ -1263,7 +1229,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 لو عندك سؤال عن السيرفر اسأل في قناة 🤖-ai، واكتب /help لو عايز تشوف كل أوامر سند بالعربي.
 شكرًا لتفهمكم يا أبطال!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="calm">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="calm">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card mod-card" data-mod-card="rules"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>📜 تذكير بالقواعد</h3>
 <p>تذكير ودي من المشرف بقواعد السيرفر قبل ما المشكلة تكبر.</p>
 <pre class="tpl-pre" id="mod-text-rules">📜 تذكير سريع من فريق الإشراف في [اسم السيرفر]
@@ -1275,7 +1240,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 - خليك في موضوع القناة، والأسئلة في قناة 🤖-ai.
 القواعد الكاملة في [قناة القواعد]. لو شفت حاجة مخالفة بلّغ مشرف في الخاص بدل ما ترد بنفسك. شكرًا لالتزامكم!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="rules">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="rules">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card mod-card" data-mod-card="heated"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>🧯 إغلاق نقاش محتدم</h3>
 <p>إعلان إغلاق نقاش ولّع، مع قفل القناة مؤقتًا لو لزم بـ /channel lock.</p>
 <pre class="tpl-pre" id="mod-text-heated">🧯 هنقفل النقاش ده هنا يا جماعة
@@ -1286,7 +1250,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 اللي عنده اعتراض أو شكوى يكلّم مشرف في الخاص بهدوء، وهنراجع الموضوع ونرد.
 خلينا نرجع لجو السيرفر الحلو، وشكرًا لكل اللي التزم بالهدوء.</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="heated">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="heated">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card mod-card" data-mod-card="welcome-mod"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>👋 ترحيب بمشرف جديد</h3>
 <p>ترحيب بزميل إشراف جديد وتوجيهه لأدوات سند الموصوفة في الصفحة.</p>
 <pre class="tpl-pre" id="mod-text-welcome-mod">👋 أهلًا بـ [اسم المشرف الجديد] في فريق إشراف [اسم السيرفر]!
@@ -1299,7 +1262,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 - أي موقف أكبر منك صعّده لصاحب السيرفر بدل ما تتصرف لوحدك.
 أهلًا بيك وسطنا، وبالتوفيق!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="welcome-mod">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="welcome-mod">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card mod-card" data-mod-card="thanks"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>🙏 شكر للفريق</h3>
 <p>شكر علني لفريق الإشراف على مجهودهم في فترة زحمة أو فعالية.</p>
 <pre class="tpl-pre" id="mod-text-thanks">🙏 شكر كبير لفريق إشراف [اسم السيرفر]!
@@ -1313,8 +1275,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p class="status" id="mod-empty" hidden>مفيش قالب رسالة مشرف مطابق لبحثك. جرّب كلمة زي تنبيه أو قواعد أو نقاش أو شكر.</p>
 </section>
-
-
 <section id="partner-planner" aria-labelledby="partner-planner-h" class="reveal">
 <h2 id="partner-planner-h">مخطط شراكات بين السيرفرات 🤝<a class="h-anchor" href="#partner-planner" aria-label="رابط مباشر لقسم مخطط شراكات السيرفرات" title="رابط مباشر لقسم مخطط شراكات السيرفرات">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط توضيحي في الصفحة دي بس — مش إدارة شراكات تلقائية جوه البوت.</strong> سند ما بيدوّرش على سيرفرات شريكة ولا بيبعت عروض شراكة ولا بينشر إعلانات متبادلة ولا بيتابع الاتفاقات لوحده؛ إنت صاحب السيرفر اللي بيختار الشريك وبيكلّمه وبيتفق معاه وبينشر الإعلان بنفسه يدويًا في ديسكورد. الخطوات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات شراكة مخترعة، ومفيش وعد بأعضاء جدد أو نمو — نتيجة أي شراكة بتتوقف عليك وعلى السيرفر الشريك وأعضائكم.</p>
@@ -1357,7 +1317,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش إدارة شراكات جوه البوت، وإنت اللي بتختار الشريك وبتكلّمه وبتعلن وبتتابع بنفسك. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
 </div>
 </section>
-
 <section id="thank-you" aria-labelledby="thank-you-h" class="reveal">
 <h2 id="thank-you-h">رسائل شكر وتقدير جاهزة 💛<a class="h-anchor" href="#thank-you" aria-label="رابط مباشر لقسم رسائل الشكر والتقدير" title="رابط مباشر لقسم رسائل الشكر والتقدير">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بينشرها صاحب السيرفر يدويًا</span><br>خمسة قوالب شكر وتقدير جاهزة للنسخ أو التنزيل: شكر للأعضاء النشيطين، وشكر للمشرفين، وشكر لسيرفر شريك، واحتفال بإنجاز أو مرحلة، وشكر لعضو ساعد غيره. <strong>صاحب السيرفر هو اللي بينشرها بنفسه يدويًا في ديسكورد</strong> بعد ما يملأ اللي بين القوسين ويعدّلها على ذوق الموقف — <strong>سند لا ينشرها ولا يبعتها تلقائيًا</strong>. القوالب مفيهاش أرقام أعضاء ولا شهادات ولا أسماء مخترعة: اللي بين القوسين أماكن فاضية إنت بتملأها بمعلومات حقيقية من سيرفرك، وذكر أوامر سند جواها (زي <code>/level rank</code> و<code>/help</code>) بس عشان توجّه الأعضاء للمميزات الموصوفة أصلًا في الصفحة دي.</p>
@@ -1378,7 +1337,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 اللي عايز يشوف مستواه ونقاطه يكتب /level rank، واللي تايه في الأوامر يكتب /help ويشوفها كلها بالعربي.
 فخورين بيكم، وكمّلوا على كده يا أبطال!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="active">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="active">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card thanks-card" data-thanks-card="mods"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🧑‍✈️ شكر للمشرفين</h3>
 <p>تقدير لفريق الإشراف على شغلهم اللي غالبًا بيحصل ورا الكواليس.</p>
 <pre class="tpl-pre" id="thanks-text-mods">🧑‍✈️ شكر وتقدير لفريق إشراف [اسم السيرفر]
@@ -1389,7 +1347,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 خدوا وقتكم وارتاحوا، ولو حد محتاج إجازة أو تبديل وردية يقولنا في الخاص.
 ممتن ليكم واحد واحد!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="mods">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="mods">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card thanks-card" data-thanks-card="partner"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🤝 شكر لسيرفر شريك</h3>
 <p>شكر علني لسيرفر شريك على تعاون أو فعالية مشتركة.</p>
 <pre class="tpl-pre" id="thanks-text-partner">🤝 شكر كبير لسيرفر [اسم السيرفر الشريك] وإدارته!
@@ -1400,7 +1357,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 أهلًا بأعضاء [اسم السيرفر الشريك] عندنا في أي وقت، واللي جديد يكتب /help عشان يشوف أوامر سند بالعربي.
 لتعاون جاي أجمل بإذن الله!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="partner">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="partner">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card thanks-card" data-thanks-card="milestone"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🎉 احتفال بإنجاز أو مرحلة</h3>
 <p>احتفال بمرحلة وصلها السيرفر — إنت بتملأ الإنجاز الحقيقي بنفسك.</p>
 <pre class="tpl-pre" id="thanks-text-milestone">🎉 وصلنا لمرحلة جديدة في [اسم السيرفر]!
@@ -1411,7 +1367,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 هنحتفل بـ [طريقة الاحتفال اللي اخترتها، زي ليلة موسيقى أو فعالية] في [الميعاد]، وأهلًا بالكل.
 اللي جاي أحلى بيكم، كمّلوا معانا!</pre>
 <div class="tpl-actions"><button type="button" class="copy-btn" data-thanks-copy="milestone">انسخ الرسالة</button><button type="button" class="copy-btn" data-thanks-export="milestone">⬇️ نزّلها ملف نصي</button></div></article>
-
 <article class="card thanks-card" data-thanks-card="helper"><span class="example-tag">قالب مقترح — بينشره صاحب السيرفر يدويًا</span><h3>🫶 شكر لعضو ساعد غيره</h3>
 <p>تقدير لعضو وقف جنب زميله أو ساعد عضو جديد من غير ما يُطلب منه.</p>
 <pre class="tpl-pre" id="thanks-text-helper">🫶 شكر خاص لـ [اسم العضو أو منشنه]!
@@ -1424,8 +1379,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p class="status" id="thanks-empty" hidden>مفيش قالب رسالة شكر مطابق لبحثك. جرّب كلمة زي أعضاء أو مشرفين أو شريك أو إنجاز.</p>
 </section>
-
-
 <section id="seasons-planner" aria-labelledby="seasons-planner-h" class="reveal">
 <h2 id="seasons-planner-h">مخطط مواسم سيرفرك 🗓️<a class="h-anchor" href="#seasons-planner" aria-label="رابط مباشر لقسم مخطط مواسم السيرفر" title="رابط مباشر لقسم مخطط مواسم السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط مواسم توضيحي في الصفحة دي بس — مش جدولة أو إدارة مواسم تلقائية جوه البوت.</strong> سند ما بيبدّلش مواسم ولا بيجدول فعاليات ولا بيعلن عنها ولا بيغيّر إعدادات سيرفرك لوحده مع تغيّر الوقت؛ إنت صاحب السيرفر اللي بيختار الموسم وبيجهّز وبيعلن وبينفّذ كل خطوة بنفسه يدويًا في ديسكورد. المواسم اللي تحت أمثلة تنظيمية (بداية دراسة، إجازة، فعاليات، نهاية سنة) تكيّفها على تقويم أعضائك الحقيقي، والخطوات مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات مواسم مخترعة، ومفيش وعد بنشاط أو نمو — اللي يتحقق بيتوقف عليك وعلى أعضائك.</p>
@@ -1463,7 +1416,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش جدولة مواسم جوه البوت، وإنت اللي بتختار الموسم وبتعلن وبتنفّذ بنفسك. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
 </div>
 </section>
-
 <section id="events-questions" aria-labelledby="events-questions-h" class="reveal">
 <h2 id="events-questions-h">أسئلة الفعاليات: صاحب سيرفر بيسأل 🎉<a class="h-anchor" href="#events-questions" aria-label="رابط مباشر لقسم أسئلة الفعاليات" title="رابط مباشر لقسم أسئلة الفعاليات">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">أسئلة شائعة عن تشغيل الفعاليات — ليلة موسيقى، وليلة أسئلة، ومسابقات، وترحيب وقت الفعالية، وإدارة وقت الزحمة — إجاباتها من محتوى الصفحة دي بس، من غير أوامر أو جوائز أو مميزات أو شهادات مخترعة. الفعاليات نفسها إنت اللي بتختارها وبتعلن عنها وبتديرها يدويًا؛ سند لا يجدولها ولا يديرها تلقائيًا.</p>
@@ -1486,7 +1438,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p class="status" id="evtq-empty" hidden>مفيش سؤال فعاليات مطابق لبحثك. جرّب كلمة زي موسيقى أو أسئلة أو مسابقات أو ترحيب أو زحمة.</p>
 </section>
-
 <section id="channels-planner" aria-labelledby="channels-planner-h" class="reveal">
 <h2 id="channels-planner-h">مخطط قنوات سيرفرك 🗂️<a class="h-anchor" href="#channels-planner" aria-label="رابط مباشر لقسم مخطط قنوات السيرفر" title="رابط مباشر لقسم مخطط قنوات السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط ترتيب قنوات توضيحي في الصفحة دي بس — إنت صاحب السيرفر اللي بينشئ كل قناة وتصنيف بنفسه يدويًا في ديسكورد، وسند لا ينشئ القنوات تلقائيًا.</strong> الاستثناء الوحيد الموصوف في الصفحة دي هو قناة 🤖-ai اللي بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر مرة واحدة. الاقتراحات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات إنشاء قنوات مخترعة، وترتيب القنوات وصلاحيات كل قناة قرارك إنت ترتبه بنفسك في إعدادات سيرفرك.</p>
@@ -1513,7 +1464,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس؛ إنت اللي بتنشئ التصنيفات والقنوات وتسميها وترتب صلاحياتها بنفسك يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا — الاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
 </div>
 </section>
-
 <section id="channel-names" aria-labelledby="channel-names-h" class="reveal">
 <h2 id="channel-names-h">أسماء قنوات جاهزة 🏷️<a class="h-anchor" href="#channel-names" aria-label="رابط مباشر لقسم أسماء القنوات الجاهزة" title="رابط مباشر لقسم أسماء القنوات الجاهزة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">أسماء مقترحة للنسخ بس</span><br><strong>دي مجموعات أسماء قنوات جاهزة للنسخ حسب نوع سيرفرك، وكل اسم جنبه غرضه باختصار — إنت صاحب السيرفر اللي بينشئ كل قناة ويسميها بنفسه يدويًا في ديسكورد، وسند لا ينشئ القنوات ولا يسميها تلقائيًا.</strong> الاستثناء الوحيد الموصوف في الصفحة دي هو قناة 🤖-ai اللي بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر مرة واحدة، فما تنشئهاش يدويًا بنفس الاسم وتستنى سند يشتغل فيها. الأغراض مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات — ومفيش أوامر أو مميزات مخترعة، واختار من الأسماء اللي يناسب سيرفرك وسيب الباقي.</p>
@@ -1572,7 +1522,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> الأسماء دي اقتراحات للنسخ بس؛ إنت اللي بتنشئ كل قناة وتسميها بنفسك يدويًا في ديسكورد، وسند لا ينشئ القنوات ولا يسميها تلقائيًا — الاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>. وزر «ضيف سند لسيرفرك» بيطلب <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى لكل ميزة، فقلّل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.</p></div>
 </section>
-
 <section id="roles-planner" aria-labelledby="roles-planner-h" class="reveal">
 <h2 id="roles-planner-h">مخطط رولات سيرفرك 🧩<a class="h-anchor" href="#roles-planner" aria-label="رابط مباشر لقسم مخطط رولات السيرفر" title="رابط مباشر لقسم مخطط رولات السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط ترتيب رولات توضيحي في الصفحة دي بس — إنت صاحب السيرفر اللي بينشئ كل رول بنفسه يدويًا في ديسكورد ويرتب مكانه وصلاحياته، وسند لا ينشئ الرولات تلقائيًا.</strong> الاقتراحات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. الترتيب من فوق لتحت: الإدارة الأول، وبعدها رولات التنظيم والنشاط، وبعدها رولات الأعضاء والمستويات — و<strong>رول سند نفسه لازم يقعد فوق الرولات اللي عايزه يتحكم فيها</strong>، لأنه ما يقدرش يلمس روله هو ولا أي رول أعلى منه ولا صاحب السيرفر. مفيش أوامر أو مميزات إنشاء رولات مخترعة.</p>
@@ -1599,7 +1548,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس؛ إنت اللي بتنشئ كل رول وتسميه وترتب مكانه وصلاحياته بنفسك يدويًا في ديسكورد، وسند لا ينشئ الرولات تلقائيًا — ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها، لأنه ما يقدرش يلمس روله أو الأعلى منه أو صاحب السيرفر. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك.</p></div>
 </div>
 </section>
-
 <section id="role-names" aria-labelledby="role-names-h" class="reveal">
 <h2 id="role-names-h">أسماء رولات جاهزة 🏷️<a class="h-anchor" href="#role-names" aria-label="رابط مباشر لقسم أسماء الرولات الجاهزة" title="رابط مباشر لقسم أسماء الرولات الجاهزة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">أسماء مقترحة للنسخ بس</span><br><strong>دي مجموعات أسماء رولات جاهزة للنسخ حسب نوع سيرفرك، وكل اسم جنبه غرضه باختصار — إنت صاحب السيرفر اللي بينشئ كل رول ويسميه بنفسه يدويًا في ديسكورد، وسند لا ينشئ الرولات ولا يسميها تلقائيًا.</strong> الأغراض مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات — ومفيش أوامر أو مميزات مخترعة، واختار من الأسماء اللي يناسب سيرفرك وسيب الباقي، وافتكر إن رول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها.</p>
@@ -1658,7 +1606,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> الأسماء دي اقتراحات للنسخ بس؛ إنت اللي بتنشئ كل رول وتسميه بنفسك يدويًا في ديسكورد، وسند لا ينشئ الرولات ولا يسميها تلقائيًا، ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها. وزر «ضيف سند لسيرفرك» بيطلب <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى لكل ميزة، فقلّل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.</p></div>
 </section>
-
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
 <h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -1680,7 +1627,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p id="tip-empty" hidden style="text-align:center;color:var(--muted)">مفيش نصيحة مطابقة لبحثك هنا. جرّب كلمة أقصر زي «رول» أو «ترحيب» أو «سبام»، أو امسح البحث عشان تشوف كل النصائح.</p>
 </section>
-
 <section id="common-mistakes" aria-labelledby="common-mistakes-h" class="reveal">
 <h2 id="common-mistakes-h">أخطاء شائعة وحلولها بصراحة ⚠️<a class="h-anchor" href="#common-mistakes" aria-label="رابط مباشر لقسم الأخطاء الشائعة" title="رابط مباشر لقسم الأخطاء الشائعة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">أخطاء صادقة بيقع فيها أصحاب سيرفرات جداد، وحل كل خطأ مأخوذ بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والروم الصوتية، وحدود اللي سند بيعمله فعلًا. مفيش أوامر أو مميزات مخترعة.</p>
@@ -1702,7 +1648,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p id="mistake-empty" hidden style="text-align:center;color:var(--muted)">مفيش خطأ شائع مطابق لبحثك هنا. جرّب كلمة أقصر زي «رول» أو «صوت» أو «ترحيب»، أو امسح البحث عشان تشوف كل الأخطاء.</p>
 </section>
-
 <section id="growth" aria-labelledby="growth-h" class="reveal">
 <h2 id="growth-h">حاسبة نمو سيرفرك التوضيحية 📈<a class="h-anchor" href="#growth" aria-label="رابط مباشر لقسم حاسبة النمو التوضيحية" title="رابط مباشر لقسم حاسبة النمو التوضيحية">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">جرّب أرقامك بنفسك: حرّك المؤشرات وشوف تقدير عدد الأعضاء بعد 30 و90 يوم. دي حاسبة توضيحية في الصفحة دي بس، والحساب بيحصل في متصفحك.</p>
@@ -1728,7 +1673,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p style="text-align:center;color:var(--muted)">النصائح دي استخدام لمميزات موجودة أصلًا في الصفحة، مش وعد إنها هتزود عدد أعضاء سيرفرك برقم معين.</p>
 </section>
-
 <section id="examples" aria-labelledby="examples-h" class="reveal">
 <h2 id="examples-h">سند يفيد سيرفرك إزاي؟ 🏠<a class="h-anchor" href="#examples" aria-label="رابط مباشر لقسم أمثلة السيرفرات" title="رابط مباشر لقسم أمثلة السيرفرات">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">ثلاثة أمثلة توضيحية لأنواع سيرفرات مختلفة — دي مش سيرفرات حقيقية ولا أسماء ناس، وكل اللي فيها مبني بس على المميزات النادرة المكتوبة في الصفحة دي.</p>
@@ -1760,7 +1704,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p style="text-align:center;color:var(--muted)">الأمثلة دي للتوضيح بس: اللي سند يعمله فعليًا في سيرفرك بيتوقف على الصلاحيات اللي تفعّلها له ومكان روله، وكل الأوامر تقدر تشوفها بـ <code>/help</code> جوه السيرفر.</p>
 </section>
-
 <section id="stories" aria-labelledby="stories-h" class="reveal">
 <h2 id="stories-h">يوم في حياة سيرفر مع سند 📖<a class="h-anchor" href="#stories" aria-label="رابط مباشر لقسم القصص التوضيحية" title="رابط مباشر لقسم القصص التوضيحية">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">قصص استخدام <strong>توضيحية</strong> عشان تتخيل المميزات النادرة وهي شغالة: دي مش سيرفرات حقيقية، ولا شهادات مستخدمين، ولا أسماء ناس — وكل اللي فيها من المميزات الموصوفة أصلًا في الصفحة دي بس.</p>
@@ -1789,7 +1732,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p style="text-align:center;color:var(--muted)">تاني للتأكيد: القصص دي أمثلة توضيحية للشرح بس، مش سيرفرات حقيقية ولا كلام مستخدمين. اللي سند يعمله فعليًا في سيرفرك بيتوقف على الصلاحيات اللي تفعّلها له ومكان روله.</p>
 </section>
-
 <section id="compare" aria-labelledby="compare-h" class="reveal">
 <h2 id="compare-h">سند قدام بوت عام: مقارنة صادقة ⚖️<a class="h-anchor" href="#compare" aria-label="رابط مباشر لقسم المقارنة الصادقة" title="رابط مباشر لقسم المقارنة الصادقة">🔗</a></h2>
 <p class="compare-note">المقارنة دي من غير أسماء منافسين ومن غير أرقام: عمود سند مكتوب بس من اللي الصفحة دي بتقوله عن مميزاته فعلًا، وعمود «بوت عام» مش ادعاء عن بوت بعينه — دي أسئلة تتحقق منها بنفسك في أي بوت تاني قبل ما تضيفه لسيرفرك.</p>
@@ -1815,7 +1757,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p class="compare-note">لو الأسئلة اللي في عمود «بوت عام» إجاباتها عند بوت تاني أنسب لسيرفرك، اختاره وانت مطمن — ولو مميزات سند النادرة هي اللي بتدور عليها، جرّبها بنفسك من <a href="#library">مكتبة الأمثلة</a> فوق.</p>
 </div>
 </section>
-
 <section id="faq" aria-labelledby="faq-h" class="reveal"><h2 id="faq-h">أسئلة شائعة ❓<a class="h-anchor" href="#faq" aria-label="رابط مباشر لقسم أسئلة شائعة" title="رابط مباشر لقسم أسئلة شائعة">🔗</a></h2>
 <details><summary>سند مجاني؟</summary><p>أيوه، تقدر تضيفه لسيرفرك وتستخدم الموسيقى والذكاء الاصطناعي وكل الأنظمة مجانًا.</p></details>
 <details><summary>إزاي أشغّل موسيقى؟</summary><p>ادخل روم صوتية واكتب في قناة أوامر البوتات: شغل واسم الأغنية أو المغني، وسند هيكمل بأغاني شبهها لوحده.</p></details>
@@ -1826,7 +1767,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <details><summary>أمر ما اشتغلش، أعمل إيه؟</summary><p>اتأكد الأول إن سند موجود في السيرفر وإن روله فوق الرولات اللي بيتحكم فيها، وإن عنده صلاحية في القناة اللي بتكتب فيها. وفي الموسيقى اتأكد إنك داخل روم صوتية. ولو لسه، جرّب <code>/help</code> عشان تتأكد من صيغة الأمر الصح.</p></details>
 <details><summary>الصفحة دي بتجمع بياناتي؟</summary><p>لا. تفضيلات التخصيص وتقدّم خطوات التشغيل وقائمة تحقق خطة الإعداد ومخطط الأسبوع الأول بتتحفظ على جهازك بس (localStorage) عشان الصفحة تفتكر ذوقك، ومفيش أي تتبع أو إرسال لبياناتك من الصفحة دي.</p></details>
 <details><summary>مين مطوّر سند؟</summary><p>المطور: محمد أسامة — Hamo Dev، مطوّر يبني من الصفر ما يعجز عنه الكلام.</p></details></section>
-
 <section id="faq-advanced" aria-labelledby="faq-advanced-h" class="reveal">
 <h2 id="faq-advanced-h">أسئلة متقدمة بصراحة 🧭<a class="h-anchor" href="#faq-advanced" aria-label="رابط مباشر لقسم الأسئلة المتقدمة" title="رابط مباشر لقسم الأسئلة المتقدمة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">أسئلة أعمق عن الصلاحيات وترتيب الرولات وقناة الصوت والخصوصية وحدود البوت — إجاباتها من محتوى الصفحة دي بس، ومن غير وعود كاذبة.</p>
@@ -1851,7 +1791,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p id="adv-empty" hidden>مفيش سؤال متقدم مطابق لبحثك. جرّب كلمة تانية زي «رول» أو «صلاحيات»، أو امسح البحث عشان تشوف كل الأسئلة.</p>
 </section>
-
 <section id="community" aria-labelledby="community-h" class="reveal">
 <h2 id="community-h">أسئلة المجتمع: صاحب سيرفر بيسأل 💬<a class="h-anchor" href="#community" aria-label="رابط مباشر لقسم أسئلة المجتمع" title="رابط مباشر لقسم أسئلة المجتمع">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">أسئلة ممكن تسألها كصاحب سيرفر قبل ما تضيف سند أو وانت بتظبطه — إجاباتها من محتوى الصفحة دي بس، من غير شهادات مخترعة ولا أرقام مستخدمين.</p>
@@ -1874,7 +1813,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p class="status" id="comm-empty" hidden>مفيش سؤال مطابق لبحثك. جرّب كلمة تانية زي موسيقى أو صلاحيات أو ترحيب، أو امسح البحث عشان تشوف كل الأسئلة.</p>
 </section>
-
 <section id="support" aria-labelledby="support-h" class="reveal">
 <h2 id="support-h">الدعم وحل المشاكل 🛠️<a class="h-anchor" href="#support" aria-label="رابط مباشر لقسم الدعم وحل المشاكل" title="رابط مباشر لقسم الدعم وحل المشاكل">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">حاجة وقفت معاك؟ جرّب الحلول الشائعة دي الأول، ولو لسه واقفة كلّم المطوّر على طول.</p>
@@ -1893,25 +1831,19 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </p>
 </div>
 </section>
-
 <section aria-labelledby="game-h" class="reveal"><h2 id="game-h">👻 لعبة بيت مهجور</h2><p>لعبة رعب 3D من منظور الشخص الأول من تطوير HAMO Dev: استكشف بيتًا مهجورًا من طابقين بكشافك، اجمع 5 مفاتيح واهرب قبل أن تمسكك ليلى. التحكم: WASD والماوس، Shift للجري، E للتفاعل، F للكشاف. للويندوز، حوالي 100MB.</p><p><a class="btn" href="https://github.com/sanad-dev-bot/sanad-dev-bot.github.io/releases/download/haunted-house-v1/HauntedHouse3D.exe">⬇️ حمّل اللعبة مجانًا</a></p></section>
-
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
 <div class="card"><h3>🧩 مخطط رولات سيرفر وأسماء رولات جاهزة — 31 ديسمبر 2026</h3><p>الجولة التاسعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط رولات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — رولات مقترحة وغرض كل رول وترتيبها من فوق لتحت، وقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس: إنت صاحب السيرفر اللي بينشئ كل رول بنفسه يدويًا في ديسكورد وسند لا ينشئ الرولات تلقائيًا، ورول سند نفسه لازم يقعد فوق الرولات اللي عايزه يتحكم فيها، من غير أوامر أو مميزات إنشاء رولات مخترعة — وقسم أسماء رولات جاهزة للنسخ والتنزيل حسب نوع السيرفر (ألعاب ومجتمع ودراسة وصحاب) وغرض قصير لكل اسم، ببحث عربي فوري وعدّاد، وصريح إنك إنت اللي بتنشئ الرولات وتسميها بنفسك يدويًا وسند لا ينشئها ولا يسميها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🗂️ مخطط قنوات سيرفر وأسماء قنوات جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثامنة عشرة لصفحة سند (31 ديسمبر 2026): مخطط قنوات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — تصنيفات وقنوات مقترحة وغرض كل قناة، وقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس: إنت صاحب السيرفر اللي بينشئ كل تصنيف وقناة بنفسه يدويًا في ديسكورد وسند لا ينشئ القنوات تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>، من غير أوامر أو مميزات إنشاء قنوات مخترعة — وقسم أسماء قنوات جاهزة للنسخ والتنزيل حسب نوع السيرفر (ألعاب ومجتمع ودراسة وصحاب) وغرض قصير لكل اسم، ببحث عربي فوري وعدّاد، وصريح إنك إنت اللي بتنشئ القنوات وتسميها بنفسك يدويًا وسند لا ينشئها ولا يسميها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
-
 <div class="card"><h3>🗓️ مخطط مواسم سيرفر وأسئلة فعاليات — 31 ديسمبر 2026</h3><p>الجولة السابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مواسم سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) والموسم اللي بتخطط له (بداية دراسة أو إجازة أو فعاليات أو نهاية سنة) — ترتيب البيت قبل الزحمة، وسهرات إجازة خفيفة، وفعاليات إنت اللي بتديرها، وشكر ومراجعة في الختام — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة أو إدارة مواسم تلقائية جوه البوت وإنت اللي بتختار الموسم وبتعلن وبتنفّذ بنفسك، من غير أوامر أو مميزات مواسم مخترعة — وقسم أسئلة فعاليات لصاحب سيرفر (ليلة موسيقى وليلة أسئلة ومسابقات وترحيب وقت الفعالية وإدارة وقت الزحمة وصلاحيات قبل فعالية كبيرة) ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس ومن غير أوامر أو جوائز أو مميزات أو شهادات مخترعة، وصريح إن الفعاليات إنت اللي بتعلن عنها وبتديرها يدويًا وسند لا يجدولها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
-
 <div class="card"><h3>🤝 مخطط شراكات سيرفرات ورسائل شكر جاهزة — 31 ديسمبر 2026</h3><p>الجولة السادسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط شراكات بين السيرفرات توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — اختيار شريك مناسب وتجهيز سيرفرك، ورسالة اقتراح شراكة جاهزة للنسخ تبعتها بنفسك في الخاص، وخطة إعلان متبادل كل صاحب سيرفر ينشرها يدويًا، ومتابعة ومراجعة وشكر — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش إدارة شراكات تلقائية جوه البوت وإنت اللي بتختار الشريك وبتكلّمه وبتعلن وبتتابع بنفسك، من غير أوامر أو مميزات شراكة مخترعة — وقسم رسائل شكر وتقدير جاهزة للنسخ (للأعضاء النشيطين والمشرفين وسيرفر شريك واحتفال بإنجاز وعضو ساعد غيره) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن صاحب السيرفر بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، ومن غير أرقام أعضاء أو شهادات مخترعة — اللي بين القوسين أماكن بتملأها بنفسك — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
-
 <div class="card"><h3>🛟 مخطط دعم أعضاء ورسائل مشرفين جاهزة — 31 ديسمبر 2026</h3><p>الجولة الخامسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط دعم أعضاء توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — قناة ورول دعم تجهّزهم بنفسك، واستقبال طلبات بترتيب، ومتابعة وتهدئة وقت الزحمة، وإغلاق وشكر ومراجعة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش نظام تذاكر تلقائي جوه البوت وإنت وفريقك اللي بتستقبلوا وبتتابعوا وبتحسموا كل طلب بنفسكم، من غير أوامر أو مميزات دعم مخترعة — وقسم رسائل جاهزة للمشرفين (تنبيه هادي وتذكير بالقواعد وإغلاق نقاش محتدم وترحيب بمشرف جديد وشكر للفريق) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن المشرف بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🏆 مخطط مسابقات وإعلانات جاهزة — 31 ديسمبر 2026</h3><p>الجولة الرابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مسابقات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — ليلة أسئلة وتخمين موسيقى وسباق مستويات وتحدي تعريف للجدد — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش مسابقات بتشتغل تلقائيًا جوه البوت وإنت اللي بتدير وبتحسم كل مسابقة بنفسك، من غير أوامر أو جوائز أو مميزات مخترعة — وقسم إعلانات جاهزة للنسخ (ترحيب وليلة فعالية ومسابقة وصيانة وتذكير بالقواعد) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>👋 مخطط ترحيب وقواعد سيرفر جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثالثة عشرة لصفحة سند (31 ديسمبر 2026): مخطط ترحيب أعضاء جدد في الصفحة — رسالة ترحيب تخصصها وتنسخها وخطوات أول يوم للعضو ورولز مقترحة، مبني بس على مميزات الصفحة الموجودة (الترحيب بـ <code>/welcome set-channel</code> والمستويات والموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code>)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط مش إعداد تلقائي جوه البوت وإنت اللي بتنفّذ كل خطوة — وقسم قواعد سيرفر جاهزة للنسخ (عام وألعاب ودراسة ومجتمع) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشئها ولا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📅 مخطط محتوى شهري وأخطاء شائعة — 31 ديسمبر 2026</h3><p>الجولة الثانية عشرة لصفحة سند (31 ديسمبر 2026): مخطط محتوى شهري توضيحي من 4 أسابيع حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب)، مبني بس على المميزات الموصوفة أصلًا في الصفحة — موسيقى بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> وإدارة وحماية بالعربي وترحيب ومستويات — بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة جوه البوت وإنت اللي بتنفّذ كل أسبوع، وقسم أخطاء شائعة صادقة لأصحاب السيرفرات الجداد (ترتيب الرولات، وإعطاء Administrator بسهولة، والروم الصوتية الغلط، وتوقّع إن البوت يبني كل حاجة) بحلول من محتوى الصفحة بس وبحث عربي فوري وعدّاد — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📈 حاسبة نمو توضيحية وأسئلة مجتمع — 31 ديسمبر 2026</h3><p>الجولة الحادية عشرة لصفحة سند (31 ديسمبر 2026): حاسبة نمو سيرفر توضيحية بمؤشرات لعدد الأعضاء الحالي والجدد يوميًا ومستوى النشاط، بتقدّر العدد بعد 30 و90 يوم بمعادلة معلنة وافتراضات إنت بتختارها — تقدير حسابي مش وعد ولا ضمان نمو — ونصائحها من مميزات الصفحة الموجودة بس (الترحيب والمستويات والموسيقى اللي بتكمل بالمشابه وقناة الذكاء الاصطناعي)، وقسم أسئلة مجتمع لصاحب سيرفر ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس عن البداية والموسيقى و<code>/ai setup</code> والإدارة بالعربي والصلاحيات — بصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى — والخصوصية والحدود، من غير شهادات أو أرقام مستخدمين مخترعة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
-
 <div class="card"><h3>🔎 تدقيق شامل وترتيب أوضح — 31 ديسمبر 2026</h3><p>الجولة العاشرة لصفحة سند (31 ديسمبر 2026): تدقيق شامل نهائي لكل الأقسام والمحاكاة وحاسبة الصلاحيات والاختبار والمخططات والقوالب على عرضي 320 و412 بكسل، وإصلاح روابط داخلية كان تباينها ضعيفًا وهدف لمسها صغيرًا، وأول شاشة أوضح فيها المميزات النادرة الثلاث وزر الإضافة بدري من غير جولة ترحيبية تغطيها، وإعادة ترتيب الأقسام لصاحب سيرفر جديد: المميزات النادرة والإعداد أولًا، ثم الأدوات والقوالب، والدعم والأسئلة في مكان سهل الوصول — من غير حذف أي ميزة ولا كسر روابط الأقسام، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى، والمحاكاة والقصص والأمثلة موسومة توضيحية زي ما هي. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🎉 مخطط فعاليات ونصائح إدارة</h3><p>الجولة التاسعة لصفحة سند: مخطط فعاليات أسبوعي توضيحي — ليلة موسيقى وأسئلة وفيلم أو مسلسل وجلسة مذاكرة وترحيب بالجدد — حسب نوع سيرفرك، بقائمة تحقق محفوظة على جهازك ونسخ أو تنزيل للخطة، موسوم بوضوح إنه أداة تخطيط في الصفحة وإنت اللي بتنفّذ الفعاليات، وقسم نصائح إدارة سيرفر عملية ببحث عربي فوري — كل ده من محتوى الصفحة الموجود بس، من غير أوامر أو مميزات مخترعة، ومع صراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🗂️ قوالب سيرفر كاملة وإعدادات مقترحة</h3><p>الجولة الثامنة لصفحة سند: مكتبة قوالب سيرفر كاملة قابلة للنسخ والتنزيل — ألعاب ومجتمع ودراسة وسيرفر صحاب صغير — فيها اقتراحات قنوات ورولز وأول أوامر، موسومة بوضوح إنك بتنشئها بنفسك يدويًا في ديسكورد وسند مش بينشئها لك ما عدا قناة 🤖-ai بـ <code>/ai setup</code>، وقسم إعدادات مقترحة لكل نوع سيرفر (موسيقى وذكاء اصطناعي وإدارة وترحيب ومستويات) من محتوى الصفحة الموجود بس، مع صراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1926,7 +1858,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </div>
 <p style="text-align:center;color:var(--muted)">دي تحديثات صفحة سند نفسها؛ مميزات البوت النادرة زي ما هي: موسيقى بتكمل بالمشابه، وذكاء اصطناعي بـ <code>/ai setup</code>، وإدارة وحماية بالعربي.</p>
 </section>
-
 <section id="settings" aria-labelledby="settings-h" class="reveal">
 <h2 id="settings-h">خصّص الصفحة على ذوقك 🎨<a class="h-anchor" href="#settings" aria-label="رابط مباشر لقسم التخصيص" title="رابط مباشر لقسم التخصيص">🔗</a></h2>
 <div class="panel"><div class="controls">
@@ -1940,7 +1871,6 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p>وضع القراءة بيخفي البانر والإحصائيات وبيوسّع السطور عشان قراءة وطباعة أريح، وبيتحفظ على جهازك بس زي باقي تفضيلاتك.</p>
 <p>🔒 خصوصيتك: تفضيلاتك بتتحفظ على جهازك بس (localStorage) عشان الصفحة تفتكر ذوقك، ومفيش أي تتبع أو إرسال لبياناتك من الصفحة دي.</p>
 </div></section>
-
 <section id="share" aria-labelledby="share-h" class="reveal">
 <h2 id="share-h">شارك سند مع صحابك 📣<a class="h-anchor" href="#share" aria-label="رابط مباشر لقسم المشاركة" title="رابط مباشر لقسم المشاركة">🔗</a></h2>
 <div class="panel">
@@ -1961,20 +1891,16 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
-
-
 <p class="quote">«لا نبحث عن الضوء... نحن من يصنعه» ✨</p>
 </main>
 <footer>
 سند © المطور: محمد أسامة — <strong>Hamo Dev</strong>، مطوّر يبني من الصفر ما يعجز عنه الكلام<br>
 <a href="https://sanad-dev-bot.github.io/">موقع المطوّر</a>
 </footer>
-
 <div class="tour" id="tour" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-body">
 <h2 id="tour-title"></h2><p id="tour-body"></p>
 <div class="row"><button type="button" class="next" id="tour-next">التالي</button><button type="button" id="tour-skip">تخطي الجولة</button></div>
 </div>
-
 <script>
 (function(){
 "use strict";
@@ -2504,8 +2430,7 @@ if(rnDl)rnDl.addEventListener("click",function(){
 }
 })();
 </script>
-
-<script>
+<script type="text/plain" data-lazy>
 /* round5: example library search + filters (copy uses the page's existing [data-copy] handler) */
 (function(){
 "use strict";
@@ -2545,8 +2470,7 @@ document.querySelectorAll("#library [data-copy]").forEach(function(b){
 run();
 })();
 </script>
-
-<script>
+<script type="text/plain" data-lazy>
 /* round6: command quiz — choices only from commands already listed in #commands */
 (function(){
 "use strict";
@@ -2593,8 +2517,7 @@ next.addEventListener("click",function(){i++;if(i<QS.length)show();else finish()
 again.addEventListener("click",function(){i=0;score=0;show();});
 })();
 </script>
-
-<script>
+<script type="text/plain" data-lazy>
 /* round7: week planner (content only from this page) + advanced FAQ search */
 (function(){
 "use strict";
@@ -2693,7 +2616,7 @@ if(search){search.addEventListener("input",runAdv);
  runAdv();}
 })();
 </script>
-<script>
+<script type="text/plain" data-lazy>
 /* round8: server template library copy + export (page content only, browser only) */
 (function(){
 "use strict";
@@ -2723,7 +2646,7 @@ document.querySelectorAll("[data-server-template-export]").forEach(function(b){
  b.addEventListener("click",function(){exportTpl(b.dataset.serverTemplateExport);});});
 })();
 </script>
-<script>
+<script type="text/plain" data-lazy>
 /* round9: server events planner + management tips search (page content only, browser only) */
 (function(){
 "use strict";
@@ -2823,8 +2746,7 @@ if(q){q.addEventListener("input",runTips);
  runTips();}
 })();
 </script>
-
-<script>
+<script type="text/plain" data-lazy>
 /* round11: illustrative growth calculator + community questions search (page content only, browser only) */
 (function(){
 "use strict";
@@ -2865,7 +2787,7 @@ if(search){search.addEventListener("input",runComm);
  runComm();}
 })();
 </script>
-<script>
+<script type="text/plain" data-lazy>
 /* round12: monthly content planner + common mistakes search (page content only, browser only) */
 (function(){
 "use strict";
@@ -2966,8 +2888,7 @@ if(q){q.addEventListener("input",runMistakes);
  runMistakes();}
 })();
 </script>
-
-<script>
+<script type="text/plain" data-lazy>
 (function(){
 "use strict";
 var KEY="sanad-welcome-planner-v1";
@@ -3063,8 +2984,7 @@ document.getElementById("welcome-reset").addEventListener("click",function(){
 progress();
 })();
 </script>
-
-<script>
+<script type="text/plain" data-lazy>
 (function(){
 "use strict";
 var status=document.getElementById("rules-status");
@@ -3111,8 +3031,7 @@ if(q){q.addEventListener("input",run);
  run();}
 })();
 </script>
-
-<script>
+<script type="text/plain" data-lazy>
 /* round14: contest planner + copy-ready announcements (page content only, browser only) */
 (function(){
 "use strict";
@@ -3796,5 +3715,7 @@ if(cnDl)cnDl.addEventListener("click",function(){
 }
 })();
 </script>
+<script>/* إصلاح سرعة: سكربتات الجولات بتشتغل وقت خمول المتصفح أو أول لمسة/زر، ولو فيه رابط عميق بتشتغل فوراً وبنثبّت الوقوف على القسم */(function(){var done=false,interacted=false;function run(){if(done)return;done=true;document.querySelectorAll('script[type="text/plain"][data-lazy]').forEach(function(s){var n=document.createElement('script');n.textContent=s.textContent;document.body.appendChild(n);s.remove();});}['pointerdown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){interacted=true},{passive:true})});function fixHash(){if(interacted||!location.hash)return;var el=null;try{el=document.querySelector(location.hash)}catch(e){}if(el){var y=el.getBoundingClientRect().top+window.scrollY-96;window.scrollTo({top:y,behavior:'instant'});}}if(location.hash){run();[0,300,900,1800].forEach(function(t){setTimeout(fixHash,t)});}else if('requestIdleCallback'in window){requestIdleCallback(run,{timeout:1500});}else{setTimeout(run,300);}['pointerdown','keydown'].forEach(function(e){addEventListener(e,run,{once:true,passive:true});});addEventListener('hashchange',function(){run();[0,300,900].forEach(function(t){setTimeout(fixHash,t)});});})();</script>
+<!-- perf-fix-2026-12-31 -->
 </body>
 </html>

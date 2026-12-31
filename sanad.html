@@ -250,11 +250,22 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 .rules-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .rules-search .field{flex:1 1 220px}
 @media print{.welcome-actions,.rules-search{display:none!important}}
+
+/* round14: contest planner + copy-ready announcements */
+.contest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+.contest-focus{color:var(--muted);overflow-wrap:anywhere}
+.contest-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#contest-planner .step-check input{width:44px;height:44px;accent-color:var(--accent)}
+#contest-planner .week-types input{width:44px;height:44px;accent-color:var(--accent);flex:none}
+.ann-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ann-search .field{flex:1 1 220px}
+.ann-card p{overflow-wrap:anywhere}
+@media print{.contest-actions,.ann-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#start">ابدأ في دقيقة</a><a href="#perms">الصلاحيات</a><a href="#plan">خطة الإعداد</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط الترحيب</a><a href="#server-rules">قواعد السيرفر</a><a href="#server-tips">نصائح الإدارة</a><a href="#common-mistakes">أخطاء شائعة</a><a href="#growth">حاسبة النمو</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#start">ابدأ في دقيقة</a><a href="#perms">الصلاحيات</a><a href="#plan">خطة الإعداد</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط الترحيب</a><a href="#contest-planner">مخطط المسابقات</a><a href="#server-rules">قواعد السيرفر</a><a href="#announcements">إعلانات جاهزة</a><a href="#server-tips">نصائح الإدارة</a><a href="#common-mistakes">أخطاء شائعة</a><a href="#growth">حاسبة النمو</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -954,6 +965,38 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 </section>
 
 
+
+<section id="contest-planner" aria-labelledby="contest-planner-h" class="reveal">
+<h2 id="contest-planner-h">مخطط مسابقات سيرفرك 🏆<a class="h-anchor" href="#contest-planner" aria-label="رابط مباشر لقسم مخطط مسابقات السيرفر" title="رابط مباشر لقسم مخطط مسابقات السيرفر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط توضيحي في الصفحة دي بس — مش مسابقات بتشتغل تلقائيًا جوه البوت.</strong> سند ما بيديرش المسابقة ولا بيحسب النتائج ولا بيعلن فائز لوحده؛ إنت صاحب السيرفر اللي بيجهّز وبيعلن وبيدير وبيحسم بنفسك. الأفكار اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو جوائز أو مميزات مخترعة، ومفيش وعد بحضور أو تفاعل — اللي يحصل فعليًا بيتوقف على أعضائك.</p>
+<div class="panel">
+<p style="margin:0"><strong>نوع سيرفرك</strong> — بيغيّر تركيز كل مسابقة تحت، واختيارك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان.</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط المسابقات">
+<label><input type="radio" name="contest-type" value="games" checked> 🎮 سيرفر ألعاب</label>
+<label><input type="radio" name="contest-type" value="community"> 💬 سيرفر مجتمع</label>
+<label><input type="radio" name="contest-type" value="study"> 📚 سيرفر دراسة</label>
+<label><input type="radio" name="contest-type" value="friends"> 🏠 سيرفر صحاب</label>
+</div>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="contest-progress-label">تقدّم مخطط المسابقات: 0 من 12 خطوة</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم مخطط مسابقات السيرفر" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="contest-progress"><div class="progress-fill" id="contest-progress-fill"></div></div>
+<p class="status" id="contest-status" role="status" aria-live="polite"></p>
+</div>
+<div class="contest-grid">
+<div class="card plan-card step-card"><p class="plan-when">مسابقة 1 — ❓ ليلة أسئلة</p><h3>أسئلة منك وإجابات من الأعضاء</h3><p>إنت اللي بتجهّز الأسئلة وبتدير الليلة وبتحسم الإجابات بنفسك في قناة الدردشة. دور سند الموصوف في الصفحة: قناة 🤖-ai بـ <code>/ai setup</code> ترد على أسئلة الأعضاء قبل الليلة وبعدها، و<code>/help</code> يعرض كل الأوامر بالعربي لأي حد تايه. الصفحة ما بتقولش إن سند بيدير مسابقات أو بيصحّح إجابات.</p><p class="contest-focus" data-contest-focus="1"></p><label class="step-check"><input type="checkbox" class="contest-task"> جهّزت الأسئلة وقواعد الليلة بنفسي</label><label class="step-check"><input type="checkbox" class="contest-task"> أعلنت عن ليلة الأسئلة وميعادها بنفسي</label><label class="step-check"><input type="checkbox" class="contest-task"> نفّذت الليلة وحسمت النتائج بنفسي</label></div>
+<div class="card plan-card step-card"><p class="plan-when">مسابقة 2 — 🎧 تخمين الموسيقى</p><h3>شغّل وخليهم يخمّنوا</h3><p>ادخل روم صوتية واكتب <code>شغل</code> واسم مغني أو أغنية، وسيب سند يكمل بأغاني شبهها، والأعضاء يخمّنوا اسم الأغنية أو المغني في الدردشة وإنت اللي تحسم مين جابها الأول. للتحكم استخدم <code>التالي</code> و<code>وقف</code>، وللتحكم الكامل <code>/play</code> و<code>/music</code>. اتأكد الأول إن <code>Connect</code> و<code>Speak</code> مفعّلين لرول سند في الروم.</p><p class="contest-focus" data-contest-focus="2"></p><label class="step-check"><input type="checkbox" class="contest-task"> جهّزت قائمة الأغاني أو المغنيين بنفسي</label><label class="step-check"><input type="checkbox" class="contest-task"> أعلنت عن جولة التخمين وميعادها بنفسي</label><label class="step-check"><input type="checkbox" class="contest-task"> نفّذت الجولة وحسمت التخمينات بنفسي</label></div>
+<div class="card plan-card step-card"><p class="plan-when">مسابقة 3 — 📈 سباق المستويات</p><h3>مين هيعلى مستواه أكتر؟</h3><p>حدّد فترة السباق بنفسك، وكل عضو يشوف مستواه ونقاطه بـ <code>/level rank</code> في أول الفترة وآخرها، وإنت اللي بتسجّل الأرقام وبتقارن وبتعلن النتيجة يدويًا — الصفحة ما بتقولش إن سند بيتتبع سباق أو بيعلن فائز تلقائيًا. الترحيب بالمشاركين الجدد بيكون من قناة الترحيب المحددة بـ <code>/welcome set-channel</code>.</p><p class="contest-focus" data-contest-focus="3"></p><label class="step-check"><input type="checkbox" class="contest-task"> حدّدت فترة السباق وأعلنت عنها بنفسي</label><label class="step-check"><input type="checkbox" class="contest-task"> سجّلت مستويات المشاركين في الأول بنفسي</label><label class="step-check"><input type="checkbox" class="contest-task"> قارنت المستويات في الآخر وأعلنت النتيجة بنفسي</label></div>
+<div class="card plan-card step-card"><p class="plan-when">مسابقة 4 — 👋 تحدي التعريف للجدد</p><h3>عرّف نفسك واكتشف سند</h3><p>تحدي خفيف للأعضاء الجدد تديره بنفسك: كل عضو جديد يعرّف نفسه في قناة الدردشة، ويجرّب يشغّل أغنية بـ <code>شغل</code> من روم صوتية، ويسأل سؤال في قناة 🤖-ai، ويشوف أوامر سند بـ <code>/help</code>. الترحيب بيوصله في قناة الترحيب المحددة بـ <code>/welcome set-channel</code>، وإنت اللي بتتابع مين خلّص التحدي وبتشجّعه بنفسك.</p><p class="contest-focus" data-contest-focus="4"></p><label class="step-check"><input type="checkbox" class="contest-task"> كتبت خطوات التحدي وأعلنت عنها بنفسي</label><label class="step-check"><input type="checkbox" class="contest-task"> راجعت قناة الترحيب بـ /welcome set-channel</label><label class="step-check"><input type="checkbox" class="contest-task"> تابعت اللي خلّصوا التحدي وشجّعتهم بنفسي</label></div>
+</div>
+<div class="contest-actions">
+<button type="button" class="btn" id="contest-download">⬇️ نزّل مخطط المسابقات ملف نصي</button>
+<button type="button" class="btn alt" id="contest-copy">انسخ مخطط المسابقات</button>
+<button type="button" class="btn alt" id="contest-reset">ابدأ المخطط من الأول</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش مسابقات جوه البوت، وإنت اللي بتنفّذ وبتحسم كل مسابقة بنفسك. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
+</div>
+</section>
+
 <section id="server-rules" aria-labelledby="server-rules-h" class="reveal">
 <h2 id="server-rules-h">قواعد سيرفر جاهزة للنسخ 📜<a class="h-anchor" href="#server-rules" aria-label="رابط مباشر لقسم قواعد السيرفر الجاهزة" title="رابط مباشر لقسم قواعد السيرفر الجاهزة">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بتنشرها يدويًا</span><br>أربعة قوالب قواعد جاهزة للنسخ أو التنزيل: عام، ألعاب، دراسة، ومجتمع. <strong>إنت اللي بتنشرها بنفسك يدويًا في ديسكورد</strong> في قناة القواعد عندك وتعدّلها على ذوق سيرفرك — <strong>سند لا ينشئها ولا ينشرها تلقائيًا</strong>، وذكر أوامر سند جواها (زي <code>/help</code> وقناة 🤖-ai والمستويات) بس عشان توجّه أعضاءك للمميزات الموصوفة أصلًا في الصفحة دي.</p>
@@ -1031,6 +1074,83 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 
 </div>
 <p class="empty" id="rules-empty">مفيش قالب قواعد مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
+</section>
+
+
+<section id="announcements" aria-labelledby="announcements-h" class="reveal">
+<h2 id="announcements-h">إعلانات جاهزة للنسخ 📣<a class="h-anchor" href="#announcements" aria-label="رابط مباشر لقسم الإعلانات الجاهزة للنسخ" title="رابط مباشر لقسم الإعلانات الجاهزة للنسخ">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بتنشرها يدويًا</span><br>خمسة قوالب إعلانات جاهزة للنسخ أو التنزيل: ترحيب، ليلة فعالية، مسابقة، صيانة، وتذكير بالقواعد. <strong>إنت صاحب السيرفر اللي بتنشرها بنفسك يدويًا في ديسكورد</strong> بعد ما تملأ اللي بين القوسين وتعدّلها على ذوق سيرفرك — <strong>سند لا ينشرها ولا يبعتها تلقائيًا</strong>. ذكر أوامر سند جواها (زي <code>شغل</code> و<code>/help</code> وقناة 🤖-ai) بس عشان توجّه أعضاءك للمميزات الموصوفة أصلًا في الصفحة دي.</p>
+<p style="text-align:center;color:var(--muted)">وبصراحة في الصلاحيات: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا — فبعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p>
+<div class="ann-search">
+<div class="field"><label for="ann-search">ابحث في قوالب الإعلانات</label><input type="search" id="ann-search" placeholder="مثال: ترحيب، مسابقة، صيانة…" autocomplete="off"></div>
+<button type="button" class="copy-btn" id="ann-clear">مسح البحث</button>
+</div>
+<p class="status" id="ann-status" role="status" aria-live="polite"></p>
+<div class="grid" id="ann-grid">
+<article class="card ann-card" data-ann-card="welcome"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>👋 إعلان ترحيب بالجدد</h3>
+<p>ترحيب بالأعضاء الجدد وتوجيههم لقناة 🤖-ai وأوامر سند والموسيقى.</p>
+<pre class="tpl-pre" id="ann-text-welcome">👋 أهلًا بيكم في [اسم السيرفر]!
+إعلان بتنشره بنفسك يدويًا في ديسكورد وتعدّله على ذوقك، وسند لا ينشره تلقائيًا.
+
+نورتونا! عشان تبدأ بسرعة:
+- عرّف نفسك في [قناة التعريف] وقولنا اهتماماتك.
+- اسأل في قناة 🤖-ai وسند هيرد عليك.
+- اكتب /help عشان تشوف كل أوامر سند بالعربي.
+- عايز موسيقى؟ ادخل روم صوتية واكتب شغل واسم مغني أو أغنية، وسند هيكمل بأغاني شبهها.
+- شوف مستواك ونقاطك بـ /level rank.
+اقرا قواعد السيرفر في [قناة القواعد]، ولو احتجت حاجة كلّم المشرفين. أهلًا بيك وسطنا!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="welcome">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="welcome">⬇️ نزّله ملف نصي</button></div></article>
+
+<article class="card ann-card" data-ann-card="event"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🎉 إعلان ليلة فعالية</h3>
+<p>إعلان عن سهرة أو فعالية بتنظمها بنفسك، بالموسيقى اللي بتكمل بالمشابه.</p>
+<pre class="tpl-pre" id="ann-text-event">🎉 ليلة فعالية في [اسم السيرفر]!
+إعلان بتنشره بنفسك يدويًا في ديسكورد وتعدّله على ذوقك، وسند لا ينشره تلقائيًا.
+
+ميعادنا [اليوم والساعة] في [الروم الصوتية / القناة].
+البرنامج: [اكتب برنامج الليلة بنفسك].
+هنشغّل موسيقى بـ شغل واسم مغني أو أغنية، وسند هيكمل بأغاني شبهها طول السهرة، ولو أغنية ما عجبتكش اكتب التالي.
+أسئلة أو اقتراحات؟ اسأل في قناة 🤖-ai، واكتب /help لو عايز تشوف كل أوامر سند بالعربي.
+مستنيينكم، والدعوة لكل الأعضاء!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="event">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="event">⬇️ نزّله ملف نصي</button></div></article>
+
+<article class="card ann-card" data-ann-card="contest"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🏆 إعلان مسابقة</h3>
+<p>إعلان عن مسابقة بتديرها وبتحسمها بنفسك — سند ما بيديرش المسابقة تلقائيًا.</p>
+<pre class="tpl-pre" id="ann-text-contest">🏆 مسابقة جديدة في [اسم السيرفر]!
+إعلان بتنشره بنفسك يدويًا في ديسكورد وتعدّله على ذوقك، وسند لا ينشره ولا يدير المسابقة تلقائيًا — صاحب السيرفر هو اللي بينظم وبيحسم النتيجة.
+
+المسابقة: [اسم المسابقة ونوعها، مثال: ليلة أسئلة / تخمين موسيقى / سباق مستويات]
+الميعاد: [اليوم والساعة] في [القناة / الروم الصوتية].
+طريقة المشاركة: [اكتب الطريقة بنفسك].
+القواعد: [اكتب القواعد بنفسك، مثال: إجابة واحدة لكل عضو، والاحترام قبل أي حاجة].
+لو المسابقة موسيقى، هنشغّل بـ شغل وسند هيكمل بالمشابه. ولو سباق مستويات، شوف مستواك بـ /level rank في الأول والآخر.
+النتيجة هيعلنها صاحب السيرفر بنفسه بعد المسابقة. بالتوفيق للكل!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="contest">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="contest">⬇️ نزّله ملف نصي</button></div></article>
+
+<article class="card ann-card" data-ann-card="maintenance"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>🛠️ إعلان صيانة أو توقف مؤقت</h3>
+<p>تنبيه عن صيانة أو تعديلات في السيرفر بتعلنه بنفسك قبل ما تبدأ.</p>
+<pre class="tpl-pre" id="ann-text-maintenance">🛠️ تنبيه صيانة في [اسم السيرفر]
+إعلان بتنشره بنفسك يدويًا في ديسكورد وتعدّله على ذوقك، وسند لا ينشره تلقائيًا.
+
+يوم [اليوم والساعة] هنعمل صيانة وتعديلات في السيرفر: [اكتب اللي هيتعدل بنفسك].
+أثناء الصيانة ممكن قنوات تتقفل مؤقتًا أو ترتيبها يتغيّر، والموسيقى وقناة 🤖-ai ممكن يقفوا شوية.
+هنعلن هنا أول ما نخلص ونرجع كل حاجة لطبيعتها.
+شكرًا لصبركم، ولو عندك سؤال كلّم المشرفين في الخاص.</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="maintenance">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="maintenance">⬇️ نزّله ملف نصي</button></div></article>
+
+<article class="card ann-card" data-ann-card="rules"><span class="example-tag">قالب مقترح — بتنشره يدويًا</span><h3>📜 تذكير بالقواعد</h3>
+<p>تذكير ودي بقواعد السيرفر واحترام الأعضاء ومنع السبام.</p>
+<pre class="tpl-pre" id="ann-text-rules">📜 تذكير سريع بقواعد [اسم السيرفر]
+إعلان بتنشره بنفسك يدويًا في ديسكورد وتعدّله على ذوقك، وسند لا ينشره تلقائيًا.
+
+- الاحترام قبل أي حاجة: ممنوع الشتيمة والتنمر ضد أي عضو.
+- ممنوع السبام: تكرار نفس الرسالة أو الروابط أو المنشنات الكتير من غير سبب.
+- ممنوع نشر بيانات شخصية لحد تاني من غير إذنه.
+- خليك في موضوع القناة، وأوامر سند في قناة الأوامر، والأسئلة في قناة 🤖-ai.
+- اكتب /help عشان تشوف كل أوامر سند بالعربي، وشوف مستواك بـ /level rank.
+القواعد الكاملة في [قناة القواعد]. شكرًا إنكم محافظين على جو السيرفر!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-ann-copy="rules">انسخ الإعلان</button><button type="button" class="copy-btn" data-ann-export="rules">⬇️ نزّله ملف نصي</button></div></article>
+</div>
+<p class="status" id="ann-empty" hidden>مفيش قالب إعلان مطابق لبحثك. جرّب كلمة زي ترحيب أو مسابقة أو صيانة أو قواعد.</p>
 </section>
 
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
@@ -1273,6 +1393,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🏆 مخطط مسابقات وإعلانات جاهزة — 31 ديسمبر 2026</h3><p>الجولة الرابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مسابقات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — ليلة أسئلة وتخمين موسيقى وسباق مستويات وتحدي تعريف للجدد — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش مسابقات بتشتغل تلقائيًا جوه البوت وإنت اللي بتدير وبتحسم كل مسابقة بنفسك، من غير أوامر أو جوائز أو مميزات مخترعة — وقسم إعلانات جاهزة للنسخ (ترحيب وليلة فعالية ومسابقة وصيانة وتذكير بالقواعد) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>👋 مخطط ترحيب وقواعد سيرفر جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثالثة عشرة لصفحة سند (31 ديسمبر 2026): مخطط ترحيب أعضاء جدد في الصفحة — رسالة ترحيب تخصصها وتنسخها وخطوات أول يوم للعضو ورولز مقترحة، مبني بس على مميزات الصفحة الموجودة (الترحيب بـ <code>/welcome set-channel</code> والمستويات والموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code>)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط مش إعداد تلقائي جوه البوت وإنت اللي بتنفّذ كل خطوة — وقسم قواعد سيرفر جاهزة للنسخ (عام وألعاب ودراسة ومجتمع) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشئها ولا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📅 مخطط محتوى شهري وأخطاء شائعة — 31 ديسمبر 2026</h3><p>الجولة الثانية عشرة لصفحة سند (31 ديسمبر 2026): مخطط محتوى شهري توضيحي من 4 أسابيع حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب)، مبني بس على المميزات الموصوفة أصلًا في الصفحة — موسيقى بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> وإدارة وحماية بالعربي وترحيب ومستويات — بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة جوه البوت وإنت اللي بتنفّذ كل أسبوع، وقسم أخطاء شائعة صادقة لأصحاب السيرفرات الجداد (ترتيب الرولات، وإعطاء Administrator بسهولة، والروم الصوتية الغلط، وتوقّع إن البوت يبني كل حاجة) بحلول من محتوى الصفحة بس وبحث عربي فوري وعدّاد — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📈 حاسبة نمو توضيحية وأسئلة مجتمع — 31 ديسمبر 2026</h3><p>الجولة الحادية عشرة لصفحة سند (31 ديسمبر 2026): حاسبة نمو سيرفر توضيحية بمؤشرات لعدد الأعضاء الحالي والجدد يوميًا ومستوى النشاط، بتقدّر العدد بعد 30 و90 يوم بمعادلة معلنة وافتراضات إنت بتختارها — تقدير حسابي مش وعد ولا ضمان نمو — ونصائحها من مميزات الصفحة الموجودة بس (الترحيب والمستويات والموسيقى اللي بتكمل بالمشابه وقناة الذكاء الاصطناعي)، وقسم أسئلة مجتمع لصاحب سيرفر ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس عن البداية والموسيقى و<code>/ai setup</code> والإدارة بالعربي والصلاحيات — بصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى — والخصوصية والحدود، من غير شهادات أو أرقام مستخدمين مخترعة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1322,7 +1443,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -2273,6 +2394,131 @@ if(q){q.addEventListener("input",run);
  var clear=document.getElementById("rules-clear");
  if(clear)clear.addEventListener("click",function(){q.value="";run();q.focus();});
  run();}
+})();
+</script>
+
+<script>
+/* round14: contest planner + copy-ready announcements (page content only, browser only) */
+(function(){
+"use strict";
+var KEY="sanad-contest-planner-v1";
+var status=document.getElementById("contest-status");
+var boxes=Array.prototype.slice.call(document.querySelectorAll(".contest-task"));
+var radios=Array.prototype.slice.call(document.querySelectorAll('input[name="contest-type"]'));
+if(status&&boxes.length&&radios.length){
+var focus={
+ games:["تركيز ألعاب: أسئلة عن الألعاب اللي بتلعبوها مع بعض، وإنت اللي تجهّزها وتحسمها.","تركيز ألعاب: جولة تخمين موسيقى بعد الماتشات، والموسيقى تكمل بالمشابه.","تركيز ألعاب: سباق مستويات للنشيطين في اللعب، وتسجّل الأرقام بنفسك في الأول والآخر.","تركيز ألعاب: عرّف الجدد على رومات اللعب وطريقة تشغيل الموسيقى بـ شغل."],
+ community:["تركيز مجتمع: أسئلة عامة تجمع الكل، وقناة 🤖-ai ترد على أسئلة الأعضاء قبل الليلة وبعدها.","تركيز مجتمع: كل واحد يطلب أغنيته بـ شغل والباقي يخمّن، وسند يكمل بالمشابه.","تركيز مجتمع: سباق مستويات يشجّع المشاركة، والترحيب بالجدد من قناة الترحيب.","تركيز مجتمع: الترحيب بالجدد أهم حاجة، فخلي التحدي مدخلهم للتعرف على الكل."],
+ study:["تركيز دراسة: أسئلة من اللي بتذاكروه، وإنت اللي تجهّزها وتصحّحها بنفسك.","تركيز دراسة: موسيقى هادية بـ شغل تكمل بالمشابه، والتخمين في استراحة قصيرة.","تركيز دراسة: سباق مستويات على نشاط المذاكرة، وكل واحد يشوف مستواه بـ /level rank.","تركيز دراسة: عرّف الجدد على قناة 🤖-ai وطريقة سؤالها من غير ما حد ينفّذ أوامر."],
+ friends:["تركيز صحاب: أسئلة خفيفة على ذوقكم، والضحك أهم من النتيجة.","تركيز صحاب: سهرة صغيرة، واحد يكتب شغل وسند يكمل بالمشابه والباقي يخمّن.","تركيز صحاب: سباق مستويات خفيف بين الصحاب، وتسجّل الأرقام بنفسك.","تركيز صحاب: لو دخل صاحب جديد، قناة الترحيب تستقبله والتحدي يعرّفه عليكم."]
+};
+var typeNames={games:"سيرفر ألعاب",community:"سيرفر مجتمع",study:"سيرفر دراسة",friends:"سيرفر صحاب"};
+function type(){var r=radios.filter(function(x){return x.checked;})[0];return r?r.value:"games";}
+function applyFocus(){var list=focus[type()]||focus.games;
+ document.querySelectorAll("[data-contest-focus]").forEach(function(el){
+  var i=parseInt(el.getAttribute("data-contest-focus"),10)-1;el.textContent=list[i]||"";});}
+function update(){
+ var done=boxes.filter(function(b){return b.checked;}).length;
+ var label=document.getElementById("contest-progress-label");
+ if(label)label.textContent="تقدّم مخطط المسابقات: "+done+" من "+boxes.length+" خطوة";
+ var bar=document.getElementById("contest-progress");
+ if(bar)bar.setAttribute("aria-valuenow",String(done));
+ var fill=document.getElementById("contest-progress-fill");
+ if(fill)fill.style.width=(boxes.length?Math.round(done*100/boxes.length):0)+"%";
+ try{localStorage.setItem(KEY,JSON.stringify({type:type(),checks:boxes.map(function(b){return b.checked;})}));}catch(e){}
+}
+function planText(){
+ var lines=["مخطط مسابقات سيرفر توضيحي مع سند — مساعد تخطيط من صفحة سند بس، مش مسابقات بتشتغل تلقائيًا جوه البوت، وإنت اللي بتدير وبتحسم كل مسابقة بنفسك",
+ "نوع السيرفر: "+(typeNames[type()]||type()),""];
+ var cards=document.querySelectorAll("#contest-planner .contest-grid .card");
+ cards.forEach(function(card,i){
+  var when=card.querySelector(".plan-when");var h=card.querySelector("h3");
+  var foc=card.querySelector("[data-contest-focus]");
+  lines.push((when?when.textContent.trim():"مسابقة "+(i+1))+" — "+(h?h.textContent.trim():""));
+  if(foc&&foc.textContent.trim())lines.push(foc.textContent.trim());
+  card.querySelectorAll(".contest-task").forEach(function(b){
+   lines.push((b.checked?"[x] ":"[ ] ")+b.parentNode.textContent.trim());});
+  lines.push("");});
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ lines.push("المميزات المستخدمة من صفحة سند بس: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ /ai setup، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش جوائز أو أوامر مخترعة.");
+ return lines.join("\n");
+}
+function copyPlan(){
+ var text=planText();
+ function done(){status.textContent="اتنسخ مخطط المسابقات ✅ الصقه في أي مكان عندك، وافتكر إن دي خطة تنظيم في الصفحة وإنت اللي بتدير كل مسابقة بنفسك.";}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){status.textContent="النسخ ما اشتغلش هنا، نزّل المخطط كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function exportPlan(){
+ try{var blob=new Blob(["\ufeff"+planText()],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download="sanad-contest-plan.txt";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  status.textContent="نزل مخطط المسابقات كملف نصي (sanad-contest-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.";
+ }catch(e){status.textContent="التنزيل ما اشتغلش هنا، انسخ المخطط بزر «انسخ مخطط المسابقات» والصقه في ملف عندك.";}
+}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(saved){radios.forEach(function(r){r.checked=(r.value===saved.type);});
+  if(!radios.some(function(r){return r.checked;}))radios[0].checked=true;
+  if(Array.isArray(saved.checks))boxes.forEach(function(b,i){b.checked=!!saved.checks[i];});}
+}catch(e){}
+radios.forEach(function(r){r.addEventListener("change",function(){applyFocus();update();
+ status.textContent="اتغيّر تركيز المسابقات حسب نوع سيرفرك، واختيارك اتحفظ على جهازك بس.";});});
+boxes.forEach(function(b){b.addEventListener("change",update);});
+var dl=document.getElementById("contest-download");if(dl)dl.addEventListener("click",exportPlan);
+var cp=document.getElementById("contest-copy");if(cp)cp.addEventListener("click",copyPlan);
+var rs=document.getElementById("contest-reset");
+if(rs)rs.addEventListener("click",function(){boxes.forEach(function(b){b.checked=false;});update();
+ status.textContent="بدأت مخطط المسابقات من الأول، واتمسحت علامات التحقق من جهازك.";});
+applyFocus();update();
+}
+
+/* copy-ready announcements: instant Arabic search + copy/export */
+var annStatus=document.getElementById("ann-status");
+var annCards=Array.prototype.slice.call(document.querySelectorAll("[data-ann-card]"));
+if(annCards.length){
+function norm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+function annCopyText(text,msg){
+ function done(){if(annStatus)annStatus.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}
+  catch(e){if(annStatus)annStatus.textContent="النسخ ما اشتغلش هنا، نزّل الإعلان كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function annText(key){var el=document.getElementById("ann-text-"+key);return el?el.textContent.trim():"";}
+document.querySelectorAll("[data-ann-copy]").forEach(function(b){
+ b.addEventListener("click",function(){
+  annCopyText(annText(b.dataset.annCopy),"اتنسخ الإعلان ✅ انشره بنفسك يدويًا في ديسكورد بعد ما تملأ اللي بين القوسين.");});});
+document.querySelectorAll("[data-ann-export]").forEach(function(b){
+ b.addEventListener("click",function(){
+  var blob=new Blob(["\ufeff"+annText(b.dataset.annExport)],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="sanad-announcement-"+b.dataset.annExport+".txt";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  if(annStatus)annStatus.textContent="نزّلت الإعلان ملف نصي ✅ انشره بنفسك يدويًا في ديسكورد.";});});
+var q=document.getElementById("ann-search");
+var empty=document.getElementById("ann-empty");
+function runAnn(){
+ var needle=norm(q?q.value.trim():"");
+ var shown=0;
+ annCards.forEach(function(card){
+  var hit=!needle||norm(card.textContent).indexOf(needle)>-1;
+  card.hidden=!hit;if(hit)shown++;});
+ if(empty)empty.hidden=shown>0;
+ if(annStatus)annStatus.textContent=needle?("ظاهرة "+shown+" من "+annCards.length+" قوالب إعلانات مطابقة لبحثك."):
+  (annCards.length+" قوالب إعلانات جاهزة للنسخ — بتنشرها بنفسك يدويًا، وسند لا ينشرها تلقائيًا.");
+}
+if(q){q.addEventListener("input",runAnn);
+ var clear=document.getElementById("ann-clear");
+ if(clear)clear.addEventListener("click",function(){q.value="";runAnn();q.focus();});
+ runAnn();}
+}
 })();
 </script>
 </body>

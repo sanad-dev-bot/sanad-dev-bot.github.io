@@ -1241,6 +1241,23 @@ html[data-theme="light"] .r11-tool input[type="date"]{background:#fff8ea;color:#
 html[data-theme="light"] .r12-tag{color:#6b4400}
 html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!important}
 </style>
+<style>
+/* ===== الجولة الرابعة عشرة: عادة يومية محلية + على حسب احتياجك + أدوات إضافية + مشاركة ===== */
+#daily-habit,#by-your-need{content-visibility:auto;contain-intrinsic-size:auto 980px}
+@media print{#daily-habit,#by-your-need{content-visibility:visible}}
+.r14-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.r14-day{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;color:var(--muted);font-size:.8rem;font-weight:800;line-height:1.5;min-width:0}
+.r14-day b{display:block;color:var(--ink);font-size:.95rem}
+.r14-day .r14-mark{display:block;font-size:1rem;line-height:1.4}
+.r14-day.done{background:var(--emerald-soft);border-color:var(--emerald);color:var(--ink)}
+.r14-day.today{outline:2px solid var(--gold);outline-offset:1px}
+.r14-streak{margin-top:14px;background:var(--emerald-soft);border:1px dashed var(--emerald);border-radius:16px;padding:14px 16px;color:var(--ink);line-height:1.9;font-weight:800}
+.r14-need-panel[hidden]{display:none}
+.r14-note{color:var(--muted);line-height:1.9;margin-top:12px;font-size:.95rem}
+.r14-note strong{color:var(--ink)}
+html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
+@media (max-width:480px){.r14-day{font-size:.72rem;padding:6px 1px}.r14-day b{font-size:.85rem}}
+</style>
 </head>
 <body>
 <script>try{if(localStorage.getItem('hamodev-simple-mode')==='1')document.documentElement.classList.add('r9-simple');}catch(e){}</script>
@@ -1669,6 +1686,90 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
       </div>
       <p class="r12-status" id="r13MoodStatus" role="status" aria-live="polite"></p>
     </section>
+    <!-- ===== الجولة الرابعة عشرة 1: عادة يومية محلية ===== -->
+    <section class="r12-sec r12-panel" id="daily-habit" aria-labelledby="habitTitle">
+      <span class="r12-tag">🌙 عادتك انت — على جهازك بس</span>
+      <h2 id="habitTitle">🌙 عادة يومية صغيرة — علّم على النهارده</h2>
+      <p>اختار عادة صغيرة جاهزة مربوطة بمنتج حقيقي من كروت الموقع، أو اكتب عادتك بنفسك وهتفضل مربوطة بالمنتج اللي اخترته. علّم على النهارده لما تخلصها، وهتشوف سلسلتك الحقيقية وآخر 7 أيام — كل ده بيتحفظ في متصفحك على الجهاز ده فقط (localStorage)، مفيش تتبع ومفيش حاجة بتتبعت للمطور ولا لأي حد، ومفيش إنجازات مخترعة ولا لوم لو يوم فاتك: اللي يتحسب هو بس اللي علّمت عليه بنفسك. تقدر تنسخ تقدمك أو تصدّره ملفاً نصياً، وتمسحه كله في أي وقت.</p>
+      <div class="r12-form" style="grid-template-columns:1fr">
+        <div><label for="r14HabitSelect">اختار عادتك والمنتج المرتبط بيها</label>
+        <select id="r14HabitSelect">
+            <option value="expenses" selected>💰 أسجّل مصروفي كل يوم — مع حاسبة المصاريف</option>
+            <option value="quran">📖 ورد حفظ أو مراجعة قرآن صغير — مع حفظ القرآن</option>
+            <option value="meds">💊 أراجع مواعيد أدويتي — مع تذكير الأدوية</option>
+            <option value="adhkar">🤲 أقول أذكار الصباح والمساء — مع أذكار وصلاة</option>
+            <option value="prayer">🕌 أراجع مواقيت الصلاة والتنبيه — مع أذكار وصلاة</option>
+        </select></div>
+        <div><label for="r14HabitCustom">أو اكتب عادتك بنفسك (اختياري — هتفضل مربوطة بالمنتج المختار فوق)</label>
+        <input type="text" id="r14HabitCustom" maxlength="80" placeholder="مثال: أكتب مصروف القهوة بس كل يوم" autocomplete="off"></div>
+      </div>
+      <div class="r12-suggest" id="r14HabitWhy" aria-live="polite">
+        <p>يساعدك في العادة دي: حاسبة المصاريف — من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول». الأساسي مجاني.</p>
+        <button type="button" class="r12-btn" id="r14HabitDownload" data-r14-download="expenses">⬇️ تنزيل حاسبة المصاريف</button>
+      </div>
+      <div class="r12-row">
+        <button type="button" class="r12-btn" id="r14HabitToday" aria-pressed="false">✅ علّم على النهارده: خلصتها</button>
+      </div>
+      <p class="r14-streak" id="r14HabitStreak" role="status" aria-live="polite">لسه مفيش تعليم محفوظ على الجهاز ده — ابدأ بالنهارده لو خلصت عادتك، أو سيبها لبكره من غير أي لوم.</p>
+      <div class="r14-week" id="r14HabitWeek" aria-label="آخر 7 أيام في عادتك اليومية"></div>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r14HabitCopy">📋 انسخ تقدمي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r14HabitExport">⬇️ صدّره ملفاً نصياً</button>
+        <button type="button" class="r12-btn r12-ghost" id="r14HabitClear">🗑️ امسح عادتي وتقدمي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r14HabitShare">↗ شارك قسم العادة اليومية</button>
+        <button type="button" class="r12-btn r12-ghost" id="r14HabitCopyLink">🔗 انسخ رابط القسم</button>
+      </div>
+      <p class="r12-status" id="r14HabitStatus" role="status" aria-live="polite"></p>
+      <noscript><p>قسم العادة اليومية محتاج جافاسكربت عشان يعلّم ويحفظ على جهازك — من غيره مفيش أي بيانات بتتخزن أصلاً.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة الرابعة عشرة 2: على حسب احتياجك ===== -->
+    <section class="r12-sec r12-panel" id="by-your-need" aria-labelledby="needTitle">
+      <span class="r12-tag">🧭 ترشيحات على حسب احتياجك</span>
+      <h2 id="needTitle">🧭 على حسب احتياجك — محتاج إيه؟</h2>
+      <p>اختار احتياجك وهنرشح لك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. دي اقتراحات للترتيب بس، مش وعد إن المنتج هيحل كل حاجة — احتياجك وذوقك انت هو الحكم. الأساسي في كل منتج مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته. وكل احتياج ليه رابط مباشر ينفع يتبعت لحد.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار احتياجك">
+        <button type="button" class="r12-btn r12-tab" data-r14-need="money" aria-pressed="true">💰 أنظّم فلوسي</button>
+        <button type="button" class="r12-btn r12-tab" data-r14-need="meds" aria-pressed="false">💊 أفتكر أدويتي</button>
+        <button type="button" class="r12-btn r12-tab" data-r14-need="quran" aria-pressed="false">📖 أحفظ قرآن</button>
+        <button type="button" class="r12-btn r12-tab" data-r14-need="whatsapp" aria-pressed="false">🧹 أنظّف واتساب</button>
+        <button type="button" class="r12-btn r12-tab" data-r14-need="busy" aria-pressed="false">💬 أرد وأنا مشغول</button>
+        <button type="button" class="r12-btn r12-tab" data-r14-need="employees" aria-pressed="false">👥 أتابع موظفيني</button>
+        <button type="button" class="r12-btn r12-tab" data-r14-need="friends" aria-pressed="false">🎮 ألعب مع صحابي</button>
+      </div>
+      <div class="r12-grid r14-need-panel" id="need-money" data-r14-need-panel="money">
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — ده بالظبط اللي محتاجه عشان تنظم فلوسك وتعرف صافي شهرك. وليها نسخة ويب للآيفون والكمبيوتر من قسم نسخ الويب.</p><button type="button" class="r12-btn" data-r14-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+      </div>
+      <div class="r12-grid r14-need-panel" id="need-meds" data-r14-need-panel="meds" hidden>
+        <div class="r12-card"><h3>💊 تذكير الأدوية</h3><p>من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — مساعد تذكير بس، مش نصيحة طبية ولا يغني عن تعليمات الطبيب، وما تغيّرش أي جرعة أو ميعاد من نفسك.</p><button type="button" class="r12-btn" data-r14-download="meds">⬇️ تنزيل تذكير الأدوية</button></div>
+      </div>
+      <div class="r12-grid r14-need-panel" id="need-quran" data-r14-need-panel="quran" hidden>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ بتكرار للحفظ» — والتلاوة مجانية، وتحتاج إنترنت أول مرة لكل آية وبعدها تشتغل من الكاش. وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r14-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — رفيق هادي جنب ورد الحفظ.</p><button type="button" class="r12-btn" data-r14-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+      </div>
+      <div class="r12-grid r14-need-panel" id="need-whatsapp" data-r14-need-panel="whatsapp" hidden>
+        <div class="r12-card"><h3>🧹 منظّم واتساب</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — انت اللي تقرر إيه يتمسح، والبرنامج ما بيحذفش لوحده.</p><button type="button" class="r12-btn" data-r14-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+      </div>
+      <div class="r12-grid r14-need-panel" id="need-busy" data-r14-need-panel="busy" hidden>
+        <div class="r12-card"><h3>💬 الرد التلقائي</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها». <strong>أندرويد فقط</strong> — مفيش نسخة ويب ولا آيفون للرد التلقائي، لأن قراءة إشعارات برامج المراسلة والرد منها صلاحية أندرويد أصلية بس.</p><button type="button" class="r12-btn" data-r14-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+      </div>
+      <div class="r12-grid r14-need-panel" id="need-employees" data-r14-need-panel="employees" hidden>
+        <div class="r12-card"><h3>👥 بصمة الموظفين</h3><p>من وصف كارته: «حضور وانصراف الموظفين على تليفون واحد ببصمة التليفون أو PIN كل موظف، مع ساعات وتأخير وإضافي وتقارير وتصدير CSV ونسخة احتياطية» — على تليفون واحد، من غير جهاز بصمة خارجي.</p><button type="button" class="r12-btn" data-r14-download="attendance">⬇️ تنزيل بصمة الموظفين</button></div>
+      </div>
+      <div class="r12-grid r14-need-panel" id="need-friends" data-r14-need-panel="friends" hidden>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — تحدّوا بعض بالنقاط على نفس التليفون أو كل واحد على تليفونه وقارنوا النتيجة. وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r14-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>🏎️ سباق العربيات</h3><p>من وصف كارته: «سباق سريع، بمراحل وعملات وعربيات مطوّرة، ومراحل زومبي لازم تدهسهم قبل النهاية» — قارنوا مين يعدّي مراحل أكتر.</p><button type="button" class="r12-btn" data-r14-download="racing">⬇️ تنزيل سباق العربيات</button></div>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل: اهرب من درون الأمن وحارسه، فعّل الهوفر بورد، واجري فوق أسطح القطارات، وعدّاد الحماس 🔥» — قارنوا مين يجري أبعد.</p><button type="button" class="r12-btn" data-r14-download="runner">⬇️ تنزيل METRO DASH</button></div>
+      </div>
+      <p class="r14-note">بصراحة: كروت الألعاب مش مكتوب عليها لعب جماعي أونلاين، فترشيح «ألعب مع صحابي» معناه تلعبوا وتتحدوا بعض بالنتيجة أو المراحل بينكم، مش وعد بوضع لعب جماعي جوه اللعبة.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r14NeedShare">↗ شارك ترشيحات احتياجك</button>
+        <button type="button" class="r12-btn r12-ghost" id="r14NeedCopyLink">🔗 انسخ رابط الاحتياج ده</button>
+      </div>
+      <p class="r12-status" id="r14NeedStatus" role="status" aria-live="polite"></p>
+      <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل احتياج ليه رابط مباشر بصيغة ‎#need-…‎</p></noscript>
+    </section>
+
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -1832,6 +1933,7 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
           <li><b>موقع Hamo Dev — الجولة العاشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>تدقيق شامل نهائي للموقع نفسه: أول شاشة أسرع وأوضح (المنتجات والبحث أقرب، والأدوات الإضافية مطوية)، ترتيب أقسام أنسب لأول زيارة (المساعدة والتحديثات أسهل، والأقسام المتقدمة والمحلية بعدين)، وإصلاح تباين وأهداف لمس وروابط عميقة كانت بتقف في مكان غلط — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
+          <li><b>موقع Hamo Dev — الجولة الرابعة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «عادة يومية صغيرة» محلي على جهازك بس بسلسلة حقيقية وآخر 7 أيام ونسخ وتصدير ومسح، وقسم «على حسب احتياجك» بترشيحات من وصف الكروت وروابط مباشرة لكل احتياج، وأدوات إضافية في المتصفح من غير سيرفر (حاسبة قسط توضيحية ومؤشر كتلة جسم غير طبي ومنظّف نص وحروف)، ومشاركة أغنى للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الثالثة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «تحدي 7 أيام» محلي على جهازك بس بتحديات مربوطة بمنتجات حقيقية وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب مزاجك» بترشيحات من وصف الكروت وروابط مباشرة لكل مزاج، وأدوات إضافية في المتصفح من غير سيرفر (مؤقّت تركيز بومودورو ومحوّل أرقام عربية وإنجليزية وحاسبة أيام وعمر)، وأداء أخف بتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الثانية عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>أهداف 2027 محلية على جهازك بس بتصنيفات مربوطة بمنتجات حقيقية وتقدم صادق وتصدير ومسح، وقسم «على قد وقتك» بترشيحات من وصف الكروت، وأدوات مجانية إضافية في المتصفح (خصم ووحدات واختيار عشوائي)، ومشاركة أغنى للأقسام الجديدة، وتدقيق نهائي — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
@@ -2343,6 +2445,8 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الرابعة عشرة للموقع (النهارده)</b>
+            <small>قسم «عادة يومية صغيرة» تختار فيه عادة مربوطة بمنتج حقيقي (مصاريف أو قرآن أو أدوية أو أذكار أو صلاة) أو تكتب عادتك بنفسك، وتعلّم على النهارده وتشوف سلسلتك الحقيقية وآخر 7 أيام وتنسخ تقدمك أو تصدّره أو تمسحه — محفوظ على جهازك بس من غير تتبع ولا لوم ولا إنجازات مخترعة، وتذكير الأدوية مساعد تذكير بس مش نصيحة طبية. وقسم «على حسب احتياجك» بيرشح منتجات حقيقية حسب احتياجك (فلوس أو أدوية أو قرآن أو واتساب أو رد وانت مشغول أو موظفين أو لعب مع صحابك) بأسباب من وصف الكروت وروابط مباشرة، والاقتراحات مش وعود والرد التلقائي أندرويد فقط. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي)، ومشاركة أغنى للأقسام الجديدة وإعلان جاهز للنسخ، وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثالثة عشرة للموقع (النهارده)</b>
             <small>قسم «تحدي 7 أيام» تختار فيه تحدياً مربوطاً بمنتج حقيقي (مصاريف أو قرآن أو أدوية أو أذكار) وتعلّم على كل يوم وتشوف تقدمك الحقيقي وتنسخه أو تصدّره أو تمسحه — محفوظ على جهازك بس من غير تتبع ولا إنجازات مخترعة. وقسم «حسب مزاجك» بيرشح منتجات حقيقية حسب مزاجك بأسباب من وصف الكروت وروابط مباشرة، والاقتراحات مش وعود. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين)، وتحميل كسول للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثانية عشرة للموقع (النهارده)</b>
@@ -2460,6 +2564,8 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
         <a href="#by-your-time">⏱️ على قد وقتك</a>
         <a href="#seven-day-challenge">📅 تحدي 7 أيام</a>
         <a href="#by-your-mood">🎭 حسب مزاجك</a>
+        <a href="#daily-habit">🌙 عادة يومية صغيرة</a>
+        <a href="#by-your-need">🧭 على حسب احتياجك</a>
         <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
@@ -2546,6 +2652,23 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
           </div>
           <p class="r9-status" id="r12ShareStatus" role="status" aria-live="polite"></p>
         </div>
+        <div class="r12-sharebox">
+          <h3>🌙 شارك العادة اليومية و«على حسب احتياجك»</h3>
+          <p class="r9-muted">شارك قسم «عادة يومية صغيرة» أو قسم «على حسب احتياجك» برابطه المباشر — بمشاركة متصفحك لو موجودة، ولو مش موجودة بيتنسخ النص والرابط على طول.</p>
+          <div class="r9-row">
+            <button type="button" class="r9-btn" data-r14-share="habit">↗ شارك العادة اليومية</button>
+            <button type="button" class="r9-btn" data-r14-share="need">↗ شارك «على حسب احتياجك»</button>
+            <button type="button" class="r9-btn" data-r14-copy-link="habit">🔗 انسخ رابط العادة اليومية</button>
+            <button type="button" class="r9-btn" data-r14-copy-link="need">🔗 انسخ رابط «على حسب احتياجك»</button>
+          </div>
+          <label class="r9-label" for="r14Announcement">📣 إعلان جاهز للنسخ عن أقسام الجولة الرابعة عشرة</label>
+          <textarea class="r9-textarea" id="r14Announcement" readonly aria-label="نص إعلان أقسام الجولة الرابعة عشرة الجاهز للنسخ">🌙 جديد على موقع Hamo Dev من المطور محمد أسامة: عادة يومية صغيرة بتتعلّم على جهازك بس من غير تتبع، وترشيحات «على حسب احتياجك» من برامج وألعاب عربية الأساسي فيها مجاني، وأدوات مجانية جديدة في المتصفح (حاسبة قسط توضيحية ومؤشر كتلة جسم ومنظّف نص) — جرّب من هنا: https://sanad-dev-bot.github.io/#daily-habit</textarea>
+          <div class="r9-row">
+            <button type="button" class="r9-btn r9-btn-primary" id="r14CopyAnnouncement">📋 انسخ إعلان الجولة الرابعة عشرة</button>
+          </div>
+          <p class="r9-status" id="r14ShareStatus" role="status" aria-live="polite"></p>
+        </div>
+
         <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
       </div>
     </div>
@@ -2676,7 +2799,7 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
   <section class="r11-sec" id="free-tools" aria-labelledby="freeToolsTitle">
     <div class="wrap"><div class="r11-tools-wrap">
       <h2 id="freeToolsTitle">🧰 أدوات مجانية سريعة</h2>
-      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين.</p>
+      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين. والجديد في الجولة الرابعة عشرة: حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي.</p>
       <div class="r11-grid">
         <div class="r11-tool">
           <h3>🔢 عدّاد النص العربي</h3>
@@ -2797,6 +2920,45 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
           <input type="date" id="r13DateTo">
           <div class="r11-row"><button type="button" class="r11-btn" id="r13DateCalc">📆 احسب</button></div>
           <div class="r12-out" id="r13DateOut" role="status" aria-live="polite">اختار التاريخين ودوس «احسب».</div>
+        </div>
+        <div class="r11-tool" id="installment-tool">
+          <h3>💳 حاسبة القسط الشهري (توضيحية)</h3>
+          <p>حساب توضيحي بس على جهازك: القسط الشهري التقريبي لقرض أو تقسيط بفايدة سنوية ثابتة، من غير سيرفر ومن غير تخزين. ده مش عرض تمويل ولا سعر نهائي — الرسوم والتأمين والضرائب وشروط البنك أو المحل مش محسوبة هنا، فاتأكد من الجهة نفسها قبل أي قرار.</p>
+          <label for="r14LoanAmount">المبلغ (جنيه)</label>
+          <input type="number" id="r14LoanAmount" min="0" step="any" inputmode="decimal" placeholder="مثال: 100000" autocomplete="off">
+          <label for="r14LoanRate">الفايدة السنوية ٪ (اكتب 0 لو من غير فايدة)</label>
+          <input type="number" id="r14LoanRate" min="0" step="any" inputmode="decimal" placeholder="مثال: 12" autocomplete="off">
+          <label for="r14LoanMonths">عدد الشهور</label>
+          <input type="number" id="r14LoanMonths" min="1" step="1" inputmode="numeric" placeholder="مثال: 12" autocomplete="off">
+          <div class="r12-out" id="r14LoanOut" role="status" aria-live="polite">اكتب المبلغ والفايدة وعدد الشهور وهيظهر الحساب التوضيحي هنا.</div>
+        </div>
+        <div class="r11-tool" id="bmi-tool">
+          <h3>⚖️ حاسبة مؤشر كتلة الجسم BMI</h3>
+          <p>بتحسب مؤشر كتلة الجسم من وزنك وطولك على جهازك بس، من غير سيرفر ومن غير تخزين. الرقم ده مؤشر عام للبالغين بس ومش تشخيص طبي ولا نصيحة علاج — العضلات والعمر والحالة الصحية بيفرقوا، ولو قلقان على صحتك كلّم طبيب.</p>
+          <label for="r14BmiWeight">الوزن (كيلوجرام)</label>
+          <input type="number" id="r14BmiWeight" min="0" step="any" inputmode="decimal" placeholder="مثال: 70" autocomplete="off">
+          <label for="r14BmiHeight">الطول (سنتيمتر)</label>
+          <input type="number" id="r14BmiHeight" min="0" step="any" inputmode="decimal" placeholder="مثال: 175" autocomplete="off">
+          <div class="r12-out" id="r14BmiOut" role="status" aria-live="polite">اكتب الوزن والطول وهيظهر المؤشر هنا.</div>
+        </div>
+        <div class="r11-tool" id="text-cleaner-tool">
+          <h3>✂️ منظّف النص والحروف</h3>
+          <p>نضّف أي نص عربي أو إنجليزي على جهازك بس: شيل المسافات الزيادة والأسطر الفاضية، أو حوّل الحروف الإنجليزية لكبيرة أو صغيرة (العربي مفيهوش حروف كبيرة وصغيرة فبيفضل زي ما هو). من غير سيرفر ومن غير تخزين.</p>
+          <label for="r14TextInput">النص الأصلي</label>
+          <textarea id="r14TextInput" placeholder="الصق النص هنا…" autocomplete="off"></textarea>
+          <div class="r11-row">
+            <button type="button" class="r11-btn r11-ghost" id="r14TextSpaces">🧹 نضّف المسافات</button>
+            <button type="button" class="r11-btn r11-ghost" id="r14TextLines">🧹 شيل الأسطر الفاضية</button>
+            <button type="button" class="r11-btn r11-ghost" id="r14TextUpper">ABC حروف كبيرة</button>
+            <button type="button" class="r11-btn r11-ghost" id="r14TextLower">abc حروف صغيرة</button>
+          </div>
+          <label for="r14TextOut">النتيجة</label>
+          <textarea id="r14TextOut" readonly placeholder="النتيجة هتظهر هنا" autocomplete="off"></textarea>
+          <div class="r11-row">
+            <button type="button" class="r11-btn" id="r14TextCopy">📋 انسخ النتيجة</button>
+            <button type="button" class="r11-btn r11-ghost" id="r14TextClear">🧹 امسح الكل</button>
+          </div>
+          <p class="r11-status" id="r14TextStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div></div>
@@ -7295,6 +7457,391 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       init();
       var m = /^#mood-(calm|excited|focused|laugh)$/.exec(location.hash || '');
       if (m) selectMood(m[1], false);
+    }
+  }
+  window.addEventListener('hashchange', hashInit);
+  hashInit();
+})();
+</script>
+<script>
+/* ===== الجولة الرابعة عشرة: عادة يومية + على حسب احتياجك + أدوات إضافية + مشاركة (كله محلي، تهيئة كسولة) ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = document.querySelector('a.apk-download[data-apk^="' + key + '-"]');
+    if (orig) orig.click();
+    return !!orig;
+  }
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  function shareOrCopy(title, text, url, statusEl) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { if (statusEl) statusEl.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+        function (err) { if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, statusEl, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+    } else {
+      copyText(text + ' ' + url, statusEl, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+
+  /* ---------- 1) عادة يومية محلية ---------- */
+  var HABITS = {
+    expenses: { label: 'أسجّل مصروفي كل يوم', product: 'expenses', name: 'حاسبة المصاريف',
+      why: 'من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول».' },
+    quran: { label: 'ورد حفظ أو مراجعة قرآن صغير', product: 'quran', name: 'حفظ القرآن',
+      why: 'من وصف كارته: «حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ بتكرار للحفظ» — التلاوة مجانية، وتحتاج إنترنت أول مرة لكل آية وبعدها تشتغل من الكاش.' },
+    meds: { label: 'أراجع مواعيد أدويتي', product: 'meds', name: 'تذكير الأدوية',
+      why: 'من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — مساعد تذكير بس، مش نصيحة طبية ولا يغني عن تعليمات الطبيب، وما تغيّرش أي جرعة أو ميعاد من نفسك.' },
+    adhkar: { label: 'أقول أذكار الصباح والمساء', product: 'prayer', name: 'أذكار وصلاة',
+      why: 'من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد».' },
+    prayer: { label: 'أراجع مواقيت الصلاة والتنبيه', product: 'prayer', name: 'أذكار وصلاة',
+      why: 'من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد».' }
+  };
+  var HABIT_KEY = 'hamodev-daily-habit-v1';
+  var WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  function dayKey(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function loadHabit() {
+    var fallback = { preset: 'expenses', custom: '', done: {} };
+    try {
+      var v = JSON.parse(localStorage.getItem(HABIT_KEY) || 'null');
+      if (!v || typeof v !== 'object') return fallback;
+      if (!HABITS[v.preset]) v.preset = 'expenses';
+      if (typeof v.custom !== 'string') v.custom = '';
+      v.custom = v.custom.slice(0, 80);
+      if (!v.done || typeof v.done !== 'object') v.done = {};
+      Object.keys(v.done).forEach(function (k) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v.done[k]) delete v.done[k];
+      });
+      return v;
+    } catch (e) { return fallback; }
+  }
+  function saveHabit(state) { try { localStorage.setItem(HABIT_KEY, JSON.stringify(state)); } catch (e) {} }
+  function streakOf(state) {
+    var today = new Date(), cursor = addDays(today, 0), count = 0;
+    if (!state.done[dayKey(cursor)]) cursor = addDays(cursor, -1);
+    while (state.done[dayKey(cursor)]) { count++; cursor = addDays(cursor, -1); }
+    return count;
+  }
+  function initHabit() {
+    var select = $('r14HabitSelect'), custom = $('r14HabitCustom');
+    if (!select || !custom) return;
+    var state = loadHabit();
+    select.value = state.preset;
+    custom.value = state.custom;
+    function habitLabel() { return state.custom.trim() || HABITS[state.preset].label; }
+    function render() {
+      var h = HABITS[state.preset];
+      var why = $('r14HabitWhy');
+      why.innerHTML = '';
+      var p = document.createElement('p');
+      p.textContent = 'يساعدك في العادة دي: ' + h.name + ' — ' + h.why + ' الأساسي مجاني.';
+      why.appendChild(p);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'r12-btn'; b.id = 'r14HabitDownload';
+      b.setAttribute('data-r14-download', h.product);
+      b.textContent = '⬇️ تنزيل ' + h.name;
+      b.addEventListener('click', function () { pressOriginal(h.product); });
+      why.appendChild(b);
+      var today = new Date(), todayK = dayKey(today), doneToday = !!state.done[todayK];
+      var todayBtn = $('r14HabitToday');
+      todayBtn.setAttribute('aria-pressed', doneToday ? 'true' : 'false');
+      todayBtn.textContent = doneToday ? '✅ النهارده متعلّم عليه — دوس لو عايز تشيل التعليم' : '✅ علّم على النهارده: خلصتها';
+      var streak = streakOf(state);
+      var total = Object.keys(state.done).length;
+      $('r14HabitStreak').textContent = total === 0
+        ? 'لسه مفيش تعليم محفوظ على الجهاز ده — ابدأ بالنهارده لو خلصت عادتك «' + habitLabel() + '»، أو سيبها لبكره من غير أي لوم.'
+        : 'عادتك: «' + habitLabel() + '» — سلسلتك الحالية ' + streak + ' يوم' +
+          (doneToday ? ' (منهم النهارده ✅)' : ' (لحد امبارح، والنهارده لسه مفتوح قدامك)') +
+          '، وإجمالي الأيام اللي علّمت عليها بنفسك ' + total + ' يوم. يوم فاتك مش بيضيّع اللي عملته.';
+      var week = $('r14HabitWeek');
+      week.innerHTML = '';
+      for (var i = 6; i >= 0; i--) {
+        var d = addDays(today, -i), k = dayKey(d), done = !!state.done[k];
+        var cell = document.createElement('div');
+        cell.className = 'r14-day' + (done ? ' done' : '') + (i === 0 ? ' today' : '');
+        cell.setAttribute('aria-label', WEEKDAYS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) +
+          (i === 0 ? ' (النهارده)' : '') + ': ' + (done ? 'خلصتها' : 'مش متعلّم عليها'));
+        var wd = document.createElement('span'); wd.textContent = WEEKDAYS[d.getDay()];
+        var num = document.createElement('b'); num.textContent = d.getDate() + '/' + (d.getMonth() + 1);
+        var mark = document.createElement('span'); mark.className = 'r14-mark';
+        mark.textContent = done ? '✅' : (i === 0 ? '🌙' : '·');
+        cell.appendChild(wd); cell.appendChild(num); cell.appendChild(mark);
+        week.appendChild(cell);
+      }
+      var clearBtn = $('r14HabitClear');
+      if (clearBtn && clearBtn.getAttribute('data-armed')) {
+        clearBtn.textContent = '🗑️ امسح عادتي وتقدمي';
+        clearBtn.removeAttribute('data-armed');
+      }
+    }
+    select.addEventListener('change', function () {
+      state.preset = HABITS[select.value] ? select.value : 'expenses';
+      saveHabit(state); render();
+      $('r14HabitStatus').textContent = 'اخترت عادة «' + habitLabel() + '» مربوطة بـ' + HABITS[state.preset].name + ' — اختيارك اتحفظ على جهازك بس.';
+    });
+    custom.addEventListener('input', function () {
+      state.custom = custom.value.slice(0, 80);
+      saveHabit(state); render();
+    });
+    $('r14HabitToday').addEventListener('click', function () {
+      var k = dayKey(new Date());
+      if (state.done[k]) delete state.done[k]; else state.done[k] = true;
+      saveHabit(state); render();
+      $('r14HabitStatus').textContent = state.done[k]
+        ? 'اتعلّم على النهارده واتحفظ على جهازك بس ✅ سلسلتك دلوقتي ' + streakOf(state) + ' يوم.'
+        : 'اتشال التعليم عن النهارده واتحفظ على جهازك بس — عادي، بكره يوم جديد.';
+    });
+    function progressText() {
+      var h = HABITS[state.preset], today = new Date();
+      var lines = ['🌙 عادتي اليومية من Hamo Dev (المطور: محمد أسامة)',
+        'العادة: ' + habitLabel() + ' — مع ' + h.name,
+        'سلسلتي الحالية: ' + streakOf(state) + ' يوم، وإجمالي أيام متعلّم عليها: ' + Object.keys(state.done).length + ' يوم',
+        'آخر 7 أيام:'];
+      for (var i = 6; i >= 0; i--) {
+        var d = addDays(today, -i);
+        lines.push((state.done[dayKey(d)] ? '☑' : '☐') + ' ' + WEEKDAYS[d.getDay()] + ' ' + dayKey(d) + (i === 0 ? ' (النهارده)' : ''));
+      }
+      lines.push('جرّب عادتك اليومية على جهازك بس من هنا: ' + SITE + '#daily-habit');
+      return lines.join('\n');
+    }
+    $('r14HabitCopy').addEventListener('click', function () {
+      copyText(progressText(), $('r14HabitStatus'), 'اتنسخ تقدمك ✅ الصقه في أي مكان.');
+    });
+    $('r14HabitExport').addEventListener('click', function () {
+      var blob = new Blob([progressText()], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamodev-daily-habit.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      $('r14HabitStatus').textContent = 'اتصدّر تقدمك ملفاً نصياً على جهازك ✅';
+    });
+    $('r14HabitClear').addEventListener('click', function () {
+      var btn = $('r14HabitClear');
+      if (!btn.getAttribute('data-armed')) {
+        btn.setAttribute('data-armed', '1');
+        btn.textContent = 'متأكد؟ دوس تاني عشان تمسح عادتك وتقدمك كله';
+        setTimeout(function () { if (btn.getAttribute('data-armed')) render(); }, 5000);
+        return;
+      }
+      try { localStorage.removeItem(HABIT_KEY); } catch (e) {}
+      state = { preset: 'expenses', custom: '', done: {} };
+      select.value = state.preset; custom.value = '';
+      render();
+      $('r14HabitStatus').textContent = 'اتمسحت عادتك وتقدمك من الجهاز ده خالص — تقدر تبدأ من جديد في أي وقت.';
+    });
+    $('r14HabitShare').addEventListener('click', function () {
+      shareOrCopy('عادة يومية صغيرة — Hamo Dev',
+        '🌙 جرّب «عادة يومية صغيرة» على جهازك بس من موقع Hamo Dev من المطور محمد أسامة — اختار عادة مربوطة ببرنامج حقيقي وعلّم على كل يوم، من هنا:',
+        SITE + '#daily-habit', $('r14HabitStatus'));
+    });
+    $('r14HabitCopyLink').addEventListener('click', function () {
+      copyText(SITE + '#daily-habit', $('r14HabitStatus'), 'اتنسخ رابط قسم العادة اليومية ✅');
+    });
+    render();
+  }
+
+  /* ---------- 2) على حسب احتياجك ---------- */
+  var NEEDS = {
+    money: 'أنظّم فلوسي 💰', meds: 'أفتكر أدويتي 💊', quran: 'أحفظ قرآن 📖',
+    whatsapp: 'أنظّف واتساب 🧹', busy: 'أرد وأنا مشغول 💬',
+    employees: 'أتابع موظفيني 👥', friends: 'ألعب مع صحابي 🎮'
+  };
+  var currentNeed = 'money';
+  function selectNeed(key, updateHash) {
+    if (!NEEDS[key]) key = 'money';
+    currentNeed = key;
+    document.querySelectorAll('[data-r14-need]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r14-need') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r14-need-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r14-need-panel') !== key;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#need-' + key); } catch (e) {}
+    }
+  }
+  function initNeed() {
+    document.querySelectorAll('[data-r14-need]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectNeed(btn.getAttribute('data-r14-need'), true);
+        var st = $('r14NeedStatus');
+        if (st) st.textContent = 'دي ترشيحات احتياج «' + NEEDS[currentNeed] + '» من وصف الكروت — اقتراحات بس، واحتياجك هو الحكم. الرابط المباشر: ' + SITE + '#need-' + currentNeed;
+      });
+    });
+    document.querySelectorAll('#by-your-need [data-r14-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r14-download')); });
+    });
+    var shareBtn = $('r14NeedShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('على حسب احتياجك — Hamo Dev',
+        '🧭 احتياجك «' + NEEDS[currentNeed] + '»؟ شوف ترشيحات «على حسب احتياجك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        SITE + '#need-' + currentNeed, $('r14NeedStatus'));
+    });
+    var copyBtn = $('r14NeedCopyLink');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(SITE + '#need-' + currentNeed, $('r14NeedStatus'), 'اتنسخ رابط الاحتياج ده ✅');
+    });
+  }
+
+  /* ---------- 3) أدوات إضافية محلية ---------- */
+  function fmtMoney(n) {
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function initTools() {
+    /* حاسبة قسط توضيحية */
+    var amount = $('r14LoanAmount'), rate = $('r14LoanRate'), months = $('r14LoanMonths'), loanOut = $('r14LoanOut');
+    if (amount && rate && months && loanOut) {
+      var calcLoan = function () {
+        var p = parseFloat(amount.value), annual = parseFloat(rate.value), n = parseInt(months.value, 10);
+        if (!(p > 0) || !(annual >= 0) || !(n >= 1)) {
+          loanOut.textContent = 'اكتب مبلغ أكبر من صفر، وفايدة سنوية صفر أو أكتر، وعدد شهور من شهر واحد على الأقل، وهيظهر الحساب التوضيحي هنا.';
+          return;
+        }
+        var r = annual / 1200;
+        var monthly = r === 0 ? p / n : p * r / (1 - Math.pow(1 + r, -n));
+        var total = monthly * n, interest = total - p;
+        loanOut.textContent = 'القسط الشهري التوضيحي: ' + fmtMoney(monthly) + ' جنيه لمدة ' + n + ' شهر' +
+          ' — إجمالي اللي هيتدفع ' + fmtMoney(total) + ' جنيه، منهم فايدة ' + fmtMoney(interest) + ' جنيه.' +
+          ' ده حساب توضيحي بفايدة ثابتة بس، من غير رسوم أو تأمين أو ضرائب، ومش عرض تمويل.';
+      };
+      [amount, rate, months].forEach(function (el) { el.addEventListener('input', calcLoan); });
+    }
+    /* مؤشر كتلة الجسم */
+    var weight = $('r14BmiWeight'), height = $('r14BmiHeight'), bmiOut = $('r14BmiOut');
+    if (weight && height && bmiOut) {
+      var calcBmi = function () {
+        var w = parseFloat(weight.value), hCm = parseFloat(height.value);
+        if (!(w > 0) || !(hCm > 0)) {
+          bmiOut.textContent = 'اكتب وزن وطول أكبر من صفر وهيظهر المؤشر هنا.';
+          return;
+        }
+        var m = hCm / 100, bmi = w / (m * m);
+        var band = bmi < 18.5 ? 'أقل من النطاق المعتاد للبالغين (أقل من 18.5)'
+          : bmi < 25 ? 'داخل النطاق المعتاد للبالغين (18.5 إلى أقل من 25)'
+          : bmi < 30 ? 'أعلى من النطاق المعتاد للبالغين (25 إلى أقل من 30)'
+          : 'أعلى بكتير من النطاق المعتاد للبالغين (30 أو أكتر)';
+        bmiOut.textContent = 'مؤشر كتلة جسمك: ' + bmi.toFixed(1) + ' — ' + band + '.' +
+          ' ده مؤشر عام بس ومش تشخيص طبي ولا نصيحة علاج، ولو قلقان على صحتك كلّم طبيب.';
+      };
+      [weight, height].forEach(function (el) { el.addEventListener('input', calcBmi); });
+    }
+    /* منظّف النص والحروف */
+    var textIn = $('r14TextInput'), textOut = $('r14TextOut'), textStatus = $('r14TextStatus');
+    if (textIn && textOut) {
+      var setOut = function (value, msg) {
+        textOut.value = value;
+        if (textStatus) textStatus.textContent = msg;
+      };
+      var needText = function () {
+        if (textIn.value) return true;
+        setOut('', 'اكتب أو الصق نص الأول وبعدين اختار التنضيف.');
+        return false;
+      };
+      $('r14TextSpaces').addEventListener('click', function () {
+        if (!needText()) return;
+        var out = textIn.value.split('\n').map(function (line) {
+          return line.replace(/[ \t ]+/g, ' ').trim();
+        }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        setOut(out, 'اتنضفت المسافات الزيادة ✅ النص الأصلي زي ما هو فوق.');
+      });
+      $('r14TextLines').addEventListener('click', function () {
+        if (!needText()) return;
+        var out = textIn.value.split('\n').filter(function (line) { return line.trim() !== ''; }).join('\n');
+        setOut(out, 'اتشالت الأسطر الفاضية ✅');
+      });
+      $('r14TextUpper').addEventListener('click', function () {
+        if (!needText()) return;
+        setOut(textIn.value.toUpperCase(), 'بقت الحروف الإنجليزية كبيرة ✅ العربي زي ما هو لأنه مفيهوش حروف كبيرة.');
+      });
+      $('r14TextLower').addEventListener('click', function () {
+        if (!needText()) return;
+        setOut(textIn.value.toLowerCase(), 'بقت الحروف الإنجليزية صغيرة ✅ العربي زي ما هو لأنه مفيهوش حروف صغيرة.');
+      });
+      $('r14TextCopy').addEventListener('click', function () {
+        if (!textOut.value) { if (textStatus) textStatus.textContent = 'مفيش نتيجة لسه — نضّف نص الأول.'; return; }
+        copyText(textOut.value, textStatus, 'اتنسخت النتيجة ✅ الصقها في أي مكان.');
+      });
+      $('r14TextClear').addEventListener('click', function () {
+        textIn.value = ''; setOut('', 'اتمسح النص والنتيجة من الصفحة — مفيش حاجة كانت متخزنة أصلاً.');
+      });
+    }
+  }
+
+  /* ---------- 4) مشاركة الأقسام الجديدة من قسم المشاركة ---------- */
+  function initShare() {
+    var SHARES = {
+      habit: { title: 'عادة يومية صغيرة — Hamo Dev', hash: '#daily-habit',
+        text: '🌙 جرّب «عادة يومية صغيرة» على جهازك بس من موقع Hamo Dev من المطور محمد أسامة — اختار عادة مربوطة ببرنامج حقيقي وعلّم على كل يوم، من هنا:' },
+      need: { title: 'على حسب احتياجك — Hamo Dev', hash: '#by-your-need',
+        text: '🧭 شوف ترشيحات «على حسب احتياجك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:' }
+    };
+    document.querySelectorAll('[data-r14-share]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var s = SHARES[btn.getAttribute('data-r14-share')];
+        if (s) shareOrCopy(s.title, s.text, SITE + s.hash, $('r14ShareStatus'));
+      });
+    });
+    document.querySelectorAll('[data-r14-copy-link]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var s = SHARES[btn.getAttribute('data-r14-copy-link')];
+        if (s) copyText(SITE + s.hash, $('r14ShareStatus'), 'اتنسخ الرابط المباشر ✅');
+      });
+    });
+    var copyAnn = $('r14CopyAnnouncement');
+    if (copyAnn) copyAnn.addEventListener('click', function () {
+      copyText($('r14Announcement').value, $('r14ShareStatus'), 'اتنسخ إعلان الجولة الرابعة عشرة كامل ✅ الصقه في أي مكان.');
+    });
+  }
+
+  /* تهيئة كسولة: الأقسام الجديدة ما تتهيأش إلا لما تقرب من الشاشة أو تتلمس أو ييجي رابطها المباشر */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    initHabit(); initNeed(); initTools(); initShare();
+  }
+  var watched = ['daily-habit', 'by-your-need', 'free-tools', 'share-tools']
+    .map(function (id) { return $(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); init(); }
+    }, { rootMargin: '900px' });
+    watched.forEach(function (el) { io.observe(el); });
+  } else if (window.requestIdleCallback) {
+    requestIdleCallback(init, { timeout: 3000 });
+  } else {
+    setTimeout(init, 800);
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inited && e.target && e.target.closest &&
+          e.target.closest('#daily-habit,#by-your-need,#free-tools,#share-tools')) init();
+    }, true);
+  });
+  function hashInit() {
+    var hash = location.hash || '';
+    if (/^#(daily-habit|by-your-need|free-tools|share-tools|need-(money|meds|quran|whatsapp|busy|employees|friends)|installment-tool|bmi-tool|text-cleaner-tool)$/.test(hash)) {
+      init();
+      var m = /^#need-(money|meds|quran|whatsapp|busy|employees|friends)$/.exec(hash);
+      if (m) selectNeed(m[1], false);
     }
   }
   window.addEventListener('hashchange', hashInit);

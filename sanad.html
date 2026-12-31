@@ -261,6 +261,16 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 .ann-search .field{flex:1 1 220px}
 .ann-card p{overflow-wrap:anywhere}
 @media print{.contest-actions,.ann-search{display:none!important}}
+ /* round15: member support planner + moderator messages */
+ .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+ .support-focus{color:var(--muted);overflow-wrap:anywhere}
+ .support-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+ #support-planner .step-check input{width:44px;height:44px;accent-color:var(--accent)}
+ #support-planner .week-types input{width:44px;height:44px;accent-color:var(--accent);flex:none}
+ .mod-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+ .mod-search .field{flex:1 1 220px}
+ .mod-card p{overflow-wrap:anywhere}
+ @media print{.support-actions,.mod-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
@@ -1153,6 +1163,109 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p class="status" id="ann-empty" hidden>مفيش قالب إعلان مطابق لبحثك. جرّب كلمة زي ترحيب أو مسابقة أو صيانة أو قواعد.</p>
 </section>
 
+
+<section id="support-planner" aria-labelledby="support-planner-h" class="reveal">
+<h2 id="support-planner-h">مخطط دعم أعضاء سيرفرك 🛟<a class="h-anchor" href="#support-planner" aria-label="رابط مباشر لقسم مخطط دعم الأعضاء" title="رابط مباشر لقسم مخطط دعم الأعضاء">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط توضيحي في الصفحة دي بس — مش نظام تذاكر تلقائي جوه البوت.</strong> سند ما بيفتحش تذاكر ولا بيستقبل طلبات دعم ولا بيتابعها ولا بيقفلها لوحده؛ إنت صاحب السيرفر اللي بيجهّز قناة ورول الدعم بنفسه في ديسكورد، وبيستقبل الطلبات وبيتابعها وبيحسمها يدويًا مع فريقك. الخطوات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات دعم مخترعة، ومفيش وعد بزمن رد أو رضا أعضاء — اللي يحصل فعليًا بيتوقف عليك وعلى فريقك.</p>
+<div class="panel">
+<p style="margin:0"><strong>نوع سيرفرك</strong> — بيغيّر تركيز كل خطوة دعم تحت، واختيارك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان.</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط دعم الأعضاء">
+<label><input type="radio" name="support-type" value="games" checked> 🎮 سيرفر ألعاب</label>
+<label><input type="radio" name="support-type" value="community"> 💬 سيرفر مجتمع</label>
+<label><input type="radio" name="support-type" value="study"> 📚 سيرفر دراسة</label>
+<label><input type="radio" name="support-type" value="friends"> 🏠 سيرفر صحاب</label>
+</div>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="support-progress-label">تقدّم مخطط دعم الأعضاء: 0 من 12 خطوة</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم مخطط دعم أعضاء السيرفر" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="support-progress"><div class="progress-fill" id="support-progress-fill"></div></div>
+<p class="status" id="support-status" role="status" aria-live="polite"></p>
+</div>
+<div class="support-grid">
+<div class="card plan-card step-card"><p class="plan-when">خطوة 1 — 🛟 قناة ورول دعم واضحين</p><h3>جهّز مكان الدعم بنفسك</h3><p>إنت اللي بتنشئ قناة دعم ورول دعم بنفسك في إعدادات ديسكورد وبتظبط مين يشوف القناة ويكتب فيها — الصفحة ما بتقولش إن سند بينشئ قنوات أو رولات دعم. اللي سند يقدر يساعد بيه من مميزاته الموصوفة: الترحيب بالجدد في قناة تحددها بـ <code>/welcome set-channel</code> وتوجيههم من هناك لقناة الدعم، و<code>/help</code> يعرض كل الأوامر بالعربي لأي عضو تايه قبل ما يطلب مساعدة.</p><p class="support-focus" data-support-focus="1"></p><label class="step-check"><input type="checkbox" class="support-task"> أنشأت قناة الدعم بنفسي في ديسكورد</label><label class="step-check"><input type="checkbox" class="support-task"> أنشأت رول الدعم ووزّعته على فريقي بنفسي</label><label class="step-check"><input type="checkbox" class="support-task"> راجعت قناة الترحيب بـ /welcome set-channel</label></div>
+<div class="card plan-card step-card"><p class="plan-when">خطوة 2 — 📥 استقبال الطلبات بترتيب</p><h3>اطلب من العضو يكتب مشكلته كاملة</h3><p>اكتب بنفسك في قناة الدعم إيه اللي العضو يكتبه في طلبه: المشكلة، وحصلت إمتى، وجرّب إيه قبل ما يطلب. الأسئلة العامة يقدر العضو يسألها في قناة 🤖-ai اللي صاحب السيرفر بيجهّزها بـ <code>/ai setup</code> وسند يرد عليه هناك — تنفيذ الأوامر من القناة لصاحب السيرفر بس — والطلبات اللي محتاجة تدخّل بشري تفضل في قناة الدعم عند فريقك. سند ما بيصنّفش الطلبات ولا بيوزّعها على المشرفين.</p><p class="support-focus" data-support-focus="2"></p><label class="step-check"><input type="checkbox" class="support-task"> كتبت صيغة طلب الدعم بنفسي وثبّتها في القناة</label><label class="step-check"><input type="checkbox" class="support-task"> جهّزت قناة 🤖-ai بـ /ai setup للأسئلة العامة</label><label class="step-check"><input type="checkbox" class="support-task"> علّمت الأعضاء /help قبل طلب الدعم</label></div>
+<div class="card plan-card step-card"><p class="plan-when">خطوة 3 — 🧭 متابعة وتهدئة وقت الزحمة</p><h3>تابع كل طلب لحد ما يتحسم</h3><p>المتابعة شغل فريقك يدويًا: ردّ أولي يطمن العضو، ومتابعة لحد الحل، وتصعيد لصاحب السيرفر لو الطلب أكبر من المشرف. لو قناة الدعم أو أي قناة ولّعت سبام أو خناقة وقت الزحمة، الإدارة والحماية بالعربي في سند فيها <code>/channel lock</code> يقفل القناة الحالية ويمنع الكتابة فيها لحد ما تهدى — جرّبه الأول في قناة تجريبية واتأكد إن رول سند فوق الرولات اللي هيتحكم فيها. وموسيقى هادية بـ <code>شغل</code> واسم مغني تكمل بالمشابه ممكن تخلي جو الانتظار أخف في الرومات الصوتية.</p><p class="support-focus" data-support-focus="3"></p><label class="step-check"><input type="checkbox" class="support-task"> اتفقت مع فريقي على الرد الأولي والمتابعة يدويًا</label><label class="step-check"><input type="checkbox" class="support-task"> جرّبت /channel lock في قناة تجريبية بس</label><label class="step-check"><input type="checkbox" class="support-task"> حدّدت إمتى الطلب يتصعّد لصاحب السيرفر</label></div>
+<div class="card plan-card step-card"><p class="plan-when">خطوة 4 — ✅ إغلاق وشكر ومراجعة</p><h3>اقفل الطلب واشكر وراجع</h3><p>بعد الحل، إنت أو المشرف اللي بيقفل الطلب يدويًا وبيشكر العضو على صبره، وتراجعوا كل فترة إيه أكتر مشاكل بتتكرر عشان تصلّحوا سببها. نظام XP والمستويات في سند بيكافئ النشيطين وكل عضو يشوف مستواه ونقاطه بـ <code>/level rank</code> — تشجيع عام للنشاط، مش مكافأة دعم تلقائية ولا تقييم لرضا الأعضاء، والصفحة ما بتقولش غير كده.</p><p class="support-focus" data-support-focus="4"></p><label class="step-check"><input type="checkbox" class="support-task"> اتفقت على صيغة إغلاق الطلب وشكر العضو يدويًا</label><label class="step-check"><input type="checkbox" class="support-task"> حدّدت ميعاد مراجعة دورية للمشاكل المتكررة</label><label class="step-check"><input type="checkbox" class="support-task"> شجّعت الأعضاء يشوفوا مستواهم بـ /level rank</label></div>
+</div>
+<div class="support-actions">
+<button type="button" class="btn" id="support-download">⬇️ نزّل مخطط دعم الأعضاء ملف نصي</button>
+<button type="button" class="btn alt" id="support-copy">انسخ مخطط دعم الأعضاء</button>
+<button type="button" class="btn alt" id="support-reset">ابدأ المخطط من الأول</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس، مش نظام تذاكر أو دعم جوه البوت، وإنت وفريقك اللي بتستقبلوا وبتتابعوا وبتحسموا كل طلب بنفسكم. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
+</div>
+</section>
+
+<section id="mod-messages" aria-labelledby="mod-messages-h" class="reveal">
+<h2 id="mod-messages-h">رسائل جاهزة للمشرفين 🧑‍✈️<a class="h-anchor" href="#mod-messages" aria-label="رابط مباشر لقسم رسائل المشرفين الجاهزة" title="رابط مباشر لقسم رسائل المشرفين الجاهزة">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">قوالب مقترحة — بينشرها المشرف يدويًا</span><br>خمسة قوالب رسائل للمشرفين جاهزة للنسخ أو التنزيل: تنبيه هادي، تذكير بالقواعد، إغلاق نقاش محتدم، ترحيب بمشرف جديد، وشكر للفريق. <strong>المشرف هو اللي بينشرها بنفسه يدويًا في ديسكورد</strong> بعد ما يملأ اللي بين القوسين ويعدّلها على ذوق الموقف — <strong>سند لا ينشرها ولا يبعتها تلقائيًا</strong>، ومفيش في الصفحة ما يقول إنه بيراقب النقاشات أو بيتدخل فيها لوحده. ذكر أوامر سند جواها (زي <code>/channel lock</code> و<code>/help</code> وقناة 🤖-ai) بس عشان توجّه الأعضاء للمميزات الموصوفة أصلًا في الصفحة دي.</p>
+<p style="text-align:center;color:var(--muted)">وبصراحة في الصلاحيات: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا — فبعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p>
+<div class="mod-search">
+<div class="field"><label for="mod-search">ابحث في قوالب رسائل المشرفين</label><input type="search" id="mod-search" placeholder="مثال: تنبيه، قواعد، نقاش، شكر…" autocomplete="off"></div>
+<button type="button" class="copy-btn" id="mod-clear">مسح البحث</button>
+</div>
+<p class="status" id="mod-status" role="status" aria-live="polite"></p>
+<div class="grid" id="mod-grid">
+<article class="card mod-card" data-mod-card="calm"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>🕊️ تنبيه هادي</h3>
+<p>تنبيه خفيف لما النقاش يبدأ يسخن، من غير تهديد ولا إحراج لحد.</p>
+<pre class="tpl-pre" id="mod-text-calm">🕊️ يا جماعة، خلينا نهدى شوية
+رسالة بينشرها المشرف بنفسه يدويًا في ديسكورد ويعدّلها على ذوق الموقف، وسند لا ينشرها تلقائيًا.
+
+النقاش في [اسم القناة] بدأ يسخن، وكلنا هنا عشان نستمتع مش عشان نتخانق.
+خلينا نكمّل كلامنا بهدوء واحترام، ولو الموضوع شخصي كمّلوه في الخاص.
+لو عندك سؤال عن السيرفر اسأل في قناة 🤖-ai، واكتب /help لو عايز تشوف كل أوامر سند بالعربي.
+شكرًا لتفهمكم يا أبطال!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="calm">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="calm">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card mod-card" data-mod-card="rules"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>📜 تذكير بالقواعد</h3>
+<p>تذكير ودي من المشرف بقواعد السيرفر قبل ما المشكلة تكبر.</p>
+<pre class="tpl-pre" id="mod-text-rules">📜 تذكير سريع من فريق الإشراف في [اسم السيرفر]
+رسالة بينشرها المشرف بنفسه يدويًا في ديسكورد ويعدّلها على ذوق الموقف، وسند لا ينشرها تلقائيًا.
+
+- الاحترام قبل أي حاجة: ممنوع الشتيمة والتنمر ضد أي عضو.
+- ممنوع السبام: تكرار نفس الرسالة أو الروابط أو المنشنات الكتير من غير سبب.
+- ممنوع نشر بيانات شخصية لحد تاني من غير إذنه.
+- خليك في موضوع القناة، والأسئلة في قناة 🤖-ai.
+القواعد الكاملة في [قناة القواعد]. لو شفت حاجة مخالفة بلّغ مشرف في الخاص بدل ما ترد بنفسك. شكرًا لالتزامكم!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="rules">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="rules">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card mod-card" data-mod-card="heated"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>🧯 إغلاق نقاش محتدم</h3>
+<p>إعلان إغلاق نقاش ولّع، مع قفل القناة مؤقتًا لو لزم بـ /channel lock.</p>
+<pre class="tpl-pre" id="mod-text-heated">🧯 هنقفل النقاش ده هنا يا جماعة
+رسالة بينشرها المشرف بنفسه يدويًا في ديسكورد ويعدّلها على ذوق الموقف، وسند لا ينشرها ولا يقفل النقاش تلقائيًا — المشرف هو اللي بيقرر وبيتصرف.
+
+النقاش في [اسم القناة] خرج عن هدفه، فهنوقفه دلوقتي عشان الدنيا تهدى.
+[لو القناة هتتقفل مؤقتًا: هنقفل القناة شوية بـ /channel lock ونفتحها تاني بعد [المدة]، وشكرًا لصبركم.]
+اللي عنده اعتراض أو شكوى يكلّم مشرف في الخاص بهدوء، وهنراجع الموضوع ونرد.
+خلينا نرجع لجو السيرفر الحلو، وشكرًا لكل اللي التزم بالهدوء.</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="heated">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="heated">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card mod-card" data-mod-card="welcome-mod"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>👋 ترحيب بمشرف جديد</h3>
+<p>ترحيب بزميل إشراف جديد وتوجيهه لأدوات سند الموصوفة في الصفحة.</p>
+<pre class="tpl-pre" id="mod-text-welcome-mod">👋 أهلًا بـ [اسم المشرف الجديد] في فريق إشراف [اسم السيرفر]!
+رسالة بينشرها المشرف أو صاحب السيرفر بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا ينشرها تلقائيًا.
+
+نورت الفريق! عشان تبدأ بسرعة:
+- اكتب /help عشان تشوف كل أوامر سند بالعربي.
+- الإدارة والحماية بالعربي، و/channel lock يقفل القناة الحالية وقت سبام أو خناقة لحد ما تهدى — جرّبه الأول في قناة تجريبية.
+- قناة 🤖-ai بترد على أسئلة الأعضاء، وتنفيذ الأوامر لصاحب السيرفر بس.
+- أي موقف أكبر منك صعّده لصاحب السيرفر بدل ما تتصرف لوحدك.
+أهلًا بيك وسطنا، وبالتوفيق!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="welcome-mod">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="welcome-mod">⬇️ نزّلها ملف نصي</button></div></article>
+
+<article class="card mod-card" data-mod-card="thanks"><span class="example-tag">قالب مقترح — بينشره المشرف يدويًا</span><h3>🙏 شكر للفريق</h3>
+<p>شكر علني لفريق الإشراف على مجهودهم في فترة زحمة أو فعالية.</p>
+<pre class="tpl-pre" id="mod-text-thanks">🙏 شكر كبير لفريق إشراف [اسم السيرفر]!
+رسالة بينشرها صاحب السيرفر أو مشرف بنفسه يدويًا في ديسكورد ويعدّلها على ذوقه، وسند لا ينشرها تلقائيًا.
+
+شكرًا على مجهودكم في [الفترة أو الفعالية]: استقبال الجدد، وتهدئة النقاشات، ومتابعة طلبات الأعضاء أول بأول.
+السيرفر ده واقف على رجليه بيكم، والأعضاء حاسين بده.
+خدوا نفسكم وارتاحوا، ولو حد محتاج إجازة أو تبديل وردية يقولنا في الخاص.
+فخورين بيكم يا فريق!</pre>
+<div class="tpl-actions"><button type="button" class="copy-btn" data-mod-copy="thanks">انسخ الرسالة</button><button type="button" class="copy-btn" data-mod-export="thanks">⬇️ نزّلها ملف نصي</button></div></article>
+</div>
+<p class="status" id="mod-empty" hidden>مفيش قالب رسالة مشرف مطابق لبحثك. جرّب كلمة زي تنبيه أو قواعد أو نقاش أو شكر.</p>
+</section>
+
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
 <h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -1393,6 +1506,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🛟 مخطط دعم أعضاء ورسائل مشرفين جاهزة — 31 ديسمبر 2026</h3><p>الجولة الخامسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط دعم أعضاء توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — قناة ورول دعم تجهّزهم بنفسك، واستقبال طلبات بترتيب، ومتابعة وتهدئة وقت الزحمة، وإغلاق وشكر ومراجعة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش نظام تذاكر تلقائي جوه البوت وإنت وفريقك اللي بتستقبلوا وبتتابعوا وبتحسموا كل طلب بنفسكم، من غير أوامر أو مميزات دعم مخترعة — وقسم رسائل جاهزة للمشرفين (تنبيه هادي وتذكير بالقواعد وإغلاق نقاش محتدم وترحيب بمشرف جديد وشكر للفريق) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن المشرف بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🏆 مخطط مسابقات وإعلانات جاهزة — 31 ديسمبر 2026</h3><p>الجولة الرابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مسابقات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — ليلة أسئلة وتخمين موسيقى وسباق مستويات وتحدي تعريف للجدد — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش مسابقات بتشتغل تلقائيًا جوه البوت وإنت اللي بتدير وبتحسم كل مسابقة بنفسك، من غير أوامر أو جوائز أو مميزات مخترعة — وقسم إعلانات جاهزة للنسخ (ترحيب وليلة فعالية ومسابقة وصيانة وتذكير بالقواعد) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>👋 مخطط ترحيب وقواعد سيرفر جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثالثة عشرة لصفحة سند (31 ديسمبر 2026): مخطط ترحيب أعضاء جدد في الصفحة — رسالة ترحيب تخصصها وتنسخها وخطوات أول يوم للعضو ورولز مقترحة، مبني بس على مميزات الصفحة الموجودة (الترحيب بـ <code>/welcome set-channel</code> والمستويات والموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code>)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط مش إعداد تلقائي جوه البوت وإنت اللي بتنفّذ كل خطوة — وقسم قواعد سيرفر جاهزة للنسخ (عام وألعاب ودراسة ومجتمع) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إنك بتنشرها بنفسك يدويًا في ديسكورد وإن سند لا ينشئها ولا ينشرها تلقائيًا، وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📅 مخطط محتوى شهري وأخطاء شائعة — 31 ديسمبر 2026</h3><p>الجولة الثانية عشرة لصفحة سند (31 ديسمبر 2026): مخطط محتوى شهري توضيحي من 4 أسابيع حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب)، مبني بس على المميزات الموصوفة أصلًا في الصفحة — موسيقى بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> وإدارة وحماية بالعربي وترحيب ومستويات — بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة جوه البوت وإنت اللي بتنفّذ كل أسبوع، وقسم أخطاء شائعة صادقة لأصحاب السيرفرات الجداد (ترتيب الرولات، وإعطاء Administrator بسهولة، والروم الصوتية الغلط، وتوقّع إن البوت يبني كل حاجة) بحلول من محتوى الصفحة بس وبحث عربي فوري وعدّاد — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1443,7 +1557,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -2518,6 +2632,126 @@ if(q){q.addEventListener("input",runAnn);
  var clear=document.getElementById("ann-clear");
  if(clear)clear.addEventListener("click",function(){q.value="";runAnn();q.focus();});
  runAnn();}
+}
+
+/* round15: member support planner (planning aid only, not a ticket system) */
+var supportStatus=document.getElementById("support-status");
+var supportBoxes=Array.prototype.slice.call(document.querySelectorAll(".support-task"));
+var supportRadios=Array.prototype.slice.call(document.querySelectorAll('input[name="support-type"]'));
+if(supportBoxes.length&&supportRadios.length){
+var SKEY="sanad-support-plan-v1";
+var supportFocus={
+ games:["تركيز ألعاب: قناة دعم منفصلة عن دردشة الماتشات، ورول دعم يعرف يهدّي وقت الزحمة.","تركيز ألعاب: اطلب من العضو يكتب المشكلة والماتش أو الروم اللي حصلت فيها، والأسئلة العامة في قناة 🤖-ai.","تركيز ألعاب: وقت ماتش مهم وقناة ولّعت سبام، /channel lock يقفلها لحد ما تهدى وبعدين كمّلوا.","تركيز ألعاب: اشكر العضو بعد الحل، وراجع أكتر مشاكل بتتكرر وقت الماتشات."],
+ community:["تركيز مجتمع: قناة دعم واضحة من قناة الترحيب، ورول دعم معروف للأعضاء الجدد والقدام.","تركيز مجتمع: صيغة طلب بسيطة بالعربي، والأسئلة المتكررة تروح قناة 🤖-ai الأول.","تركيز مجتمع: رد أولي سريع يطمن العضو، وتهدئة هادية قبل أي قرار إداري.","تركيز مجتمع: إغلاق ودي وشكر، ومراجعة دورية لأكتر أسئلة الأعضاء تكرارًا."],
+ study:["تركيز دراسة: قناة دعم هادية بعيد عن قنوات المذاكرة، ورول دعم من زمايل موثوقين.","تركيز دراسة: اطلب من العضو يكتب المادة والسؤال بوضوح، والأسئلة الدراسية العامة في قناة 🤖-ai.","تركيز دراسة: وقت التركيز أو الامتحانات، /channel lock يقفل قناة الدردشة ويقلل التشتيت.","تركيز دراسة: اشكر العضو وشجّعه، وراجع الأسئلة المتكررة قبل الامتحانات."],
+ friends:["تركيز صحاب: قناة دعم صغيرة أو حتى اتفاق بينكم مين يرد على مين، من غير تعقيد.","تركيز صحاب: طلب بسيط في القناة، والأسئلة العامة في قناة 🤖-ai لو مفعّلينها.","تركيز صحاب: لو قناة ولّعت في سهرة، /channel lock موجود لحد ما تهدى.","تركيز صحاب: شكر خفيف بعد الحل، ومقارنة مستويات بـ /level rank للهزار."]
+};
+var supportTypeNames={games:"سيرفر ألعاب",community:"سيرفر مجتمع",study:"سيرفر دراسة",friends:"سيرفر صحاب"};
+function supportType(){var r=supportRadios.filter(function(x){return x.checked;})[0];return r?r.value:"games";}
+function applySupportFocus(){var list=supportFocus[supportType()]||supportFocus.games;
+ document.querySelectorAll("[data-support-focus]").forEach(function(el){
+  var i=parseInt(el.getAttribute("data-support-focus"),10)-1;el.textContent=list[i]||"";});}
+function updateSupport(){
+ var done=supportBoxes.filter(function(b){return b.checked;}).length;
+ var label=document.getElementById("support-progress-label");
+ if(label)label.textContent="تقدّم مخطط دعم الأعضاء: "+done+" من "+supportBoxes.length+" خطوة";
+ var bar=document.getElementById("support-progress");
+ if(bar)bar.setAttribute("aria-valuenow",String(done));
+ var fill=document.getElementById("support-progress-fill");
+ if(fill)fill.style.width=(supportBoxes.length?Math.round(done*100/supportBoxes.length):0)+"%";
+ try{localStorage.setItem(SKEY,JSON.stringify({type:supportType(),checks:supportBoxes.map(function(b){return b.checked;})}));}catch(e){}
+}
+function supportPlanText(){
+ var lines=["مخطط دعم أعضاء سيرفر توضيحي مع سند — مساعد تخطيط من صفحة سند بس، مش نظام تذاكر تلقائي جوه البوت، وإنت وفريقك اللي بتستقبلوا وبتتابعوا وبتحسموا كل طلب بنفسكم",
+ "نوع السيرفر: "+(supportTypeNames[supportType()]||supportType()),""];
+ var cards=document.querySelectorAll("#support-planner .support-grid .card");
+ cards.forEach(function(card,i){
+  var when=card.querySelector(".plan-when");var h=card.querySelector("h3");
+  var foc=card.querySelector("[data-support-focus]");
+  lines.push((when?when.textContent.trim():"خطوة "+(i+1))+" — "+(h?h.textContent.trim():""));
+  if(foc&&foc.textContent.trim())lines.push(foc.textContent.trim());
+  card.querySelectorAll(".support-task").forEach(function(b){
+   lines.push((b.checked?"[x] ":"[ ] ")+b.parentNode.textContent.trim());});
+  lines.push("");});
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ lines.push("المميزات المستخدمة من صفحة سند بس: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ /ai setup، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات دعم مخترعة.");
+ return lines.join("\n");
+}
+function copySupportPlan(){
+ var text=supportPlanText();
+ function done(){supportStatus.textContent="اتنسخ مخطط دعم الأعضاء ✅ الصقه في أي مكان عندك، وافتكر إن دي خطة تنظيم في الصفحة وإنت وفريقك اللي بتديروا الدعم بنفسكم.";}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){supportStatus.textContent="النسخ ما اشتغلش هنا، نزّل المخطط كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function exportSupportPlan(){
+ try{var blob=new Blob(["\ufeff"+supportPlanText()],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download="sanad-support-plan.txt";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  supportStatus.textContent="نزل مخطط دعم الأعضاء كملف نصي (sanad-support-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.";
+ }catch(e){supportStatus.textContent="التنزيل ما اشتغلش هنا، انسخ المخطط بزر «انسخ مخطط دعم الأعضاء» والصقه في ملف عندك.";}
+}
+try{var savedSupport=JSON.parse(localStorage.getItem(SKEY)||"null");
+ if(savedSupport){supportRadios.forEach(function(r){r.checked=(r.value===savedSupport.type);});
+  if(!supportRadios.some(function(r){return r.checked;}))supportRadios[0].checked=true;
+  if(Array.isArray(savedSupport.checks))supportBoxes.forEach(function(b,i){b.checked=!!savedSupport.checks[i];});}
+}catch(e){}
+supportRadios.forEach(function(r){r.addEventListener("change",function(){applySupportFocus();updateSupport();
+ supportStatus.textContent="اتغيّر تركيز خطوات الدعم حسب نوع سيرفرك، واختيارك اتحفظ على جهازك بس.";});});
+supportBoxes.forEach(function(b){b.addEventListener("change",updateSupport);});
+var sdl=document.getElementById("support-download");if(sdl)sdl.addEventListener("click",exportSupportPlan);
+var scp=document.getElementById("support-copy");if(scp)scp.addEventListener("click",copySupportPlan);
+var srs=document.getElementById("support-reset");
+if(srs)srs.addEventListener("click",function(){supportBoxes.forEach(function(b){b.checked=false;});updateSupport();
+ supportStatus.textContent="بدأت مخطط دعم الأعضاء من الأول، واتمسحت علامات التحقق من جهازك.";});
+applySupportFocus();updateSupport();
+}
+
+/* round15: moderator messages: instant Arabic search + copy/export */
+var modStatus=document.getElementById("mod-status");
+var modCards=Array.prototype.slice.call(document.querySelectorAll("[data-mod-card]"));
+if(modCards.length){
+function modNorm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+function modCopyText(text,msg){
+ function done(){if(modStatus)modStatus.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}
+  catch(e){if(modStatus)modStatus.textContent="النسخ ما اشتغلش هنا، نزّل الرسالة كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function modText(key){var el=document.getElementById("mod-text-"+key);return el?el.textContent.trim():"";}
+document.querySelectorAll("[data-mod-copy]").forEach(function(b){
+ b.addEventListener("click",function(){
+  modCopyText(modText(b.dataset.modCopy),"اتنسخت الرسالة ✅ انشرها بنفسك يدويًا في ديسكورد بعد ما تملأ اللي بين القوسين، وسند ما بينشرهاش تلقائيًا.");});});
+document.querySelectorAll("[data-mod-export]").forEach(function(b){
+ b.addEventListener("click",function(){
+  var blob=new Blob(["\ufeff"+modText(b.dataset.modExport)],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="sanad-mod-message-"+b.dataset.modExport+".txt";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  if(modStatus)modStatus.textContent="نزّلت الرسالة ملف نصي ✅ انشرها بنفسك يدويًا في ديسكورد.";});});
+var mq=document.getElementById("mod-search");
+var modEmpty=document.getElementById("mod-empty");
+function runMod(){
+ var needle=modNorm(mq?mq.value.trim():"");
+ var shown=0;
+ modCards.forEach(function(card){
+  var hit=!needle||modNorm(card.textContent).indexOf(needle)>-1;
+  card.hidden=!hit;if(hit)shown++;});
+ if(modEmpty)modEmpty.hidden=shown>0;
+ if(modStatus)modStatus.textContent=needle?("ظاهرة "+shown+" من "+modCards.length+" قوالب رسائل مشرفين مطابقة لبحثك."):
+  (modCards.length+" قوالب رسائل مشرفين جاهزة للنسخ — بينشرها المشرف بنفسه يدويًا، وسند لا ينشرها تلقائيًا.");
+}
+if(mq){mq.addEventListener("input",runMod);
+ var modClear=document.getElementById("mod-clear");
+ if(modClear)modClear.addEventListener("click",function(){mq.value="";runMod();mq.focus();});
+ runMod();}
 }
 })();
 </script>

@@ -1258,6 +1258,41 @@ html.r9-simple #seven-day-challenge,html.r9-simple #by-your-mood{display:none!im
 html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
 @media (max-width:480px){.r14-day{font-size:.72rem;padding:6px 1px}.r14-day b{font-size:.85rem}}
 </style>
+<style>
+/* ===== الجولة الخامسة عشرة: مخطط أسبوعي محلي + حسب عمرك + أدوات إضافية ===== */
+#weekly-planner,#by-your-age{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+@media print{#weekly-planner,#by-your-age{content-visibility:visible}}
+.r15-form{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media (min-width:700px){.r15-form{grid-template-columns:2fr 1fr 1fr auto;align-items:end}}
+.r15-presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.r15-preset{flex:1 1 auto;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid rgba(232,182,76,.55);background:transparent;color:var(--ink);font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem}
+.r15-preset:hover{background:var(--gold-soft)}
+.r15-preset:focus-visible,.r15-mini:focus-visible,.r15-task input[type="checkbox"]:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+.r15-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:16px}
+.r15-day{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.r15-day h3{margin:0;color:var(--ink);font-size:1.05rem}
+.r15-day.today{outline:2px solid var(--gold);outline-offset:1px}
+.r15-empty{color:var(--muted);line-height:1.8;font-size:.92rem;margin-top:8px}
+.r15-task{display:flex;gap:8px;align-items:stretch;margin-top:10px;background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:8px}
+.r15-task label{flex:1;display:flex;gap:8px;align-items:center;min-height:48px;cursor:pointer;color:var(--ink);font-weight:700;line-height:1.6;min-width:0;overflow-wrap:anywhere;margin:0}
+.r15-task input[type="checkbox"]{width:26px;height:26px;flex:0 0 auto;accent-color:#0aa877}
+.r15-task.done label span{text-decoration:line-through;color:var(--muted)}
+.r15-task small{display:block;color:var(--muted);font-weight:600;font-size:.82rem}
+.r15-task-btns{display:flex;flex-direction:column;gap:6px}
+.r15-mini{min-height:44px;min-width:44px;padding:6px 10px;border-radius:10px;border:1px solid rgba(232,182,76,.55);background:linear-gradient(180deg,#f2c14e,#d99a1f);color:#241703;font-weight:900;cursor:pointer;font-family:inherit;font-size:.85rem}
+.r15-mini.ghost{background:transparent;color:var(--ink)}
+.r15-bar{height:14px;border-radius:999px;background:rgba(127,127,127,.28);overflow:hidden;margin-top:10px}
+.r15-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10c98d,#e8b64c);transition:width .3s ease}
+@media (prefers-reduced-motion:reduce){.r15-bar i{transition:none}}
+.r15-note{color:var(--muted);line-height:1.9;margin-top:12px;font-size:.95rem}
+.r15-note strong{color:var(--ink)}
+.r15-age-panel[hidden]{display:none}
+.r11-tool input[type="datetime-local"]{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(7,21,39,.55);color:#eef5ff;padding:12px;font-family:inherit;font-size:1rem}
+html[data-theme="light"] .r15-preset{color:#241703;border-color:#8a5a00}
+html[data-theme="light"] .r15-mini.ghost{color:#241703;border-color:#8a5a00}
+html[data-theme="light"] .r11-tool input[type="datetime-local"]{background:#fff8ea;color:#241703;border-color:#8a5a00}
+html.r9-simple #weekly-planner,html.r9-simple #by-your-age{display:none!important}
+</style>
 </head>
 <body>
 <script>try{if(localStorage.getItem('hamodev-simple-mode')==='1')document.documentElement.classList.add('r9-simple');}catch(e){}</script>
@@ -1770,6 +1805,105 @@ html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
       <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل احتياج ليه رابط مباشر بصيغة ‎#need-…‎</p></noscript>
     </section>
 
+
+    <!-- ===== الجولة الخامسة عشرة 1: مخطط أسبوعي شخصي محلي ===== -->
+    <section class="r12-sec r12-panel" id="weekly-planner" aria-labelledby="plannerTitle">
+      <span class="r12-tag">🗓️ أسبوعك انت — على جهازك بس</span>
+      <h2 id="plannerTitle">🗓️ مخططك الأسبوعي — خطّط 7 أيام على قدّك</h2>
+      <p>اكتب مهام أسبوعك بنفسك أو اختار مهمة جاهزة، وكل مهمة مربوطة بمنتج حقيقي من كروت الموقع (مصاريف أو قرآن أو أدوية أو أذكار أو صلاة أو صور PDF) وزرار تنزيلها بيضغط زرار الكارت الأصلي نفسه. علّم على اللي خلصته وهتشوف تقدمك الحقيقي من تعليمك انت بس — بيتحفظ في متصفحك على الجهاز ده فقط (localStorage)، مفيش تتبع ومفيش حاجة بتتبعت للمطور ولا لأي حد، ومفيش إنجازات مخترعة ولا لوم لو يوم فاتك. تقدر تنسخ خطتك أو تصدّرها ملفاً نصياً، وتصفّر التعليم لأسبوع جديد، وتمسحها كلها في أي وقت. الأساسي في كل منتج مجاني، والاشتراك الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته. ومهام الأدوية هنا للتذكير والمراجعة بس: تذكير الأدوية مساعد تذكير لا يغني عن الطبيب ولا عن تعليماته، وما تغيّرش أي جرعة أو ميعاد من نفسك.</p>
+      <div class="r15-presets" role="group" aria-label="مهام جاهزة تملأ الخانات">
+        <button type="button" class="r15-preset" data-r15-preset="0">💰 أسجّل مصاريف اليوم</button>
+        <button type="button" class="r15-preset" data-r15-preset="1">📖 ورد حفظ أو مراجعة قرآن</button>
+        <button type="button" class="r15-preset" data-r15-preset="2">💊 أراجع مواعيد أدويتي</button>
+        <button type="button" class="r15-preset" data-r15-preset="3">🤲 أذكار الصباح والمساء</button>
+        <button type="button" class="r15-preset" data-r15-preset="4">🕌 أراجع مواقيت الصلاة</button>
+        <button type="button" class="r15-preset" data-r15-preset="5">📄 أحوّل صور مذاكرة أو مستندات PDF</button>
+      </div>
+      <div class="r15-form">
+        <div><label for="r15TaskText">المهمة</label>
+        <input type="text" id="r15TaskText" maxlength="90" placeholder="مثال: أسجّل مصروف الأسبوع وأراجع صافي الشهر" autocomplete="off"></div>
+        <div><label for="r15TaskDay">اليوم</label>
+        <select id="r15TaskDay">
+          <option value="sat">السبت</option><option value="sun">الأحد</option>
+          <option value="mon">الاثنين</option><option value="tue">الثلاثاء</option>
+          <option value="wed">الأربعاء</option><option value="thu">الخميس</option>
+          <option value="fri">الجمعة</option>
+        </select></div>
+        <div><label for="r15TaskProduct">المنتج المرتبط</label>
+        <select id="r15TaskProduct">
+          <option value="expenses">💰 حاسبة المصاريف</option>
+          <option value="quran">📖 حفظ القرآن</option>
+          <option value="meds">💊 تذكير الأدوية</option>
+          <option value="adhkar">🤲 أذكار وصلاة — الأذكار</option>
+          <option value="prayer">🕌 أذكار وصلاة — الصلاة</option>
+          <option value="imgpdf">📄 صور إلى PDF</option>
+        </select></div>
+        <button type="button" class="r12-btn" id="r15TaskAdd">➕ ضيف المهمة</button>
+      </div>
+      <p class="r12-status" id="r15PlanProgress" role="status" aria-live="polite">لسه مفيش مهام محفوظة على الجهاز ده — ضيف أول مهمة من فوق.</p>
+      <div class="r15-bar" aria-hidden="true"><i id="r15PlanBar"></i></div>
+      <div class="r15-days">
+        <div class="r15-day" data-r15-day="sat"><h3>🌙 السبت</h3><div class="r15-tasks" id="r15Tasks-sat"></div><p class="r15-empty" id="r15Empty-sat">لسه مفيش مهام في اليوم ده.</p></div>
+        <div class="r15-day" data-r15-day="sun"><h3>☀️ الأحد</h3><div class="r15-tasks" id="r15Tasks-sun"></div><p class="r15-empty" id="r15Empty-sun">لسه مفيش مهام في اليوم ده.</p></div>
+        <div class="r15-day" data-r15-day="mon"><h3>📌 الاثنين</h3><div class="r15-tasks" id="r15Tasks-mon"></div><p class="r15-empty" id="r15Empty-mon">لسه مفيش مهام في اليوم ده.</p></div>
+        <div class="r15-day" data-r15-day="tue"><h3>📌 الثلاثاء</h3><div class="r15-tasks" id="r15Tasks-tue"></div><p class="r15-empty" id="r15Empty-tue">لسه مفيش مهام في اليوم ده.</p></div>
+        <div class="r15-day" data-r15-day="wed"><h3>📌 الأربعاء</h3><div class="r15-tasks" id="r15Tasks-wed"></div><p class="r15-empty" id="r15Empty-wed">لسه مفيش مهام في اليوم ده.</p></div>
+        <div class="r15-day" data-r15-day="thu"><h3>📌 الخميس</h3><div class="r15-tasks" id="r15Tasks-thu"></div><p class="r15-empty" id="r15Empty-thu">لسه مفيش مهام في اليوم ده.</p></div>
+        <div class="r15-day" data-r15-day="fri"><h3>🕌 الجمعة</h3><div class="r15-tasks" id="r15Tasks-fri"></div><p class="r15-empty" id="r15Empty-fri">لسه مفيش مهام في اليوم ده.</p></div>
+      </div>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r15PlanCopy">📋 انسخ خطتي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r15PlanExport">⬇️ صدّرها ملفاً نصياً</button>
+        <button type="button" class="r12-btn r12-ghost" id="r15PlanReset">🔄 أسبوع جديد: صفّر التعليم بس</button>
+        <button type="button" class="r12-btn r12-ghost" id="r15PlanClear">🗑️ امسح الخطة كلها</button>
+        <button type="button" class="r12-btn r12-ghost" id="r15PlanCopyLink">🔗 انسخ رابط القسم</button>
+      </div>
+      <p class="r12-status" id="r15PlanStatus" role="status" aria-live="polite"></p>
+      <noscript><p>المخطط الأسبوعي محتاج جافاسكربت عشان يضيف ويعلّم ويحفظ على جهازك — من غيره مفيش أي بيانات بتتخزن أصلاً، وكروت المنتجات فوق شغالة عادي.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة الخامسة عشرة 2: حسب عمرك ===== -->
+    <section class="r12-sec r12-panel" id="by-your-age" aria-labelledby="ageTitle">
+      <span class="r12-tag">🎂 ترشيحات حسب عمرك</span>
+      <h2 id="ageTitle">🎂 حسب عمرك — إيه الأنسب ليك؟</h2>
+      <p>اختار فئتك العمرية وهنرشح لك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. بصراحة: دي اقتراحات للترتيب بس، مش قياس ولا اختبار ولا وعد إن المنتج مناسب لكل شخص في الفئة — ذوقك واحتياجك انت هو الحكم، وجرّب بنفسك. الأساسي في كل منتج مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كارته. وكل فئة ليها رابط مباشر ينفع يتبعت لحد.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار فئتك العمرية">
+        <button type="button" class="r12-btn r12-tab" data-r15-age="kids" aria-pressed="true">🧒 أطفال</button>
+        <button type="button" class="r12-btn r12-tab" data-r15-age="youth" aria-pressed="false">🧑 شباب</button>
+        <button type="button" class="r12-btn r12-tab" data-r15-age="adults" aria-pressed="false">👨 كبار</button>
+        <button type="button" class="r12-btn r12-tab" data-r15-age="seniors" aria-pressed="false">👴 كبار سن</button>
+      </div>
+      <div class="r12-grid r15-age-panel" id="age-kids" data-r15-age-panel="kids">
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>بصراحة: مفيش منتج مخصوص للأطفال على الموقع، فده أنسب الموجود فعلاً. من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — أسئلة عامة تنفع تحدياً عائلياً، وليها نسخة ويب. التنزيل والتثبيت وأي اشتراك اختياري يكون بقرار الأهل وإشرافهم، والطفل يلعب بمتابعتهم.</p><button type="button" class="r12-btn" data-r15-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ» — ينفع ورداً صغيراً بمتابعة الأهل، وليه نسخة ويب، والتلاوة مجانية لا يقفلها الاشتراك زي ما هو مكتوب على كارته.</p><button type="button" class="r12-btn" data-r15-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>🤲 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — العدّاد بيسهّل على الطفل يقول الأذكار مع أهله خطوة خطوة.</p><button type="button" class="r12-btn" data-r15-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+      </div>
+      <div class="r12-grid r15-age-panel" id="age-youth" data-r15-age-panel="youth" hidden>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل: اهرب من درون الأمن وحارسه، فعّل الهوفر بورد بضغطة مزدوجة، واجري فوق أسطح القطارات» — لعبة سرعة وتحدي بين الصحاب مين يجري أبعد.</p><button type="button" class="r12-btn" data-r15-download="runner">⬇️ تنزيل METRO DASH</button></div>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — وليها نسخة ويب للآيفون والكمبيوتر.</p><button type="button" class="r12-btn" data-r15-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>📄 صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — عملي للمذاكرة والمحاضرات، وليه نسخة ويب.</p><button type="button" class="r12-btn" data-r15-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — بداية بسيطة لتنظيم المصروف، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r15-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+      </div>
+      <div class="r12-grid r15-age-panel" id="age-adults" data-r15-age-panel="adults" hidden>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — لميزانية البيت والشهر، وليها نسخة ويب.</p><button type="button" class="r12-btn" data-r15-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>💬 الرد التلقائي</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — أندرويد فقط بطبيعته، ومفيش منه نسخة ويب.</p><button type="button" class="r12-btn" data-r15-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>🧹 منظّم واتساب</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — انت اللي تقرر إيه يتحذف.</p><button type="button" class="r12-btn" data-r15-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+        <div class="r12-card"><h3>👥 بصمة الموظفين</h3><p>من وصف كارته: «حضور وانصراف الموظفين على تليفون واحد ببصمة التليفون أو PIN كل موظف، مع ساعات وتأخير وإضافي وتقارير وتصدير CSV» — لو عندك شغل أو محل صغير، على تليفون واحد من غير جهاز بصمة خارجي.</p><button type="button" class="r12-btn" data-r15-download="attendance">⬇️ تنزيل بصمة الموظفين</button></div>
+      </div>
+      <div class="r12-grid r15-age-panel" id="age-seniors" data-r15-age-panel="seniors" hidden>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — تنبيه واضح قبل كل صلاة وعندها.</p><button type="button" class="r12-btn" data-r15-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>💊 تذكير الأدوية</h3><p>من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — مساعد تذكير بس، لا يغني عن الطبيب ولا عن تعليماته، وما تغيّرش أي جرعة أو ميعاد من نفسك، ولو حاجة مش واضحة اسأل الطبيب أو الصيدلي.</p><button type="button" class="r12-btn" data-r15-download="meds">⬇️ تنزيل تذكير الأدوية</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات، وتلاوة شيوخ (الحصري والمنشاوي وغيرهما)» — وليه نسخة ويب، والتلاوة تحتاج إنترنت أول مرة لكل آية وبعدها تشتغل من الكاش زي ما هو مكتوب على كارته.</p><button type="button" class="r12-btn" data-r15-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+      </div>
+      <p class="r15-note"><strong>ملحوظة صادقة:</strong> الترشيحات دي من وصف الكروت بس، ومفيش قياس لعمرك ولا تتبع — ولو أول إعداد صعب على حد من كبار السن، مساعدة حد من العيلة في أول مرة بتفرق. وألعاب الرعب والزومبي مش مرشحة للأطفال هنا.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r15AgeShare">↗ شارك ترشيحات فئتك</button>
+        <button type="button" class="r12-btn r12-ghost" id="r15AgeCopyLink">🔗 انسخ رابط الفئة دي</button>
+      </div>
+      <p class="r12-status" id="r15AgeStatus" role="status" aria-live="polite"></p>
+      <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل فئة ليها رابط مباشر بصيغة ‎#age-…‎</p></noscript>
+    </section>
+
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -1933,6 +2067,7 @@ html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
           <li><b>موقع Hamo Dev — الجولة العاشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>تدقيق شامل نهائي للموقع نفسه: أول شاشة أسرع وأوضح (المنتجات والبحث أقرب، والأدوات الإضافية مطوية)، ترتيب أقسام أنسب لأول زيارة (المساعدة والتحديثات أسهل، والأقسام المتقدمة والمحلية بعدين)، وإصلاح تباين وأهداف لمس وروابط عميقة كانت بتقف في مكان غلط — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
+          <li><b>موقع Hamo Dev — الجولة الخامسة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «مخططك الأسبوعي» محلي على جهازك بس بمهام مربوطة بمنتجات حقيقية وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب عمرك» بترشيحات من وصف الكروت وروابط مباشرة لكل فئة، وأدوات إضافية في المتصفح من غير سيرفر (حاسبة زكاة مال تقديرية وحاسبة مساحة وحجم وعدّاد تنازلي)، وتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الرابعة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «عادة يومية صغيرة» محلي على جهازك بس بسلسلة حقيقية وآخر 7 أيام ونسخ وتصدير ومسح، وقسم «على حسب احتياجك» بترشيحات من وصف الكروت وروابط مباشرة لكل احتياج، وأدوات إضافية في المتصفح من غير سيرفر (حاسبة قسط توضيحية ومؤشر كتلة جسم غير طبي ومنظّف نص وحروف)، ومشاركة أغنى للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الثالثة عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>قسم «تحدي 7 أيام» محلي على جهازك بس بتحديات مربوطة بمنتجات حقيقية وتقدم من تعليمك انت ونسخ وتصدير ومسح، وقسم «حسب مزاجك» بترشيحات من وصف الكروت وروابط مباشرة لكل مزاج، وأدوات إضافية في المتصفح من غير سيرفر (مؤقّت تركيز بومودورو ومحوّل أرقام عربية وإنجليزية وحاسبة أيام وعمر)، وأداء أخف بتحميل كسول للأقسام الجديدة — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><b>موقع Hamo Dev — الجولة الثانية عشرة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>أهداف 2027 محلية على جهازك بس بتصنيفات مربوطة بمنتجات حقيقية وتقدم صادق وتصدير ومسح، وقسم «على قد وقتك» بترشيحات من وصف الكروت، وأدوات مجانية إضافية في المتصفح (خصم ووحدات واختيار عشوائي)، ومشاركة أغنى للأقسام الجديدة، وتدقيق نهائي — من غير أي إصدار جديد للبرامج أو الألعاب.</small></li>
@@ -2445,6 +2580,8 @@ html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الخامسة عشرة للموقع (النهارده)</b>
+            <small>قسم «مخططك الأسبوعي» تخطط فيه 7 أيام بمهام تكتبها أو تختارها مربوطة بمنتجات حقيقية (مصاريف أو قرآن أو أدوية أو أذكار أو صلاة أو صور PDF) وتعلّم على اللي خلصته وتشوف تقدمك الحقيقي وتنسخه أو تصدّره أو تمسحه — محفوظ على جهازك بس من غير تتبع ولا إنجازات مخترعة، وتذكير الأدوية مساعد تذكير لا يغني عن الطبيب. وقسم «حسب عمرك» بيرشح منتجات حقيقية للأطفال والشباب والكبار وكبار السن بأسباب من وصف الكروت وروابط مباشرة لكل فئة، والاقتراحات مش قياس، وبصراحة مفيش منتج مخصوص للأطفال فالأنسب الموجود أسئلة وذكاء بإشراف الأهل. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة زكاة مال تقديرية 2.5٪ فوق النصاب اللي تكتبه وغير ملزمة شرعياً، وحاسبة مساحة وحجم، وعدّاد تنازلي لتاريخ تختاره)، وتحميل كسول للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الرابعة عشرة للموقع (النهارده)</b>
             <small>قسم «عادة يومية صغيرة» تختار فيه عادة مربوطة بمنتج حقيقي (مصاريف أو قرآن أو أدوية أو أذكار أو صلاة) أو تكتب عادتك بنفسك، وتعلّم على النهارده وتشوف سلسلتك الحقيقية وآخر 7 أيام وتنسخ تقدمك أو تصدّره أو تمسحه — محفوظ على جهازك بس من غير تتبع ولا لوم ولا إنجازات مخترعة، وتذكير الأدوية مساعد تذكير بس مش نصيحة طبية. وقسم «على حسب احتياجك» بيرشح منتجات حقيقية حسب احتياجك (فلوس أو أدوية أو قرآن أو واتساب أو رد وانت مشغول أو موظفين أو لعب مع صحابك) بأسباب من وصف الكروت وروابط مباشرة، والاقتراحات مش وعود والرد التلقائي أندرويد فقط. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي)، ومشاركة أغنى للأقسام الجديدة وإعلان جاهز للنسخ، وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثالثة عشرة للموقع (النهارده)</b>
@@ -2566,6 +2703,8 @@ html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
         <a href="#by-your-mood">🎭 حسب مزاجك</a>
         <a href="#daily-habit">🌙 عادة يومية صغيرة</a>
         <a href="#by-your-need">🧭 على حسب احتياجك</a>
+        <a href="#weekly-planner">🗓️ مخططك الأسبوعي</a>
+        <a href="#by-your-age">🎂 حسب عمرك</a>
         <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
@@ -2799,7 +2938,7 @@ html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
   <section class="r11-sec" id="free-tools" aria-labelledby="freeToolsTitle">
     <div class="wrap"><div class="r11-tools-wrap">
       <h2 id="freeToolsTitle">🧰 أدوات مجانية سريعة</h2>
-      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين. والجديد في الجولة الرابعة عشرة: حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي.</p>
+      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين. والجديد في الجولة الرابعة عشرة: حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي. والجديد في الجولة الخامسة عشرة: حاسبة زكاة مال تقديرية غير ملزمة شرعياً، وحاسبة مساحة وحجم، وعدّاد تنازلي لتاريخ تختاره.</p>
       <div class="r11-grid">
         <div class="r11-tool">
           <h3>🔢 عدّاد النص العربي</h3>
@@ -2961,6 +3100,41 @@ html.r9-simple #daily-habit,html.r9-simple #by-your-need{display:none!important}
           <p class="r11-status" id="r14TextStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
+        <div class="r11-tool" id="zakat-tool">
+          <h3>🕌 حاسبة زكاة المال (تقديرية)</h3>
+          <p>حساب توضيحي على جهازك بس: لو مالك وصل النصاب اللي تكتبه انت أو عدّاه، الزكاة التقديرية 2.5٪ من المبلغ كله. دي مش فتوى ومش حكم شرعي ملزم — النصاب بيختلف بسعر الدهب ونوع المال، فاعتبرها تقديراً أولياً وراجع أهل العلم أو جهة موثوقة قبل ما تدفع. من غير سيرفر ومن غير تخزين.</p>
+          <label for="r15ZakatMoney">المال اللي عليه الزكاة (جنيه)</label>
+          <input type="number" id="r15ZakatMoney" min="0" step="any" inputmode="decimal" placeholder="مثال: 100000" autocomplete="off">
+          <label for="r15ZakatNisab">النصاب اللي هتحسب عليه (جنيه) — اكتبه انت حسب سعر الدهب</label>
+          <input type="number" id="r15ZakatNisab" min="0" step="any" inputmode="decimal" placeholder="مثال: 85000" autocomplete="off">
+          <div class="r12-out" id="r15ZakatOut" role="status" aria-live="polite">اكتب المبلغ والنصاب وهيظهر التقدير هنا.</div>
+        </div>
+        <div class="r11-tool" id="area-volume-tool">
+          <h3>📐 حاسبة مساحة وحجم</h3>
+          <p>احسب مساحة مستطيل أو دايرة، أو حجم صندوق أو أسطوانة، بالمتر على جهازك بس — من غير سيرفر ومن غير تخزين. النتيجة حساب هندسي مباشر من الأبعاد اللي تكتبها.</p>
+          <label for="r15Shape">الشكل</label>
+          <select id="r15Shape">
+            <option value="rect">▭ مساحة مستطيل (طول × عرض)</option>
+            <option value="circle">⭕ مساحة دايرة (π × نصف القطر²)</option>
+            <option value="box">📦 حجم صندوق (طول × عرض × ارتفاع)</option>
+            <option value="cylinder">🛢️ حجم أسطوانة (π × نصف القطر² × الارتفاع)</option>
+          </select>
+          <div id="r15DimAWrap"><label for="r15DimA" id="r15DimALabel">الطول (متر)</label>
+          <input type="number" id="r15DimA" min="0" step="any" inputmode="decimal" placeholder="مثال: 5" autocomplete="off"></div>
+          <div id="r15DimBWrap"><label for="r15DimB" id="r15DimBLabel">العرض (متر)</label>
+          <input type="number" id="r15DimB" min="0" step="any" inputmode="decimal" placeholder="مثال: 4" autocomplete="off"></div>
+          <div id="r15DimCWrap" hidden><label for="r15DimC" id="r15DimCLabel">الارتفاع (متر)</label>
+          <input type="number" id="r15DimC" min="0" step="any" inputmode="decimal" placeholder="مثال: 3" autocomplete="off"></div>
+          <div class="r12-out" id="r15AreaOut" role="status" aria-live="polite">اختار الشكل واكتب الأبعاد بالمتر وهيظهر الحساب هنا.</div>
+        </div>
+        <div class="r11-tool" id="countdown-tool">
+          <h3>⏳ عدّاد تنازلي لتاريخ تختاره</h3>
+          <p>اختار تاريخ ووقت (مناسبة، امتحان، سفر، أي حاجة) وهيتحسب فاضل قد إيه بالأيام والساعات والدقايق والثواني لحظة بلحظة على جهازك بس، بتوقيت جهازك — من غير سيرفر ومن غير تخزين، واقفل الصفحة وكل حاجة بتروح.</p>
+          <label for="r15CountWhen">التاريخ والوقت اللي بتعدّ له</label>
+          <input type="datetime-local" id="r15CountWhen" autocomplete="off">
+          <div class="r11-row"><button type="button" class="r11-btn r11-ghost" id="r15CountClear">🧹 امسح ووقّف العدّاد</button></div>
+          <div class="r12-out" id="r15CountOut" role="status" aria-live="polite">اختار التاريخ والوقت وهيبدأ العدّ التنازلي هنا.</div>
+        </div>
     </div></div>
   </section>
 
@@ -7842,6 +8016,431 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       init();
       var m = /^#need-(money|meds|quran|whatsapp|busy|employees|friends)$/.exec(hash);
       if (m) selectNeed(m[1], false);
+    }
+  }
+  window.addEventListener('hashchange', hashInit);
+  hashInit();
+})();
+</script>
+<script>
+/* ===== الجولة الخامسة عشرة: مخطط أسبوعي + حسب عمرك + أدوات إضافية (كله محلي، تهيئة كسولة) ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = document.querySelector('a.apk-download[data-apk^="' + key + '-"]');
+    if (orig) orig.click();
+    return !!orig;
+  }
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  function shareOrCopy(title, text, url, statusEl) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { if (statusEl) statusEl.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+        function (err) { if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, statusEl, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+    } else {
+      copyText(text + ' ' + url, statusEl, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+
+  /* ---------- 1) مخطط أسبوعي شخصي محلي ---------- */
+  var PRODUCTS = {
+    expenses: { name: 'حاسبة المصاريف', dl: 'expenses' },
+    quran: { name: 'حفظ القرآن', dl: 'quran' },
+    meds: { name: 'تذكير الأدوية', dl: 'meds' },
+    adhkar: { name: 'أذكار وصلاة (الأذكار)', dl: 'prayer' },
+    prayer: { name: 'أذكار وصلاة (الصلاة)', dl: 'prayer' },
+    imgpdf: { name: 'صور إلى PDF', dl: 'imgpdf' }
+  };
+  var PRESETS = [
+    { text: 'أسجّل مصاريف اليوم وأراجع صافي الشهر', product: 'expenses' },
+    { text: 'ورد حفظ أو مراجعة قرآن صغير', product: 'quran' },
+    { text: 'أراجع مواعيد أدويتي زي ما الطبيب قال', product: 'meds' },
+    { text: 'أقول أذكار الصباح والمساء بالعدّاد', product: 'adhkar' },
+    { text: 'أراجع مواقيت الصلاة وتنبيهاتها', product: 'prayer' },
+    { text: 'أحوّل صور المذاكرة أو المستندات لملف PDF', product: 'imgpdf' }
+  ];
+  var DAYS = [
+    { key: 'sat', name: 'السبت', js: 6 }, { key: 'sun', name: 'الأحد', js: 0 },
+    { key: 'mon', name: 'الاثنين', js: 1 }, { key: 'tue', name: 'الثلاثاء', js: 2 },
+    { key: 'wed', name: 'الأربعاء', js: 3 }, { key: 'thu', name: 'الخميس', js: 4 },
+    { key: 'fri', name: 'الجمعة', js: 5 }
+  ];
+  var PLAN_KEY = 'hamodev-weekly-planner-v1';
+  var MAX_TASKS = 70;
+  function todayKey() {
+    var d = new Date().getDay();
+    for (var i = 0; i < DAYS.length; i++) if (DAYS[i].js === d) return DAYS[i].key;
+    return 'sat';
+  }
+  function loadPlan() {
+    try {
+      var raw = localStorage.getItem(PLAN_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (t) {
+        return t && typeof t.text === 'string' && t.text.trim() &&
+          DAYS.some(function (d) { return d.key === t.day; }) && PRODUCTS[t.product];
+      }).slice(0, MAX_TASKS).map(function (t) {
+        return { id: String(t.id || ''), text: t.text.slice(0, 90), day: t.day,
+                 product: t.product, done: !!t.done };
+      });
+    } catch (e) { return []; }
+  }
+  function savePlan(tasks) {
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(tasks)); } catch (e) {}
+  }
+  function initPlanner() {
+    var textEl = $('r15TaskText'), dayEl = $('r15TaskDay'), prodEl = $('r15TaskProduct');
+    var status = $('r15PlanStatus'), progress = $('r15PlanProgress'), bar = $('r15PlanBar');
+    if (!textEl || !dayEl || !prodEl) return;
+    var tasks = loadPlan();
+    var tk = todayKey();
+    dayEl.value = tk;
+    DAYS.forEach(function (d) {
+      var card = document.querySelector('[data-r15-day="' + d.key + '"]');
+      if (card && d.key === tk) {
+        card.classList.add('today');
+        var h = card.querySelector('h3');
+        if (h && !h.dataset.r15Today) { h.dataset.r15Today = '1'; h.textContent += ' (النهارده)'; }
+      }
+    });
+    function planText() {
+      var lines = ['🗓️ مخططي الأسبوعي — Hamo Dev (المطور: محمد أسامة)'];
+      var done = tasks.filter(function (t) { return t.done; }).length;
+      lines.push('التقدم: خلصت ' + done + ' من ' + tasks.length + ' مهمة علّمت عليها بنفسي.');
+      DAYS.forEach(function (d) {
+        var dayTasks = tasks.filter(function (t) { return t.day === d.key; });
+        lines.push('', d.name + ':');
+        if (!dayTasks.length) lines.push('  — مفيش مهام');
+        dayTasks.forEach(function (t) {
+          lines.push('  ' + (t.done ? '✅' : '⬜') + ' ' + t.text + ' (' + PRODUCTS[t.product].name + ')');
+        });
+      });
+      lines.push('', 'خطّط أسبوعك على جهازك بس من هنا: ' + SITE + '#weekly-planner');
+      return lines.join('\n');
+    }
+    function render() {
+      DAYS.forEach(function (d) {
+        var box = $('r15Tasks-' + d.key), empty = $('r15Empty-' + d.key);
+        if (!box) return;
+        box.innerHTML = '';
+        var dayTasks = tasks.filter(function (t) { return t.day === d.key; });
+        if (empty) empty.hidden = dayTasks.length > 0;
+        dayTasks.forEach(function (t) {
+          var row = document.createElement('div');
+          row.className = 'r15-task' + (t.done ? ' done' : '');
+          var label = document.createElement('label');
+          var cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = t.done;
+          cb.setAttribute('aria-label', 'علّم على مهمة: ' + t.text);
+          cb.addEventListener('change', function () {
+            t.done = cb.checked; savePlan(tasks); render();
+            status.textContent = t.done ? '✅ اتعلّم عليها: «' + t.text + '» — تقدمك من تعليمك انت بس.'
+                                        : 'رجعت «' + t.text + '» لسه ما خلصتش، عادي من غير لوم.';
+          });
+          var span = document.createElement('span');
+          span.textContent = t.text;
+          var small = document.createElement('small');
+          small.textContent = 'مع ' + PRODUCTS[t.product].name;
+          span.appendChild(small);
+          label.appendChild(cb); label.appendChild(span);
+          var btns = document.createElement('div');
+          btns.className = 'r15-task-btns';
+          var dl = document.createElement('button');
+          dl.type = 'button'; dl.className = 'r15-mini';
+          dl.textContent = '⬇️ تنزيل';
+          dl.setAttribute('aria-label', 'تنزيل ' + PRODUCTS[t.product].name);
+          dl.addEventListener('click', function () { pressOriginal(PRODUCTS[t.product].dl); });
+          var del = document.createElement('button');
+          del.type = 'button'; del.className = 'r15-mini ghost';
+          del.textContent = '🗑️ حذف';
+          del.setAttribute('aria-label', 'حذف مهمة: ' + t.text);
+          del.addEventListener('click', function () {
+            tasks = tasks.filter(function (x) { return x !== t; });
+            savePlan(tasks); render();
+            status.textContent = 'اتحذفت مهمة «' + t.text + '» من خطتك على الجهاز ده.';
+          });
+          btns.appendChild(dl); btns.appendChild(del);
+          row.appendChild(label); row.appendChild(btns);
+          box.appendChild(row);
+        });
+      });
+      var done = tasks.filter(function (t) { return t.done; }).length;
+      if (!tasks.length) {
+        progress.textContent = 'لسه مفيش مهام محفوظة على الجهاز ده — ضيف أول مهمة من فوق.';
+        if (bar) bar.style.width = '0';
+      } else {
+        var pct = Math.round(done * 100 / tasks.length);
+        progress.textContent = 'تقدمك الحقيقي: خلصت ' + done + ' من ' + tasks.length +
+          ' مهمة (' + pct + '٪) — من تعليمك انت بس، ومحفوظ على الجهاز ده فقط.';
+        if (bar) bar.style.width = pct + '%';
+      }
+    }
+    document.querySelectorAll('[data-r15-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = PRESETS[parseInt(btn.getAttribute('data-r15-preset'), 10)];
+        if (!p) return;
+        textEl.value = p.text; prodEl.value = p.product;
+        status.textContent = 'اتملت الخانات بمهمة جاهزة مربوطة بـ' + PRODUCTS[p.product].name +
+          ' — عدّلها زي ما تحب واختار اليوم ودوس «ضيف المهمة».';
+        textEl.focus();
+      });
+    });
+    function addTask() {
+      var text = textEl.value.trim();
+      if (!text) { status.textContent = 'اكتب المهمة الأول، أو دوس مهمة جاهزة من فوق.'; textEl.focus(); return; }
+      if (tasks.length >= MAX_TASKS) {
+        status.textContent = 'وصلت لحد ' + MAX_TASKS + ' مهمة في الخطة — احذف مهمة قديمة الأول عشان تضيف جديدة.';
+        return;
+      }
+      tasks.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                   text: text.slice(0, 90), day: dayEl.value, product: prodEl.value, done: false });
+      savePlan(tasks); render();
+      var dayName = DAYS.filter(function (d) { return d.key === dayEl.value; })[0].name;
+      status.textContent = '✅ اتضافت «' + text + '» ليوم ' + dayName + ' مع ' +
+        PRODUCTS[prodEl.value].name + ' واتحفظت على جهازك بس.';
+      textEl.value = '';
+    }
+    $('r15TaskAdd').addEventListener('click', addTask);
+    textEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addTask(); } });
+    $('r15PlanCopy').addEventListener('click', function () {
+      if (!tasks.length) { status.textContent = 'لسه مفيش خطة تنسخها — ضيف مهمة الأول.'; return; }
+      copyText(planText(), status, 'اتنسخت خطتك الأسبوعية ✅ الصقها في أي مكان.');
+    });
+    $('r15PlanExport').addEventListener('click', function () {
+      if (!tasks.length) { status.textContent = 'لسه مفيش خطة تصدّرها — ضيف مهمة الأول.'; return; }
+      var blob = new Blob([planText()], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamodev-weekly-planner.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      status.textContent = 'اتصدّرت خطتك ملفاً نصياً على جهازك ✅';
+    });
+    $('r15PlanReset').addEventListener('click', function () {
+      if (!tasks.length) { status.textContent = 'لسه مفيش مهام — مفيش تعليم يتصفّر.'; return; }
+      tasks.forEach(function (t) { t.done = false; });
+      savePlan(tasks); render();
+      status.textContent = '🔄 أسبوع جديد: اتصفّر التعليم ومهامك زي ما هي — علّم من أول وجديد على قدّك.';
+    });
+    var clearBtn = $('r15PlanClear'), clearArmed = false, clearTimer = null;
+    clearBtn.addEventListener('click', function () {
+      if (!tasks.length) { status.textContent = 'الخطة فاضية أصلاً — مفيش حاجة تتمسح.'; return; }
+      if (!clearArmed) {
+        clearArmed = true;
+        clearBtn.textContent = '⚠️ متأكد؟ دوس تاني للمسح النهائي';
+        status.textContent = 'المسح هيشيل كل مهامك وتعليمك من الجهاز ده ومفيش رجوع — دوس الزرار تاني للتأكيد.';
+        clearTimer = setTimeout(function () {
+          clearArmed = false; clearBtn.textContent = '🗑️ امسح الخطة كلها';
+        }, 5000);
+        return;
+      }
+      clearTimeout(clearTimer); clearArmed = false;
+      clearBtn.textContent = '🗑️ امسح الخطة كلها';
+      tasks = []; savePlan(tasks);
+      try { localStorage.removeItem(PLAN_KEY); } catch (e) {}
+      render();
+      status.textContent = 'اتمسحت خطتك كلها من الجهاز ده — تقدر تبدأ من جديد في أي وقت.';
+    });
+    $('r15PlanCopyLink').addEventListener('click', function () {
+      copyText(SITE + '#weekly-planner', status, 'اتنسخ رابط قسم المخطط الأسبوعي ✅');
+    });
+    render();
+  }
+
+  /* ---------- 2) حسب عمرك ---------- */
+  var AGES = { kids: 'أطفال 🧒', youth: 'شباب 🧑', adults: 'كبار 👨', seniors: 'كبار سن 👴' };
+  var currentAge = 'kids';
+  function selectAge(key, updateHash) {
+    if (!AGES[key]) key = 'kids';
+    currentAge = key;
+    document.querySelectorAll('[data-r15-age]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r15-age') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r15-age-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r15-age-panel') !== key;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#age-' + key); } catch (e) {}
+    }
+  }
+  function initAge() {
+    document.querySelectorAll('[data-r15-age]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectAge(btn.getAttribute('data-r15-age'), true);
+        var st = $('r15AgeStatus');
+        if (st) st.textContent = 'دي ترشيحات فئة «' + AGES[currentAge] +
+          '» من وصف الكروت — اقتراحات بس مش قياس، وذوقك هو الحكم. الرابط المباشر: ' + SITE + '#age-' + currentAge;
+      });
+    });
+    document.querySelectorAll('#by-your-age [data-r15-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r15-download')); });
+    });
+    var shareBtn = $('r15AgeShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('حسب عمرك — Hamo Dev',
+        '🎂 ترشيحات «حسب عمرك» لفئة ' + AGES[currentAge] + ' من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        SITE + '#age-' + currentAge, $('r15AgeStatus'));
+    });
+    var copyBtn = $('r15AgeCopyLink');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(SITE + '#age-' + currentAge, $('r15AgeStatus'), 'اتنسخ رابط الفئة دي ✅');
+    });
+  }
+
+  /* ---------- 3) أدوات إضافية محلية ---------- */
+  function fmtNum(n) {
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtTrim(n) {
+    var v = Math.round(n * 10000) / 10000;
+    return v.toLocaleString('en-US', { maximumFractionDigits: 4 });
+  }
+  function initTools() {
+    /* حاسبة زكاة مال تقديرية */
+    var zMoney = $('r15ZakatMoney'), zNisab = $('r15ZakatNisab'), zOut = $('r15ZakatOut');
+    if (zMoney && zNisab && zOut) {
+      var calcZakat = function () {
+        var money = parseFloat(zMoney.value), nisab = parseFloat(zNisab.value);
+        if (!(money >= 0) || !(nisab > 0)) {
+          zOut.textContent = 'اكتب مبلغ المال (صفر أو أكتر) ونصاب أكبر من صفر تختاره انت، وهيظهر التقدير هنا.';
+          return;
+        }
+        if (money < nisab) {
+          zOut.textContent = 'حسب النصاب اللي كتبته (' + fmtNum(nisab) + ' جنيه)، المبلغ ' + fmtNum(money) +
+            ' جنيه لسه ما وصلش النصاب، فالتقدير هنا صفر. ده تقدير توضيحي مش فتوى — راجع أهل العلم للتأكد.';
+          return;
+        }
+        zOut.textContent = 'الزكاة التقديرية: ' + fmtNum(money * 0.025) + ' جنيه (2.5٪ من ' + fmtNum(money) +
+          ' جنيه، لأنه وصل النصاب اللي كتبته ' + fmtNum(nisab) + ' جنيه أو عدّاه).' +
+          ' ده تقدير أولي غير ملزم شرعياً — النصاب والحساب بيختلفوا بنوع المال وسعر الدهب، فراجع أهل العلم أو جهة موثوقة قبل الدفع.';
+      };
+      [zMoney, zNisab].forEach(function (el) { el.addEventListener('input', calcZakat); });
+    }
+    /* حاسبة مساحة وحجم */
+    var shape = $('r15Shape'), dimA = $('r15DimA'), dimB = $('r15DimB'), dimC = $('r15DimC');
+    var areaOut = $('r15AreaOut');
+    if (shape && dimA && dimB && dimC && areaOut) {
+      var SHAPES = {
+        rect: { labels: ['الطول (متر)', 'العرض (متر)', null],
+          calc: function (a, b) { return a * b; }, unit: 'متر مربع',
+          say: function (a, b) { return 'مساحة المستطيل = ' + fmtTrim(a) + ' × ' + fmtTrim(b); } },
+        circle: { labels: ['نصف القطر (متر)', null, null],
+          calc: function (a) { return Math.PI * a * a; }, unit: 'متر مربع',
+          say: function (a) { return 'مساحة الدايرة = π × ' + fmtTrim(a) + '²'; } },
+        box: { labels: ['الطول (متر)', 'العرض (متر)', 'الارتفاع (متر)'],
+          calc: function (a, b, c) { return a * b * c; }, unit: 'متر مكعب',
+          say: function (a, b, c) { return 'حجم الصندوق = ' + fmtTrim(a) + ' × ' + fmtTrim(b) + ' × ' + fmtTrim(c); } },
+        cylinder: { labels: ['نصف القطر (متر)', 'الارتفاع (متر)', null],
+          calc: function (a, b) { return Math.PI * a * a * b; }, unit: 'متر مكعب',
+          say: function (a, b) { return 'حجم الأسطوانة = π × ' + fmtTrim(a) + '² × ' + fmtTrim(b); } }
+      };
+      var calcArea = function () {
+        var conf = SHAPES[shape.value] || SHAPES.rect;
+        var vals = [parseFloat(dimA.value), parseFloat(dimB.value), parseFloat(dimC.value)];
+        var need = conf.labels.filter(Boolean).length;
+        for (var i = 0; i < need; i++) {
+          if (!(vals[i] > 0)) {
+            areaOut.textContent = 'اكتب كل الأبعاد المطلوبة بالمتر (أكبر من صفر) وهيظهر الحساب هنا.';
+            return;
+          }
+        }
+        areaOut.textContent = conf.say(vals[0], vals[1], vals[2]) + ' = ' +
+          fmtTrim(conf.calc(vals[0], vals[1], vals[2])) + ' ' + conf.unit + '.';
+      };
+      var syncShape = function () {
+        var conf = SHAPES[shape.value] || SHAPES.rect;
+        var wraps = [$('r15DimAWrap'), $('r15DimBWrap'), $('r15DimCWrap')];
+        var labels = [$('r15DimALabel'), $('r15DimBLabel'), $('r15DimCLabel')];
+        conf.labels.forEach(function (lab, i) {
+          if (wraps[i]) wraps[i].hidden = !lab;
+          if (lab && labels[i]) labels[i].textContent = lab;
+        });
+        calcArea();
+      };
+      shape.addEventListener('change', syncShape);
+      [dimA, dimB, dimC].forEach(function (el) { el.addEventListener('input', calcArea); });
+      syncShape();
+    }
+    /* عدّاد تنازلي */
+    var when = $('r15CountWhen'), countOut = $('r15CountOut'), countClear = $('r15CountClear');
+    if (when && countOut) {
+      var timer = null;
+      var stopTimer = function () { if (timer) { clearInterval(timer); timer = null; } };
+      var tick = function () {
+        var target = new Date(when.value).getTime();
+        if (!when.value || isNaN(target)) {
+          countOut.textContent = 'اختار التاريخ والوقت وهيبدأ العدّ التنازلي هنا.';
+          stopTimer(); return;
+        }
+        var diff = target - Date.now();
+        var whenLabel = new Date(target).toLocaleString('ar-EG');
+        if (diff <= 0) {
+          countOut.textContent = '⏰ وصلنا! التاريخ اللي اخترته (' + whenLabel + ') جه أو عدّى خلاص.';
+          stopTimer(); return;
+        }
+        var sec = Math.floor(diff / 1000);
+        var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600),
+            m = Math.floor(sec % 3600 / 60), s2 = sec % 60;
+        countOut.textContent = '⏳ فاضل على ' + whenLabel + ': ' + d + ' يوم و' + h +
+          ' ساعة و' + m + ' دقيقة و' + s2 + ' ثانية — بيتحسب لحظة بلحظة على جهازك بتوقيته.';
+      };
+      var startCount = function () { stopTimer(); tick(); if (when.value) timer = setInterval(tick, 1000); };
+      when.addEventListener('change', startCount);
+      when.addEventListener('input', startCount);
+      if (countClear) countClear.addEventListener('click', function () {
+        stopTimer(); when.value = '';
+        countOut.textContent = 'اتمسح التاريخ ووقف العدّاد — اختار تاريخ جديد لو حابب تعدّ لحاجة تانية.';
+      });
+    }
+  }
+
+  /* تهيئة كسولة: الأقسام الجديدة ما تتهيأش إلا لما تقرب من الشاشة أو تتلمس أو ييجي رابطها المباشر */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    initPlanner(); initAge(); initTools();
+  }
+  var watched = ['weekly-planner', 'by-your-age', 'free-tools']
+    .map(function (id) { return $(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); init(); }
+    }, { rootMargin: '900px' });
+    watched.forEach(function (el) { io.observe(el); });
+  } else if (window.requestIdleCallback) {
+    requestIdleCallback(init, { timeout: 3000 });
+  } else {
+    setTimeout(init, 800);
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inited && e.target && e.target.closest &&
+          e.target.closest('#weekly-planner,#by-your-age,#free-tools')) init();
+    }, true);
+  });
+  function hashInit() {
+    var hash = location.hash || '';
+    if (/^#(weekly-planner|by-your-age|free-tools|age-(kids|youth|adults|seniors)|zakat-tool|area-volume-tool|countdown-tool)$/.test(hash)) {
+      init();
+      var m = /^#age-(kids|youth|adults|seniors)$/.exec(hash);
+      if (m) selectAge(m[1], false);
     }
   }
   window.addEventListener('hashchange', hashInit);

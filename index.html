@@ -1365,6 +1365,38 @@ html[data-theme="light"] #local-notes .r12-status,html[data-theme="light"] #by-y
 html[data-theme="light"] .r18-empty,html[data-theme="light"] .r18-note,html[data-theme="light"] .r18-note-body{color:#5b4a2a}
 html.r9-simple #local-notes,html.r9-simple #by-your-device{display:none!important}
 
+/* ===== الجولة التاسعة عشرة: مؤقتات محلية + حسب أسلوبك + أدوات إضافية ===== */
+#local-timers,#by-your-style{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+#stopwatch-tool,#dice-coin-tool,#text-diff-tool{content-visibility:auto;contain-intrinsic-size:auto 560px}
+@media print{#local-timers,#by-your-style,#stopwatch-tool,#dice-coin-tool,#text-diff-tool{content-visibility:visible}}
+.r19-form{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:700px){.r19-form{grid-template-columns:2fr 1fr 1fr;align-items:end}}
+.r19-presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.r19-check{display:inline-flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;color:var(--ink);font-weight:700;margin:0}
+.r19-check input[type="checkbox"]{width:26px;height:26px;flex:none;accent-color:#0aa877}
+.r19-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.r19-timer{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.r19-timer.done{border:2px solid rgba(52,211,153,.85)}
+.r19-timer h3{margin:0 0 4px;color:var(--ink);overflow-wrap:anywhere}
+.r19-clock{font-size:2rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr;text-align:right;line-height:1.3}
+.r19-timer .r12-bar{margin-top:8px}
+.r19-meta{font-size:.9rem;font-weight:800;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+.r19-empty{color:var(--muted);line-height:1.9;margin-top:14px}
+.r19-note{color:var(--muted);line-height:1.9;margin-top:12px;font-size:.95rem}
+.r19-note strong{color:var(--ink)}
+.r19-style-panel[hidden]{display:none}
+.r19-display{font-size:2.2rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr;text-align:center;line-height:1.35;margin:10px 0;overflow-wrap:anywhere}
+.r19-laps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.r19-laps li{background:rgba(127,127,127,.14);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);font-weight:700;line-height:1.8;overflow-wrap:anywhere}
+.r19-diff{margin-top:12px;display:grid;gap:6px}
+.r19-diff div{border-radius:10px;padding:8px 12px;color:var(--ink);line-height:1.85;overflow-wrap:anywhere;white-space:pre-wrap;border:1px solid var(--line)}
+.r19-diff .r19-add{background:var(--emerald-soft);border-inline-start:5px solid var(--emerald)}
+.r19-diff .r19-del{background:rgba(220,90,60,.14);border-inline-start:5px solid #d96a4a}
+.r19-diff .r19-same{background:rgba(127,127,127,.10)}
+html[data-theme="light"] #local-timers .r12-status,html[data-theme="light"] #by-your-style .r12-status{color:#065f46}
+html[data-theme="light"] .r19-empty,html[data-theme="light"] .r19-note,html[data-theme="light"] .r19-meta{color:#5b4a2a}
+html.r9-simple #local-timers,html.r9-simple #by-your-style{display:none!important}
+
 </style>
 </head>
 <body>
@@ -2279,6 +2311,89 @@ html.r9-simple #local-notes,html.r9-simple #by-your-device{display:none!importan
       <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق وروابط نسخ الويب شغالة عادي، وكل جهاز ليه رابط مباشر بصيغة ‎#device-…‎</p></noscript>
     </section>
 
+
+    <!-- ===== الجولة التاسعة عشرة 1: مؤقتات محلية ===== -->
+    <section class="r12-sec r12-panel" id="local-timers" aria-labelledby="localTimersTitle">
+      <span class="r12-tag">⏲️ مؤقتاتك — على جهازك بس</span>
+      <h2 id="localTimersTitle">⏲️ مؤقتاتك المحلية — عدّاد تنازلي باسمك</h2>
+      <p>اعمل مؤقتاتك انت باسم ومدة تختارها (أزرار جاهزة بالدقائق أو مدة مخصصة بالدقائق والثواني)، وشغّلها ووقّفها وصفّرها، ولما مؤقت يخلص هيظهر تنبيه واضح هنا في الصفحة، ولو فعّلت الصوت هيطلع صوت هادي من متصفحك نفسه (Web Audio) من غير أي ملف صوت خارجي. مؤقتاتك بتتحفظ في متصفحك على الجهاز ده فقط (localStorage) — مفيش تتبع، ومفيش خادم بيستقبلها، وتقدر تنسخها أو تصدّرها ملفاً أو تمسحها كلها.</p>
+      <p class="r19-note"><strong>بصراحة:</strong> المؤقتات بتشتغل وانت فاتح الصفحة دي بس — لو قفلت الصفحة أو المتصفح المؤقت ما بيكملش في الخلفية ومش هيبعتلك تنبيه، ولما ترجع هتلاقيه واقف على الوقت اللي كان باقياً لحظة ما قفلت. فهي مش بديل عن منبّه التليفون، ولا عن تنبيه جرعة دواء مهمة.</p>
+      <div class="r19-presets" role="group" aria-label="مدد جاهزة للمؤقت">
+        <button type="button" class="r12-btn r12-ghost" data-r19-preset="60">دقيقة</button>
+        <button type="button" class="r12-btn r12-ghost" data-r19-preset="300">5 دقائق</button>
+        <button type="button" class="r12-btn r12-ghost" data-r19-preset="600">10 دقائق</button>
+        <button type="button" class="r12-btn r12-ghost" data-r19-preset="1500">25 دقيقة تركيز</button>
+      </div>
+      <form class="r19-form" id="r19TimerForm">
+        <div><label for="r19TimerName">اسم المؤقت</label>
+        <input type="text" id="r19TimerName" maxlength="80" placeholder="مثال: سلق البيض، مذاكرة، استراحة" autocomplete="off"></div>
+        <div><label for="r19TimerMin">دقائق</label>
+        <input type="number" id="r19TimerMin" min="0" max="1440" step="1" inputmode="numeric" value="5" autocomplete="off"></div>
+        <div><label for="r19TimerSec">ثوانٍ</label>
+        <input type="number" id="r19TimerSec" min="0" max="59" step="1" inputmode="numeric" value="0" autocomplete="off"></div>
+        <button type="submit" class="r12-btn" id="r19TimerAdd">➕ ضيف المؤقت</button>
+      </form>
+      <label class="r19-check" for="r19TimerSound"><input type="checkbox" id="r19TimerSound" checked> صوت هادي لما المؤقت يخلص (من المتصفح، وانت فاتح الصفحة بس)</label>
+      <p class="r19-empty" id="r19TimerEmpty">لسه ما عملتش مؤقتات — اكتب اسماً ومدة ودوس «ضيف المؤقت»، أو دوس مدة جاهزة فوق الأول.</p>
+      <ul class="r19-list" id="r19TimerList"></ul>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r19TimerCopy">📋 انسخ مؤقتاتي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r19TimerExport">⬇️ صدّرها ملفاً</button>
+        <button type="button" class="r12-btn r12-ghost" id="r19TimerClear">🗑️ امسح كل المؤقتات</button>
+        <button type="button" class="r12-btn r12-ghost" id="r19TimerShare">↗ شارك قسم المؤقتات</button>
+        <button type="button" class="r12-btn r12-ghost" id="r19TimerCopyLink">🔗 انسخ رابط القسم</button>
+      </div>
+      <p class="r12-status" id="r19TimerStatus" role="status" aria-live="polite"></p>
+      <div class="r12-suggest">
+        <p>لو المؤقت لجرعة دواء يومية، مؤقت الصفحة مش كفاية لأنه بيقف لما تقفلها — برنامج «تذكير الأدوية» من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة». زرار التنزيل هنا بيضغط زرار الكارت الأصلي نفسه.</p>
+        <button type="button" class="r12-btn" data-r19-download="meds">⬇️ تنزيل تذكير الأدوية</button>
+      </div>
+      <noscript><p>المؤقتات محتاجة جافاسكربت عشان تعدّ وتتحفظ على جهازك — وباقي الصفحة وأزرار تنزيل كروت المنتجات شغالة عادي من غيرها.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة التاسعة عشرة 2: حسب أسلوبك ===== -->
+    <section class="r12-sec r12-panel" id="by-your-style" aria-labelledby="byStyleTitle">
+      <span class="r12-tag">🎨 ترشيحات حسب أسلوبك — اقتراحات بس</span>
+      <h2 id="byStyleTitle">🎨 حسب أسلوبك — انت أنهي نوع؟</h2>
+      <p>اختار الأسلوب الأقرب ليك وهنقترح عليك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. دي اقتراحات للتجربة مش حكم على شخصيتك، ومفيش قياس ولا تتبع — ولو مفيش منتج يناسب أسلوباً بصدق هنقول كده، مش هنخترع منتجاً. الأساسي في الكل مجاني وبدون إعلانات زي ما هو مكتوب على كل كارت، وأزرار التنزيل هنا بتضغط زرار الكارت الأصلي نفسه، و«الرد التلقائي» أندرويد فقط و«بيت مهجور» ويندوز فقط لو ظهروا.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار أسلوبك">
+        <button type="button" class="r12-btn r12-tab" data-r19-style="organized" aria-pressed="true">🗂️ منظم وبحب كل حاجة في مكانها</button>
+        <button type="button" class="r12-btn r12-tab" data-r19-style="spontaneous" aria-pressed="false">⚡ عفوي وبحب أنجز على طول</button>
+        <button type="button" class="r12-btn r12-tab" data-r19-style="quiet" aria-pressed="false">🌙 هادي وبحب الروقان</button>
+        <button type="button" class="r12-btn r12-tab" data-r19-style="competitive" aria-pressed="false">🏆 تنافسي وبحب التحدي</button>
+      </div>
+      <div class="r12-grid r19-style-panel" id="style-organized" data-r19-style-panel="organized">
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — لو بتحب أرقامك متسجلة ومترتبة أول بأول.</p><button type="button" class="r12-btn" data-r19-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>💊 تذكير الأدوية</h3><p>من وصف كارته: «ضيف أدويتك بمواعيدها اليومية والتطبيق ينبّهك في كل جرعة» — مواعيد ثابتة وتنبيه في كل جرعة، من غير ما تعتمد على ذاكرتك.</p><button type="button" class="r12-btn" data-r19-download="meds">⬇️ تنزيل تذكير الأدوية</button></div>
+        <div class="r12-card"><h3>🧹 منظّم واتساب</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — ترتيب مساحتك وانت اللي تقرر إيه يتحذف.</p><button type="button" class="r12-btn" data-r19-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+        <div class="r12-card"><h3>👥 بصمة الموظفين</h3><p>من وصف كارته: «حضور وانصراف الموظفين على تليفون واحد ببصمة التليفون أو PIN كل موظف، مع ساعات وتأخير وإضافي وتقارير وتصدير CSV» — لو بتنظم شغل ناس ومواعيدهم.</p><button type="button" class="r12-btn" data-r19-download="attendance">⬇️ تنزيل بصمة الموظفين</button></div>
+      </div>
+      <div class="r12-grid r19-style-panel" id="style-spontaneous" data-r19-style-panel="spontaneous" hidden>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل: اهرب من درون الأمن وحارسه، فعّل الهوفر بورد بضغطة مزدوجة، اجري فوق أسطح القطارات» — افتح والعب على طول، من غير ما تستنى مرحلة تخلص.</p><button type="button" class="r12-btn" data-r19-download="runner">⬇️ تنزيل METRO DASH</button></div>
+        <div class="r12-card"><h3>📄 صور إلى PDF</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — صوّر وحوّل وابعت، وله كمان نسخة ويب من المتصفح.</p><button type="button" class="r12-btn" data-r19-download="imgpdf">⬇️ تنزيل صور إلى PDF</button></div>
+        <div class="r12-card"><h3>💬 الرد التلقائي (أندرويد فقط)</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — شغّله وكمّل يومك، وهو أندرويد فقط ومفيش منه نسخة ويب ولا آيفون.</p><button type="button" class="r12-btn" data-r19-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>🏍️ سباق الموتوسيكل</h3><p>من وصف كارته: «سباق موتوسيكل ليلي في مدينة مبلولة: انعكاسات حقيقية في البرك ومطر ورشاش عجلات» — جولة سريعة على طول من غير تخطيط.</p><button type="button" class="r12-btn" data-r19-download="motorcycle">⬇️ تنزيل سباق الموتوسيكل</button></div>
+      </div>
+      <div class="r12-grid r19-style-panel" id="style-quiet" data-r19-style-panel="quiet" hidden>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — بداية ونهاية يوم على روقان.</p><button type="button" class="r12-btn" data-r19-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات» — ورد على مهلك، وله كمان نسخة ويب من المتصفح.</p><button type="button" class="r12-btn" data-r19-download="quran">⬇️ تنزيل حفظ القرآن</button></div>
+        <div class="r12-card"><h3>🌙 بصراحة عن الأسلوب الهادي</h3><p>مفيش على الموقع برنامج تأمل أو أصوات طبيعة أو موسيقى هادية مخصص للروقان، فمش هنرشح لك لعبة سباق أو رعب على إنها هادية. أقرب حاجة صادقة هنا هي أذكار وصلاة وحفظ القرآن فوق، ولو عايز مؤقت هادي لجلسة روقان جرّب «مؤقتاتك المحلية» اللي فوق في الصفحة دي.</p><a class="r12-btn r12-ghost" href="#local-timers">⏲️ روح لمؤقتاتك المحلية</a></div>
+      </div>
+      <div class="r12-grid r19-style-panel" id="style-competitive" data-r19-style-panel="competitive" hidden>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — نقاط ومؤقت وتحدي معلومات، وله كمان نسخة ويب.</p><button type="button" class="r12-btn" data-r19-download="quiz">⬇️ تنزيل أسئلة وذكاء</button></div>
+        <div class="r12-card"><h3>🏎️ سباق العربيات</h3><p>من وصف كارته: «سباق سريع، بمراحل وعملات وعربيات مطوّرة، ومراحل زومبي لازم تدهسهم قبل النهاية» — مراحل وعملات وتطوير عربيات.</p><button type="button" class="r12-btn" data-r19-download="racing">⬇️ تنزيل سباق العربيات</button></div>
+        <div class="r12-card"><h3>🏴‍☠️ عاصفة القراصنة</h3><p>من وصف كارته: «معركة سفن قراصنة في عاصفة وموج عالي: 10 مراحل ومدافع وكنوز وترقيات» — معارك ومراحل وترقيات للي بيحب يكسب ويطوّر.</p><button type="button" class="r12-btn" data-r19-download="pirates">⬇️ تنزيل عاصفة القراصنة</button></div>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل» مع «مهام ولوحات الاندفاع ⚡ وعدّاد الحماس 🔥» — كل جولة محاولة تكسر رقمك اللي قبلها.</p><button type="button" class="r12-btn" data-r19-download="runner">⬇️ تنزيل METRO DASH</button></div>
+      </div>
+      <p class="r19-note"><strong>ملحوظة صادقة:</strong> الترشيحات دي اقتراحات من وصف الكروت بس، ومفيش اختبار شخصية ولا قياس لأسلوبك ولا تتبع — جرّب اللي يعجبك واحكم بنفسك، والأساسي مجاني في الكل.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r19StyleShare">↗ شارك ترشيحات أسلوبك</button>
+        <button type="button" class="r12-btn r12-ghost" id="r19StyleCopyLink">🔗 انسخ رابط الأسلوب ده</button>
+      </div>
+      <p class="r12-status" id="r19StyleStatus" role="status" aria-live="polite"></p>
+      <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل أسلوب ليه رابط مباشر بصيغة ‎#style-…‎</p></noscript>
+    </section>
+
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -2957,6 +3072,8 @@ html.r9-simple #local-notes,html.r9-simple #by-your-device{display:none!importan
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة التاسعة عشرة للموقع (النهارده)</b>
+            <small>قسم «مؤقتاتك المحلية» تعمل فيه مؤقتات عدّ تنازلي باسمك بمدد جاهزة أو مخصصة وتشغّلها وتوقّفها وتصفّرها، بتنبيه واضح في الصفحة وصوت هادي اختياري من المتصفح، محفوظة على جهازك بس من غير تتبع ولا خادم وتنسخها أو تصدّرها أو تمسحها — وبصراحة المؤقتات بتشتغل وانت فاتح الصفحة بس ومش بديل عن منبّه التليفون ولا تنبيه جرعة دواء. وقسم «حسب أسلوبك» بيرشح منتجات حقيقية للمنظم والعفوي والهادي والتنافسي بأسباب من وصف الكروت وروابط مباشرة لكل أسلوب، وبصراحة مفيش برنامج تأمل أو أصوات هادية على الموقع فمش هنرشح لعبة على إنها هادية، والرد التلقائي أندرويد فقط. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (ساعة إيقاف بلفّات، ونرد وعملة بعشوائية تشفيرية، ومقارنة نصين عربي وإنجليزي سطراً بسطر)، وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثامنة عشرة للموقع (النهارده)</b>
             <small>قسم «ملاحظاتك المحلية» تكتب فيه ملاحظاتك بنفسك بعنوان ونص ومنتج مرتبط اختياري من كروت الموقع الحقيقية، وتدوّر فيها بحثاً فورياً متسامحاً مع الهمزات والتاء المربوطة، وتثبّت المهم وتعدّله وتحذفه بتأكيد وتنسخه أو تصدّره أو تمسحه — محفوظة على جهازك بس من غير تتبع ولا خادم، وبصراحة مش مشفّرة على الجهاز فما تكتبش فيها أسرار. وقسم «حسب جهازك» الموسّع بيرشح منتجات حقيقية لموبايل أندرويد وآيفون وكمبيوتر وموبايل ضعيف بأسباب من وصف الكروت وأحجامها وروابط مباشرة لكل جهاز، وبصراحة: الآيفون طريقه نسخ الويب حيث توجد لأنه ما بيقبلش APK، والرد التلقائي أندرويد فقط، و«بيت مهجور» ويندوز فقط، ومفيش منتج مضمون السلاسة على كل موبايل ضعيف. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (مولّد UUID بعشوائية تشفيرية، وحاسبة بصمة SHA-256 بـWeb Crypto وهي اتجاه واحد مش تشفير ولا حفظ كلمات سر، وصانع slug آمن للروابط للعربي والإنجليزي بتحويل صوتي تقريبي)، وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السابعة عشرة للموقع (النهارده)</b>
@@ -3094,7 +3211,12 @@ html.r9-simple #local-notes,html.r9-simple #by-your-device{display:none!importan
         <a href="#by-your-day">🌅 حسب يومك</a>
         <a href="#local-notes">📝 ملاحظاتك المحلية</a>
         <a href="#by-your-device">📱💻 حسب جهازك</a>
+        <a href="#local-timers">⏲️ مؤقتاتك المحلية</a>
+        <a href="#by-your-style">🎨 حسب أسلوبك</a>
         <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
+        <a href="#stopwatch-tool">⏱️ ساعة إيقاف بلفّات</a>
+        <a href="#dice-coin-tool">🎲 نرد وعملة</a>
+        <a href="#text-diff-tool">🔍 مقارنة نصين</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
       <p class="r5-muted">وعايز منتج بعينه؟ كل كارت ليه رابط مباشر بصيغة <bdi dir="ltr">#product-…</bdi> من زر مشاركة المنتج في كارته.</p>
@@ -3247,6 +3369,24 @@ html.r9-simple #local-notes,html.r9-simple #by-your-device{display:none!importan
             <button type="button" class="r9-btn r9-btn-primary" id="r18CopyAnnouncement">📋 انسخ إعلان الجولة الثامنة عشرة</button>
           </div>
           <p class="r9-status" id="r18ShareStatus" role="status" aria-live="polite"></p>
+        </div>
+
+
+        <div class="r12-sharebox">
+          <h3>⏲️ شارك المؤقتات المحلية و«حسب أسلوبك»</h3>
+          <p class="r9-muted">شارك قسم «مؤقتاتك المحلية» أو قسم «حسب أسلوبك» برابطه المباشر — بمشاركة متصفحك لو موجودة، ولو مش موجودة بيتنسخ النص والرابط على طول. مؤقتاتك نفسها ما بتتشاركش أبداً، دي على جهازك بس وبتشتغل وانت فاتح الصفحة بس.</p>
+          <div class="r9-row">
+            <button type="button" class="r9-btn" data-r19-share="timers">↗ شارك المؤقتات المحلية</button>
+            <button type="button" class="r9-btn" data-r19-share="style">↗ شارك «حسب أسلوبك»</button>
+            <button type="button" class="r9-btn" data-r19-copy-link="timers">🔗 انسخ رابط المؤقتات</button>
+            <button type="button" class="r9-btn" data-r19-copy-link="style">🔗 انسخ رابط «حسب أسلوبك»</button>
+          </div>
+          <label class="r9-label" for="r19Announcement">📣 إعلان جاهز للنسخ عن أقسام الجولة التاسعة عشرة</label>
+          <textarea class="r9-textarea" id="r19Announcement" readonly aria-label="نص إعلان أقسام الجولة التاسعة عشرة الجاهز للنسخ">⏲️ جديد على موقع Hamo Dev من المطور محمد أسامة: مؤقتات عدّ تنازلي تعملها باسمك بمدد جاهزة أو مخصصة وتنبيه وصوت هادي اختياري، محفوظة على جهازك بس من غير تتبع وبتشتغل وانت فاتح الصفحة بس، وترشيحات «حسب أسلوبك» للمنظم والعفوي والهادي والتنافسي من برامج وألعاب عربية الأساسي فيها مجاني، وأدوات مجانية جديدة في المتصفح (ساعة إيقاف بلفّات ونرد وعملة بعشوائية تشفيرية ومقارنة نصين) — جرّب من هنا: https://sanad-dev-bot.github.io/#local-timers</textarea>
+          <div class="r9-row">
+            <button type="button" class="r9-btn r9-btn-primary" id="r19CopyAnnouncement">📋 انسخ إعلان الجولة التاسعة عشرة</button>
+          </div>
+          <p class="r9-status" id="r19ShareStatus" role="status" aria-live="polite"></p>
         </div>
 
         <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
@@ -3684,6 +3824,55 @@ html.r9-simple #local-notes,html.r9-simple #by-your-device{display:none!importan
             <button type="button" class="r12-btn r12-ghost" id="r18SlugCopy">📋 انسخ الـslug</button>
           </div>
           <div class="r12-out" id="r18SlugStatus" role="status" aria-live="polite">اكتب عنواناً وهيظهر الـslug لحظياً هنا.</div>
+        </div>
+
+        <div class="r11-tool" id="stopwatch-tool">
+          <h3>⏱️ ساعة إيقاف بلفّات</h3>
+          <p>ساعة إيقاف حقيقية في متصفحك: شغّل ووقّف وكمل، وسجّل لفّات (laps) بوقت كل لفّة والوقت الكلي، وانسخ النتيجة. بصراحة: الدقة على قد ساعة متصفحك وجهازك، ولو قفلت الصفحة الوقت بيروح — مفيش تخزين ومفيش سيرفر.</p>
+          <div class="r19-display" id="r19SwDisplay" role="timer" aria-label="وقت ساعة الإيقاف">00:00.00</div>
+          <div class="r12-row">
+            <button type="button" class="r12-btn" id="r19SwToggle">▶️ شغّل</button>
+            <button type="button" class="r12-btn r12-ghost" id="r19SwLap">🏁 لفّة</button>
+            <button type="button" class="r12-btn r12-ghost" id="r19SwReset">↺ صفّر</button>
+            <button type="button" class="r12-btn r12-ghost" id="r19SwCopy">📋 انسخ اللفّات</button>
+          </div>
+          <ul class="r19-laps" id="r19SwLaps"></ul>
+          <div class="r12-out" id="r19SwStatus" role="status" aria-live="polite">دوس «شغّل» وابدأ، ودوس «لفّة» عند كل نقطة عايز تسجلها.</div>
+        </div>
+        <div class="r11-tool" id="dice-coin-tool">
+          <h3>🎲 نرد وعملة بعشوائية تشفيرية</h3>
+          <p>ارمِ نرداً (من 1 لـ6) أو اقلب عملة (صورة ولا كتابة) بعشوائية تشفيرية من متصفحك نفسه (crypto) مع رفض القيم المنحازة، فكل نتيجة ليها نفس الفرصة فعلاً. كله على جهازك بس، من غير سيرفر ومن غير تخزين — وللعب والاختيارات الخفيفة بس، مش لرهان ولا لقرار مهم.</p>
+          <label for="r19DiceCount">عدد النردات في الرمية</label>
+          <select id="r19DiceCount">
+            <option value="1" selected>نرد واحد</option>
+            <option value="2">نردان</option>
+            <option value="3">3 نردات</option>
+            <option value="5">5 نردات</option>
+            <option value="10">10 نردات</option>
+          </select>
+          <div class="r19-display" id="r19DiceDisplay" aria-hidden="true">🎲</div>
+          <div class="r12-row">
+            <button type="button" class="r12-btn" id="r19DiceRoll">🎲 ارمِ النرد</button>
+            <button type="button" class="r12-btn r12-ghost" id="r19CoinFlip">🪙 اقلب العملة</button>
+            <button type="button" class="r12-btn r12-ghost" id="r19DiceClear">🗑️ امسح السجل</button>
+          </div>
+          <div class="r12-out" id="r19DiceStatus" role="status" aria-live="polite">دوس «ارمِ النرد» أو «اقلب العملة» وهتظهر النتيجة هنا.</div>
+          <ul class="r19-laps" id="r19DiceHistory"></ul>
+        </div>
+        <div class="r11-tool" id="text-diff-tool">
+          <h3>🔍 مقارنة نصين — إيه اللي اتغيّر؟</h3>
+          <p>الصق نصين عربي أو إنجليزي وهنقارنهم سطراً بسطر: إيه اللي اتضاف وإيه اللي اتشال وإيه اللي فضل زي ما هو، مع عدّاد حروف وكلمات وأسطر لكل نص. كله في متصفحك على جهازك بس، من غير سيرفر ومن غير تخزين. بصراحة: المقارنة سطرية، فتغيير كلمة جوه سطر بيظهر السطر كله متشالاً ومضافاً، والحد الأقصى 400 سطر لكل نص عشان الصفحة ما تتقلش.</p>
+          <label for="r19DiffA">النص الأول (قبل)</label>
+          <textarea id="r19DiffA" placeholder="مثال:&#10;أهلاً بيك في Hamo Dev&#10;الأساسي مجاني" autocomplete="off" spellcheck="false"></textarea>
+          <label for="r19DiffB">النص الثاني (بعد)</label>
+          <textarea id="r19DiffB" placeholder="مثال:&#10;أهلاً بيك في Hamo Dev&#10;الأساسي مجاني وبدون إعلانات&#10;المطور: محمد أسامة" autocomplete="off" spellcheck="false"></textarea>
+          <div class="r12-row">
+            <button type="button" class="r12-btn" id="r19DiffGo">🔍 قارن النصين</button>
+            <button type="button" class="r12-btn r12-ghost" id="r19DiffCopy">📋 انسخ نتيجة المقارنة</button>
+            <button type="button" class="r12-btn r12-ghost" id="r19DiffClear">🗑️ امسح النصين</button>
+          </div>
+          <div class="r12-out" id="r19DiffStatus" role="status" aria-live="polite">الصق النصين ودوس «قارن النصين» وهيظهر هنا ملخص الفرق.</div>
+          <div class="r19-diff" id="r19DiffOut"></div>
         </div>
 
   </section>
@@ -5580,7 +5769,8 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
     'bundles': 'الحزم', 'auto-reply-details': 'شرح الرد التلقائي', 'more-apps': 'تطبيقات تانية',
     'games': 'الألعاب (قسم)', 'trust': 'ليه تنزّل وانت مطمّن؟', 'beginner': 'أول مرة تنزّل؟',
     'install': 'طريقة التثبيت', 'faq': 'الأسئلة الشائعة', 'reviews': 'آراء وشهادات',
-    'local-stats': 'زيارتك على الجهاز ده', 'site-map': 'خريطة الأقسام', 'contact': 'تواصل مع المطور'
+    'local-stats': 'زيارتك على الجهاز ده', 'site-map': 'خريطة الأقسام', 'contact': 'تواصل مع المطور',
+    'local-timers': 'مؤقتاتك المحلية', 'by-your-style': 'حسب أسلوبك'
   };
   function fmtDate(iso) {
     if (!iso) return '—';
@@ -10317,6 +10507,654 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
       init();
       var m = /^#device-(android|iphone|computer|weak)$/.exec(hash);
       if (m) selectDevice(m[1], false);
+    }
+  }
+  window.addEventListener('hashchange', hashInit);
+  hashInit();
+})();
+</script>
+
+<script>
+/* ===== الجولة التاسعة عشرة: مؤقتات محلية + حسب أسلوبك + أدوات إضافية + مشاركة (كله محلي، تهيئة كسولة) ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = null;
+    if (key === 'haunted-house') {
+      orig = document.querySelector('a.btn-download[href$="HauntedHouse3D.exe"]');
+    } else {
+      orig = document.querySelector('a.apk-download[data-apk^="' + key + '-"]');
+    }
+    if (orig) orig.click();
+    return !!orig;
+  }
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  function shareOrCopy(title, text, url, statusEl) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { if (statusEl) statusEl.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+        function (err) { if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, statusEl, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+    } else {
+      copyText(text + ' ' + url, statusEl, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* تنسيق مدة بالثواني: mm:ss أو hh:mm:ss */
+  function fmtDur(totalSec) {
+    totalSec = Math.max(0, Math.round(totalSec));
+    var h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), sec = totalSec % 60;
+    return (h > 0 ? pad2(h) + ':' : '') + pad2(m) + ':' + pad2(sec);
+  }
+
+  /* ---------- 1) مؤقتات محلية ---------- */
+  var TIMERS_KEY = 'hamodev-local-timers-v1';
+  var timers = [];
+  var ticker = null;
+  var audioCtx = null;
+  function loadTimers() {
+    try {
+      var raw = localStorage.getItem(TIMERS_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (t) {
+        return t && typeof t.name === 'string' && t.name &&
+          typeof t.totalSec === 'number' && t.totalSec >= 1 && t.totalSec <= 86400;
+      }).slice(0, 30).map(function (t, i) {
+        var totalMs = t.totalSec * 1000;
+        var rem = typeof t.remainingMs === 'number' ? t.remainingMs : totalMs;
+        rem = Math.max(0, Math.min(totalMs, rem));
+        return {
+          id: String(t.id || ('t' + i)), name: t.name.slice(0, 80),
+          totalSec: t.totalSec, remainingMs: rem,
+          running: false, endsAt: 0, done: rem <= 0
+        };
+      });
+    } catch (e) { return []; }
+  }
+  function remainingOf(t) {
+    if (t.running) return Math.max(0, t.endsAt - Date.now());
+    return Math.max(0, t.remainingMs);
+  }
+  function saveTimers() {
+    try {
+      localStorage.setItem(TIMERS_KEY, JSON.stringify(timers.map(function (t) {
+        return { id: t.id, name: t.name, totalSec: t.totalSec, remainingMs: Math.round(remainingOf(t)) };
+      })));
+    } catch (e) {}
+  }
+  function gentleSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      [880, 659].forEach(function (freq, i) {
+        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        var start = audioCtx.currentTime + i * 0.35;
+        osc.type = 'sine'; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.12, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(start); osc.stop(start + 0.32);
+      });
+    } catch (e) {}
+  }
+  function timerStateLabel(t) {
+    if (t.done) return 'خلص ✅';
+    if (t.running) return 'شغال دلوقتي';
+    if (remainingOf(t) < t.totalSec * 1000) return 'واقف مؤقتاً';
+    return 'جاهز للتشغيل';
+  }
+  function renderTimers() {
+    var list = $('r19TimerList'), empty = $('r19TimerEmpty');
+    if (!list) return;
+    if (empty) empty.hidden = timers.length > 0;
+    list.innerHTML = '';
+    timers.forEach(function (t) {
+      var li = document.createElement('li');
+      li.className = 'r19-timer' + (t.done ? ' done' : '');
+      li.setAttribute('data-r19-timer-id', t.id);
+      var h = document.createElement('h3');
+      h.textContent = '⏲️ ' + t.name;
+      li.appendChild(h);
+      var clock = document.createElement('div');
+      clock.className = 'r19-clock';
+      clock.setAttribute('data-r19-clock', t.id);
+      clock.textContent = fmtDur(Math.ceil(remainingOf(t) / 1000));
+      li.appendChild(clock);
+      var barWrap = document.createElement('div');
+      barWrap.className = 'r12-bar';
+      var bar = document.createElement('i');
+      bar.setAttribute('data-r19-bar', t.id);
+      var pct = t.totalSec > 0 ? (remainingOf(t) / (t.totalSec * 1000)) * 100 : 0;
+      bar.style.width = pct + '%';
+      barWrap.appendChild(bar);
+      li.appendChild(barWrap);
+      var meta = document.createElement('p');
+      meta.className = 'r19-meta';
+      meta.setAttribute('data-r19-meta', t.id);
+      meta.textContent = 'المدة الكلية ' + fmtDur(t.totalSec) + ' — ' + timerStateLabel(t) +
+        ' (بيشتغل وانت فاتح الصفحة بس)';
+      li.appendChild(meta);
+      var row = document.createElement('div');
+      row.className = 'r12-row';
+      [['toggle', t.running ? '⏸️ وقّف' : (t.done ? '↺ شغّل من الأول' : '▶️ شغّل')],
+       ['reset', '↺ صفّر'], ['delete', '🗑️ امسح']].forEach(function (pair) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'r12-btn' + (pair[0] === 'toggle' ? '' : ' r12-ghost');
+        b.textContent = pair[1];
+        b.setAttribute('data-r19-timer-action', pair[0]);
+        b.setAttribute('data-r19-timer-target', t.id);
+        b.setAttribute('aria-label', pair[1].replace(/^[^\u0600-\u06FFA-Za-z]+/, '') + ' مؤقت ' + t.name);
+        row.appendChild(b);
+      });
+      li.appendChild(row);
+      list.appendChild(li);
+    });
+  }
+  function paintTimer(t) {
+    var clock = document.querySelector('[data-r19-clock="' + t.id + '"]');
+    var bar = document.querySelector('[data-r19-bar="' + t.id + '"]');
+    if (clock) clock.textContent = fmtDur(Math.ceil(remainingOf(t) / 1000));
+    if (bar && t.totalSec > 0) bar.style.width = ((remainingOf(t) / (t.totalSec * 1000)) * 100) + '%';
+  }
+  function ensureTicker() {
+    var anyRunning = timers.some(function (t) { return t.running; });
+    if (anyRunning && !ticker) {
+      ticker = setInterval(tickTimers, 250);
+    } else if (!anyRunning && ticker) {
+      clearInterval(ticker); ticker = null;
+    }
+  }
+  function tickTimers() {
+    var changed = false;
+    timers.forEach(function (t) {
+      if (!t.running) return;
+      if (remainingOf(t) <= 0) {
+        t.running = false; t.remainingMs = 0; t.done = true; changed = true;
+        var st = $('r19TimerStatus');
+        if (st) st.textContent = '⏰ خلص مؤقت «' + t.name + '» — الوقت انتهى وانت فاتح الصفحة.';
+        var sound = $('r19TimerSound');
+        if (sound && sound.checked) gentleSound();
+      } else {
+        paintTimer(t);
+      }
+    });
+    if (changed) { renderTimers(); saveTimers(); }
+    ensureTicker();
+  }
+  function timersText() {
+    var lines = ['⏲️ مؤقتاتي (من موقع Hamo Dev، محفوظة على جهازي بس وبتشتغل وانت فاتح الصفحة بس)'];
+    if (!timers.length) lines.push('لسه مفيش مؤقتات.');
+    timers.forEach(function (t) {
+      lines.push('- ' + t.name + ': المدة ' + fmtDur(t.totalSec) +
+        '، الباقي ' + fmtDur(Math.ceil(remainingOf(t) / 1000)) + ' (' + timerStateLabel(t) + ')');
+    });
+    return lines.join('\n');
+  }
+  function initTimers() {
+    timers = loadTimers();
+    renderTimers();
+    document.querySelectorAll('[data-r19-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var total = parseInt(btn.getAttribute('data-r19-preset'), 10) || 0;
+        var min = $('r19TimerMin'), sec = $('r19TimerSec'), st = $('r19TimerStatus');
+        if (min) min.value = Math.floor(total / 60);
+        if (sec) sec.value = total % 60;
+        if (st) st.textContent = 'اتظبطت المدة على ' + fmtDur(total) + ' — اكتب اسم المؤقت ودوس «ضيف المؤقت».';
+        var name = $('r19TimerName');
+        if (name) name.focus();
+      });
+    });
+    var form = $('r19TimerForm');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var st = $('r19TimerStatus');
+      var name = ($('r19TimerName').value || '').trim().slice(0, 80) || 'مؤقت';
+      var min = parseInt($('r19TimerMin').value, 10);
+      var sec = parseInt($('r19TimerSec').value, 10);
+      if (isNaN(min)) min = 0;
+      if (isNaN(sec)) sec = 0;
+      var total = min * 60 + sec;
+      if (total < 1 || total > 86400) {
+        if (st) st.textContent = 'المدة لازم تكون من ثانية واحدة لحد 24 ساعة — راجع الدقائق والثواني.';
+        return;
+      }
+      if (timers.length >= 30) {
+        if (st) st.textContent = 'وصلت لحد 30 مؤقتاً على الجهاز ده — امسح مؤقتاً قديماً الأول.';
+        return;
+      }
+      timers.push({
+        id: 't' + Date.now().toString(36) + Math.floor(Math.random() * 100000),
+        name: name, totalSec: total, remainingMs: total * 1000,
+        running: false, endsAt: 0, done: false
+      });
+      saveTimers(); renderTimers();
+      $('r19TimerName').value = '';
+      if (st) st.textContent = 'اتضاف مؤقت «' + name + '» لمدة ' + fmtDur(total) +
+        ' واتحفظ على جهازك بس — دوس «شغّل» لما تكون جاهز، وافتكر إنه بيشتغل وانت فاتح الصفحة بس.';
+    });
+    var list = $('r19TimerList');
+    if (list) list.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-r19-timer-action]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-r19-timer-target');
+      var t = null;
+      timers.forEach(function (x) { if (x.id === id) t = x; });
+      if (!t) return;
+      var action = btn.getAttribute('data-r19-timer-action');
+      var st = $('r19TimerStatus');
+      if (action === 'toggle') {
+        if (t.running) {
+          t.remainingMs = remainingOf(t); t.running = false;
+          if (st) st.textContent = 'وقف مؤقت «' + t.name + '» على ' + fmtDur(Math.ceil(t.remainingMs / 1000)) + ' باقية.';
+        } else {
+          if (t.done || remainingOf(t) <= 0) { t.remainingMs = t.totalSec * 1000; t.done = false; }
+          t.endsAt = Date.now() + remainingOf(t); t.running = true;
+          if (st) st.textContent = 'شغال مؤقت «' + t.name + '» — سيب الصفحة مفتوحة عشان يكمل وينبهك هنا.';
+        }
+      } else if (action === 'reset') {
+        t.running = false; t.done = false; t.remainingMs = t.totalSec * 1000;
+        if (st) st.textContent = 'اتصفّر مؤقت «' + t.name + '» ورجع لمدته الكاملة ' + fmtDur(t.totalSec) + '.';
+      } else if (action === 'delete') {
+        timers = timers.filter(function (x) { return x !== t; });
+        if (st) st.textContent = 'اتمسح مؤقت «' + t.name + '» من جهازك.';
+      }
+      saveTimers(); renderTimers(); ensureTicker();
+    });
+    var copyBtn = $('r19TimerCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(timersText(), $('r19TimerStatus'), 'اتنسخت مؤقتاتك ✅');
+    });
+    var exportBtn = $('r19TimerExport');
+    if (exportBtn) exportBtn.addEventListener('click', function () {
+      var st = $('r19TimerStatus');
+      try {
+        var payload = {
+          exportedFrom: 'Hamo Dev — مؤقتاتك المحلية',
+          note: 'المؤقتات دي محفوظة على جهازك بس وبتشتغل وانت فاتح الصفحة بس.',
+          timers: timers.map(function (t) {
+            return { name: t.name, totalSeconds: t.totalSec, remainingSeconds: Math.round(remainingOf(t) / 1000) };
+          })
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'hamodev-timers.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        if (st) st.textContent = 'اتصدّرت مؤقتاتك ملف JSON على جهازك ✅';
+      } catch (e) {
+        if (st) st.textContent = 'التصدير ما اشتغلش في متصفحك — استخدم «انسخ مؤقتاتي» بدلاً منه.';
+      }
+    });
+    var clearBtn = $('r19TimerClear');
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      var st = $('r19TimerStatus');
+      if (!timers.length) { if (st) st.textContent = 'مفيش مؤقتات تتمسح أصلاً.'; return; }
+      if (!window.confirm('تمسح كل مؤقتاتك المحفوظة على الجهاز ده؟')) return;
+      timers = [];
+      saveTimers(); renderTimers(); ensureTicker();
+      if (st) st.textContent = 'اتمسحت كل مؤقتاتك من الجهاز ده.';
+    });
+    var shareBtn = $('r19TimerShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('مؤقتاتك المحلية — Hamo Dev',
+        '⏲️ مؤقتات عدّ تنازلي باسمك على موقع Hamo Dev من المطور محمد أسامة، محفوظة على جهازك بس وبتشتغل وانت فاتح الصفحة بس، من هنا:',
+        SITE + '#local-timers', $('r19TimerStatus'));
+    });
+    var linkBtn = $('r19TimerCopyLink');
+    if (linkBtn) linkBtn.addEventListener('click', function () {
+      copyText(SITE + '#local-timers', $('r19TimerStatus'), 'اتنسخ رابط قسم المؤقتات ✅ — مؤقتاتك نفسها ما اتشاركتش.');
+    });
+    document.querySelectorAll('#local-timers [data-r19-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r19-download')); });
+    });
+    /* حفظ الباقي قبل قفل الصفحة عشان يرجع واقفاً على نفس الوقت — بصراحة ما بيكملش في الخلفية */
+    window.addEventListener('pagehide', saveTimers);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') saveTimers();
+    });
+  }
+
+  /* ---------- 2) حسب أسلوبك ---------- */
+  var STYLES = {
+    organized: 'منظم 🗂️', spontaneous: 'عفوي ⚡',
+    quiet: 'هادي 🌙', competitive: 'تنافسي 🏆'
+  };
+  var currentStyle = 'organized';
+  function selectStyle(key, updateHash) {
+    if (!STYLES[key]) key = 'organized';
+    currentStyle = key;
+    document.querySelectorAll('[data-r19-style]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r19-style') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r19-style-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r19-style-panel') !== key;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#style-' + key); } catch (e) {}
+    }
+  }
+  function initStyle() {
+    document.querySelectorAll('[data-r19-style]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectStyle(btn.getAttribute('data-r19-style'), true);
+        var st = $('r19StyleStatus');
+        if (st) st.textContent = 'دي اقتراحات الأسلوب «' + STYLES[currentStyle] +
+          '» من وصف الكروت — اقتراحات للتجربة مش حكم على شخصيتك. الرابط المباشر: ' + SITE + '#style-' + currentStyle;
+      });
+    });
+    document.querySelectorAll('#by-your-style [data-r19-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r19-download')); });
+    });
+    var shareBtn = $('r19StyleShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('حسب أسلوبك — Hamo Dev',
+        '🎨 ترشيحات «حسب أسلوبك» (' + STYLES[currentStyle] + ') من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        SITE + '#style-' + currentStyle, $('r19StyleStatus'));
+    });
+    var linkBtn = $('r19StyleCopyLink');
+    if (linkBtn) linkBtn.addEventListener('click', function () {
+      copyText(SITE + '#style-' + currentStyle, $('r19StyleStatus'), 'اتنسخ رابط الأسلوب ده ✅');
+    });
+  }
+
+  /* ---------- 3) أدوات إضافية محلية ---------- */
+  function initTools() {
+    /* ساعة إيقاف بلفّات */
+    var swDisplay = $('r19SwDisplay'), swToggle = $('r19SwToggle'),
+        swStatus = $('r19SwStatus'), swLaps = $('r19SwLaps');
+    var swRunning = false, swStart = 0, swElapsed = 0, swRaf = null, laps = [];
+    function fmtSw(ms) {
+      ms = Math.max(0, Math.floor(ms));
+      var cs = Math.floor((ms % 1000) / 10), sec = Math.floor(ms / 1000) % 60,
+          min = Math.floor(ms / 60000) % 60, hr = Math.floor(ms / 3600000);
+      return (hr > 0 ? pad2(hr) + ':' : '') + pad2(min) + ':' + pad2(sec) + '.' + pad2(cs);
+    }
+    function swNow() { return swElapsed + (swRunning ? performance.now() - swStart : 0); }
+    function paintSw() { if (swDisplay) swDisplay.textContent = fmtSw(swNow()); }
+    function swLoop() {
+      paintSw();
+      if (swRunning) swRaf = requestAnimationFrame(swLoop);
+    }
+    if (swToggle) swToggle.addEventListener('click', function () {
+      if (swRunning) {
+        swElapsed = swNow(); swRunning = false;
+        if (swRaf) cancelAnimationFrame(swRaf);
+        paintSw();
+        swToggle.textContent = '▶️ كمّل';
+        if (swStatus) swStatus.textContent = 'وقفت ساعة الإيقاف على ' + fmtSw(swElapsed) + ' — دوس «كمّل» أو «صفّر».';
+      } else {
+        swStart = performance.now(); swRunning = true;
+        swToggle.textContent = '⏸️ وقّف';
+        if (swStatus) swStatus.textContent = 'ساعة الإيقاف شغالة — دوس «لفّة» عند كل نقطة عايز تسجلها.';
+        swLoop();
+      }
+    });
+    var swLap = $('r19SwLap');
+    if (swLap) swLap.addEventListener('click', function () {
+      var total = swNow();
+      if (total <= 0) {
+        if (swStatus) swStatus.textContent = 'شغّل ساعة الإيقاف الأول قبل ما تسجل لفّة.';
+        return;
+      }
+      var prev = laps.length ? laps[laps.length - 1].total : 0;
+      laps.push({ lap: total - prev, total: total });
+      var li = document.createElement('li');
+      li.textContent = '🏁 لفّة ' + laps.length + ': ' + fmtSw(total - prev) +
+        ' — الوقت الكلي ' + fmtSw(total);
+      if (swLaps) swLaps.appendChild(li);
+      if (swStatus) swStatus.textContent = 'اتسجلت لفّة ' + laps.length + ' بوقت ' + fmtSw(total - prev) + '.';
+    });
+    var swReset = $('r19SwReset');
+    if (swReset) swReset.addEventListener('click', function () {
+      swRunning = false; swElapsed = 0; laps = [];
+      if (swRaf) cancelAnimationFrame(swRaf);
+      if (swLaps) swLaps.innerHTML = '';
+      if (swToggle) swToggle.textContent = '▶️ شغّل';
+      paintSw();
+      if (swStatus) swStatus.textContent = 'اتصفّرت ساعة الإيقاف واللفّات.';
+    });
+    var swCopy = $('r19SwCopy');
+    if (swCopy) swCopy.addEventListener('click', function () {
+      if (!laps.length && swNow() <= 0) {
+        if (swStatus) swStatus.textContent = 'مفيش وقت ولا لفّات تتنسخ لسه — شغّل ساعة الإيقاف الأول.';
+        return;
+      }
+      var lines = ['⏱️ ساعة إيقاف Hamo Dev — الوقت الكلي ' + fmtSw(swNow())];
+      laps.forEach(function (l, i) {
+        lines.push('لفّة ' + (i + 1) + ': ' + fmtSw(l.lap) + ' (الكلي ' + fmtSw(l.total) + ')');
+      });
+      copyText(lines.join('\n'), swStatus, 'اتنسخت نتيجة ساعة الإيقاف ✅');
+    });
+
+    /* نرد وعملة بعشوائية تشفيرية مع رفض الانحياز */
+    var diceDisplay = $('r19DiceDisplay'), diceStatus = $('r19DiceStatus'),
+        diceHistory = $('r19DiceHistory');
+    var DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    function cryptoInt(n) {
+      if (!(window.crypto && typeof crypto.getRandomValues === 'function')) return -1;
+      var limit = Math.floor(4294967296 / n) * n;
+      var buf = new Uint32Array(1), v = 0;
+      do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+      return v % n;
+    }
+    function addHistory(text) {
+      if (!diceHistory) return;
+      var li = document.createElement('li');
+      li.textContent = text;
+      diceHistory.insertBefore(li, diceHistory.firstChild);
+      while (diceHistory.children.length > 10) diceHistory.removeChild(diceHistory.lastChild);
+    }
+    var rollBtn = $('r19DiceRoll');
+    if (rollBtn) rollBtn.addEventListener('click', function () {
+      var count = parseInt(($('r19DiceCount') || {}).value, 10) || 1;
+      count = Math.max(1, Math.min(10, count));
+      var rolls = [], sum = 0;
+      for (var i = 0; i < count; i++) {
+        var r = cryptoInt(6);
+        if (r < 0) {
+          if (diceStatus) diceStatus.textContent = 'متصفحك مش موفّر عشوائية تشفيرية (crypto) هنا، فمش هنرمي بعشوائية ضعيفة على إنها عادلة — جرّب متصفحاً أحدث أو افتح الموقع بـHTTPS.';
+          return;
+        }
+        rolls.push(r + 1); sum += r + 1;
+      }
+      if (diceDisplay) diceDisplay.textContent = rolls.map(function (r) { return DICE_FACES[r - 1]; }).join(' ');
+      var msg = '🎲 النتيجة: ' + rolls.join(' + ') + (count > 1 ? ' = المجموع ' + sum : '') +
+        ' — بعشوائية تشفيرية من متصفحك، وكل وش ليه نفس الفرصة.';
+      if (diceStatus) diceStatus.textContent = msg;
+      addHistory(msg);
+    });
+    var coinBtn = $('r19CoinFlip');
+    if (coinBtn) coinBtn.addEventListener('click', function () {
+      var r = cryptoInt(2);
+      if (r < 0) {
+        if (diceStatus) diceStatus.textContent = 'متصفحك مش موفّر عشوائية تشفيرية (crypto) هنا، فمش هنقلب بعشوائية ضعيفة على إنها عادلة — جرّب متصفحاً أحدث أو افتح الموقع بـHTTPS.';
+        return;
+      }
+      var face = r === 0 ? 'صورة' : 'كتابة';
+      if (diceDisplay) diceDisplay.textContent = '🪙 ' + face;
+      var msg = '🪙 العملة وقعت على: ' + face + ' — بعشوائية تشفيرية من متصفحك، وكل وش ليه نفس الفرصة.';
+      if (diceStatus) diceStatus.textContent = msg;
+      addHistory(msg);
+    });
+    var diceClear = $('r19DiceClear');
+    if (diceClear) diceClear.addEventListener('click', function () {
+      if (diceHistory) diceHistory.innerHTML = '';
+      if (diceDisplay) diceDisplay.textContent = '🎲';
+      if (diceStatus) diceStatus.textContent = 'اتمسح سجل النرد والعملة من الصفحة.';
+    });
+
+    /* مقارنة نصين سطراً بسطر (LCS) */
+    var diffA = $('r19DiffA'), diffB = $('r19DiffB'),
+        diffStatus = $('r19DiffStatus'), diffOut = $('r19DiffOut');
+    var lastDiffText = '';
+    function textStats(text) {
+      var lines = text === '' ? 0 : text.split('\n').length;
+      var words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+      return { chars: text.length, words: words, lines: lines };
+    }
+    function diffLines(a, b) {
+      var n = a.length, m = b.length, dp = [], i, j;
+      for (i = 0; i <= n; i++) { dp.push(new Array(m + 1).fill(0)); }
+      for (i = n - 1; i >= 0; i--) {
+        for (j = m - 1; j >= 0; j--) {
+          dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      var out = []; i = 0; j = 0;
+      while (i < n && j < m) {
+        if (a[i] === b[j]) { out.push({ type: 'same', text: a[i] }); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ type: 'del', text: a[i] }); i++; }
+        else { out.push({ type: 'add', text: b[j] }); j++; }
+      }
+      while (i < n) { out.push({ type: 'del', text: a[i] }); i++; }
+      while (j < m) { out.push({ type: 'add', text: b[j] }); j++; }
+      return out;
+    }
+    var diffGo = $('r19DiffGo');
+    if (diffGo) diffGo.addEventListener('click', function () {
+      var aText = diffA ? diffA.value : '', bText = diffB ? diffB.value : '';
+      if (diffOut) diffOut.innerHTML = '';
+      lastDiffText = '';
+      if (aText === '' && bText === '') {
+        if (diffStatus) diffStatus.textContent = 'النصين فاضيين — الصق نصاً في خانة واحدة على الأقل الأول.';
+        return;
+      }
+      var aLines = aText === '' ? [] : aText.split('\n');
+      var bLines = bText === '' ? [] : bText.split('\n');
+      if (aLines.length > 400 || bLines.length > 400) {
+        if (diffStatus) diffStatus.textContent = 'النص أطول من حد 400 سطر لكل نص (الأول ' + aLines.length +
+          ' سطراً والثاني ' + bLines.length + ' سطراً) — قسّمه أجزاء وقارن كل جزء لوحده.';
+        return;
+      }
+      var sa = textStats(aText), sb = textStats(bText);
+      var statsLine = 'النص الأول: ' + sa.chars + ' حرفاً، ' + sa.words + ' كلمة، ' + sa.lines +
+        ' سطراً — النص الثاني: ' + sb.chars + ' حرفاً، ' + sb.words + ' كلمة، ' + sb.lines + ' سطراً.';
+      if (aText === bText) {
+        if (diffStatus) diffStatus.textContent = '✅ النصين متطابقين تماماً حرفاً بحرف. ' + statsLine;
+        lastDiffText = 'مقارنة نصين من موقع Hamo Dev: النصين متطابقين تماماً.\n' + statsLine;
+        return;
+      }
+      var rows = diffLines(aLines, bLines);
+      var added = 0, removed = 0, same = 0;
+      var copyLines = ['🔍 مقارنة نصين من موقع Hamo Dev (سطراً بسطر)', statsLine];
+      rows.forEach(function (r) {
+        if (r.type === 'add') added++; else if (r.type === 'del') removed++; else same++;
+        var mark = r.type === 'add' ? '+ ' : (r.type === 'del' ? '- ' : '  ');
+        copyLines.push(mark + r.text);
+        if (diffOut) {
+          var div = document.createElement('div');
+          div.className = 'r19-' + r.type;
+          div.textContent = (r.type === 'add' ? '➕ ' : (r.type === 'del' ? '➖ ' : '＝ ')) +
+            (r.text === '' ? '(سطر فاضي)' : r.text);
+          diffOut.appendChild(div);
+        }
+      });
+      if (diffStatus) diffStatus.textContent = 'النتيجة: ' + added + ' سطراً مضافاً، ' + removed +
+        ' سطراً متشالاً، ' + same + ' سطراً زي ما هو. ' + statsLine;
+      lastDiffText = copyLines.join('\n');
+    });
+    var diffCopy = $('r19DiffCopy');
+    if (diffCopy) diffCopy.addEventListener('click', function () {
+      if (!lastDiffText) {
+        if (diffStatus) diffStatus.textContent = 'مفيش نتيجة مقارنة تتنسخ لسه — قارن النصين الأول.';
+        return;
+      }
+      copyText(lastDiffText, diffStatus, 'اتنسخت نتيجة المقارنة ✅');
+    });
+    var diffClear = $('r19DiffClear');
+    if (diffClear) diffClear.addEventListener('click', function () {
+      if (diffA) diffA.value = '';
+      if (diffB) diffB.value = '';
+      if (diffOut) diffOut.innerHTML = '';
+      lastDiffText = '';
+      if (diffStatus) diffStatus.textContent = 'اتمسح النصين — الصق نصين جداد وقارن.';
+    });
+  }
+
+  /* ---------- 4) مشاركة الأقسام الجديدة من قسم المشاركة ---------- */
+  function initShare() {
+    var status = $('r19ShareStatus');
+    var targets = {
+      timers: {
+        title: 'مؤقتاتك المحلية — Hamo Dev',
+        text: '⏲️ مؤقتات عدّ تنازلي باسمك على موقع Hamo Dev من المطور محمد أسامة، محفوظة على جهازك بس وبتشتغل وانت فاتح الصفحة بس، من هنا:',
+        url: SITE + '#local-timers'
+      },
+      style: {
+        title: 'حسب أسلوبك — Hamo Dev',
+        text: '🎨 ترشيحات «حسب أسلوبك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني، من هنا:',
+        url: SITE + '#by-your-style'
+      }
+    };
+    document.querySelectorAll('[data-r19-share]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r19-share')];
+        if (t) shareOrCopy(t.title, t.text, t.url, status);
+      });
+    });
+    document.querySelectorAll('[data-r19-copy-link]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r19-copy-link')];
+        if (t) copyText(t.url, status, 'اتنسخ الرابط المباشر ✅ — مؤقتاتك نفسها ما اتشاركتش.');
+      });
+    });
+    var copyAnn = $('r19CopyAnnouncement');
+    if (copyAnn) copyAnn.addEventListener('click', function () {
+      copyText($('r19Announcement').value, status, 'اتنسخ إعلان الجولة التاسعة عشرة كامل ✅ الصقه في أي مكان.');
+    });
+  }
+
+  /* تهيئة كسولة: الأقسام الجديدة ما تتهيأش إلا لما تقرب من الشاشة أو تتلمس أو ييجي رابطها المباشر */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    initTimers(); initStyle(); initTools(); initShare();
+  }
+  var watched = ['local-timers', 'by-your-style', 'free-tools', 'share-tools']
+    .map(function (id) { return $(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); init(); }
+    }, { rootMargin: '900px' });
+    watched.forEach(function (el) { io.observe(el); });
+  } else if (window.requestIdleCallback) {
+    requestIdleCallback(init, { timeout: 3000 });
+  } else {
+    setTimeout(init, 800);
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inited && e.target && e.target.closest &&
+          e.target.closest('#local-timers,#by-your-style,#free-tools,#share-tools')) init();
+    }, true);
+  });
+  function hashInit() {
+    var hash = location.hash || '';
+    if (/^#(local-timers|by-your-style|free-tools|share-tools|style-(organized|spontaneous|quiet|competitive)|stopwatch-tool|dice-coin-tool|text-diff-tool)$/.test(hash)) {
+      init();
+      var m = /^#style-(organized|spontaneous|quiet|competitive)$/.exec(hash);
+      if (m) selectStyle(m[1], false);
     }
   }
   window.addEventListener('hashchange', hashInit);

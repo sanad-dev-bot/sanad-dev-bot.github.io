@@ -305,6 +305,20 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 .channame-list li:last-child{border-bottom:0}
 .channame-set[hidden],.channame-list li[hidden]{display:none!important}
 @media print{.chan-actions,.channame-search{display:none!important}}
+/* round19: server-roles planner + ready role names */
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+.role-list{margin:8px 0;padding-inline-start:20px}
+.role-list li{margin:6px 0;overflow-wrap:anywhere}
+.role-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#roles-planner .step-check input{width:44px;height:44px;accent-color:var(--accent)}
+#roles-planner .week-types input{width:44px;height:44px;accent-color:var(--accent);flex:none}
+.rolename-search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.rolename-search .field{flex:1 1 220px}
+.rolename-list{list-style:none;margin:8px 0;padding:0}
+.rolename-list li{padding:8px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.rolename-list li:last-child{border-bottom:0}
+.rolename-set[hidden],.rolename-list li[hidden]{display:none!important}
+@media print{.role-actions,.rolename-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
@@ -1559,6 +1573,92 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <div class="warn"><p style="margin:0"><strong>بصراحة:</strong> الأسماء دي اقتراحات للنسخ بس؛ إنت اللي بتنشئ كل قناة وتسميها بنفسك يدويًا في ديسكورد، وسند لا ينشئ القنوات ولا يسميها تلقائيًا — الاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>. وزر «ضيف سند لسيرفرك» بيطلب <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى لكل ميزة، فقلّل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.</p></div>
 </section>
 
+<section id="roles-planner" aria-labelledby="roles-planner-h" class="reveal">
+<h2 id="roles-planner-h">مخطط رولات سيرفرك 🧩<a class="h-anchor" href="#roles-planner" aria-label="رابط مباشر لقسم مخطط رولات السيرفر" title="رابط مباشر لقسم مخطط رولات السيرفر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط ترتيب رولات توضيحي في الصفحة دي بس — إنت صاحب السيرفر اللي بينشئ كل رول بنفسه يدويًا في ديسكورد ويرتب مكانه وصلاحياته، وسند لا ينشئ الرولات تلقائيًا.</strong> الاقتراحات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. الترتيب من فوق لتحت: الإدارة الأول، وبعدها رولات التنظيم والنشاط، وبعدها رولات الأعضاء والمستويات — و<strong>رول سند نفسه لازم يقعد فوق الرولات اللي عايزه يتحكم فيها</strong>، لأنه ما يقدرش يلمس روله هو ولا أي رول أعلى منه ولا صاحب السيرفر. مفيش أوامر أو مميزات إنشاء رولات مخترعة.</p>
+<div class="panel">
+<p style="margin:0"><strong>نوع سيرفرك</strong> — بيغيّر الرولات المقترحة وترتيبها تحت، واختيارك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان ولا بتتنشئ في ديسكورد من الصفحة دي.</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط الرولات">
+<label><input type="radio" name="role-type" value="games" checked> 🎮 سيرفر ألعاب</label>
+<label><input type="radio" name="role-type" value="community"> 💬 سيرفر مجتمع</label>
+<label><input type="radio" name="role-type" value="study"> 📚 سيرفر دراسة</label>
+<label><input type="radio" name="role-type" value="friends"> 🏠 سيرفر صحاب</label>
+</div>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="role-progress-label">تقدّم مخطط رولات السيرفر: 0 من 12 رول</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم مخطط رولات السيرفر" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="role-progress"><div class="progress-fill" id="role-progress-fill"></div></div>
+<p class="status" id="role-status" role="status" aria-live="polite"></p>
+</div>
+<div class="role-grid" id="role-grid"></div>
+<noscript><p>المخطط التفاعلي محتاج جافاسكربت عشان يعرض الاقتراحات حسب نوع سيرفرك. من غيره افتكر الأساس: إنت اللي بتنشئ الرولات يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا، ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها.</p></noscript>
+<div class="role-actions">
+<button type="button" class="btn" id="role-download">⬇️ نزّل مخطط الرولات ملف نصي</button>
+<button type="button" class="btn alt" id="role-copy">انسخ مخطط الرولات</button>
+<button type="button" class="btn alt" id="role-reset">ابدأ المخطط من الأول</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس؛ إنت اللي بتنشئ كل رول وتسميه وترتب مكانه وصلاحياته بنفسك يدويًا في ديسكورد، وسند لا ينشئ الرولات تلقائيًا — ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها، لأنه ما يقدرش يلمس روله أو الأعلى منه أو صاحب السيرفر. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك.</p></div>
+</div>
+</section>
+
+<section id="role-names" aria-labelledby="role-names-h" class="reveal">
+<h2 id="role-names-h">أسماء رولات جاهزة 🏷️<a class="h-anchor" href="#role-names" aria-label="رابط مباشر لقسم أسماء الرولات الجاهزة" title="رابط مباشر لقسم أسماء الرولات الجاهزة">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">أسماء مقترحة للنسخ بس</span><br><strong>دي مجموعات أسماء رولات جاهزة للنسخ حسب نوع سيرفرك، وكل اسم جنبه غرضه باختصار — إنت صاحب السيرفر اللي بينشئ كل رول ويسميه بنفسه يدويًا في ديسكورد، وسند لا ينشئ الرولات ولا يسميها تلقائيًا.</strong> الأغراض مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات — ومفيش أوامر أو مميزات مخترعة، واختار من الأسماء اللي يناسب سيرفرك وسيب الباقي، وافتكر إن رول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها.</p>
+<p style="text-align:center;color:var(--muted)">وبصراحة في الصلاحيات: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا — فبعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p>
+<div class="rolename-search">
+<div class="field"><label for="rolename-search">ابحث في أسماء الرولات بالعربي</label><input type="search" id="rolename-search" placeholder="مثال: مشرف، موسيقى، ترحيب، مستويات، عضو جديد…" autocomplete="off"></div>
+<button type="button" class="btn alt" id="rolename-clear">امسح البحث</button>
+</div>
+<p class="status" id="rolename-status" role="status" aria-live="polite"></p>
+<div class="grid" id="rolename-grid">
+<div class="card rolename-set" data-rolename-set="games"><h3>🎮 أسماء رولات سيرفر ألعاب</h3><ul class="rolename-list">
+<li data-rolename><code>🛡️ مشرف عام</code> — أعلى رول إدارة بعدك، تنشئه وتسميه بنفسك وتديه لناس تثق فيهم بس.</li>
+<li data-rolename><code>🧑‍✈️ مشرف ماتشات</code> — يتابع تنظيم اللعب والنقاش وقت الزحمة، والإدارة بالعربي من سند تساعده.</li>
+<li data-rolename><code>🎮 قائد فريق</code> — عضو منظم يجمع فريقه بنفسه قبل الماتشات.</li>
+<li data-rolename><code>🔎 بدور على فريق</code> — رول اختياري للي عايز يبان إنه بيدور على فريق.</li>
+<li data-rolename><code>🎧 منظم سهرة</code> — يفتح سهرة الموسيقى بـ <code>شغل</code> واسم مغني وسند يكمل بالمشابه.</li>
+<li data-rolename><code>👋 مرحّب باللاعبين</code> — يستقبل الجدد، وقناة الترحيب تحدّدها بـ <code>/welcome set-channel</code>.</li>
+<li data-rolename><code>🏆 نجم المستويات</code> — اسم مقترح للنشيطين، وكل عضو يشوف مستواه بـ <code>/level rank</code>.</li>
+<li data-rolename><code>🌱 لاعب جديد</code> — أول رول للعضو الجديد لحد ما يتعرف على السيرفر.</li>
+</ul><button type="button" class="btn alt" data-rolename-copy="games">انسخ مجموعة الألعاب</button></div>
+<div class="card rolename-set" data-rolename-set="community"><h3>💬 أسماء رولات سيرفر مجتمع</h3><ul class="rolename-list">
+<li data-rolename><code>🛡️ مشرف عام</code> — أعلى رول إدارة بعدك، تنشئه وتسميه بنفسك وتديه لناس تثق فيهم بس.</li>
+<li data-rolename><code>🧑‍✈️ مشرف مجتمع</code> — يتابع النقاش اليومي وينظم وقت الزحمة بالإدارة العربية.</li>
+<li data-rolename><code>🎉 منظم فعاليات</code> — يعلن ويدير الفعاليات بنفسه يدويًا، وسند لا يجدولها تلقائيًا.</li>
+<li data-rolename><code>🎧 منظم سهرة هادية</code> — يفتح سهرة موسيقى بـ <code>شغل</code> وسند يكمل بأغاني شبهها.</li>
+<li data-rolename><code>👋 مرحّب بالأعضاء</code> — يستقبل الجدد، وقناة الترحيب تحدّدها بـ <code>/welcome set-channel</code>.</li>
+<li data-rolename><code>🌟 عضو نشيط</code> — اسم مقترح للأعضاء الحاضرين دايمًا في النقاش.</li>
+<li data-rolename><code>🏆 نجم المستويات</code> — اسم مقترح للنشيطين، وكل عضو يشوف مستواه بـ <code>/level rank</code>.</li>
+<li data-rolename><code>🌱 عضو جديد</code> — أول رول للعضو الجديد لحد ما يتعرف على المجتمع.</li>
+</ul><button type="button" class="btn alt" data-rolename-copy="community">انسخ مجموعة المجتمع</button></div>
+<div class="card rolename-set" data-rolename-set="study"><h3>📚 أسماء رولات سيرفر دراسة</h3><ul class="rolename-list">
+<li data-rolename><code>🛡️ مشرف عام</code> — أعلى رول إدارة بعدك، تنشئه وتسميه بنفسك وتديه لناس تثق فيهم بس.</li>
+<li data-rolename><code>🧑‍✈️ مشرف دراسة</code> — يتابع جلسات المذاكرة والنقاش وينظم وقت الزحمة.</li>
+<li data-rolename><code>📖 مساعد شرح</code> — عضو يساعد زمايله بنفسه في الأسئلة الواقفة معاهم.</li>
+<li data-rolename><code>⏰ منظم جلسات</code> — يحدد ويعلن مواعيد جلسات المذاكرة بنفسه يدويًا.</li>
+<li data-rolename><code>🎧 منظم استراحة</code> — يفتح استراحة موسيقى خفيفة بـ <code>شغل</code> وسند يكمل بالمشابه.</li>
+<li data-rolename><code>👋 مرحّب بالطلبة</code> — يستقبل الجدد، وقناة الترحيب تحدّدها بـ <code>/welcome set-channel</code>.</li>
+<li data-rolename><code>🏆 نجم المستويات</code> — اسم مقترح للنشيطين، وكل عضو يشوف مستواه بـ <code>/level rank</code> تشجيعًا عامًا.</li>
+<li data-rolename><code>🌱 طالب جديد</code> — أول رول للطالب الجديد لحد ما يعرف نظام المذاكرة.</li>
+</ul><button type="button" class="btn alt" data-rolename-copy="study">انسخ مجموعة الدراسة</button></div>
+<div class="card rolename-set" data-rolename-set="friends"><h3>🏠 أسماء رولات سيرفر صحاب</h3><ul class="rolename-list">
+<li data-rolename><code>👑 صاحب القعدة</code> — رول إدارة خفيف لصاحب السيرفر أو أقرب صحابه، تنشئه بنفسك.</li>
+<li data-rolename><code>🧑‍✈️ مشرف خفيف</code> — يساعد في التنظيم وقت الزحمة من غير تعقيد.</li>
+<li data-rolename><code>🎧 منظم سهرة أغاني</code> — يفتح سهرة الموسيقى بـ <code>شغل</code> واسم مغني وسند يكمل بالمشابه.</li>
+<li data-rolename><code>🎮 لاعب القعدة</code> — اسم مقترح للي بيحبوا يلعبوا مع بعض دايمًا.</li>
+<li data-rolename><code>👋 مرحّب بالصحاب</code> — يستقبل الصحاب الجدد، وقناة الترحيب تحدّدها بـ <code>/welcome set-channel</code>.</li>
+<li data-rolename><code>🌟 صديق نشيط</code> — اسم مقترح للحاضرين دايمًا في القعدة.</li>
+<li data-rolename><code>🏆 نجم المستويات</code> — اسم مقترح للنشيطين، وكل واحد يشوف مستواه بـ <code>/level rank</code>.</li>
+<li data-rolename><code>🌱 صديق جديد</code> — أول رول للصديق الجديد لحد ما يدخل في القعدة.</li>
+</ul><button type="button" class="btn alt" data-rolename-copy="friends">انسخ مجموعة الصحاب</button></div>
+</div>
+<p class="status" id="rolename-empty" hidden>مفيش اسم رول مطابق لبحثك. جرّب كلمة زي مشرف أو موسيقى أو ترحيب أو مستويات أو عضو جديد.</p>
+<div class="role-actions">
+<button type="button" class="btn" id="rolename-download">⬇️ نزّل كل أسماء الرولات ملف نصي</button>
+<button type="button" class="btn alt" id="rolename-copy-visible">انسخ الأسماء الظاهرة</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> الأسماء دي اقتراحات للنسخ بس؛ إنت اللي بتنشئ كل رول وتسميه بنفسك يدويًا في ديسكورد، وسند لا ينشئ الرولات ولا يسميها تلقائيًا، ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها. وزر «ضيف سند لسيرفرك» بيطلب <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى لكل ميزة، فقلّل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.</p></div>
+</section>
+
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
 <h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -1799,6 +1899,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🧩 مخطط رولات سيرفر وأسماء رولات جاهزة — 31 ديسمبر 2026</h3><p>الجولة التاسعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط رولات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — رولات مقترحة وغرض كل رول وترتيبها من فوق لتحت، وقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس: إنت صاحب السيرفر اللي بينشئ كل رول بنفسه يدويًا في ديسكورد وسند لا ينشئ الرولات تلقائيًا، ورول سند نفسه لازم يقعد فوق الرولات اللي عايزه يتحكم فيها، من غير أوامر أو مميزات إنشاء رولات مخترعة — وقسم أسماء رولات جاهزة للنسخ والتنزيل حسب نوع السيرفر (ألعاب ومجتمع ودراسة وصحاب) وغرض قصير لكل اسم، ببحث عربي فوري وعدّاد، وصريح إنك إنت اللي بتنشئ الرولات وتسميها بنفسك يدويًا وسند لا ينشئها ولا يسميها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🗂️ مخطط قنوات سيرفر وأسماء قنوات جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثامنة عشرة لصفحة سند (31 ديسمبر 2026): مخطط قنوات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — تصنيفات وقنوات مقترحة وغرض كل قناة، وقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس: إنت صاحب السيرفر اللي بينشئ كل تصنيف وقناة بنفسه يدويًا في ديسكورد وسند لا ينشئ القنوات تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>، من غير أوامر أو مميزات إنشاء قنوات مخترعة — وقسم أسماء قنوات جاهزة للنسخ والتنزيل حسب نوع السيرفر (ألعاب ومجتمع ودراسة وصحاب) وغرض قصير لكل اسم، ببحث عربي فوري وعدّاد، وصريح إنك إنت اللي بتنشئ القنوات وتسميها بنفسك يدويًا وسند لا ينشئها ولا يسميها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 
 <div class="card"><h3>🗓️ مخطط مواسم سيرفر وأسئلة فعاليات — 31 ديسمبر 2026</h3><p>الجولة السابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مواسم سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) والموسم اللي بتخطط له (بداية دراسة أو إجازة أو فعاليات أو نهاية سنة) — ترتيب البيت قبل الزحمة، وسهرات إجازة خفيفة، وفعاليات إنت اللي بتديرها، وشكر ومراجعة في الختام — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة أو إدارة مواسم تلقائية جوه البوت وإنت اللي بتختار الموسم وبتعلن وبتنفّذ بنفسك، من غير أوامر أو مميزات مواسم مخترعة — وقسم أسئلة فعاليات لصاحب سيرفر (ليلة موسيقى وليلة أسئلة ومسابقات وترحيب وقت الفعالية وإدارة وقت الزحمة وصلاحيات قبل فعالية كبيرة) ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس ومن غير أوامر أو جوائز أو مميزات أو شهادات مخترعة، وصريح إن الفعاليات إنت اللي بتعلن عنها وبتديرها يدويًا وسند لا يجدولها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1856,7 +1957,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#partner-planner">مخطط شراكات السيرفرات</a><a href="#thank-you">رسائل شكر وتقدير</a><a href="#seasons-planner">مخطط مواسم السيرفر</a><a href="#events-questions">أسئلة الفعاليات</a><a href="#channels-planner">مخطط قنوات السيرفر</a><a href="#channel-names">أسماء قنوات جاهزة</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#partner-planner">مخطط شراكات السيرفرات</a><a href="#thank-you">رسائل شكر وتقدير</a><a href="#seasons-planner">مخطط مواسم السيرفر</a><a href="#events-questions">أسئلة الفعاليات</a><a href="#channels-planner">مخطط قنوات السيرفر</a><a href="#channel-names">أسماء قنوات جاهزة</a><a href="#roles-planner">مخطط رولات السيرفر</a><a href="#role-names">أسماء رولات جاهزة</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -2200,6 +2301,207 @@ function endTour(){tour.classList.remove("show");try{localStorage.setItem(TOUR,"
 document.getElementById("tour-next").addEventListener("click",function(){idx++;if(idx>=steps.length)endTour();else showStep();});
 document.getElementById("tour-skip").addEventListener("click",endTour);
 if(!seen){var tourArmed=false;window.addEventListener("scroll",function(){if(tourArmed||seen)return;if(window.scrollY>720){tourArmed=true;setTimeout(showStep,400);}},{passive:true});}
+
+/* round19: server-roles planner (planning aid only, owner creates roles manually) */
+var roleStatus=document.getElementById("role-status");
+var roleGrid=document.getElementById("role-grid");
+var roleTypeRadios=Array.prototype.slice.call(document.querySelectorAll('input[name="role-type"]'));
+if(roleGrid&&roleTypeRadios.length){
+var RKEY="sanad-roles-plan-v1";
+var roleTypeNames={games:"سيرفر ألعاب",community:"سيرفر مجتمع",study:"سيرفر دراسة",friends:"سيرفر صحاب"};
+var roleLayouts={
+ games:[
+  {cat:"🛡️ الإدارة والحماية (الأعلى)",why:"أعلى طبقة بعدك إنت صاحب السيرفر: إدارة تثق فيها، ورول سند فوق الرولات اللي يديرها.",roles:[["🛡️ مشرف عام","أعلى رول إدارة بعدك، لناس تثق فيهم بس"],["🧑‍✈️ مشرف ماتشات","يتابع تنظيم اللعب والنقاش وقت الزحمة"],["🤖 رول سند","رول البوت بعد الإضافة: حطه فوق الرولات اللي عايزه يتحكم فيها"]]},
+  {cat:"🎮 تنظيم اللعب",why:"رولات تنظيم بين الأعضاء بنفسهم، من غير أي وعد بماتشات تلقائية.",roles:[["🎮 قائد فريق","يجمع فريقه بنفسه قبل الماتشات"],["🔎 بدور على فريق","رول اختياري للي بيدور على فريق"],["🕹️ لاعب نشيط","اسم مقترح للاعبين الحاضرين دايمًا"]]},
+  {cat:"🎧 الموسيقى والترحيب",why:"سهرات موسيقى بتكمل بالمشابه، واستقبال واضح للاعبين الجدد.",roles:[["🎧 منظم سهرة","يفتح سهرة الموسيقى بـ شغل واسم مغني وسند يكمل بالمشابه"],["👋 مرحّب باللاعبين","يستقبل الجدد، وقناة الترحيب بـ /welcome set-channel"],["🌱 لاعب جديد","أول رول للعضو الجديد"]]},
+  {cat:"🏆 المستويات والأعضاء (الأدنى)",why:"تشجيع عام بالمستويات، وكل عضو يشوف مستواه ونقاطه بنفسه.",roles:[["🏆 نجم المستويات","اسم مقترح للنشيطين، والمستوى بـ /level rank"],["⭐ عضو مميز","اسم مقترح تقديرًا لعضو ساعد غيره"],["💬 عضو","رول الأعضاء الأساسي في السيرفر"]]}
+ ],
+ community:[
+  {cat:"🛡️ الإدارة والحماية (الأعلى)",why:"أعلى طبقة بعدك إنت صاحب السيرفر: إدارة تثق فيها، ورول سند فوق الرولات اللي يديرها.",roles:[["🛡️ مشرف عام","أعلى رول إدارة بعدك، لناس تثق فيهم بس"],["🧑‍✈️ مشرف مجتمع","يتابع النقاش اليومي وينظم وقت الزحمة"],["🤖 رول سند","رول البوت بعد الإضافة: حطه فوق الرولات اللي عايزه يتحكم فيها"]]},
+  {cat:"🎉 تنظيم المجتمع",why:"فعاليات وسهرات إنت وفريقك اللي بتديرونها يدويًا.",roles:[["🎉 منظم فعاليات","يعلن ويدير الفعاليات بنفسه يدويًا"],["🎧 منظم سهرة هادية","يفتح سهرة موسيقى بـ شغل وسند يكمل بالمشابه"],["👋 مرحّب بالأعضاء","يستقبل الجدد، وقناة الترحيب بـ /welcome set-channel"]]},
+  {cat:"🌟 النشاط والمشاركة",why:"أسماء مقترحة تقديرًا للحاضرين، تنشئها وتوزعها بنفسك.",roles:[["🌟 عضو نشيط","اسم مقترح للحاضرين دايمًا في النقاش"],["🫶 عضو مساعد","اسم مقترح للي بيساعد غيره في الأسئلة"],["🌱 عضو جديد","أول رول للعضو الجديد"]]},
+  {cat:"🏆 المستويات والأعضاء (الأدنى)",why:"تشجيع عام بالمستويات، وكل عضو يشوف مستواه ونقاطه بنفسه.",roles:[["🏆 نجم المستويات","اسم مقترح للنشيطين، والمستوى بـ /level rank"],["⭐ عضو مميز","اسم مقترح تقديرًا لعضو مميز في المجتمع"],["💬 عضو","رول الأعضاء الأساسي في السيرفر"]]}
+ ],
+ study:[
+  {cat:"🛡️ الإدارة والحماية (الأعلى)",why:"أعلى طبقة بعدك إنت صاحب السيرفر: إدارة تثق فيها، ورول سند فوق الرولات اللي يديرها.",roles:[["🛡️ مشرف عام","أعلى رول إدارة بعدك، لناس تثق فيهم بس"],["🧑‍✈️ مشرف دراسة","يتابع جلسات المذاكرة والنقاش وقت الزحمة"],["🤖 رول سند","رول البوت بعد الإضافة: حطه فوق الرولات اللي عايزه يتحكم فيها"]]},
+  {cat:"📚 تنظيم المذاكرة",why:"مساعدة وجلسات يديرها الأعضاء بنفسهم، من غير وعد بنتيجة.",roles:[["📖 مساعد شرح","يساعد زمايله بنفسه في الأسئلة الواقفة معاهم"],["⏰ منظم جلسات","يحدد ويعلن مواعيد الجلسات بنفسه يدويًا"],["📝 مشارك ملخصات","اسم مقترح للي بيشارك ملخصاته بنفسه"]]},
+  {cat:"🎧 الاستراحة والترحيب",why:"استراحة موسيقى خفيفة بتكمل بالمشابه، واستقبال واضح للطلبة الجدد.",roles:[["🎧 منظم استراحة","يفتح استراحة موسيقى بـ شغل وسند يكمل بالمشابه"],["👋 مرحّب بالطلبة","يستقبل الجدد، وقناة الترحيب بـ /welcome set-channel"],["🌱 طالب جديد","أول رول للطالب الجديد"]]},
+  {cat:"🏆 المستويات والأعضاء (الأدنى)",why:"تشجيع عام بالمستويات، وكل عضو يشوف مستواه ونقاطه بنفسه.",roles:[["🏆 نجم المستويات","اسم مقترح للنشيطين، والمستوى بـ /level rank"],["⭐ طالب مميز","اسم مقترح تقديرًا لطالب ساعد زمايله"],["📚 طالب","رول الأعضاء الأساسي في سيرفر الدراسة"]]}
+ ],
+ friends:[
+  {cat:"🛡️ إدارة خفيفة (الأعلى)",why:"على قد سيرفر صحاب: إدارة بسيطة، ورول سند فوق الرولات اللي يديرها.",roles:[["👑 صاحب القعدة","رول إدارة خفيف لصاحب السيرفر أو أقرب صحابه"],["🧑‍✈️ مشرف خفيف","يساعد في التنظيم وقت الزحمة من غير تعقيد"],["🤖 رول سند","رول البوت بعد الإضافة: حطه فوق الرولات اللي عايزه يتحكم فيها"]]},
+  {cat:"🎧 السهرة واللعب",why:"سهرات أغاني بتكمل بالمشابه وقعدات لعب بين الصحاب.",roles:[["🎧 منظم سهرة أغاني","يفتح سهرة الموسيقى بـ شغل واسم مغني وسند يكمل بالمشابه"],["🎮 لاعب القعدة","اسم مقترح للي بيحبوا يلعبوا مع بعض"],["😂 صاحب الهزار","اسم مقترح خفيف على مزاج القعدة"]]},
+  {cat:"👋 الترحيب والنشاط",why:"استقبال خفيف للصحاب الجدد وتقدير للحاضرين دايمًا.",roles:[["👋 مرحّب بالصحاب","يستقبل الجدد، وقناة الترحيب بـ /welcome set-channel"],["🌟 صديق نشيط","اسم مقترح للحاضرين دايمًا في القعدة"],["🌱 صديق جديد","أول رول للصديق الجديد"]]},
+  {cat:"🏆 المستويات والأعضاء (الأدنى)",why:"تشجيع عام بالمستويات، وكل واحد يشوف مستواه ونقاطه بنفسه.",roles:[["🏆 نجم المستويات","اسم مقترح للنشيطين، والمستوى بـ /level rank"],["⭐ صديق مميز","اسم مقترح تقديرًا لصديق مميز في القعدة"],["🏠 صديق","رول الأعضاء الأساسي في سيرفر الصحاب"]]}
+ ]
+};
+var roleSaved={type:"games",checks:{}};
+try{var rs=JSON.parse(localStorage.getItem(RKEY)||"null");if(rs&&typeof rs==="object")roleSaved=rs;}catch(e){}
+if(!roleSaved.checks||typeof roleSaved.checks!=="object")roleSaved.checks={};
+function roleType(){var r=roleTypeRadios.filter(function(x){return x.checked;})[0];return r?r.value:"games";}
+function roleBoxes(){return Array.prototype.slice.call(roleGrid.querySelectorAll(".role-task"));}
+function roleSave(){
+ var t=roleType();roleSaved.type=t;
+ roleSaved.checks[t]=roleBoxes().map(function(b){return b.checked;});
+ try{localStorage.setItem(RKEY,JSON.stringify(roleSaved));}catch(e){}
+}
+function roleProgress(){
+ var boxes=roleBoxes();var done=boxes.filter(function(b){return b.checked;}).length;
+ var label=document.getElementById("role-progress-label");
+ if(label)label.textContent="تقدّم مخطط رولات السيرفر: "+done+" من "+boxes.length+" رول";
+ var bar=document.getElementById("role-progress");
+ if(bar){bar.setAttribute("aria-valuemax",String(boxes.length));bar.setAttribute("aria-valuenow",String(done));}
+ var fill=document.getElementById("role-progress-fill");
+ if(fill)fill.style.width=(boxes.length?Math.round(done*100/boxes.length):0)+"%";
+}
+function renderRole(){
+ var t=roleType();var layout=roleLayouts[t]||roleLayouts.games;
+ var saved=Array.isArray(roleSaved.checks[t])?roleSaved.checks[t]:[];
+ roleGrid.innerHTML="";
+ var idx=0;
+ layout.forEach(function(group,gi){
+  var card=document.createElement("div");card.className="card plan-card step-card";
+  var when=document.createElement("p");when.className="plan-when";when.textContent="طبقة "+(gi+1)+" من فوق لتحت — تنشئها وترتبها بنفسك يدويًا";card.appendChild(when);
+  var h=document.createElement("h3");h.textContent=group.cat;card.appendChild(h);
+  var why=document.createElement("p");why.textContent=group.why;card.appendChild(why);
+  var ul=document.createElement("ul");ul.className="role-list";
+  group.roles.forEach(function(rl,ri){
+   var li=document.createElement("li");
+   li.appendChild(document.createTextNode((gi*3+ri+1)+". "));
+   var code=document.createElement("code");code.textContent=rl[0];li.appendChild(code);
+   li.appendChild(document.createTextNode(" — "+rl[1]));
+   ul.appendChild(li);
+  });
+  card.appendChild(ul);
+  group.roles.forEach(function(rl){
+   var lab=document.createElement("label");lab.className="step-check";
+   var box=document.createElement("input");box.type="checkbox";box.className="role-task";
+   box.checked=!!saved[idx];idx++;
+   box.addEventListener("change",function(){roleSave();roleProgress();});
+   lab.appendChild(box);
+   lab.appendChild(document.createTextNode(rl[0]==="🤖 رول سند"?" حطيت رول سند فوق الرولات اللي عايزه يتحكم فيها بنفسي":" أنشأت «"+rl[0]+"» بنفسي يدويًا في ديسكورد"));
+   card.appendChild(lab);
+  });
+  roleGrid.appendChild(card);
+ });
+ roleProgress();
+}
+function rolePlanText(){
+ var t=roleType();var layout=roleLayouts[t]||roleLayouts.games;var boxes=roleBoxes();var idx=0;
+ var lines=["مخطط رولات سيرفر توضيحي مع سند — مساعد تخطيط من صفحة سند بس: إنت اللي بتنشئ كل رول بنفسك يدويًا في ديسكورد وترتب مكانه وصلاحياته، وسند لا ينشئ الرولات تلقائيًا، ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها",
+ "نوع السيرفر: "+(roleTypeNames[t]||t),""];
+ layout.forEach(function(group,gi){
+  lines.push("طبقة "+(gi+1)+": "+group.cat+" — "+group.why);
+  group.roles.forEach(function(rl,ri){
+   var done=boxes[idx]&&boxes[idx].checked;idx++;
+   lines.push((done?"[x] ":"[ ] ")+(gi*3+ri+1)+". "+rl[0]+" — "+rl[1]);
+  });
+  lines.push("");
+ });
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.");
+ lines.push("المميزات المستخدمة من صفحة سند بس: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ /ai setup، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات إنشاء رولات مخترعة.");
+ return lines.join("\n");
+}
+function roleCopyText(text,msg,statusEl){
+ function done(){if(statusEl)statusEl.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){if(statusEl)statusEl.textContent="النسخ ما اشتغلش هنا، نزّل النص كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function roleExportText(text,name,msg,statusEl){
+ try{var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  if(statusEl)statusEl.textContent=msg;
+ }catch(e){if(statusEl)statusEl.textContent="التنزيل ما اشتغلش هنا، انسخ النص بزر النسخ والصقه في ملف عندك.";}
+}
+roleTypeRadios.forEach(function(r){r.checked=(r.value===roleSaved.type);});
+if(!roleTypeRadios.some(function(r){return r.checked;}))roleTypeRadios[0].checked=true;
+roleTypeRadios.forEach(function(r){r.addEventListener("change",function(){renderRole();roleSave();
+ if(roleStatus)roleStatus.textContent="اتغيّرت الرولات المقترحة حسب نوع سيرفرك، واختيارك اتحفظ على جهازك بس — والإنشاء نفسه يدويًا عليك في ديسكورد.";});});
+var rdl=document.getElementById("role-download");
+if(rdl)rdl.addEventListener("click",function(){roleExportText(rolePlanText(),"sanad-roles-plan.txt","نزل مخطط الرولات كملف نصي (sanad-roles-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.",roleStatus);});
+var rcp=document.getElementById("role-copy");
+if(rcp)rcp.addEventListener("click",function(){roleCopyText(rolePlanText(),"اتنسخ مخطط الرولات ✅ الصقه في أي مكان عندك، وافتكر إن إنشاء الرولات يدويًا عليك في ديسكورد وسند لا ينشئها تلقائيًا.",roleStatus);});
+var rrs=document.getElementById("role-reset");
+if(rrs)rrs.addEventListener("click",function(){roleBoxes().forEach(function(b){b.checked=false;});roleSave();roleProgress();
+ if(roleStatus)roleStatus.textContent="بدأت مخطط الرولات من الأول، واتمسحت علامات التحقق لنوع سيرفرك الحالي من جهازك.";});
+renderRole();
+}
+
+/* round19: ready role names: instant Arabic search + counter + copy/export */
+var rolenameStatus=document.getElementById("rolename-status");
+var rolenameItems=Array.prototype.slice.call(document.querySelectorAll("[data-rolename]"));
+if(rolenameItems.length){
+function rolenameNorm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+var rnq=document.getElementById("rolename-search");
+var rolenameEmpty=document.getElementById("rolename-empty");
+function runRolename(){
+ var needle=rolenameNorm(rnq?rnq.value.trim():"");
+ var shown=0;
+ rolenameItems.forEach(function(item){
+  var hit=!needle||rolenameNorm(item.textContent).indexOf(needle)>-1;
+  item.hidden=!hit;if(hit)shown++;});
+ document.querySelectorAll("[data-rolename-set]").forEach(function(set){
+  var any=Array.prototype.slice.call(set.querySelectorAll("[data-rolename]")).some(function(i){return !i.hidden;});
+  set.hidden=!any;});
+ if(rolenameEmpty)rolenameEmpty.hidden=shown>0;
+ if(rolenameStatus)rolenameStatus.textContent=needle?("ظاهرة "+shown+" من "+rolenameItems.length+" أسماء رولات مطابقة لبحثك — إنت اللي بتنشئها وتسميها بنفسك يدويًا."):
+  (rolenameItems.length+" اسم رول جاهز للنسخ — إنت اللي بتنشئ كل رول وتسميه بنفسك يدويًا في ديسكورد، وسند لا ينشئه تلقائيًا.");
+ return shown;
+}
+function rolenameSetText(setEl){
+ var h=setEl.querySelector("h3");
+ var lines=[(h?h.textContent.trim():"أسماء رولات")+" — إنت اللي بتنشئ كل رول وتسميه بنفسك يدويًا في ديسكورد، وسند لا ينشئه ولا يسميه تلقائيًا، ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها"];
+ setEl.querySelectorAll("[data-rolename]").forEach(function(li){lines.push("- "+li.textContent.trim().replace(/\s+/g," "));});
+ return lines.join("\n");
+}
+function rolenameAllText(){
+ var lines=["أسماء رولات جاهزة من صفحة سند — اقتراحات للنسخ بس: إنت اللي بتنشئ كل رول وتسميه بنفسك يدويًا في ديسكورد، وسند لا ينشئ الرولات ولا يسميها تلقائيًا، ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها",""];
+ document.querySelectorAll("[data-rolename-set]").forEach(function(set){lines.push(rolenameSetText(set));lines.push("");});
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ return lines.join("\n");
+}
+function rolenameCopyText(text,msg){
+ function done(){if(rolenameStatus)rolenameStatus.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){if(rolenameStatus)rolenameStatus.textContent="النسخ ما اشتغلش هنا، نزّل الأسماء كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function rolenameExportText(text,name,msg){
+ try{var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  if(rolenameStatus)rolenameStatus.textContent=msg;
+ }catch(e){if(rolenameStatus)rolenameStatus.textContent="التنزيل ما اشتغلش هنا، انسخ الأسماء بزر النسخ والصقها في ملف عندك.";}
+}
+if(rnq){rnq.addEventListener("input",runRolename);
+ var rnClear=document.getElementById("rolename-clear");
+ if(rnClear)rnClear.addEventListener("click",function(){rnq.value="";runRolename();rnq.focus();});
+ runRolename();}
+document.querySelectorAll("[data-rolename-copy]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var set=document.querySelector('[data-rolename-set="'+btn.getAttribute("data-rolename-copy")+'"]');
+  if(set)rolenameCopyText(rolenameSetText(set),"اتنسخت مجموعة الأسماء ✅ أنشئ الرولات وسمّيها بنفسك يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا.");
+ });});
+var rnVisible=document.getElementById("rolename-copy-visible");
+if(rnVisible)rnVisible.addEventListener("click",function(){
+ var visible=rolenameItems.filter(function(i){return !i.hidden;});
+ var lines=["أسماء رولات ظاهرة من صفحة سند — إنت اللي بتنشئ كل رول وتسميه بنفسك يدويًا في ديسكورد، وسند لا ينشئه تلقائيًا، ورول سند لازم يقعد فوق الرولات اللي عايزه يتحكم فيها"];
+ visible.forEach(function(li){lines.push("- "+li.textContent.trim().replace(/\s+/g," "));});
+ rolenameCopyText(lines.join("\n"),"اتنسخت "+visible.length+" أسماء ظاهرة ✅ أنشئها وسمّيها بنفسك يدويًا في ديسكورد.");
+});
+var rnDl=document.getElementById("rolename-download");
+if(rnDl)rnDl.addEventListener("click",function(){
+ rolenameExportText(rolenameAllText(),"sanad-role-names.txt","نزلت كل أسماء الرولات كملف نصي (sanad-role-names.txt) ✅ من متصفحك على طول، وإنشاء الرولات وتسميتها يدويًا عليك.");
+});
+}
 })();
 </script>
 

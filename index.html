@@ -1294,6 +1294,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
           <h3>🌐 الموقع وبرنامجه</h3>
           <ul class="wn-list">
           <li><b>موقع Hamo Dev</b> <span class="wn-ver">تحديث 30 ديسمبر 2026</span><small>معرض صور حقيقية من جوه البرامج والألعاب، وزر «التفاصيل» في كل كارت بيفتح ملخص المنتج وصورته قبل التنزيل، وأسئلة شائعة أغنى فيها بحث، وبحث وفلاتر ومفضلة وتخصيص شكل (داكن دافئ أو فاتح عاجي) بيتحفظوا على جهازك.</small></li>
+          <li><b>موقع Hamo Dev — الجولة الرابعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>اقتراحات بحث فورية وبحث صوتي بمتصفحك، وقسم «آخر ما شفته»، وتنبيه محلي لو مفضلتك ليها إصدار أحدث، واختصارات لوحة مفاتيح موثقة، ووضع توفير بيانات — كله بيتحفظ على جهازك بس.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
           <li><b>نسخ الويب الأربع</b> <span class="wn-ver">من المتصفح</span><small>حفظ القرآن وأسئلة وذكاء وحاسبة المصاريف وصور إلى PDF بتشتغل على آيفون وكمبيوتر وأندرويد من غير تنزيل، وتتضاف للشاشة الرئيسية.</small></li>
           </ul>
@@ -3313,6 +3314,244 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
   if (location.hash.indexOf('#product-') === 0) {
     setTimeout(openDeepLink, 350);
   }
+})();
+</script>
+<!-- ===== الجولة الرابعة: بحث صوتي واقتراحات + آخر ما شفته + تنبيه تحديثات المفضلة + اختصارات + توفير بيانات (كله محلي) ===== -->
+<style>
+.r4-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px}
+.r4-btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid #8a5a24;background:#2a1a0e;color:#ffe3b3;font:inherit;font-weight:700;cursor:pointer}
+.r4-btn[aria-pressed="true"]{background:#7a4d00;color:#fff7e8;border-color:#d99a3d}
+.r4-btn:focus-visible,.r4-chip:focus-visible,.r4-sug:focus-visible{outline:3px solid #ffb84d;outline-offset:2px}
+.r4-note{flex:1 1 220px;color:var(--muted,#d8bd97);font-size:.85rem;line-height:1.7;margin:0}
+.r4-status{flex:1 1 100%;color:#ffd9a0;font-size:.9rem;margin:0;min-height:1.2em}
+.r4-sugs{margin:8px 0 0;padding:8px;border:1px solid #8a5a24;border-radius:16px;background:#1d1208;display:grid;gap:6px}
+.r4-sugs[hidden]{display:none}
+.r4-sug{min-height:44px;text-align:right;padding:10px 14px;border-radius:12px;border:1px solid transparent;background:#2a1a0e;color:#ffe9c9;font:inherit;cursor:pointer}
+.r4-sug small{display:block;color:#e8c491;font-size:.8rem}
+.r4-sec{margin:16px 0;padding:16px;border:1px solid #8a5a24;border-radius:20px;background:rgba(42,26,14,.55)}
+.r4-sec h3{margin:0 0 8px;color:#ffe3b3}
+.r4-sec p{color:var(--muted,#d8bd97);line-height:1.8;margin:6px 0}
+.r4-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.r4-chip{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid #a06a2c;background:#33200f;color:#ffe9c9;font:inherit;font-weight:700;cursor:pointer}
+.r4-alert{border-color:#d99a3d;background:rgba(122,77,0,.28)}
+.r4-keys summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:#ffe3b3}
+.r4-keys ul{line-height:2;color:var(--muted,#d8bd97);margin:8px 0;padding-inline-start:22px}
+.r4-keys kbd{background:#120b05;border:1px solid #a06a2c;border-bottom-width:3px;border-radius:6px;padding:1px 8px;color:#ffd9a0;font-family:inherit}
+.r4-flash{outline:3px solid #ffb84d!important;outline-offset:3px}
+html.r4-saver *,html.r4-saver *::before,html.r4-saver *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.r4-saver #showcase img,html.r4-saver .pd-shot{display:none!important}
+html[data-theme="light"] .r4-btn,html[data-theme="light"] .r4-chip,html[data-theme="light"] .r4-sug{background:#fff3df;color:#5c3a00;border-color:#b07a2e}
+html[data-theme="light"] .r4-sec{background:#fff8ec}
+html[data-theme="light"] .r4-sec h3,html[data-theme="light"] .r4-keys summary{color:#5c3a00}
+html[data-theme="light"] .r4-status{color:#7a4d00}
+html[data-theme="light"] .r4-sugs{background:#fff8ec}
+@media (max-width:400px){.r4-btn,.r4-chip{flex:1 1 auto}}
+</style>
+<script>
+(function () {
+  'use strict';
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function norm(t) { return (t || '').toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim(); }
+  var input = document.getElementById('appSearch');
+  var searchRow = input ? input.closest('.search-row') : null;
+  var toolbar = document.querySelector('.toolbar');
+  if (!input || !searchRow) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.chooser-card[data-search]'));
+  function cardId(c) { var a = c.querySelector('.apk-download'); return a ? a.getAttribute('data-apk') : 'haunted-house-pc'; }
+  function cardName(c) { return ((c.querySelector('h3') || {}).textContent || '').trim(); }
+  function cardVer(c) { var m = ((c.querySelector('.chooser-meta') || {}).textContent || '').match(/الإصدار\s*([\d.]+)/); return m ? m[1] : ''; }
+  function gotoCard(c) {
+    var tab = document.getElementById(c.closest('#panel-games') ? 'tab-games' : 'tab-apps');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    setTimeout(function () {
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      c.classList.add('r4-flash'); setTimeout(function () { c.classList.remove('r4-flash'); }, 2200);
+    }, 60);
+  }
+
+  /* ---- 5) وضع توفير البيانات (محفوظ محلياً) ---- */
+  var saverPref = read('hamodev-data-saver', null);
+  var saverOn = saverPref === null ? !!(navigator.connection && navigator.connection.saveData) : !!saverPref;
+  function applySaver() {
+    document.documentElement.classList.toggle('r4-saver', saverOn);
+    if (saverOn) {
+      Array.prototype.forEach.call(document.querySelectorAll('img'), function (img) { img.loading = 'lazy'; img.decoding = 'async'; });
+      Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) { try { v.pause(); v.removeAttribute('autoplay'); } catch (e) {} });
+    }
+    if (saverBtn) { saverBtn.setAttribute('aria-pressed', saverOn ? 'true' : 'false'); saverBtn.textContent = saverOn ? '📉 توفير البيانات: شغال' : '📉 توفير البيانات: مقفول'; }
+  }
+
+  /* ---- أدوات تحت البحث: صوت + توفير بيانات ---- */
+  var tools = document.createElement('div'); tools.className = 'r4-tools';
+  var voiceBtn = document.createElement('button'); voiceBtn.type = 'button'; voiceBtn.className = 'r4-btn'; voiceBtn.textContent = '🎙️ بحث صوتي';
+  var saverBtn = document.createElement('button'); saverBtn.type = 'button'; saverBtn.className = 'r4-btn';
+  var note = document.createElement('p'); note.className = 'r4-note';
+  note.textContent = 'البحث الصوتي بيشتغل بمتصفحك نفسه: إحنا ما بنبعتش صوتك لأي سيرفر من عندنا، لكن المتصفح نفسه قد يعالج الصوت على سيرفراته حسب نوعه. وتوفير البيانات بيخفي صور المعرض الثقيلة ويوقف الحركة — الصور اللي اتحمّلت خلاص قبل ما تشغّله مش هتتلغي.';
+  var status = document.createElement('p'); status.className = 'r4-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
+  tools.appendChild(voiceBtn); tools.appendChild(saverBtn); tools.appendChild(note); tools.appendChild(status);
+  searchRow.parentNode.insertBefore(tools, searchRow.nextSibling);
+  saverBtn.addEventListener('click', function () { saverOn = !saverOn; store('hamodev-data-saver', saverOn); applySaver(); status.textContent = saverOn ? 'توفير البيانات اشتغل واتحفظ على جهازك.' : 'توفير البيانات اتقفل.'; });
+  applySaver();
+
+  /* ---- 1) اقتراحات بحث فورية + بحث صوتي ---- */
+  var sugs = document.createElement('div'); sugs.className = 'r4-sugs'; sugs.id = 'r4Sugs'; sugs.setAttribute('role', 'listbox'); sugs.setAttribute('aria-label', 'اقتراحات بحث'); sugs.hidden = true;
+  tools.parentNode.insertBefore(sugs, tools.nextSibling);
+  input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-controls', 'r4Sugs');
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#faq details')).map(function (d) {
+    return { q: ((d.querySelector('summary') || {}).textContent || '').trim(), el: d };
+  }).filter(function (f) { return f.q; });
+  function hideSugs() { sugs.hidden = true; sugs.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); }
+  function showSugs() {
+    var q = norm(input.value); if (q.length < 1) { hideSugs(); return; }
+    var hits = [];
+    cards.forEach(function (c) {
+      if (norm(cardName(c)).indexOf(q) !== -1 || norm(c.getAttribute('data-search')).indexOf(q) !== -1)
+        hits.push({ label: cardName(c), sub: 'منتج — الإصدار ' + cardVer(c), card: c });
+    });
+    faqItems.forEach(function (f) { if (norm(f.q).indexOf(q) !== -1) hits.push({ label: f.q, sub: 'سؤال شائع', faq: f.el }); });
+    hits = hits.slice(0, 6);
+    if (!hits.length) { hideSugs(); return; }
+    sugs.innerHTML = '';
+    hits.forEach(function (h) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'r4-sug'; b.setAttribute('role', 'option');
+      b.textContent = h.label; var sm = document.createElement('small'); sm.textContent = h.sub; b.appendChild(sm);
+      b.addEventListener('click', function () {
+        hideSugs();
+        if (h.card) { input.value = cardName(h.card); input.dispatchEvent(new Event('input', { bubbles: true })); recordRecent(h.card); gotoCard(h.card); }
+        else { h.faq.open = true; h.faq.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+      sugs.appendChild(b);
+    });
+    sugs.hidden = false; input.setAttribute('aria-expanded', 'true');
+  }
+  input.addEventListener('input', showSugs);
+  input.addEventListener('focus', showSugs);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSugs(); });
+  document.addEventListener('click', function (e) { if (!sugs.contains(e.target) && e.target !== input) hideSugs(); });
+
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  voiceBtn.addEventListener('click', function () {
+    if (!Rec) { status.textContent = 'البحث الصوتي مش متاح في المتصفح ده — جرّب Chrome على أندرويد، أو اكتب بحثك عادي.'; return; }
+    try {
+      var rec = new Rec(); rec.lang = 'ar-EG'; rec.interimResults = false; rec.maxAlternatives = 1;
+      status.textContent = '🎙️ بسمعك… قول اسم البرنامج أو اللعبة.';
+      rec.onresult = function (e) {
+        var t = e.results[0][0].transcript || '';
+        input.value = t; input.dispatchEvent(new Event('input', { bubbles: true })); input.focus();
+        status.textContent = 'سمعتك: «' + t + '» — دي النتائج.';
+      };
+      rec.onerror = function (e) {
+        status.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed'
+          ? 'المتصفح رفض إذن المايك — فعّله من إعدادات المتصفح لو عايز بحث صوتي، أو اكتب بحثك.'
+          : 'البحث الصوتي ما كمّلش (' + e.error + ') — جرّب تاني أو اكتب بحثك.';
+      };
+      rec.onend = function () { if (status.textContent.indexOf('بسمعك') !== -1) status.textContent = ''; };
+      rec.start();
+    } catch (err) { status.textContent = 'البحث الصوتي مش متاح دلوقتي في المتصفح ده — اكتب بحثك عادي.'; }
+  });
+
+  /* ---- 2) آخر ما شفته (محلي بس) ---- */
+  var recent = read('hamodev-recent', []); if (!Array.isArray(recent)) recent = [];
+  var recentSec = document.createElement('section'); recentSec.className = 'r4-sec'; recentSec.setAttribute('aria-labelledby', 'r4RecentTitle');
+  recentSec.innerHTML = '<h3 id="r4RecentTitle">🕘 آخر ما شفته</h3><p>دي آخر منتجات فتحت تفاصيلها أو دوست عليها هنا — محفوظة على جهازك بس، ما بتتبعتش لأي حد.</p>';
+  var chips = document.createElement('div'); chips.className = 'r4-chips'; recentSec.appendChild(chips);
+  var clearBtn = document.createElement('button'); clearBtn.type = 'button'; clearBtn.className = 'r4-btn'; clearBtn.textContent = 'مسح آخر ما شفته';
+  clearBtn.addEventListener('click', function () { recent = []; store('hamodev-recent', recent); paintRecent(); });
+  recentSec.appendChild(clearBtn);
+  if (toolbar) toolbar.parentNode.insertBefore(recentSec, toolbar.nextSibling);
+  function paintRecent() {
+    chips.innerHTML = '';
+    recentSec.style.display = recent.length ? '' : 'none';
+    recent.forEach(function (r) {
+      var c = cards.filter(function (x) { return cardId(x) === r.id; })[0]; if (!c) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'r4-chip'; b.textContent = r.name;
+      b.addEventListener('click', function () { gotoCard(c); });
+      chips.appendChild(b);
+    });
+    if (!chips.children.length) recentSec.style.display = 'none';
+  }
+  function recordRecent(c) {
+    var id = cardId(c);
+    recent = recent.filter(function (r) { return r.id !== id; });
+    recent.unshift({ id: id, name: cardName(c), ts: Date.now() });
+    recent = recent.slice(0, 6); store('hamodev-recent', recent); paintRecent();
+  }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (e.target.closest('button, a')) recordRecent(c);
+    });
+  });
+  paintRecent();
+
+  /* ---- 3) تنبيه تحديثات المفضلة محلياً ---- */
+  function verCmp(a, b) {
+    var pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) { var d = (pa[i] || 0) - (pb[i] || 0); if (d) return d; }
+    return 0;
+  }
+  function favIds() { var f = read('hamodev-favs', []); return Array.isArray(f) ? f : []; }
+  function checkFavUpdates() {
+    var saved = read('hamodev-fav-versions', {}); if (!saved || typeof saved !== 'object') saved = {};
+    var favs = favIds(), updates = [], changed = false;
+    favs.forEach(function (id) {
+      var c = cards.filter(function (x) { return cardId(x) === id; })[0]; if (!c) return;
+      var cur = cardVer(c); if (!cur) return;
+      if (!saved[id]) { saved[id] = cur; changed = true; }
+      else if (verCmp(cur, saved[id]) > 0) updates.push({ card: c, name: cardName(c), from: saved[id], to: cur, id: id });
+    });
+    Object.keys(saved).forEach(function (id) { if (favs.indexOf(id) === -1) { delete saved[id]; changed = true; } });
+    if (changed) store('hamodev-fav-versions', saved);
+    if (!updates.length) return;
+    var box = document.createElement('section'); box.className = 'r4-sec r4-alert'; box.setAttribute('role', 'status');
+    var h = document.createElement('h3'); h.textContent = '🔔 فيه تحديثات لمفضلتك'; box.appendChild(h);
+    var p = document.createElement('p');
+    p.textContent = 'قارنّا إصدارات مفضلتك المحفوظة على جهازك بإصدارات الكروت الحالية هنا في الصفحة — من غير إشعارات دفع ولا سيرفر:';
+    box.appendChild(p);
+    var row = document.createElement('div'); row.className = 'r4-chips';
+    updates.forEach(function (u) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'r4-chip';
+      b.textContent = u.name + ': ' + u.from + ' ← ' + u.to;
+      b.addEventListener('click', function () { gotoCard(u.card); });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'r4-btn'; ok.textContent = 'تمام، حدّث الإصدارات المحفوظة';
+    ok.addEventListener('click', function () {
+      updates.forEach(function (u) { saved[u.id] = u.to; });
+      store('hamodev-fav-versions', saved); box.remove();
+    });
+    box.appendChild(ok);
+    recentSec.parentNode.insertBefore(box, recentSec);
+  }
+  checkFavUpdates();
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.fav-btn')) setTimeout(checkFavUpdates, 80);
+  });
+
+  /* ---- 4) اختصارات لوحة مفاتيح موثقة ---- */
+  var keys = document.createElement('details'); keys.className = 'r4-sec r4-keys'; keys.id = 'r4Keys';
+  keys.innerHTML = '<summary>⌨️ اختصارات لوحة المفاتيح</summary><ul>' +
+    '<li><kbd>/</kbd> تركيز على البحث</li>' +
+    '<li><kbd>1</kbd> تبويب التطبيقات — <kbd>2</kbd> تبويب الألعاب</li>' +
+    '<li><kbd>f</kbd> فلتر المفضلة — <kbd>a</kbd> فلتر الكل</li>' +
+    '<li><kbd>d</kbd> تشغيل/قفل توفير البيانات</li>' +
+    '<li><kbd>?</kbd> فتح قائمة الاختصارات دي — <kbd>Esc</kbd> قفل الاقتراحات</li></ul>' +
+    '<p>الاختصارات بتقف لوحدها وانت بتكتب في البحث أو أي خانة.</p>';
+  recentSec.parentNode.insertBefore(keys, recentSec.nextSibling);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    var k = e.key;
+    if (k === '/') { e.preventDefault(); input.focus(); input.scrollIntoView({ block: 'center' }); }
+    else if (k === '1') { var t1 = document.getElementById('tab-apps'); if (t1) t1.click(); }
+    else if (k === '2') { var t2 = document.getElementById('tab-games'); if (t2) t2.click(); }
+    else if (k === 'f' || k === 'F') { var bf = document.querySelector('[data-filter="fav"]'); if (bf) bf.click(); }
+    else if (k === 'a' || k === 'A') { var ba = document.querySelector('[data-filter="all"]'); if (ba) ba.click(); }
+    else if (k === 'd' || k === 'D') { saverBtn.click(); }
+    else if (k === '?') { keys.open = true; keys.scrollIntoView({ block: 'center' }); }
+  });
 })();
 </script>
 </body>

@@ -147,11 +147,19 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 .h-anchor{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;margin-inline-start:4px;border-radius:12px;color:var(--accent);text-decoration:none;font-size:.72em;vertical-align:middle}
 .h-anchor:hover{background:var(--surface)}
 @media print{.deep-links,.h-anchor,.support-actions{display:none!important}.example-tag{background:#fff;color:#000;border:1px solid #999}}
+
+/* round 4: setup generator, channel templates, plan export */
+.gen-out{width:100%;min-height:340px;resize:vertical;line-height:1.9;text-align:right}
+.gen-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.gen-actions .btn{margin:0}
+.tpl-pre{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.94em;line-height:1.9;margin:10px 0}
+.gen-name{margin:14px 0}
+@media print{.gen-actions,.gen-opts{display:none!important}.gen-out{min-height:0}}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#plan">خطة الإعداد</a><a href="#faq">الأسئلة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">الأسئلة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -416,6 +424,91 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <p style="text-align:center;color:var(--muted)">قائمة التحقق دي بتتحفظ على جهازك بس (localStorage) عشان ترجع تكمل من مكان ما وقفت، ومفيش حاجة بتتبعت لأي مكان.</p>
 </section>
 
+<section id="generator" aria-labelledby="generator-h" class="reveal">
+<h2 id="generator-h">مولّد خطة إعداد سيرفرك 🧭<a class="h-anchor" href="#generator" aria-label="رابط مباشر لقسم مولّد خطة الإعداد" title="رابط مباشر لقسم مولّد خطة الإعداد">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">اختار نوع سيرفرك والمميزات اللي عايزها من سند، وهنولّد لك خطة إعداد مخصصة من محتوى الصفحة دي بس — من غير أوامر أو مميزات مخترعة. كل ده بيحصل في متصفحك بس: مفيش حاجة بتتبعت أو بتتحفظ في أي مكان.</p>
+<div class="panel">
+<div class="gen-opts">
+<p style="margin:0 0 8px"><strong>1) نوع السيرفر</strong></p>
+<div class="perm-grid" role="radiogroup" aria-label="نوع السيرفر">
+<label class="perm-opt"><input type="radio" name="gen-type" value="gaming" checked><span><strong>🎮 سيرفر ألعاب</strong><br>صحاب بيلعبوا ويسهروا، والموسيقى والإدارة ماشية</span></label>
+<label class="perm-opt"><input type="radio" name="gen-type" value="community"><span><strong>💬 سيرفر مجتمع</strong><br>مجتمع عربي بيكبر، وترحيب وإدارة واضحة بالعربي</span></label>
+<label class="perm-opt"><input type="radio" name="gen-type" value="study"><span><strong>📚 سيرفر دراسة</strong><br>مجموعة بتذاكر، ومساعد يرد وموسيقى هادية</span></label>
+</div>
+<p style="margin:14px 0 8px"><strong>2) المميزات اللي عايزها من سند</strong></p>
+<div class="perm-grid" role="group" aria-label="المميزات المطلوبة">
+<label class="perm-opt"><input type="checkbox" class="gen-feat" value="music" checked><span><strong>🎧 موسيقى</strong><br>تشغيل وتكملة بالمشابه في الرومات الصوتية</span></label>
+<label class="perm-opt"><input type="checkbox" class="gen-feat" value="ai" checked><span><strong>🤖 ذكاء اصطناعي</strong><br>قناة 🤖-ai بـ <code>/ai setup</code></span></label>
+<label class="perm-opt"><input type="checkbox" class="gen-feat" value="admin"><span><strong>🛡️ إدارة وحماية</strong><br>قفل قنوات وتنظيم السيرفر بالعربي</span></label>
+<label class="perm-opt"><input type="checkbox" class="gen-feat" value="welcome"><span><strong>👋 ترحيب ومستويات</strong><br>ترحيب بالجدد وXP ومستويات</span></label>
+</div>
+<div class="field gen-name"><label for="gen-name">اسم سيرفرك (اختياري، بيظهر في عنوان الخطة بس)</label><input type="text" id="gen-name" placeholder="مثال: سيرفر الصحاب" maxlength="60" autocomplete="off"></div>
+</div>
+<div class="field"><label for="gen-out">خطتك المخصصة</label><textarea id="gen-out" class="gen-out" readonly rows="16"></textarea></div>
+<div class="gen-actions">
+<button type="button" class="btn" id="gen-download">⬇️ نزّل الخطة ملف نصي</button>
+<button type="button" class="btn alt" id="gen-copy">انسخ الخطة</button>
+</div>
+<p class="status" id="gen-status" role="status" aria-live="polite"></p>
+<div class="warn">
+<p style="margin:0"><strong>بصراحة:</strong> زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية. الخطة المولّدة وحاسبة الصلاحيات اللي فوق بيوضحوا الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p>
+</div>
+</div>
+
+<h3 style="text-align:center;color:var(--accent);margin-top:34px">قوالب قنوات مقترحة 🗂️</h3>
+<p style="text-align:center;color:var(--muted)">قوالب مقترحة لتنظيم أسماء وترتيب القنوات بس — بتنشئها بنفسك يدويًا في ديسكورد، وسند مش بينشئها لك (الاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بـ <code>/ai setup</code>). انسخ القالب اللي يناسبك وعدّله على ذوقك، وهو بيظهر كمان جوه خطتك المولّدة فوق حسب نوع سيرفرك.</p>
+<div class="grid">
+<article class="card"><span class="example-tag">قالب مقترح</span><h3>🎮 قالب سيرفر ألعاب</h3><pre class="tpl-pre">📢 الأساسيات
+#إعلانات
+#ترحيب
+
+💬 الدردشة والأوامر
+#دردشة-عامة
+#أوامر-البوت
+#🤖-ai (تتجهز بأمر /ai setup)
+
+🎮 اللعب
+#تنسيق-اللعب
+#لقطات-ولحظات
+
+🔊 رومات صوتية
+روم-لعب
+روم-موسيقى</pre><button type="button" class="copy-btn" data-template="gaming">انسخ القالب</button></article>
+<article class="card"><span class="example-tag">قالب مقترح</span><h3>💬 قالب سيرفر مجتمع</h3><pre class="tpl-pre">📢 الأساسيات
+#إعلانات
+#ترحيب
+
+💬 الدردشة والأوامر
+#دردشة-عامة
+#أوامر-البوت
+#🤖-ai (تتجهز بأمر /ai setup)
+
+🌙 المجتمع
+#اقتراحات-الأعضاء
+#مناسبات-وإعلانات-الأعضاء
+
+🔊 رومات صوتية
+سهرة-صوتية
+روم-موسيقى</pre><button type="button" class="copy-btn" data-template="community">انسخ القالب</button></article>
+<article class="card"><span class="example-tag">قالب مقترح</span><h3>📚 قالب سيرفر دراسة</h3><pre class="tpl-pre">📢 الأساسيات
+#إعلانات
+#ترحيب
+
+📚 المذاكرة والأوامر
+#أسئلة-المذاكرة
+#أوامر-البوت
+#🤖-ai (تتجهز بأمر /ai setup)
+
+🗓️ التنظيم
+#مواعيد-وتنبيهات
+#مصادر-وملخصات
+
+🔊 رومات صوتية
+مذاكرة-هادية
+موسيقى-تركيز</pre><button type="button" class="copy-btn" data-template="study">انسخ القالب</button></article>
+</div>
+</section>
+
 <section aria-labelledby="game-h" class="reveal"><h2 id="game-h">👻 لعبة بيت مهجور</h2><p>لعبة رعب 3D من منظور الشخص الأول من تطوير HAMO Dev: استكشف بيتًا مهجورًا من طابقين بكشافك، اجمع 5 مفاتيح واهرب قبل أن تمسكك ليلى. التحكم: WASD والماوس، Shift للجري، E للتفاعل، F للكشاف. للويندوز، حوالي 100MB.</p><p><a class="btn" href="https://github.com/sanad-dev-bot/sanad-dev-bot.github.io/releases/download/haunted-house-v1/HauntedHouse3D.exe">⬇️ حمّل اللعبة مجانًا</a></p></section>
 
 <section id="faq" aria-labelledby="faq-h" class="reveal"><h2 id="faq-h">أسئلة شائعة ❓<a class="h-anchor" href="#faq" aria-label="رابط مباشر لقسم أسئلة شائعة" title="رابط مباشر لقسم أسئلة شائعة">🔗</a></h2>
@@ -451,6 +544,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🧭 مولّد إعداد وقوالب وتصدير</h3><p>الجولة الرابعة لصفحة سند: مولّد خطة إعداد مخصصة حسب نوع سيرفرك والمميزات اللي تختارها، وقوالب قنوات مقترحة لألعاب ومجتمع ودراسة قابلة للنسخ، وتنزيل خطتك كملف نصي أو نسخها — كل ده من متصفحك بس ومن محتوى الصفحة الموجود.</p></div>
 <div class="card"><h3>🌙 هوية ليلية دافية</h3><p>الصفحة بقت بهوية ليلية دافية وبانر مرسوم بالكود خفيف، فبتفتح أسرع بكتير من غير صور تقيلة.</p></div>
 <div class="card"><h3>📜 مستكشف أوامر أغنى</h3><p>بحث بالعربي والإنجليزي، تصنيفات بعدّادات، مثال استخدام لكل أمر، ونسخ بضغطة واحدة — وزر <code>/</code> بيوصلك للبحث بسرعة.</p></div>
 <div class="card"><h3>🚀 خطوات تشغيل بتقدّم</h3><p>رحلة إضافة وتشغيل من 3 خطوات بشريط تقدّم بيتحفظ على جهازك، عشان تعرف وصلت لفين.</p></div>
@@ -489,7 +583,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#plan">خطة الإعداد</a><a href="#faq">أسئلة شائعة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#try">جرّب الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">أسئلة شائعة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -737,6 +831,82 @@ function applyReading(){
 }
 readingBtn.addEventListener("click",function(){prefs.reading=prefs.reading==="1"?"0":"1";applyReading();save();});
 applyReading();
+
+/* round 4: setup plan generator + channel templates + export (page content only, browser only) */
+var genTemplates={"gaming": "📢 الأساسيات\n#إعلانات\n#ترحيب\n\n💬 الدردشة والأوامر\n#دردشة-عامة\n#أوامر-البوت\n#🤖-ai (تتجهز بأمر /ai setup)\n\n🎮 اللعب\n#تنسيق-اللعب\n#لقطات-ولحظات\n\n🔊 رومات صوتية\nروم-لعب\nروم-موسيقى", "community": "📢 الأساسيات\n#إعلانات\n#ترحيب\n\n💬 الدردشة والأوامر\n#دردشة-عامة\n#أوامر-البوت\n#🤖-ai (تتجهز بأمر /ai setup)\n\n🌙 المجتمع\n#اقتراحات-الأعضاء\n#مناسبات-وإعلانات-الأعضاء\n\n🔊 رومات صوتية\nسهرة-صوتية\nروم-موسيقى", "study": "📢 الأساسيات\n#إعلانات\n#ترحيب\n\n📚 المذاكرة والأوامر\n#أسئلة-المذاكرة\n#أوامر-البوت\n#🤖-ai (تتجهز بأمر /ai setup)\n\n🗓️ التنظيم\n#مواعيد-وتنبيهات\n#مصادر-وملخصات\n\n🔊 رومات صوتية\nمذاكرة-هادية\nموسيقى-تركيز"};
+var genTypes={
+ gaming:{label:"🎮 سيرفر ألعاب",tip:"ركّز على إن الموسيقى تكمل بالمشابه طول السهرة من غير ما حد يسيب اللعب، وإن قناة الدردشة تتقفل بسرعة لو ولّعت سبام وقت ماتش."},
+ community:{label:"💬 سيرفر مجتمع",tip:"ركّز على الترحيب بالناس الجداد في مكانهم، وعلى إدارة واضحة بالعربي عشان المجتمع يكبر من غير فوضى."},
+ study:{label:"📚 سيرفر دراسة",tip:"ركّز على إن أي عضو يقدر يسأل في قناة AI ويترد عليه، وإن الموسيقى الهادية تكمل بالمشابه وانت مركز في المذاكرة."}
+};
+var genSteps={
+ music:"الموسيقى: ادخل روم صوتية واكتب «شغل» واسم أغنية أو مغني في قناة أوامر البوتات، وسيب سند يكمل لوحده بأغاني شبه اللي اخترتها. عايز اللي بعدها؟ اكتب «التالي»، وعايز تقفل؟ «وقف». والتحكم الكامل (إيقاف مؤقت، تكرار، صوت، قائمة الانتظار، خلط) من /play و/music. لو سند دخل الروم وسكت، اتأكد إن صلاحية Speak مفعّلة لروله في الروم.",
+ ai:"الذكاء الاصطناعي: صاحب السيرفر يكتب /ai setup مرة واحدة، فتتجهز قناة 🤖-ai تلقائيًا. القناة بترد على كل الأعضاء، لكن تنفيذ الأوامر والإجراءات الحساسة لصاحب السيرفر بس، وبأمان وتأكيد.",
+ admin:"الإدارة والحماية بالعربي: جرّب /channel lock في قناة تجريبية الأول عشان تتأكد إن رول سند وصلاحياته مظبوطين قبل ما تحتاجها وقت سبام حقيقي. افتكر حدود الرولات: سند ما يقدرش يلمس روله هو، ولا أي رول أعلى منه، ولا صاحب السيرفر — دي حدود ديسكورد نفسه لأي بوت، فحط رول سند فوق الرولات اللي عايزه يتحكم فيها.",
+ welcome:"الترحيب والمستويات: حدد قناة الترحيب بـ /welcome set-channel عشان كل عضو جديد يتلقى ترحيب في مكانه، ونظام XP والمستويات بيكافئ النشيطين تلقائيًا، وكل عضو يشوف مستواه ونقاطه بـ /level rank."
+};
+var genOut=document.getElementById("gen-out"),genStatus=document.getElementById("gen-status"),genName=document.getElementById("gen-name");
+function genPlanText(){
+ var typeEl=document.querySelector('input[name="gen-type"]:checked');
+ var type=typeEl?typeEl.value:"gaming";
+ var feats=[].slice.call(document.querySelectorAll(".gen-feat:checked")).map(function(c){return c.value;});
+ var name=(genName.value||"").trim();
+ var lines=[];
+ lines.push("خطة إعداد سند"+(name?" — "+name:"")+" 🧭");
+ lines.push("اتولدت من صفحة سند بناءً على اختياراتك، ومن محتوى الصفحة الموجود بس.");
+ lines.push("");
+ lines.push("نوع السيرفر: "+genTypes[type].label);
+ lines.push("المميزات المطلوبة: "+(feats.length?feats.map(function(k){return permData[k].t;}).join("، "):"لسه ما اخترتش"));
+ lines.push("");
+ if(!feats.length){
+  lines.push("علّم على ميزة واحدة على الأقل من اللي فوق عشان خطتك تتولد كاملة.");
+  return lines.join("\n");
+ }
+ lines.push("قبل ما تبدأ:");
+ lines.push("- لازم يكون عندك صلاحية إدارة السيرفر (Manage Server) عشان تضيف أي بوت، وده شرط من ديسكورد نفسه. لو مش معاك، ابعت رابط صفحة سند لصاحب السيرفر وهو يضيفه.");
+ lines.push("- بصراحة: زر «ضيف سند لسيرفرك» في صفحة سند بيطلب صلاحية Administrator حاليًا، ودي أوسع صلاحية. الخطة دي بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك.");
+ lines.push("");
+ lines.push("الخطوات:");
+ var n=1;
+ lines.push(n++ +") ضيف سند من زر «ضيف سند لسيرفرك» في أول صفحة سند، اختار السيرفر، ووافق على الصلاحيات. بعد الإضافة راجع رول سند وحطه فوق الرولات اللي عايزه يتحكم فيها.");
+ feats.forEach(function(k){lines.push(n++ +") "+genSteps[k]);});
+ lines.push(n++ +") اكتب /help جوه سيرفرك عشان تشوف كل أوامر سند بالعربي، وعرّف أعضاءك بالمميزات اللي فعّلتها عشان محدش يتوه.");
+ lines.push(n++ +") بعد أول أسبوع راجع اللي اشتغل واللي وقف، وقلل صلاحيات رول سند للحد الأدنى اللي تحتاجه فعليًا بدل ما تسيبه على أوسع صلاحية. قسم «حاسبة الصلاحيات» في صفحة سند بيوضح الحد الأدنى لكل ميزة.");
+ lines.push("");
+ lines.push("تركيز نوع سيرفرك:");
+ lines.push("- "+genTypes[type].tip);
+ lines.push("");
+ lines.push("الحد الأدنى للصلاحيات (إرشادي، من حاسبة الصلاحيات في صفحة سند):");
+ feats.forEach(function(k){
+  lines.push(permData[k].t+":");
+  permData[k].items.forEach(function(i){lines.push("- "+i);});
+ });
+ lines.push("ملحوظة صادقة: دي مش قائمة رسمية من البوت، دي الصلاحيات الطبيعية لكل ميزة في ديسكورد. ولو ميزة وقفت، راجع صلاحية القناة نفسها ومكان رول سند قبل أي حاجة.");
+ lines.push("");
+ lines.push("قالب قنوات مقترح لنوع سيرفرك (قالب مقترح للتنظيم بس، بتنشئه بنفسك يدويًا في ديسكورد وتعدّله على ذوقك؛ سند مش بينشئه لك، والاستثناء الوحيد قناة 🤖-ai اللي بتتجهز بـ /ai setup لو فعّلت الذكاء الاصطناعي):");
+ lines.push(genTemplates[type]);
+ lines.push("");
+ lines.push("مميزات سند النادرة: موسيقى بتكمل بالمشابه، وذكاء اصطناعي بـ /ai setup يرد على الكل وتنفيذ الأوامر لصاحب السيرفر بس، وإدارة وحماية بالعربي. المطور: محمد أسامة — Hamo Dev.");
+ return lines.join("\n");
+}
+function renderGen(){genOut.value=genPlanText();}
+document.querySelectorAll('input[name="gen-type"],.gen-feat').forEach(function(el){el.addEventListener("change",function(){renderGen();genStatus.textContent="اتحدّثت خطتك حسب اختياراتك ✅";});});
+genName.addEventListener("input",renderGen);
+renderGen();
+document.getElementById("gen-copy").addEventListener("click",function(){copyText(genOut.value,genStatus,"اتنسخت خطتك ✅ الصقها في أي مكان يعجبك.");});
+document.getElementById("gen-download").addEventListener("click",function(){
+ try{
+  var blob=new Blob(["\ufeff"+genOut.value],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download="sanad-setup-plan.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  genStatus.textContent="نزلت خطتك كملف نصي (sanad-setup-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.";
+ }catch(e){genStatus.textContent="التنزيل ما اشتغلش هنا، انسخ الخطة بزر «انسخ الخطة» والصقها في ملف عندك.";}
+});
+document.querySelectorAll("[data-template]").forEach(function(b){
+ b.addEventListener("click",function(){copyText(genTemplates[b.dataset.template],genStatus,"اتنسخ القالب المقترح ✅ أنشئ القنوات بنفسك في ديسكورد وعدّلها على ذوقك.");});
+});
 
 /* first-visit tour */
 var steps=[

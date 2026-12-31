@@ -190,11 +190,19 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 .rec-card ul{margin:8px 0;padding-inline-start:22px}
 .rec-card li{margin:6px 0;overflow-wrap:anywhere}
 @media print{.tpl-actions{display:none!important}}
+/* round9: server events planner + management tips */
+.evt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+.evt-focus{color:var(--muted);overflow-wrap:anywhere}
+.evt-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.tip-search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.tip-search .field{flex:1 1 200px}
+.tip-card p{overflow-wrap:anywhere}
+@media print{.evt-actions,.tip-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع</a><a href="#events-planner">مخطط الفعاليات</a><a href="#server-tips">نصائح الإدارة</a><a href="#faq">الأسئلة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -868,6 +876,62 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 </div>
 </section>
 
+<section id="events-planner" aria-labelledby="events-planner-h" class="reveal">
+<h2 id="events-planner-h">مخطط فعاليات سيرفرك 🎉<a class="h-anchor" href="#events-planner" aria-label="رابط مباشر لقسم مخطط فعاليات السيرفر" title="رابط مباشر لقسم مخطط فعاليات السيرفر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><strong>أداة تخطيط توضيحية في الصفحة دي بس</strong> — مش ميزة جدولة جوه البوت، وسند مش بينظّم الفعاليات لوحده. إنت اللي بتعلن وبتنفّذ، والمخطط بيساعدك ترتّب أسبوع فعاليات بأمثلة جاهزة مبنية بس على المميزات المكتوبة أصلًا في الصفحة: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات مخترعة، ومفيش وعد بحضور أو نمو — اللي يحصل فعليًا بيتوقف على نشاط أعضائك.</p>
+<div class="panel">
+<p style="margin:0"><strong>نوع سيرفرك</strong> — بيغيّر تركيز كل فعالية تحت، واختيارك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان.</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط الفعاليات">
+<label><input type="radio" name="evt-type" value="games" checked> 🎮 سيرفر ألعاب</label>
+<label><input type="radio" name="evt-type" value="community"> 💬 سيرفر مجتمع</label>
+<label><input type="radio" name="evt-type" value="study"> 📚 سيرفر دراسة</label>
+<label><input type="radio" name="evt-type" value="small"> 🏠 سيرفر صحاب صغير</label>
+</div>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="evt-progress-label">تقدّم مخطط الفعاليات: 0 من 14 خطوة</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم مخطط فعاليات السيرفر" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="evt-progress"><div class="progress-fill" id="evt-progress-fill"></div></div>
+<p class="status" id="evt-status" role="status" aria-live="polite"></p>
+</div>
+<div class="evt-grid">
+<div class="card plan-card step-card"><p class="plan-when">اليوم 1 — 🎧 ليلة موسيقى</p><h3>سهرة موسيقى بتكمل لوحدها</h3><p>ادخل روم صوتية واكتب <code>شغل</code> واسم مغني أو أغنية مرة واحدة، وسيب سند يكمل بأغاني شبهها طول السهرة. لو أغنية ما عجبتش حد اكتب <code>التالي</code>، وللتحكم الكامل استخدم <code>/play</code> و<code>/music</code>. اتأكد الأول إن <code>Connect</code> و<code>Speak</code> مفعّلين لرول سند في الروم.</p><p class="evt-focus" data-evt-focus="1"></p><label class="step-check"><input type="checkbox" class="evt-task"> أعلنت عن ليلة الموسيقى وميعادها</label><label class="step-check"><input type="checkbox" class="evt-task"> نفّذت السهرة والموسيقى كملت بالمشابه</label></div>
+<div class="card plan-card step-card"><p class="plan-when">اليوم 2 — ❓ ليلة أسئلة</p><h3>أسئلة منك وإجابات من الأعضاء</h3><p>إنت اللي بتجهّز الأسئلة وبتدير الليلة بنفسك في قناة الدردشة — الصفحة ما بتقولش إن سند بيدير مسابقات. دور سند اللي مكتوب هنا: قناة 🤖-ai بـ <code>/ai setup</code> ترد على أسئلة الأعضاء قبل الليلة وبعدها، وكل عضو يقدر يشوف مستواه ونقاطه بـ <code>/level rank</code>، و<code>/help</code> يعرض كل الأوامر بالعربي لأي حد تايه.</p><p class="evt-focus" data-evt-focus="2"></p><label class="step-check"><input type="checkbox" class="evt-task"> جهّزت الأسئلة وأعلنت عن الليلة</label><label class="step-check"><input type="checkbox" class="evt-task"> نفّذت ليلة الأسئلة بنفسي</label></div>
+<div class="card plan-card step-card"><p class="plan-when">اليوم 3 — 📚 جلسة مذاكرة أو تركيز</p><h3>هدوء ومساعدة عند السؤال</h3><p>جلسة تركيز بتديرها إنت: موسيقى هادية بـ <code>شغل</code> تكمل بالمشابه وانت مركز، وأي عضو يسأل في قناة 🤖-ai وسند يرد عليه — تنفيذ الأوامر من القناة لصاحب السيرفر بس. وقت التركيز أو الامتحانات، <code>/channel lock</code> يقفل قناة الدردشة ويقلل التشتيت لحد ما تفتحها تاني.</p><p class="evt-focus" data-evt-focus="3"></p><label class="step-check"><input type="checkbox" class="evt-task"> أعلنت عن جلسة التركيز وميعادها</label><label class="step-check"><input type="checkbox" class="evt-task"> نفّذت الجلسة بهدوء</label></div>
+<div class="card plan-card step-card"><p class="plan-when">اليوم 4 — 🎬 ليلة فيلم أو مسلسل</p><h3>مشاهدة بتديرها إنت وسند حواليها</h3><p>المشاهدة نفسها تنظيمك إنت مع أعضائك — الصفحة ما بتقولش إن سند بيعرض أفلام. اللي يقدر يساعد بيه من مميزاته المكتوبة: موسيقى قبل الليلة وبعدها بـ <code>شغل</code> تكمل بالمشابه، وقناة 🤖-ai ترد على أسئلة الأعضاء، ولو قناة ولّعت سبام وقت المشاهدة <code>/channel lock</code> يقفلها لحد ما تهدى.</p><p class="evt-focus" data-evt-focus="4"></p><label class="step-check"><input type="checkbox" class="evt-task"> اخترت الفيلم أو الحلقة وأعلنت عنها</label><label class="step-check"><input type="checkbox" class="evt-task"> نفّذت ليلة المشاهدة بنفسي</label></div>
+<div class="card plan-card step-card"><p class="plan-when">اليوم 5 — 👋 ليلة ترحيب بالجدد</p><h3>عرّف الجدد على السيرفر وسند</h3><p>اتأكد إن قناة الترحيب محددة بـ <code>/welcome set-channel</code> عشان كل عضو جديد يتلقى ترحيب في مكانه، واكتب بوست تعريف صغير: إزاي يشغّلوا موسيقى بـ <code>شغل</code> من روم صوتية، وفين قناة 🤖-ai، وإن <code>/help</code> بيعرض كل الأوامر بالعربي.</p><p class="evt-focus" data-evt-focus="5"></p><label class="step-check"><input type="checkbox" class="evt-task"> راجعت قناة الترحيب وكتبت بوست التعريف</label><label class="step-check"><input type="checkbox" class="evt-task"> رحّبت بالجدد وعرّفتهم على سند</label></div>
+<div class="card plan-card step-card"><p class="plan-when">اليوم 6 — 🤖 ليلة أسئلة للذكاء الاصطناعي</p><h3>كل واحد يسأل في قناة 🤖-ai</h3><p>شجّع الأعضاء يسألوا في قناة 🤖-ai اللي اتجهزت بـ <code>/ai setup</code> من صاحب السيرفر مرة واحدة: القناة ترد على كل الأعضاء، وتنفيذ الأوامر من خلالها لصاحب السيرفر بس وبأمان وتأكيد قبل الإجراءات الحساسة. كده محدش يقدر ينفّذ أوامر على السيرفر من ورا صاحبه.</p><p class="evt-focus" data-evt-focus="6"></p><label class="step-check"><input type="checkbox" class="evt-task"> أعلنت عن ليلة الأسئلة في قناة AI</label><label class="step-check"><input type="checkbox" class="evt-task"> الأعضاء سألوا وسند رد عليهم</label></div>
+<div class="card plan-card step-card"><p class="plan-when">اليوم 7 — 📈 مراجعة الأسبوع والمستويات</p><h3>بص على اللي اشتغل وظبط اللي وقف</h3><p>كل عضو يشوف مستواه ونقاطه بـ <code>/level rank</code> في نظام XP والمستويات اللي بيكافئ النشيطين. وراجع أسبوعك بصراحة: الموسيقى كملت بالمشابه؟ قناة AI ردت؟ الترحيب وصل للجدد؟ أي حاجة وقفت، راجع صلاحية القناة ومكان رول سند الأول، وارجع لـ<a href="#perms">حاسبة الصلاحيات</a> وخلّي رول سند على الحد الأدنى للميزات اللي بتستخدمها فعلًا.</p><p class="evt-focus" data-evt-focus="7"></p><label class="step-check"><input type="checkbox" class="evt-task"> راجعت فعاليات الأسبوع واللي وقف فيها</label><label class="step-check"><input type="checkbox" class="evt-task"> ظبطت صلاحيات سند على الحد الأدنى لاحتياجي</label></div>
+</div>
+<div class="evt-actions">
+<button type="button" class="btn" id="evt-download">⬇️ نزّل مخطط الفعاليات ملف نصي</button>
+<button type="button" class="btn alt" id="evt-copy">انسخ مخطط الفعاليات</button>
+<button type="button" class="btn alt" id="evt-reset">ابدأ المخطط من الأول</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية. المخطط ده وحاسبة الصلاحيات بيوضحوا الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p></div>
+</div>
+</section>
+
+<section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
+<h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
+<div class="tip-search">
+<div class="field"><label for="tip-q">ابحث في النصائح بالعربي</label><input type="search" id="tip-q" placeholder="مثال: رول، صلاحيات، ترحيب، مستويات، سبام…" autocomplete="off"></div>
+<button type="button" class="btn alt" id="tip-clear">امسح البحث</button>
+</div>
+<p class="status" id="tip-status" role="status" aria-live="polite"></p>
+<div class="grid" id="tip-grid">
+<div class="card tip-card"><h3>🪜 رتّب رول سند فوق اللي هيتحكم فيهم</h3><p>حط رول سند فوق رولات الأعضاء اللي عايزه يديرهم من إعدادات رولات السيرفر. وافتكر حدوده بصراحة: سند ما يقدرش يلمس روله هو، ولا أي رول أعلى منه، ولا صاحب السيرفر — دي حدود ديسكورد نفسه لأي بوت. فلو أمر إدارة ما اشتغلش على عضو معين، راجع ترتيب الرولات الأول قبل ما تظن إن البوت عطلان.</p></div>
+<div class="card tip-card"><h3>🔐 قلّل الصلاحيات للحد الأدنى</h3><p>بصراحة: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، وهي أوسع صلاحية. بعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد الأدنى اللي كل ميزة محتاجاه فعلًا — <a href="#perms">حاسبة الصلاحيات</a> في الصفحة دي بتوضح الحد الأدنى لكل ميزة، مع التأكد إن <code>Speak</code> مفعّلة لو هتستخدم الموسيقى.</p></div>
+<div class="card tip-card"><h3>👋 حدّد قناة ترحيب واحدة واضحة</h3><p>استخدم <code>/welcome set-channel</code> واختار قناة الترحيب عشان كل عضو جديد يتلقى ترحيب في مكانه بدل ما يضيع وسط الدردشة. واكتب بوست تعريف صغير في السيرفر: إزاي يشغّلوا موسيقى بـ <code>شغل</code>، وفين قناة 🤖-ai، وإن <code>/help</code> بيعرض كل الأوامر بالعربي — كده محدش هيتوه.</p></div>
+<div class="card tip-card"><h3>📈 خلّي المستويات تشجع من غير ضغط</h3><p>نظام XP والمستويات والرتب التلقائية بيكافئ النشيطين، وكل عضو يقدر يشوف مستواه ونقاطه بـ <code>/level rank</code>. شجّع الأعضاء يجربوه بنفسهم، وما تعدش حد بنتائج معينة: النشاط الحقيقي بييجي من أعضائك، والمستويات وسيلة تشجيع مش وعد بنمو السيرفر.</p></div>
+<div class="card tip-card"><h3>🧘 إدارة هادية: اقفل الأول وبعدين قرّر</h3><p>وقت سبام أو خناقة ولّعت، <code>/channel lock</code> يقفل القناة الحالية ويمنع الكتابة فيها لحد ما تهدى، وبعدين تفتحها وتقرّر على رواقة. جرّب القفل والفتح الأول في قناة تجريبية بس عشان تتأكد إن رول سند وصلاحياته مظبوطين قبل سبام حقيقي — الإدارة بالعربي موجودة، والهدوء بيخليها تشتغل صح.</p></div>
+<div class="card tip-card"><h3>🎧 الموسيقى ساكتة؟ راجع الروم قبل الأمر</h3><p>ادخل روم صوتية الأول وبعدين اكتب <code>شغل</code> واسم الأغنية أو المغني في قناة الأوامر، وسيب سند يكمل بالمشابه. لو دخل وسكت، غالبًا صلاحية <code>Speak</code> مش مفعّلة لرول سند في الروم دي — فعّلها يدويًا من إعدادات الروم أو الرول، واتأكد كمان من <code>Connect</code>.</p></div>
+<div class="card tip-card"><h3>🤖 قناة AI للكل، والأوامر لصاحب السيرفر بس</h3><p>قناة 🤖-ai بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر مرة واحدة، وترد على كل الأعضاء، لكن تنفيذ الأوامر من خلالها لصاحب السيرفر بس عشان الأمان، وبأمان وتأكيد قبل الإجراءات الحساسة. لو القناة ما اتجهزتش، اتأكد إن اللي كتب الأمر هو صاحب السيرفر نفسه وإن سند يقدر يدير القنوات (<code>Manage Channels</code>).</p></div>
+<div class="card tip-card"><h3>📜 علّم أعضاءك <code>/help</code> بدل ما تشرح كل مرة</h3><p><code>/help</code> يعرض كل الأوامر بالعربي جوه السيرفر، فأي عضو يقدر يشوف الصيغة الصح بنفسه. ولو أمر ما اشتغلش، راجع بالترتيب: سند موجود في السيرفر؟ عنده صلاحية يشوف القناة ويرد فيها؟ روله فوق الرولات اللي بيتحكم فيها؟ وفي الموسيقى إنت داخل روم صوتية و<code>Speak</code> مفعّلة؟</p></div>
+<div class="card tip-card"><h3>🛡️ ما تبعتش أسرارك لأي حد</h3><p>متّبعتش أبدًا كلمة سرك أو توكن أي بوت لأي حد — المطوّر مش هيطلبهم منك. وافتكر إن إضافة أي بوت محتاجة صلاحية إدارة السيرفر (<code>Manage Server</code>) عندك، وده شرط من ديسكورد نفسه. تفضيلات الصفحة دي وخططها بتتحفظ على جهازك بس، ومفيش تتبع أو إرسال لبياناتك منها.</p></div>
+</div>
+<p id="tip-empty" hidden style="text-align:center;color:var(--muted)">مفيش نصيحة مطابقة لبحثك هنا. جرّب كلمة أقصر زي «رول» أو «ترحيب» أو «سبام»، أو امسح البحث عشان تشوف كل النصائح.</p>
+</section>
+
 <section id="faq" aria-labelledby="faq-h" class="reveal"><h2 id="faq-h">أسئلة شائعة ❓<a class="h-anchor" href="#faq" aria-label="رابط مباشر لقسم أسئلة شائعة" title="رابط مباشر لقسم أسئلة شائعة">🔗</a></h2>
 <details><summary>سند مجاني؟</summary><p>أيوه، تقدر تضيفه لسيرفرك وتستخدم الموسيقى والذكاء الاصطناعي وكل الأنظمة مجانًا.</p></details>
 <details><summary>إزاي أشغّل موسيقى؟</summary><p>ادخل روم صوتية واكتب في قناة أوامر البوتات: شغل واسم الأغنية أو المغني، وسند هيكمل بأغاني شبهها لوحده.</p></details>
@@ -926,6 +990,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🎉 مخطط فعاليات ونصائح إدارة</h3><p>الجولة التاسعة لصفحة سند: مخطط فعاليات أسبوعي توضيحي — ليلة موسيقى وأسئلة وفيلم أو مسلسل وجلسة مذاكرة وترحيب بالجدد — حسب نوع سيرفرك، بقائمة تحقق محفوظة على جهازك ونسخ أو تنزيل للخطة، موسوم بوضوح إنه أداة تخطيط في الصفحة وإنت اللي بتنفّذ الفعاليات، وقسم نصائح إدارة سيرفر عملية ببحث عربي فوري — كل ده من محتوى الصفحة الموجود بس، من غير أوامر أو مميزات مخترعة، ومع صراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🗂️ قوالب سيرفر كاملة وإعدادات مقترحة</h3><p>الجولة الثامنة لصفحة سند: مكتبة قوالب سيرفر كاملة قابلة للنسخ والتنزيل — ألعاب ومجتمع ودراسة وسيرفر صحاب صغير — فيها اقتراحات قنوات ورولز وأول أوامر، موسومة بوضوح إنك بتنشئها بنفسك يدويًا في ديسكورد وسند مش بينشئها لك ما عدا قناة 🤖-ai بـ <code>/ai setup</code>، وقسم إعدادات مقترحة لكل نوع سيرفر (موسيقى وذكاء اصطناعي وإدارة وترحيب ومستويات) من محتوى الصفحة الموجود بس، مع صراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🗓️ مخطط أسبوع أول وأسئلة متقدمة</h3><p>الجولة السابعة لصفحة سند: مخطط أسبوع أول تفاعلي يوم بيوم قابل للتخصيص حسب نوع السيرفر، بمهام محفوظة على جهازك وتقدّم وتصدير أو نسخ للخطة، وقسم أسئلة متقدمة صادقة عن الصلاحيات والرولات والصوت والخصوصية وحدود البوت مع بحث فوري — كل ده من محتوى الصفحة الموجود بس وبصراحة أن زر الإضافة يطلب Administrator والحاسبة توضح الحد الأدنى. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>🎯 اختبار أوامر وقصص توضيحية</h3><p>الجولة السادسة لصفحة سند: اختبار أوامر تفاعلي كلعبة تعليمية بمواقف واختيارات من الأوامر الموجودة أصلًا في الصفحة بس، مع شرح فوري ونتيجة وإعادة، وقصص استخدام توضيحية موسومة صراحة إنها مش سيرفرات حقيقية ولا شهادات مستخدمين. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -969,7 +1034,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -1531,6 +1596,106 @@ document.querySelectorAll("[data-server-template-copy]").forEach(function(b){
  b.addEventListener("click",function(){copyTpl(b.dataset.serverTemplateCopy);});});
 document.querySelectorAll("[data-server-template-export]").forEach(function(b){
  b.addEventListener("click",function(){exportTpl(b.dataset.serverTemplateExport);});});
+})();
+</script>
+<script>
+/* round9: server events planner + management tips search (page content only, browser only) */
+(function(){
+"use strict";
+var KEY="sanad-events-planner-v1";
+var status=document.getElementById("evt-status");
+var boxes=Array.prototype.slice.call(document.querySelectorAll(".evt-task"));
+var radios=Array.prototype.slice.call(document.querySelectorAll('input[name="evt-type"]'));
+if(!status||!boxes.length||!radios.length)return;
+var focus={
+ games:["تركيز ألعاب: سهرة بعد الماتشات، والموسيقى تكمل بالمشابه وانتوا بتلعبوا.","تركيز ألعاب: أسئلة عن ألعابكم المفضلة بتجهزها إنت، والأعضاء يجاوبوا في الدردشة.","تركيز ألعاب: جلسة هدوء قبل ماتش مهم، وقفل قناة الدردشة يقلل التشتيت.","تركيز ألعاب: ليلة مشاهدة بين جلسات اللعب، والموسيقى قبلها وبعدها على سند.","تركيز ألعاب: عرّف الجدد على رومات اللعب وطريقة تشغيل الموسيقى بـ شغل.","تركيز ألعاب: أسئلة الأعضاء عن اللعب والسيرفر في قناة 🤖-ai.","تركيز ألعاب: شوف مستويات النشيطين بـ /level rank وراجع أسبوع اللعب."],
+ community:["تركيز مجتمع: سهرة موسيقى تجمع الأعضاء، وكل واحد يطلب أغنيته بـ شغل.","تركيز مجتمع: أسئلة عامة خفيفة منك، والإجابات في الدردشة من غير ضغط.","تركيز مجتمع: جلسة تركيز لمن عايز ينجز، وموسيقى هادية تكمل بالمشابه.","تركيز مجتمع: ليلة فيلم أو مسلسل تجمع المجتمع، وإنت اللي بتدير المشاهدة.","تركيز مجتمع: الترحيب بالجدد أهم حاجة، فاتأكد من قناة الترحيب وبوست التعريف.","تركيز مجتمع: قناة 🤖-ai ترد على أسئلة الكل، والأوامر لصاحب السيرفر بس.","تركيز مجتمع: راجع الترحيب والمستويات، وظبط صلاحيات سند على الحد الأدنى."],
+ study:["تركيز دراسة: موسيقى هادية بـ شغل تكمل بالمشابه وانت مركز في المذاكرة.","تركيز دراسة: أسئلة مراجعة بتجهزها إنت من دروسكم، والأعضاء يجاوبوا بنفسهم.","تركيز دراسة: دي جلستكم الأساسية — هدوء، وقناة 🤖-ai لأي سؤال يقف مع حد.","تركيز دراسة: ليلة مشاهدة استراحة بعد أسبوع مذاكرة، بتديرها إنت.","تركيز دراسة: عرّف الجدد على قناة 🤖-ai وطريقة سؤالها من غير ما حد ينفّذ أوامر.","تركيز دراسة: كل واحد يسأل في قناة 🤖-ai عن اللي واقف معاه في المذاكرة.","تركيز دراسة: راجع اللي اتذاكر، وشوف مستواك بـ /level rank."],
+ small:["تركيز صحاب: سهرة صغيرة على ذوقكم، واحد يكتب شغل وسند يكمل بالمشابه.","تركيز صحاب: أسئلة خفيفة بين الصحاب بتجهزها إنت، والضحك عليكم.","تركيز صحاب: جلسة تركيز جماعية بهدوء، وموسيقى ماشية لوحدها.","تركيز صحاب: ليلة فيلم أو حلقة مسلسل بين الصحاب، بتديرها إنت.","تركيز صحاب: لو دخل صاحب جديد، قناة الترحيب تستقبله في مكانها.","تركيز صحاب: اسألوا في قناة 🤖-ai براحتكم، والأوامر لصاحب السيرفر بس.","تركيز صحاب: راجعوا أسبوعكم الخفيف وظبطوا صلاحيات سند على الحد الأدنى."]
+};
+var typeNames={games:"سيرفر ألعاب",community:"سيرفر مجتمع",study:"سيرفر دراسة",small:"سيرفر صحاب صغير"};
+function type(){var r=radios.filter(function(x){return x.checked;})[0];return r?r.value:"games";}
+function applyFocus(){var list=focus[type()]||focus.games;
+ document.querySelectorAll("[data-evt-focus]").forEach(function(el){
+  var i=parseInt(el.getAttribute("data-evt-focus"),10)-1;el.textContent=list[i]||"";});}
+function update(){
+ var done=boxes.filter(function(b){return b.checked;}).length;
+ var label=document.getElementById("evt-progress-label");
+ if(label)label.textContent="تقدّم مخطط الفعاليات: "+done+" من "+boxes.length+" خطوة";
+ var bar=document.getElementById("evt-progress");
+ if(bar)bar.setAttribute("aria-valuenow",String(done));
+ var fill=document.getElementById("evt-progress-fill");
+ if(fill)fill.style.width=(boxes.length?Math.round(done*100/boxes.length):0)+"%";
+ try{localStorage.setItem(KEY,JSON.stringify({type:type(),checks:boxes.map(function(b){return b.checked;})}));}catch(e){}
+}
+function planText(){
+ var lines=["مخطط فعاليات سيرفرك مع سند — أداة تخطيط توضيحية من صفحة سند، إنت اللي بتنفّذ الفعاليات بنفسك",
+ "نوع السيرفر: "+(typeNames[type()]||type()),""];
+ var cards=document.querySelectorAll("#events-planner .evt-grid .card");
+ cards.forEach(function(card,i){
+  var when=card.querySelector(".plan-when");var h=card.querySelector("h3");
+  var foc=card.querySelector("[data-evt-focus]");
+  lines.push((when?when.textContent.trim():"اليوم "+(i+1))+" — "+(h?h.textContent.trim():""));
+  if(foc&&foc.textContent.trim())lines.push(foc.textContent.trim());
+  card.querySelectorAll(".evt-task").forEach(function(b){
+   lines.push((b.checked?"[x] ":"[ ] ")+b.parentNode.textContent.trim());});
+  lines.push("");});
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ lines.push("المميزات المستخدمة من صفحة سند بس: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ /ai setup، وإدارة وحماية بالعربي، وترحيب ومستويات.");
+ return lines.join("\n");
+}
+function copyPlan(){
+ var text=planText();
+ function done(){status.textContent="اتنسخ مخطط الفعاليات ✅ الصقه في أي مكان عندك، وافتكر إن دي خطة تنظيم وإنت اللي بتنفّذ كل فعالية بنفسك.";}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){status.textContent="النسخ ما اشتغلش هنا، نزّل المخطط كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function exportPlan(){
+ try{var blob=new Blob(["\ufeff"+planText()],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download="sanad-events-plan.txt";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  status.textContent="نزل مخطط الفعاليات كملف نصي (sanad-events-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.";
+ }catch(e){status.textContent="التنزيل ما اشتغلش هنا، انسخ المخطط بزر «انسخ مخطط الفعاليات» والصقه في ملف عندك.";}
+}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(saved){radios.forEach(function(r){r.checked=(r.value===saved.type);});
+  if(!radios.some(function(r){return r.checked;}))radios[0].checked=true;
+  if(Array.isArray(saved.checks))boxes.forEach(function(b,i){b.checked=!!saved.checks[i];});}
+}catch(e){}
+radios.forEach(function(r){r.addEventListener("change",function(){applyFocus();update();
+ status.textContent="اتغيّر تركيز الفعاليات حسب نوع سيرفرك، واختيارك اتحفظ على جهازك بس.";});});
+boxes.forEach(function(b){b.addEventListener("change",update);});
+var dl=document.getElementById("evt-download");if(dl)dl.addEventListener("click",exportPlan);
+var cp=document.getElementById("evt-copy");if(cp)cp.addEventListener("click",copyPlan);
+var rs=document.getElementById("evt-reset");
+if(rs)rs.addEventListener("click",function(){boxes.forEach(function(b){b.checked=false;});update();
+ status.textContent="بدأت مخطط الفعاليات من الأول، واتمسحت علامات التحقق من جهازك.";});
+applyFocus();update();
+
+/* tips instant Arabic search */
+var q=document.getElementById("tip-q");
+var tipStatus=document.getElementById("tip-status");
+var tipEmpty=document.getElementById("tip-empty");
+var cards=Array.prototype.slice.call(document.querySelectorAll("#tip-grid .tip-card"));
+function norm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+function runTips(){
+ var needle=norm(q?q.value.trim():"");
+ var shown=0;
+ cards.forEach(function(card){
+  var hit=!needle||norm(card.textContent).indexOf(needle)>-1;
+  card.hidden=!hit;if(hit)shown++;});
+ if(tipEmpty)tipEmpty.hidden=shown>0;
+ if(tipStatus)tipStatus.textContent=needle?("ظاهرة "+shown+" من "+cards.length+" نصيحة مطابقة لبحثك."):(cards.length+" نصيحة عملية من محتوى الصفحة دي بس.");
+}
+if(q){q.addEventListener("input",runTips);
+ var clear=document.getElementById("tip-clear");
+ if(clear)clear.addEventListener("click",function(){q.value="";runTips();q.focus();});
+ runTips();}
 })();
 </script>
 </body>

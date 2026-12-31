@@ -1124,6 +1124,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
 </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem('hamodev-simple-mode')==='1')document.documentElement.classList.add('r9-simple');}catch(e){}</script>
 <a class="skip-link" href="#panel-apps">تخطَّ إلى قائمة البرامج</a>
 <div class="print-catalog-head" aria-hidden="true"><h2>كتالوج Hamo Dev</h2><p>المطور: محمد أسامة · https://sanad-dev-bot.github.io/ · الأساسي مجاني والاشتراك الاختياري 50 جنيهاً</p><p>اتطبع يوم <span id="printDate"></span></p></div>
 <div class="topnav">
@@ -1166,6 +1167,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <button type="button" class="tool-btn" id="readingBtn" aria-pressed="false">📖 وضع القراءة</button>
       <a class="tool-btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#global-search">🔎 بحث شامل</a>
       <button type="button" class="tool-btn" id="r8FocusBtnTop" aria-pressed="false">🎯 وضع التركيز</button>
+      <button type="button" class="tool-btn" id="r9SimpleBtn" aria-pressed="false">🌈 الوضع البسيط</button>
     </div>
     <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
     <div class="custom-panel" id="customPanel" hidden>
@@ -1464,10 +1466,34 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
           <li><b>موقع Hamo Dev — الجولة الخامسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>مظهر تلقائي مجدول (ليل/نهار + نظامك) مع تحكم يدوي محفوظ، وإحصائيات زيارة محلية على جهازك بس من غير أي تتبع، وقسم آراء صادق من غير شهادات مخترعة، وخريطة أقسام بروابط سريعة، وعارض صور أسرع بلمس وسحب وعدّاد.</small></li>
           <li><b>موقع Hamo Dev — الجولة الثامنة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>بحث شامل في الموقع كله مجمّع حسب النوع (منتجات وأسئلة وحزم ومجموعات وأقسام) ومتسامح مع الهمزات، وملخص شخصي قابل للطباعة من مفضلتك وتقييماتك وآخر ما شفته وإحصائيات جهازك بس، ووضع تركيز بيعتّم كل حاجة إلا كروت المنتجات أو قسم تختاره — كله محلي من غير تتبع.</small></li>
           <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
+          <li><b>موقع Hamo Dev — الجولة التاسعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>وضع بسيط للأطفال وكبار السن بخط وأزرار أكبر وأقسام أقل وخروج واضح، وقسم أخبار تحديثات بفلاتر وبحث من إدخالات الصفحة الحقيقية، ومشاركة أغنى للموقع والمنتج والحزمة والمفضلة مع إعلان جاهز للنسخ، وأداء أخف على التليفونات الضعيفة.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
           <li><b>نسخ الويب الأربع</b> <span class="wn-ver">من المتصفح</span><small>حفظ القرآن وأسئلة وذكاء وحاسبة المصاريف وصور إلى PDF بتشتغل على آيفون وكمبيوتر وأندرويد من غير تنزيل، وتتضاف للشاشة الرئيسية.</small></li>
           </ul>
         </div>
+      </div>
+    </section>
+
+
+    <section class="r9-sec" id="updates-news" aria-labelledby="updatesNewsTitle">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="updatesNewsTitle">📰 أخبار التحديثات</h2>
+        <p>كل أخبار التحديثات اللي في الصفحة دي متجمعة في مكان واحد: إصدارات سلسلة برومبتات البرامج والألعاب وجولات الموقع بتواريخها الحقيقية من قسمي «آخر التحديثات» و«جديد هذا الأسبوع» — من غير أي إصدار أو تاريخ مخترع. فلتر حسب النوع أو دوّر بكلمة.</p>
+      </div>
+      <div class="r9-card">
+        <label class="r9-label" for="r9NewsSearch">🔎 دوّر في الأخبار</label>
+        <input class="r9-input" type="search" id="r9NewsSearch" placeholder="مثال: قرآن، جولة، METRO…" autocomplete="off">
+        <div class="r9-filters" role="group" aria-label="فلترة الأخبار حسب النوع">
+          <button type="button" class="r9-btn" data-r9-news-filter="all" data-r9-label="الكل" aria-pressed="true">الكل</button>
+          <button type="button" class="r9-btn" data-r9-news-filter="apps" data-r9-label="📱 برامج" aria-pressed="false">📱 برامج</button>
+          <button type="button" class="r9-btn" data-r9-news-filter="games" data-r9-label="🎮 ألعاب" aria-pressed="false">🎮 ألعاب</button>
+          <button type="button" class="r9-btn" data-r9-news-filter="site" data-r9-label="🌐 الموقع" aria-pressed="false">🌐 الموقع</button>
+          <button type="button" class="r9-btn" data-r9-news-filter="bot" data-r9-label="🤖 صفحة البوت" aria-pressed="false">🤖 صفحة البوت</button>
+        </div>
+        <p class="r9-status" id="r9NewsStatus" role="status" aria-live="polite"></p>
+        <ul class="r9-news" id="r9NewsList"></ul>
+        <noscript><p class="r9-muted">الأخبار محتاجة جافاسكربت عشان تتجمع وتتفلتر — بس كلها موجودة أصلاً فوق في «آخر التحديثات» وتحت في «جديد هذا الأسبوع».</p></noscript>
       </div>
     </section>
 
@@ -1993,6 +2019,8 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة التاسعة للموقع (النهارده)</b>
+            <small>وضع بسيط محفوظ على جهازك: خط وأزرار لمس أكبر، أقسام أقل (المنتجات والبحث والمفضلة بس في الواجهة)، أسماء عربية سهلة، وخروج واضح تحت الشاشة — وأزرار التنزيل عمرها ما بتتخفى. وقسم «أخبار التحديثات» بيجمع إدخالات الصفحة الحقيقية بتواريخها ويفلترها برامج/ألعاب/موقع/صفحة بوت مع بحث وعدّادات، ومشاركة للموقع أو منتج أو حزمة أو مفضلتك مع إعلان عربي جاهز للنسخ من بيانات الكروت، وتحسين أداء بتحميل كسول للأقسام التقيلة.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثامنة للموقع (النهارده)</b>
             <small>بحث شامل واحد بيدوّر في المنتجات والأسئلة الشائعة والحزم والمجموعات وأقسام الصفحة مجمّعاً حسب النوع وبيوديك للمكان الحقيقي، وملخص شخصي أنيق للطباعة من بيانات جهازك بس بتاريخ الطباعة، ووضع تركيز بيعتّم الباقي ويسيب كروت المنتجات وأزرار تنزيلها واضحة، مع تحسينات أداء ووصولية.</small></li>
           <li><time datetime="2026-12-30">30 ديسمبر 2026</time><b>إصدارات سلسلة برومبتات البرامج والألعاب</b>
@@ -2255,6 +2283,41 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
       <p class="r5-muted">وعايز منتج بعينه؟ كل كارت ليه رابط مباشر بصيغة <bdi dir="ltr">#product-…</bdi> من زر مشاركة المنتج في كارته.</p>
     </div>
   </nav>
+
+
+  <section class="r9-sec" id="share-tools" aria-labelledby="shareToolsTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="shareToolsTitle">↗ شارك Hamo Dev</h2>
+        <p>شارك الموقع كله، أو منتج بعينه برابطه المباشر، أو حزمة جاهزة، أو قائمة مفضلتك على الجهاز ده — بمشاركة متصفحك لو موجودة، ولو مش موجودة بيتنسخ النص والرابط على طول. وفيه إعلان عربي جاهز للنسخ بيتولّد من بيانات كارت المنتج الحقيقية، والرابط مكتوب جوه النص نفسه.</p>
+      </div>
+      <div class="r9-card">
+        <h3>🌐 شارك الموقع</h3>
+        <div class="r9-row">
+          <button type="button" class="r9-btn r9-btn-primary" id="r9ShareSite">↗ شارك موقع Hamo Dev</button>
+          <button type="button" class="r9-btn" id="r9ShareFavsBtn">♥ شارك مفضلتي</button>
+        </div>
+        <label class="r9-label" for="r9ShareProduct">📱 اختار منتج تشاركه أو تعمل له إعلان</label>
+        <select class="r9-select" id="r9ShareProduct" aria-label="اختر منتجاً لمشاركته أو لعمل إعلان له"></select>
+        <div class="r9-row">
+          <button type="button" class="r9-btn r9-btn-primary" id="r9ShareProductBtn">↗ شارك المنتج ده</button>
+        </div>
+        <label class="r9-label" for="r9ShareBundle">🎁 اختار حزمة تشاركها</label>
+        <select class="r9-select" id="r9ShareBundle" aria-label="اختر حزمة لمشاركتها"></select>
+        <div class="r9-row">
+          <button type="button" class="r9-btn" id="r9ShareBundleBtn">↗ شارك الحزمة دي</button>
+        </div>
+        <label class="r9-label" for="r9Announcement">📣 إعلان جاهز للنسخ عن المنتج المختار</label>
+        <textarea class="r9-textarea" id="r9Announcement" readonly aria-label="نص الإعلان الجاهز للنسخ"></textarea>
+        <div class="r9-row">
+          <button type="button" class="r9-btn r9-btn-primary" id="r9CopyAnnouncement">📋 انسخ الإعلان كامل</button>
+        </div>
+        <p class="r9-status" id="r9ShareStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
+      </div>
+    </div>
+  </section>
 
   <!-- Contact -->
   <section id="contact">
@@ -5442,6 +5505,412 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
   }
   if ('requestIdleCallback' in window) requestIdleCallback(lazyImages, { timeout: 3000 });
   else setTimeout(lazyImages, 1200);
+})();
+</script>
+<!-- ===== الجولة التاسعة: وضع بسيط + أخبار تحديثات + مشاركة أغنى + أداء (كله محلي) ===== -->
+<style id="r9-style">
+  .r9-sec{padding:44px 0 6px;text-align:right}
+  .r9-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;margin:14px 0;max-width:100%;box-sizing:border-box}
+  .r9-card h3{font-size:1.15rem;font-weight:900;margin:0 0 8px;color:var(--ink)}
+  .r9-muted{color:var(--muted);line-height:1.9}
+  .r9-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;box-sizing:border-box}
+  .r9-btn-primary{background:linear-gradient(135deg,#f4cf7d,#e8b64c);color:#2b2118;border-color:transparent}
+  .r9-btn[aria-pressed="true"]{background:linear-gradient(135deg,#f4cf7d,#e8b64c);color:#2b2118;border-color:transparent}
+  .r9-label{display:block;font-weight:900;color:var(--ink);margin:14px 0 6px}
+  .r9-input,.r9-select,.r9-textarea{width:100%;max-width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:1rem}
+  .r9-textarea{min-height:170px;line-height:1.9;resize:vertical}
+  .r9-input:focus-visible,.r9-select:focus-visible,.r9-textarea:focus-visible,.r9-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .r9-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .r9-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .r9-news{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .r9-news li{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel);box-sizing:border-box;max-width:100%}
+  .r9-news b{color:var(--ink)}
+  .r9-news small{display:block;color:var(--muted);line-height:1.85;margin-top:4px;overflow-wrap:anywhere}
+  .r9-tag{display:inline-block;min-height:28px;line-height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--gold);font-weight:800;font-size:.85rem;margin-inline-end:8px;vertical-align:middle}
+  .r9-date{color:var(--gold);font-weight:800;font-size:.9rem}
+  .r9-status{min-height:28px;color:var(--gold);font-weight:800;line-height:1.8}
+  /* ---- 4) أداء: أقسام تقيلة تحت الشاشة بتترسم كسولاً من المتصفح نفسه ---- */
+  #showcase,#developer-picks,#compare,#chooser-assistant,#bundles,#reviews,#local-stats,
+  #new-this-week,#product-tour,#presentation,#prefs-backup,#visitor-dashboard,
+  #update-reminder,#start-by-device,#global-search,#faq,#updates-news,#share-tools{
+    content-visibility:auto;contain-intrinsic-size:auto 720px}
+  /* ---- 1) الوضع البسيط (للأطفال وكبار السن): خط أكبر، لمس أكبر، أقسام أقل ---- */
+  html.r9-simple{scroll-behavior:auto}
+  html.r9-simple body{font-size:20px;line-height:1.9}
+  html.r9-simple .tool-btn,html.r9-simple .filter-btn,html.r9-simple .pref-btn,
+  html.r9-simple .r9-btn,html.r9-simple .btn-download,html.r9-simple .details-link,
+  html.r9-simple .fav-btn,html.r9-simple select,html.r9-simple input[type="search"]{
+    min-height:60px;font-size:1.12rem;padding-top:14px;padding-bottom:14px}
+  html.r9-simple .chooser-card p,html.r9-simple .app-card p{font-size:1.08rem;line-height:1.95}
+  html.r9-simple h2{font-size:1.9rem}
+  html.r9-simple h3{font-size:1.35rem}
+  /* إخفاء الأقسام المتقدمة بس — المنتجات والبحث والمفضلة وأزرار التنزيل عمرها ما بتتخفى */
+  html.r9-simple #compare,html.r9-simple #visitor-dashboard,html.r9-simple #local-stats,
+  html.r9-simple #presentation,html.r9-simple #developer-picks,html.r9-simple #chooser-assistant,
+  html.r9-simple #bundles,html.r9-simple #showcase,html.r9-simple #reviews,
+  html.r9-simple #product-tour,html.r9-simple #prefs-backup,html.r9-simple #update-reminder,
+  html.r9-simple #start-by-device,html.r9-simple #new-this-week,html.r9-simple #faq,
+  html.r9-simple #share-tools,html.r9-simple #updates-news{display:none!important}
+  html.r9-simple *,html.r9-simple *::before,html.r9-simple *::after{
+    animation:none!important;transition:none!important}
+  .r9-exitbar{position:fixed;inset-inline:12px;bottom:12px;z-index:9990;display:none;
+    background:var(--panel);border:2px solid var(--gold);border-radius:20px;padding:12px;
+    box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:center;box-sizing:border-box}
+  html.r9-simple .r9-exitbar{display:block}
+  .r9-exitbar p{margin:0 0 8px;font-weight:900;color:var(--ink);font-size:1.05rem}
+  .r9-exitbar .r9-btn{min-height:60px;font-size:1.15rem;width:100%}
+  @media (prefers-reduced-motion:reduce){
+    .r9-btn{transition:none!important}
+    html.r9-simple{scroll-behavior:auto}
+  }
+  /* أهداف لمس 44px على الأقل للعناصر القديمة الصغيرة */
+  .r3-opt{min-height:48px;display:inline-flex;align-items:center;gap:8px}
+  .r3-opt input[type="radio"],.r3-opt input[type="checkbox"]{width:26px;height:26px;flex:none}
+  #faq p a,#faq li a,#trust p a,#beginner p a{display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
+  @media print{.r9-exitbar{display:none!important}}
+</style>
+<div class="r9-exitbar" id="r9ExitBar" role="region" aria-label="الوضع البسيط شغال">
+  <p>🌈 الوضع البسيط شغال — خط كبير وأقسام أقل</p>
+  <button type="button" class="r9-btn r9-btn-primary" id="r9ExitBtn">✖ اخرج من الوضع البسيط وارجع للموقع الكامل</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  function $(id) { return document.getElementById(id); }
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function norm(t) {
+    return (t || '').toLowerCase().replace(/[ً-ٰٟـ]/g, '')
+      .replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+  }
+  function idle(fn) {
+    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2500 });
+    else setTimeout(fn, 600);
+  }
+  function lazyInit(el, fn) {
+    var done = false;
+    function go() { if (!done) { done = true; fn(); } }
+    if (!el || !('IntersectionObserver' in window)) { idle(go); return go; }
+    var io = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { io.disconnect(); go(); }
+    }, { rootMargin: '900px' });
+    io.observe(el);
+    return go;
+  }
+
+  /* ---------- 1) الوضع البسيط: مفتاح محفوظ + خروج واضح + أسماء عربية سهلة ---------- */
+  var SIMPLE_KEY = 'hamodev-simple-mode';
+  var simpleBtn = $('r9SimpleBtn'), exitBtn = $('r9ExitBtn');
+  var plainLabels = [
+    ['[data-quick="apps"]', '📱 البرامج'],
+    ['[data-quick="games"]', '🎮 الألعاب'],
+    ['#quickFav', '♥ اللي بحبه'],
+    ['#tab-apps', '📱 البرامج'],
+    ['#tab-games', '🎮 الألعاب']
+  ];
+  var savedLabels = [];
+  function applySimple(on, announce) {
+    document.documentElement.classList.toggle('r9-simple', on);
+    try {
+      if (on) localStorage.setItem(SIMPLE_KEY, '1');
+      else localStorage.removeItem(SIMPLE_KEY);
+    } catch (e) {}
+    if (simpleBtn) {
+      simpleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      simpleBtn.textContent = on ? '🌈 الوضع البسيط شغال — دوس للخروج' : '🌈 الوضع البسيط';
+    }
+    if (on && !savedLabels.length) {
+      plainLabels.forEach(function (pair) {
+        var el = document.querySelector(pair[0]);
+        if (el) { savedLabels.push([el, el.textContent]); el.textContent = pair[1]; }
+      });
+    }
+    if (!on && savedLabels.length) {
+      savedLabels.forEach(function (pair) { pair[0].textContent = pair[1]; });
+      savedLabels = [];
+    }
+    if (announce) {
+      var st = $('shareStatus');
+      if (st) st.textContent = on
+        ? '🌈 الوضع البسيط اشتغل: خط أكبر وأزرار أكبر وأقسام أقل، وأزرار التنزيل زي ما هي. زرار الخروج تحت خالص.'
+        : 'رجعت للموقع الكامل بكل أقسامه.';
+    }
+  }
+  var simpleOn = false;
+  try { simpleOn = localStorage.getItem(SIMPLE_KEY) === '1'; } catch (e) {}
+  applySimple(simpleOn, false);
+  if (simpleBtn) simpleBtn.addEventListener('click', function () {
+    simpleOn = !simpleOn; applySimple(simpleOn, true);
+  });
+  if (exitBtn) exitBtn.addEventListener('click', function () {
+    simpleOn = false; applySimple(false, true);
+    if (simpleBtn) simpleBtn.focus();
+  });
+
+  /* ---------- منتجات الكروت الحقيقية (للمشاركة والإعلان) ---------- */
+  var productsCache = null;
+  function products() {
+    if (productsCache) return productsCache;
+    var out = [];
+    document.querySelectorAll('#panel-apps .chooser-card, #panel-games .chooser-card')
+      .forEach(function (card) {
+        var dl = card.querySelector('a[data-apk]');
+        var apk = dl ? dl.getAttribute('data-apk') : '';
+        var slug = apk ? apk.replace(/-[0-9a-f]{8}$/, '') : 'haunted-house';
+        var descEl = card.querySelector('p:not(.chooser-meta):not(.premium-line):not(.platform-note)');
+        out.push({
+          slug: slug, apk: apk, name: txt(card.querySelector('h3')),
+          meta: txt(card.querySelector('.chooser-meta')), desc: txt(descEl),
+          cat: card.closest('#panel-games') ? 'games' : 'apps'
+        });
+      });
+    productsCache = out;
+    return out;
+  }
+  function productBySlug(slug) {
+    var list = products();
+    for (var i = 0; i < list.length; i++) if (list[i].slug === slug) return list[i];
+    return null;
+  }
+
+  /* ---------- 2) أخبار التحديثات: تجميع من أقسام الصفحة نفسها، بلا اختراع ---------- */
+  var TYPE_LABEL = { apps: '📱 برامج', games: '🎮 ألعاب', site: '🌐 الموقع', bot: '🤖 صفحة البوت' };
+  var newsEntries = null, newsFilter = 'all', newsQuery = '', newsBuilt = false;
+  function gatherNews() {
+    if (newsEntries) return newsEntries;
+    var out = [];
+    document.querySelectorAll('#new-this-week .r6-week > li').forEach(function (li) {
+      var time = li.querySelector('time'), title = txt(li.querySelector('b'));
+      out.push({
+        type: /سلسلة برومبتات/.test(title) ? 'apps' : 'site',
+        title: title, body: txt(li.querySelector('small')),
+        date: time ? time.getAttribute('datetime') : '',
+        dateLabel: txt(time), ver: ''
+      });
+    });
+    var cards = document.querySelectorAll('#whats-new .wn-card');
+    cards.forEach(function (card, ci) {
+      card.querySelectorAll('.wn-list > li').forEach(function (li) {
+        var title = txt(li.querySelector('b')), ver = txt(li.querySelector('.wn-ver'));
+        if (ci === 2 && (/الجولة/.test(title) || title === 'موقع Hamo Dev')) return; /* موجودة فوق بتواريخها */
+        out.push({
+          type: ci === 0 ? 'apps' : (ci === 1 ? 'games' : 'site'),
+          title: title, body: txt(li.querySelector('small')),
+          date: '', dateLabel: '', ver: ver
+        });
+      });
+    });
+    newsEntries = out;
+    return out;
+  }
+  function newsCounts() {
+    var c = { all: 0, apps: 0, games: 0, site: 0, bot: 0 };
+    gatherNews().forEach(function (e) { c.all++; c[e.type]++; });
+    return c;
+  }
+  function renderNews() {
+    var list = $('r9NewsList'), status = $('r9NewsStatus');
+    if (!list) return;
+    var q = norm(newsQuery);
+    var shown = gatherNews().filter(function (e) {
+      if (newsFilter !== 'all' && e.type !== newsFilter) return false;
+      if (q && norm(e.title + ' ' + e.body + ' ' + e.ver).indexOf(q) === -1) return false;
+      return true;
+    });
+    list.innerHTML = '';
+    shown.forEach(function (e) {
+      var li = document.createElement('li');
+      var tag = document.createElement('span'); tag.className = 'r9-tag';
+      tag.textContent = TYPE_LABEL[e.type]; li.appendChild(tag);
+      var b = document.createElement('b'); b.textContent = e.title; li.appendChild(b);
+      if (e.ver) {
+        var v = document.createElement('span'); v.className = 'r9-date';
+        v.textContent = ' — ' + e.ver; li.appendChild(v);
+      }
+      if (e.dateLabel) {
+        var d = document.createElement('span'); d.className = 'r9-date';
+        d.textContent = ' — ' + e.dateLabel; li.appendChild(d);
+      }
+      var sm = document.createElement('small'); sm.textContent = e.body; li.appendChild(sm);
+      list.appendChild(li);
+    });
+    if (status) {
+      status.textContent = shown.length
+        ? 'ظاهر دلوقتي ' + shown.length + ' خبر من أصل ' + gatherNews().length + ' — كلها من أقسام الصفحة نفسها بتواريخها الحقيقية.'
+        : (newsFilter === 'bot' && !q
+          ? 'لسه مفيش أخبار عن صفحة البوت مكتوبة في الصفحة دي — مش هنخترع أخبار.'
+          : 'مفيش أخبار مطابقة لبحثك — جرّب كلمة تانية أو فلتر «الكل».');
+    }
+  }
+  function buildNews() {
+    if (newsBuilt) return; newsBuilt = true;
+    var counts = newsCounts();
+    document.querySelectorAll('[data-r9-news-filter]').forEach(function (btn) {
+      var f = btn.getAttribute('data-r9-news-filter');
+      btn.textContent = btn.getAttribute('data-r9-label') + ' (' + (counts[f] || 0) + ')';
+    });
+    renderNews();
+  }
+  document.querySelectorAll('[data-r9-news-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      newsFilter = btn.getAttribute('data-r9-news-filter');
+      document.querySelectorAll('[data-r9-news-filter]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      buildNews(); renderNews();
+    });
+  });
+  var newsSearch = $('r9NewsSearch');
+  if (newsSearch) newsSearch.addEventListener('input', function () {
+    newsQuery = newsSearch.value; buildNews(); renderNews();
+  });
+  lazyInit($('updates-news'), buildNews);
+  idle(function () { /* العدّادات رخيصة: تظهر حتى قبل ما القائمة تتبني كسولاً */
+    var counts = newsCounts();
+    document.querySelectorAll('[data-r9-news-filter]').forEach(function (btn) {
+      var f = btn.getAttribute('data-r9-news-filter');
+      btn.textContent = btn.getAttribute('data-r9-label') + ' (' + (counts[f] || 0) + ')';
+    });
+  });
+
+  /* ---------- 3) مشاركة أغنى + إعلان جاهز للنسخ ---------- */
+  function shareStatus(msg) { var el = $('r9ShareStatus'); if (el) el.textContent = msg; }
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); shareStatus(okMsg); }
+      catch (e) { shareStatus('انسخ يدوياً: ' + text); }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { shareStatus(okMsg); }, fallback);
+    } else fallback();
+  }
+  function shareOrCopy(title, text, url) {
+    var full = text + ' ' + url;
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { shareStatus('تمام، اتبعتت المشاركة ✅'); },
+        function (err) {
+          if (!err || err.name !== 'AbortError') copyText(full, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+        });
+    } else {
+      copyText(full, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+  var shareBuilt = false;
+  function buildShare() {
+    if (shareBuilt) return; shareBuilt = true;
+    var sel = $('r9ShareProduct'), bsel = $('r9ShareBundle');
+    if (sel) products().forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.slug; o.textContent = p.name; sel.appendChild(o);
+    });
+    if (bsel) {
+      var bundles = document.querySelectorAll('#bundlesGrid .r3-bundle');
+      bundles.forEach(function (card, i) {
+        var o = document.createElement('option');
+        o.value = String(i); o.textContent = txt(card.querySelector('h3'));
+        bsel.appendChild(o);
+      });
+      if (!bundles.length) {
+        var o2 = document.createElement('option');
+        o2.value = ''; o2.textContent = 'الحزم لسه بتتحمّل — جرّب بعد ثانية';
+        bsel.appendChild(o2);
+      }
+    }
+    paintAnnouncement();
+  }
+  function announcementFor(p) {
+    if (!p) return '';
+    var lines = [
+      '📣 ' + p.name + ' — من Hamo Dev (المطور: محمد أسامة)',
+      p.desc,
+      p.meta,
+      'نزّله من موقع Hamo Dev الرسمي: ' + SITE + '#product-' + p.slug,
+      'الأساسي مجاني وبدون إعلانات، والتنزيل مباشر ومتحقق منه.'
+    ];
+    return lines.filter(Boolean).join('\n');
+  }
+  function paintAnnouncement() {
+    var sel = $('r9ShareProduct'), box = $('r9Announcement');
+    if (!sel || !box) return;
+    box.value = announcementFor(productBySlug(sel.value));
+  }
+  var shareProductSel = $('r9ShareProduct');
+  if (shareProductSel) shareProductSel.addEventListener('change', function () {
+    buildShare(); paintAnnouncement();
+  });
+  var btnSite = $('r9ShareSite');
+  if (btnSite) btnSite.addEventListener('click', function () {
+    shareOrCopy('Hamo Dev — المطور: محمد أسامة',
+      'تطبيقات وألعاب أندرويد عربية من المطور محمد أسامة — الأساسي مجاني والتنزيل مباشر ومتحقق منه:',
+      SITE);
+  });
+  var btnProduct = $('r9ShareProductBtn');
+  if (btnProduct) btnProduct.addEventListener('click', function () {
+    buildShare();
+    var p = productBySlug(shareProductSel ? shareProductSel.value : '');
+    if (!p) { shareStatus('اختار منتج الأول.'); return; }
+    shareOrCopy(p.name + ' — Hamo Dev',
+      p.name + ' — ' + p.desc + ' (' + p.meta + ') نزّله من هنا:',
+      SITE + '#product-' + p.slug);
+  });
+  var btnBundle = $('r9ShareBundleBtn');
+  if (btnBundle) btnBundle.addEventListener('click', function () {
+    buildShare();
+    var bsel = $('r9ShareBundle');
+    var cards = document.querySelectorAll('#bundlesGrid .r3-bundle');
+    var card = bsel ? cards[Number(bsel.value)] : null;
+    if (!card) { shareStatus('الحزم لسه بتتحمّل — انزل لقسم الحزم وجرّب تاني.'); return; }
+    var names = [];
+    card.querySelectorAll('li b').forEach(function (b) { names.push(txt(b)); });
+    shareOrCopy(txt(card.querySelector('h3')) + ' — Hamo Dev',
+      txt(card.querySelector('h3')) + ': ' + names.join(' + ') + ' — كلها من موقع Hamo Dev:',
+      SITE + '#bundles');
+  });
+  var btnFavs = $('r9ShareFavsBtn');
+  if (btnFavs) btnFavs.addEventListener('click', function () {
+    var favs = read('hamodev-favs', []); if (!Array.isArray(favs)) favs = [];
+    var names = favs.map(function (id) {
+      var list = products();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].apk === id || (id === 'haunted-house-pc' && list[i].slug === 'haunted-house')) {
+          return list[i].name;
+        }
+      }
+      return null;
+    }).filter(Boolean);
+    if (!names.length) {
+      shareStatus('لسه مفيش مفضلة على الجهاز ده — دوس ♡ على أي كارت الأول وبعدين شاركها.');
+      return;
+    }
+    shareOrCopy('مفضلتي من Hamo Dev',
+      'دي مفضلتي من موقع Hamo Dev (' + names.length + '): ' + names.join('، ') + ' — نزّلهم من هنا:',
+      SITE);
+  });
+  var btnCopyAnn = $('r9CopyAnnouncement');
+  if (btnCopyAnn) btnCopyAnn.addEventListener('click', function () {
+    buildShare(); paintAnnouncement();
+    var box = $('r9Announcement');
+    if (box && box.value) copyText(box.value, 'اتنسخ الإعلان كامل ✅ الصقه في أي مكان، والرابط جوه النص نفسه.');
+  });
+  lazyInit($('share-tools'), buildShare);
+  ['r9ShareProduct', 'r9ShareBundle'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('focus', buildShare);
+  });
+
+  /* ---------- 4) أداء: شغل غير حرج في وقت الفراغ ---------- */
+  idle(function () {
+    document.querySelectorAll('img:not([loading])').forEach(function (img, i) {
+      if (i > 1) img.loading = 'lazy';
+      img.decoding = 'async';
+    });
+  });
 })();
 </script>
 </body>

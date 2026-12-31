@@ -172,11 +172,13 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 #compare-table td{border:0}
 #compare-table td[data-label]::before{content:attr(data-label);display:block;font-weight:900;color:var(--accent);margin-bottom:4px}
 }
+
+.quiz-choices{display:grid;gap:10px;margin:14px 0}.quiz-choice{min-height:52px;width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:800;cursor:pointer;text-align:right;overflow-wrap:anywhere}.quiz-choice:hover:not(:disabled){border-color:var(--accent)}.quiz-choice:disabled{cursor:default;opacity:.92}.quiz-choice.correct{border-color:var(--accent);background:var(--surface2);box-shadow:inset 0 0 0 2px var(--accent)}.quiz-choice.wrong{border-style:dashed;text-decoration:line-through}.quiz-feedback{min-height:1.8em;font-weight:800;color:var(--accent)}.quiz-meta{color:var(--muted);font-weight:800}.story-tag{display:inline-block;font-size:.8em;font-weight:900;color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:2px 12px;margin-bottom:8px}.story-card ol{margin:0;padding-inline-start:22px}.story-card li{margin:8px 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body data-bg="night">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">الأسئلة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
+<div class="topbar"><span class="brand">🤖 سند</span><nav aria-label="روابط سريعة"><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#perms">الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">الأسئلة</a><a href="#support">الدعم</a><a href="#settings">التخصيص</a><a href="#share">مشاركة</a></nav></div>
 <header class="hero">
 <div class="banner-wrap"><svg class="banner warm-banner" viewBox="0 0 1100 420" role="img" aria-label="سند — روبوت ودود بسماعات في ليلة دافية، حواليه نغمات موسيقى وفقاعات محادثة ودرع حماية" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -340,6 +342,19 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 </div>
 </section>
 
+
+<section id="quiz" aria-labelledby="quiz-h" class="reveal">
+<h2 id="quiz-h">اختبار الأوامر التفاعلي 🎯<a class="h-anchor" href="#quiz" aria-label="رابط مباشر لقسم اختبار الأوامر" title="رابط مباشر لقسم اختبار الأوامر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">لعبة تعليمية قصيرة: موقف من سيرفرك، وانت تختار الأمر الصح. كل الاختيارات من الأوامر الموجودة أصلًا في مستكشف الأوامر فوق، من غير أي أوامر أو مميزات جديدة.</p>
+<div class="panel" id="quiz-panel">
+<p class="quiz-meta" id="quiz-progress" aria-live="polite">جاهز؟ ٧ أسئلة سريعة، وكل إجابة ليها شرح على طول.</p>
+<h3 id="quiz-question">اختبر نفسك: تعرف تختار أمر سند الصح في كل موقف؟</h3>
+<div class="quiz-choices" id="quiz-choices"></div>
+<p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+<p><button type="button" class="btn" id="quiz-start">ابدأ الاختبار 🎯</button> <button type="button" class="btn alt" id="quiz-next" hidden>السؤال اللي بعده ←</button> <button type="button" class="btn alt" id="quiz-restart" hidden>العب من الأول 🔁</button></p>
+</div>
+</section>
+
 <section id="start" aria-labelledby="start-h" class="reveal">
 <h2 id="start-h">ابدأ في دقيقة 🚀<a class="h-anchor" href="#start" aria-label="رابط مباشر لقسم ابدأ في دقيقة" title="رابط مباشر لقسم ابدأ في دقيقة">🔗</a></h2>
 <div class="progress-wrap">
@@ -433,6 +448,36 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <p style="text-align:center;color:var(--muted)">الأمثلة دي للتوضيح بس: اللي سند يعمله فعليًا في سيرفرك بيتوقف على الصلاحيات اللي تفعّلها له ومكان روله، وكل الأوامر تقدر تشوفها بـ <code>/help</code> جوه السيرفر.</p>
 </section>
 
+
+
+<section id="stories" aria-labelledby="stories-h" class="reveal">
+<h2 id="stories-h">يوم في حياة سيرفر مع سند 📖<a class="h-anchor" href="#stories" aria-label="رابط مباشر لقسم القصص التوضيحية" title="رابط مباشر لقسم القصص التوضيحية">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)">قصص استخدام <strong>توضيحية</strong> عشان تتخيل المميزات النادرة وهي شغالة: دي مش سيرفرات حقيقية، ولا شهادات مستخدمين، ولا أسماء ناس — وكل اللي فيها من المميزات الموصوفة أصلًا في الصفحة دي بس.</p>
+<div class="grid">
+<article class="card story-card"><span class="story-tag">قصة توضيحية — مش سيرفر حقيقي</span><h3>🎮 يوم سيرفر ألعاب</h3>
+<ol>
+<li><strong>أول السهرة:</strong> واحد من الصحاب يدخل الروم الصوتية ويكتب <code>شغل</code> واسم مغني مرة واحدة، وسند يكمل لوحده بأغاني شبهها طول ما هم بيلعبوا.</li>
+<li><strong>في نص اللعب:</strong> أغنية مش على مزاج حد، فيكتب <code>التالي</code> ويعدّي للي بعدها من غير ما يسيب الماتش.</li>
+<li><strong>قناة ولّعت:</strong> وقت ماتش مهم الدردشة تتملى سبام، فالمشرف يقفل القناة بـ <code>/channel lock</code> لحد ما تهدى.</li>
+<li><strong>آخر الليل:</strong> السهرة خلصت، فيكتب <code>وقف</code> والموسيقى تقف والقائمة تتمسح.</li>
+</ol></article>
+<article class="card story-card"><span class="story-tag">قصة توضيحية — مش سيرفر حقيقي</span><h3>💬 يوم سيرفر مجتمع</h3>
+<ol>
+<li><strong>الصبح:</strong> صاحب السيرفر يحدد قناة الترحيب بـ <code>/welcome set-channel</code> عشان كل عضو جديد يتلقى ترحيبه في مكانه.</li>
+<li><strong>الضهر:</strong> أسئلة الأعضاء تتجاوب في قناة الذكاء الاصطناعي اللي اتجهزت مرة واحدة بـ <code>/ai setup</code>، وتنفيذ الأوامر لصاحب السيرفر بس.</li>
+<li><strong>العصر:</strong> عضو جديد يسأل عن الأوامر، فيشوفها كلها بالعربي بـ <code>/help</code> من غير ما حد يشرح له من الأول.</li>
+<li><strong>بالليل:</strong> النشيطين يشوفوا مستواهم ونقاطهم بـ <code>/level rank</code>، ونظام XP والمستويات بيكافئ نشاطهم.</li>
+</ol></article>
+<article class="card story-card"><span class="story-tag">قصة توضيحية — مش سيرفر حقيقي</span><h3>📚 يوم مجموعة دراسة</h3>
+<ol>
+<li><strong>أول المذاكرة:</strong> حد يشغّل موسيقى هادية بـ <code>شغل</code> واسم مغني مرة، وسند يكمل بالمشابه وهم مركزين.</li>
+<li><strong>سؤال وقف معاهم:</strong> أي عضو يسأل في قناة 🤖-ai وسند يرد عليه، من غير ما حد يقدر ينفّذ أوامر على السيرفر من ورا صاحبه.</li>
+<li><strong>وقت التركيز:</strong> قبل امتحان، قناة الدردشة تتقفل بـ <code>/channel lock</code> عشان التشتيت يقل.</li>
+<li><strong>بعد ما يخلصوا:</strong> يكتبوا <code>وقف</code> فالموسيقى تقف، وكل الأوامر والردود كانت بالعربي أصلًا.</li>
+</ol></article>
+</div>
+<p style="text-align:center;color:var(--muted)">تاني للتأكيد: القصص دي أمثلة توضيحية للشرح بس، مش سيرفرات حقيقية ولا كلام مستخدمين. اللي سند يعمله فعليًا في سيرفرك بيتوقف على الصلاحيات اللي تفعّلها له ومكان روله.</p>
+</section>
 
 <section id="compare" aria-labelledby="compare-h" class="reveal">
 <h2 id="compare-h">سند قدام بوت عام: مقارنة صادقة ⚖️<a class="h-anchor" href="#compare" aria-label="رابط مباشر لقسم المقارنة الصادقة" title="رابط مباشر لقسم المقارنة الصادقة">🔗</a></h2>
@@ -618,6 +663,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🎯 اختبار أوامر وقصص توضيحية</h3><p>الجولة السادسة لصفحة سند: اختبار أوامر تفاعلي كلعبة تعليمية بمواقف واختيارات من الأوامر الموجودة أصلًا في الصفحة بس، مع شرح فوري ونتيجة وإعادة، وقصص استخدام توضيحية موسومة صراحة إنها مش سيرفرات حقيقية ولا شهادات مستخدمين. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 <div class="card"><h3>📚 مكتبة أمثلة ومقارنة صادقة</h3><p>الجولة الخامسة لصفحة سند: مكتبة أمثلة أوامر بمواقف توضيحية موسومة وبحث وتصنيفات ونسخ بضغطة، مبنية بس على الأوامر الموجودة أصلًا في الصفحة، وقسم مقارنة صادقة قدام بوت عام من غير أسماء منافسين ولا أرقام، بيبين حدود سند بصراحة ومنها أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى.</p></div>
 <div class="card"><h3>🧭 مولّد إعداد وقوالب وتصدير</h3><p>الجولة الرابعة لصفحة سند: مولّد خطة إعداد مخصصة حسب نوع سيرفرك والمميزات اللي تختارها، وقوالب قنوات مقترحة لألعاب ومجتمع ودراسة قابلة للنسخ، وتنزيل خطتك كملف نصي أو نسخها — كل ده من متصفحك بس ومن محتوى الصفحة الموجود.</p></div>
 <div class="card"><h3>🌙 هوية ليلية دافية</h3><p>الصفحة بقت بهوية ليلية دافية وبانر مرسوم بالكود خفيف، فبتفتح أسرع بكتير من غير صور تقيلة.</p></div>
@@ -658,7 +704,7 @@ section[id],header[id],h2[id]{scroll-margin-top:96px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">أسئلة شائعة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#faq">أسئلة شائعة</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -1042,6 +1088,54 @@ document.querySelectorAll("#library [data-copy]").forEach(function(b){
  b.addEventListener("click",function(){status.textContent="اتنسخ الأمر: "+b.dataset.copy+" ✅ الصقه في سيرفرك وجرّبه.";});
 });
 run();
+})();
+</script>
+
+<script>
+/* round6: command quiz — choices only from commands already listed in #commands */
+(function(){
+"use strict";
+var QS=[
+{q:"السهرة خلصت والموسيقى لسه شغالة، وعايز توقفها وتمسح القائمة. تكتب إيه؟",a:["وقف","التالي","/level rank","/welcome set-channel"],ok:0,why:"«وقف» بيوقف الموسيقى ويمسح القائمة، زي ما هو مكتوب في مستكشف الأوامر."},
+{q:"الأغنية اللي شغالة مش عاجباك وعايز تعدّي للي بعدها على طول. تكتب إيه؟",a:["وقف","التالي","/ai setup","/help"],ok:1,why:"«التالي» (أو «تخطي») بيعدّي للأغنية اللي بعدها من غير ما يوقف السهرة."},
+{q:"عايز موسيقى تكمل لوحدها بأغاني شبه اللي اخترتها طول السهرة. تبدأ إزاي؟",a:["/channel lock","/level rank","شغل محمد سعيد","/welcome set-channel"],ok:2,why:"«شغل» واسم مغني مرة واحدة، وسند يكمل تلقائيًا بأغاني شبهها — دي الموسيقى الذكية النادرة."},
+{q:"قناة في سيرفرك ولّعت سبام بالليل وعايز تمنع الكتابة فيها لحد ما تهدى. تستخدم إيه؟",a:["/help","/channel lock","التالي","/level rank"],ok:1,why:"/channel lock بيقفل القناة الحالية ويمنع الكتابة فيها، وهو أمر الإدارة المكتوب في الصفحة."},
+{q:"عايز تجهّز قناة ذكاء اصطناعي في سيرفرك ترد على الأعضاء. صاحب السيرفر يكتب إيه مرة واحدة؟",a:["/welcome set-channel","وقف","/ai setup","/music"],ok:2,why:"/ai setup بينشئ قناة الذكاء الاصطناعي 🤖-ai في سيرفرك."},
+{q:"عضو جديد دخل وعايز الترحيب يوصله في قناة معينة. تحددها بإيه؟",a:["/welcome set-channel","/ai setup","/play","التالي"],ok:0,why:"/welcome set-channel بيحدد قناة الترحيب بالأعضاء الجدد."},
+{q:"عايز تعرف مستواك ونقاطك في السيرفر. تكتب إيه؟",a:["/help","وقف","/channel lock","/level rank"],ok:3,why:"/level rank بيوريك مستواك ونقاطك في نظام XP والمستويات."}
+];
+var i=0,score=0,answered=false;
+var prog=document.getElementById("quiz-progress"),ques=document.getElementById("quiz-question"),
+box=document.getElementById("quiz-choices"),feed=document.getElementById("quiz-feedback"),
+start=document.getElementById("quiz-start"),next=document.getElementById("quiz-next"),again=document.getElementById("quiz-restart");
+function show(){
+ answered=false;feed.textContent="";next.hidden=true;again.hidden=true;start.hidden=true;
+ prog.textContent="السؤال "+(i+1)+" من "+QS.length+" — نتيجتك لحد دلوقتي: "+score;
+ ques.textContent=QS[i].q;box.innerHTML="";
+ QS[i].a.forEach(function(txt,idx){
+  var b=document.createElement("button");b.type="button";b.className="quiz-choice";b.textContent=txt;
+  b.addEventListener("click",function(){answer(idx,b);});box.appendChild(b);
+ });
+}
+function answer(idx,btn){
+ if(answered)return;answered=true;
+ var right=idx===QS[i].ok;if(right)score++;
+ [].forEach.call(box.children,function(b,j){b.disabled=true;if(j===QS[i].ok)b.classList.add("correct");});
+ if(!right)btn.classList.add("wrong");
+ feed.textContent=(right?"✅ صح! ":"❌ مش دي. الإجابة الصح: "+QS[i].a[QS[i].ok]+" — ")+QS[i].why;
+ prog.textContent="السؤال "+(i+1)+" من "+QS.length+" — نتيجتك لحد دلوقتي: "+score;
+ next.textContent=i===QS.length-1?"شوف النتيجة 🏁":"السؤال اللي بعده ←";next.hidden=false;next.focus();
+}
+function finish(){
+ box.innerHTML="";next.hidden=true;again.hidden=false;start.hidden=true;
+ prog.textContent="خلص الاختبار 🎯";
+ ques.textContent="نتيجتك: "+score+" من "+QS.length;
+ feed.textContent=score===QS.length?"كامل! انت جاهز تدير سيرفرك بسند. 🏆":(score>=4?"برافو، أغلب الأوامر في جيبك — راجع الباقي في مستكشف الأوامر فوق.":"بداية كويسة! بص على مستكشف الأوامر فوق والعب تاني.");
+ again.focus();
+}
+start.addEventListener("click",function(){i=0;score=0;show();});
+next.addEventListener("click",function(){i++;if(i<QS.length)show();else finish();});
+again.addEventListener("click",function(){i=0;score=0;show();});
 })();
 </script>
 </body>

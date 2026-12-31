@@ -960,6 +960,66 @@
 var h=document.documentElement;var __tm=p.theme||'dark';if(__tm==='auto'){var __hr=new Date().getHours();__tm=(__hr>=19||__hr<7||matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}h.dataset.theme=__tm;h.dataset.themeMode=p.theme||'dark';h.dataset.font=p.font||'medium';
 h.dataset.accent=p.accent||'gold';h.dataset.motion=p.motion||(matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'full');
 document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg=p.bg||'night';});}catch(e){}</script>
+<style id="r6-style">
+  /* ===== الجولة السادسة: جولة منتج + جديد الأسبوع + عرض تقديمي + نسخ احتياطي ===== */
+  .r6-sec{padding:44px 0 6px;text-align:right}
+  .r6-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;margin:14px 0;max-width:100%}
+  .r6-card h3{font-size:1.15rem;font-weight:900;margin:0 0 8px}
+  .r6-muted{color:var(--muted);line-height:1.9}
+  .r6-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;margin:6px 0 6px 8px;max-width:100%}
+  .r6-btn-primary{background:linear-gradient(135deg,#f4cf7d,#e8b64c);color:#2b2118;border-color:transparent}
+  .r6-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .r6-btn:focus-visible,.r6-select:focus-visible,.r6-file-label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+  .r6-select{display:block;width:100%;max-width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-weight:700;font-size:1rem;margin:8px 0 12px}
+  .r6-label{font-weight:800;display:block}
+  .r6-week{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .r6-week li{border-inline-start:3px solid var(--gold);padding-inline-start:14px;line-height:1.85;color:var(--ink)}
+  .r6-week time{display:inline-block;font-weight:900;color:var(--gold);margin-inline-end:8px}
+  .r6-week small{display:block;color:var(--muted);line-height:1.85}
+  .r6-status{color:var(--muted);line-height:1.9;margin-top:10px;overflow-wrap:anywhere}
+  .r6-status.r6-err{color:#ffb4a2}
+  html[data-theme="light"] .r6-status.r6-err{color:#9c2b12}
+  .r6-preview{border:1px dashed var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;line-height:1.9;color:var(--ink)}
+  .r6-file-label{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-weight:800;cursor:pointer;margin:6px 0 6px 8px;max-width:100%}
+  .r6-file-label input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  /* جولة المنتج */
+  .r6-tour{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:transparent;color:var(--ink);overflow:hidden}
+  .r6-tour::backdrop{background:transparent}
+  .r6-spot{position:fixed;border:3px solid #e8b64c;border-radius:18px;box-shadow:0 0 0 9999px rgba(4,8,18,.78);pointer-events:none;transition:all .35s ease;z-index:1}
+  .r6-tip{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2;max-width:560px;margin:0 auto;background:linear-gradient(165deg,#16294a,#0b1830);color:#fdf6e9;border:1px solid rgba(232,182,76,.55);border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);text-align:right;max-height:52dvh;overflow:auto}
+  html[data-theme="light"] .r6-tip{background:linear-gradient(165deg,#fffdf7,#fdf6e3);color:#2b2118}
+  .r6-tip h3{font-size:1.2rem;font-weight:900;margin:0 0 6px}
+  .r6-tip p{line-height:1.85}
+  .r6-tip .r6-count{color:#e8b64c;font-weight:900;font-size:.92rem}
+  html[data-theme="light"] .r6-tip .r6-count{color:#8a5a00}
+  .r6-tip .r6-btn{color:inherit;border-color:rgba(232,182,76,.55)}
+  .r6-tip .r6-btn-primary{color:#2b2118}
+  .r6-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+  /* العرض التقديمي */
+  .r6-pres{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:linear-gradient(165deg,#0e2a4d,#071527);color:#fdf6e9;overflow:hidden}
+  .r6-pres::backdrop{background:#040812}
+  html[data-theme="light"] .r6-pres{background:linear-gradient(165deg,#fffdf7,#f7efdd);color:#2b2118}
+  .r6-pres-in{height:100%;display:flex;flex-direction:column;padding:18px;box-sizing:border-box;max-width:900px;margin:0 auto;width:100%}
+  .r6-pres-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .r6-pres-top b{font-size:1.05rem}
+  .r6-pres-count{margin-inline-start:auto;font-weight:900;color:#e8b64c}
+  html[data-theme="light"] .r6-pres-count{color:#8a5a00}
+  .r6-slide{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:14px 4px;min-height:0}
+  .r6-slide img.r6-shot{max-width:min(320px,86vw);max-height:44dvh;width:auto;height:auto;border-radius:20px;border:1px solid rgba(232,182,76,.45);object-fit:contain}
+  .r6-slide img.r6-icon{width:84px;height:84px;border-radius:22px;border:1px solid rgba(232,182,76,.4)}
+  .r6-slide h3{font-size:clamp(1.5rem,6vw,2.3rem);font-weight:900;margin:0;overflow-wrap:anywhere}
+  .r6-slide .r6-meta{font-weight:800;color:#e8b64c}
+  html[data-theme="light"] .r6-slide .r6-meta{color:#8a5a00}
+  .r6-slide p{line-height:1.9;max-width:640px}
+  .r6-pres .r6-btn{color:inherit;border-color:rgba(232,182,76,.55)}
+  .r6-pres .r6-btn-primary{color:#2b2118}
+  .r6-pres-bar{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding-top:10px}
+  @media (max-width:400px){.r6-card{padding:18px 14px}.r6-pres-in{padding:12px}.r6-tip{padding:14px}}
+  @media (prefers-reduced-motion:reduce){.r6-spot{transition:none}}
+  html[data-motion="reduce"] .r6-spot{transition:none}
+  footer .wrap p a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
+  @media print{.r6-sec .r6-btn,.r6-sec .r6-file-label{display:none!important}.r6-card{break-inside:avoid}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#panel-apps">تخطَّ إلى قائمة البرامج</a>
@@ -1298,6 +1358,7 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
           <li><b>موقع Hamo Dev</b> <span class="wn-ver">تحديث 30 ديسمبر 2026</span><small>معرض صور حقيقية من جوه البرامج والألعاب، وزر «التفاصيل» في كل كارت بيفتح ملخص المنتج وصورته قبل التنزيل، وأسئلة شائعة أغنى فيها بحث، وبحث وفلاتر ومفضلة وتخصيص شكل (داكن دافئ أو فاتح عاجي) بيتحفظوا على جهازك.</small></li>
           <li><b>موقع Hamo Dev — الجولة الرابعة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>اقتراحات بحث فورية وبحث صوتي بمتصفحك، وقسم «آخر ما شفته»، وتنبيه محلي لو مفضلتك ليها إصدار أحدث، واختصارات لوحة مفاتيح موثقة، ووضع توفير بيانات — كله بيتحفظ على جهازك بس.</small></li>
           <li><b>موقع Hamo Dev — الجولة الخامسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>مظهر تلقائي مجدول (ليل/نهار + نظامك) مع تحكم يدوي محفوظ، وإحصائيات زيارة محلية على جهازك بس من غير أي تتبع، وقسم آراء صادق من غير شهادات مخترعة، وخريطة أقسام بروابط سريعة، وعارض صور أسرع بلمس وسحب وعدّاد.</small></li>
+          <li><b>موقع Hamo Dev — الجولة السادسة</b> <span class="wn-ver">تحديث 31 ديسمبر 2026</span><small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، وقسم «جديد هذا الأسبوع» بتواريخ حقيقية، ووضع عرض تقديمي بملء الشاشة لعرض الكتالوج، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً من غير رفع أي حاجة.</small></li>
           <li><b>برنامج Hamo Dev</b> <span class="wn-ver">الإصدار 2.2</span><small>أيقونة على الشاشة الرئيسية وتنزيل من جوه البرنامج بشريط تقدم وإشعار وإعادة محاولة تلقائية — حوالي 75 كيلوبايت ويحتاج إنترنت لأنه بيفتح الموقع.</small></li>
           <li><b>نسخ الويب الأربع</b> <span class="wn-ver">من المتصفح</span><small>حفظ القرآن وأسئلة وذكاء وحاسبة المصاريف وصور إلى PDF بتشتغل على آيفون وكمبيوتر وأندرويد من غير تنزيل، وتتضاف للشاشة الرئيسية.</small></li>
           </ul>
@@ -1817,6 +1878,83 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
     </div>
   </section>
 
+  <!-- ===== الجولة السادسة: جولة منتج + جديد الأسبوع + عرض تقديمي + نسخ احتياطي ===== -->
+  <section class="r6-sec" id="new-this-week" aria-labelledby="newWeekTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="newWeekTitle">🌙 جديد هذا الأسبوع</h2>
+        <p>اللي حصل فعلاً في آخر أيام ديسمبر 2026، بتواريخه الحقيقية — من غير إصدارات أو أرقام مخترعة. الأساسي في كل البرامج والألعاب مجاني، والاشتراك أو VIP الاختياري 50 جنيهاً/شهر زي ما هو مكتوب على كل كارت.</p>
+      </div>
+      <div class="r6-card">
+        <ul class="r6-week">
+          <li><time datetime="2026-12-30">30 ديسمبر 2026</time><b>إصدارات سلسلة برومبتات البرامج والألعاب</b>
+            <small>البرامج الثمانية: الرد التلقائي 1.41، أذكار وصلاة 1.34، حاسبة المصاريف 1.35، صور إلى PDF 1.34، تذكير الأدوية 1.34، منظّم واتساب 1.35، حفظ القرآن 1.24، بصمة الموظفين 1.22 — بهوية ليلية دافية وتحديثات من داخل البرنامج من الموقع الرسمي. والألعاب: METRO DASH 4.6، سباق العربيات 2.6، أسئلة وذكاء 2.5، عاصفة القراصنة 1.1، سباق الموتوسيكل 1.5، وبرنامج الموقع Hamo Dev 2.2.</small></li>
+          <li><time datetime="2026-12-30">30 ديسمبر 2026</time><b>جولات الموقع الأولى</b>
+            <small>الهوية الليلية الدافية للموقع، بحث وفلاتر ومفضلة وتخصيص شكل بيتحفظ على جهازك، معرض صور حقيقية من جوه المنتجات، نافذة تفاصيل لكل منتج قبل التنزيل، أسئلة شائعة فيها بحث، مقارنة بين منتجين، اختيارات المطور، تقييم نجوم محلي، وضع قراءة وطباعة كتالوج، مساعد اختيار، حزم جاهزة، قسم للمبتدئين، وروابط مباشرة لكل منتج.</small></li>
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>جولات الموقع الرابعة والخامسة</b>
+            <small>اقتراحات بحث فورية وبحث صوتي بمتصفحك، قسم «آخر ما شفته»، تنبيه محلي لو مفضلتك ليها إصدار أحدث، اختصارات لوحة مفاتيح، وضع توفير بيانات، مظهر تلقائي مجدول، إحصائيات زيارة محلية على جهازك بس، قسم آراء صادق من غير شهادات مخترعة، وخريطة أقسام بروابط سريعة.</small></li>
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السادسة للموقع (النهارده)</b>
+            <small>جولة تفاعلية خطوة بخطوة على كارت منتج ونافذة تفاصيله، قسم «جديد هذا الأسبوع» ده، وضع عرض تقديمي بملء الشاشة لعرض الكتالوج على حد، ونسخ احتياطي لتفضيلاتك على جهازك تصديراً واستيراداً — كله في متصفحك، من غير ما أي حاجة تتبعت لأي حد.</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="r6-sec" id="product-tour" aria-labelledby="productTourTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="productTourTitle">🧭 جولة تفاعلية في منتج</h2>
+        <p>اختار منتج وهنمشي معاك خطوة خطوة على كارته الحقيقي ونافذة تفاصيله: الوصف والإصدار والحجم وزر التنزيل الأصلي نفسه. التنقل بالأزرار أو الأسهم أو السحب، وEsc للخروج في أي وقت.</p>
+      </div>
+      <div class="r6-card">
+        <label class="r6-label" for="r6TourSelect">المنتج اللي عايز تلفّ فيه</label>
+        <select class="r6-select" id="r6TourSelect"></select>
+        <button type="button" class="r6-btn r6-btn-primary" id="r6TourStart">▶️ ابدأ الجولة</button>
+        <p class="r6-status" id="r6TourStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان الجولة تشتغل، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="r6-sec" id="presentation" aria-labelledby="presentationTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="presentationTitle">🖥️ وضع العرض التقديمي</h2>
+        <p>عايز توري الكتالوج لحد؟ عرض بملء الشاشة لكل منتج: الاسم والإصدار والحجم والوصف وصورته الحقيقية من جوه لو موجودة في المعرض. تنقّل بالأسهم أو السحب، شغّل العرض التلقائي ووقّفه، وEsc للخروج. زر التنزيل جوه العرض بيضغط زر الكارت الأصلي نفسه.</p>
+      </div>
+      <div class="r6-card">
+        <button type="button" class="r6-btn r6-btn-primary" id="r6PresStart">▶️ ابدأ العرض التقديمي</button>
+        <p class="r6-status" id="r6PresStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان العرض يشتغل، أو تصفح كروت البرامج والألعاب فوق على طول.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="r6-sec" id="prefs-backup" aria-labelledby="prefsBackupTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:right">
+        <div class="rule"></div>
+        <h2 id="prefsBackupTitle">💾 نسخ احتياطي لتفضيلاتك هنا</h2>
+        <p>صدّر تفضيلاتك على الموقع ده (الشكل والخط واللون، المفضلة، تقييماتك، آخر ما شفته، اللغة، توفير البيانات، وضع القراءة، وإحصائيات زيارتك المحلية) في ملف JSON على جهازك، واستورده بعد كده على نفس الجهاز أو جهاز تاني. كله بيحصل في متصفحك — مفيش أي حاجة بتترفع أو بتتبعت لأي حد، والملف التالف أو الغريب بيترفض من غير ما يغيّر أي حاجة.</p>
+      </div>
+      <div class="r6-card">
+        <h3>تصدير واستيراد</h3>
+        <button type="button" class="r6-btn r6-btn-primary" id="r6Export">⬇️ صدّر تفضيلاتي (JSON)</button>
+        <label class="r6-file-label">⬆️ اختار ملف نسخة احتياطية<input type="file" id="r6ImportFile" accept=".json,application/json" /></label>
+        <div class="r6-preview" id="r6ImportPreview" hidden></div>
+        <div id="r6ImportActions" hidden>
+          <button type="button" class="r6-btn r6-btn-primary" id="r6ImportApply">✅ طبّق النسخة دي</button>
+          <button type="button" class="r6-btn" id="r6ImportCancel">إلغاء</button>
+        </div>
+        <p class="r6-status" id="r6BackupStatus" role="status" aria-live="polite"></p>
+        <noscript><p class="r6-muted">فعّل الجافاسكربت عشان التصدير والاستيراد يشتغلوا — تفضيلاتك محفوظة على جهازك بس في كل الأحوال.</p></noscript>
+      </div>
+    </div>
+  </section>
+
   <nav class="r5-sec" id="site-map" aria-labelledby="siteMapTitle">
     <div class="wrap">
       <div class="sec-head" style="text-align:right">
@@ -1844,6 +1982,10 @@ document.addEventListener('DOMContentLoaded',function(){document.body.dataset.bg
         <a href="#faq">❓ الأسئلة الشائعة</a>
         <a href="#reviews">💬 آراء وشهادات</a>
         <a href="#local-stats">📊 زيارتك على الجهاز ده</a>
+        <a href="#new-this-week">🌙 جديد هذا الأسبوع</a>
+        <a href="#product-tour">🧭 جولة تفاعلية في منتج</a>
+        <a href="#presentation">🖥️ وضع العرض التقديمي</a>
+        <a href="#prefs-backup">💾 نسخ احتياطي لتفضيلاتك</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
       <p class="r5-muted">وعايز منتج بعينه؟ كل كارت ليه رابط مباشر بصيغة <bdi dir="ltr">#product-…</bdi> من زر مشاركة المنتج في كارته.</p>
@@ -3921,6 +4063,502 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
     note.textContent = 'الصور مضمّنة في الصفحة نفسها وبتتفك ترميزها كسولاً (lazy) لما تقرب منها عشان الفتح يفضل سريع، ودوس على الصورة المكبرة أو اسحب يمين وشمال للتنقل بينها.';
     galleryNote.parentNode.appendChild(note);
   }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== الجولة السادسة: جولة منتج + عرض تقديمي + نسخ احتياطي محلي =====
+     كل البيانات من كروت المنتجات نفسها. أي زر تنزيل هنا بيضغط زر الكارت
+     الأصلي نفسه — مفيش data-apk مكرر ومفيش لمس لكود التجميع والتحقق. */
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function reduced() {
+    return document.documentElement.dataset.motion === 'reduce' ||
+      (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  /* ---- جمع المنتجات من الكروت (شامل كارت الكمبيوتر وبرنامج الموقع) ---- */
+  var products = [];
+  function collect(card, slugOverride) {
+    var btn = card.querySelector('.btn-download');
+    if (!btn) return;
+    var apk = btn.getAttribute('data-apk') || '';
+    var slug = slugOverride || (apk ? apk.replace(/-[0-9a-f]{8}$/, '') : 'haunted-house');
+    var meta = text(card.querySelector('.chooser-meta'));
+    var desc = '';
+    Array.prototype.forEach.call(card.querySelectorAll('p'), function (p) {
+      if (!desc && !p.className) desc = text(p);
+    });
+    var shot = document.querySelector('.shot-card[data-shot-key="' + slug + '"] img');
+    var icon = card.querySelector('.chooser-icon img, :scope > img');
+    products.push({
+      card: card, btn: btn, slug: slug,
+      name: text(card.querySelector('h3, h2')),
+      cat: card.closest('#panel-games') ? 'games' : 'apps',
+      meta: meta, desc: desc,
+      version: (meta.match(/الإصدار\s*([\d.]+)/) || [])[1] || '—',
+      size: (meta.split('·')[1] || '').trim() || '—',
+      premium: text(card.querySelector('.premium-line')),
+      shotSrc: shot ? shot.src : null, shotAlt: shot ? shot.alt : '',
+      iconSrc: icon ? icon.src : null, iconAlt: icon ? icon.alt : ''
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.chooser-card'), function (c) { collect(c); });
+  var banner = document.querySelector('.hamodev-banner');
+  if (banner) collect(banner, 'hamodev');
+  if (!products.length) return;
+
+  function gotoCard(p) {
+    var search = document.getElementById('appSearch');
+    if (search && search.value) {
+      var clear = document.getElementById('clearFilters');
+      if (clear) clear.click();
+    }
+    var tab = document.getElementById(p.cat === 'games' ? 'tab-games' : 'tab-apps');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    p.card.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  /* ================= 1) الجولة التفاعلية ================= */
+  var tourSelect = document.getElementById('r6TourSelect');
+  var tourStart = document.getElementById('r6TourStart');
+  var tourStatus = document.getElementById('r6TourStatus');
+  products.forEach(function (p, i) {
+    var o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = p.name + ' — الإصدار ' + p.version;
+    tourSelect.appendChild(o);
+  });
+
+  var tourDlg = el('dialog', 'r6-tour');
+  tourDlg.id = 'r6TourDialog';
+  tourDlg.setAttribute('aria-labelledby', 'r6TipTitle');
+  var spot = el('div', 'r6-spot'); spot.setAttribute('aria-hidden', 'true');
+  var tip = el('div', 'r6-tip');
+  var tipCount = el('p', 'r6-count');
+  var tipTitle = el('h3'); tipTitle.id = 'r6TipTitle';
+  var tipText = el('p');
+  var tipActions = el('div', 'r6-actions');
+  var tipBack = el('button', 'r6-btn', '⬅️ اللي قبله'); tipBack.type = 'button';
+  var tipNext = el('button', 'r6-btn r6-btn-primary', 'التالي ➡️'); tipNext.type = 'button';
+  var tipDl = el('button', 'r6-btn', '⬇️ نزّل بالزر الأصلي'); tipDl.type = 'button'; tipDl.hidden = true;
+  var tipSkip = el('button', 'r6-btn', 'تخطي الجولة ✕'); tipSkip.type = 'button';
+  tipActions.appendChild(tipNext); tipActions.appendChild(tipBack);
+  tipActions.appendChild(tipDl); tipActions.appendChild(tipSkip);
+  tip.appendChild(tipCount); tip.appendChild(tipTitle);
+  tip.appendChild(tipText); tip.appendChild(tipActions);
+  tourDlg.appendChild(spot); tourDlg.appendChild(tip);
+  document.body.appendChild(tourDlg);
+
+  var tour = null; /* {p, steps, i} */
+  function closeProductDialog() {
+    var d = document.getElementById('productDialog');
+    if (d && d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
+  }
+  function positionSpot(target) {
+    if (!target) { spot.style.display = 'none'; return; }
+    var r = target.getBoundingClientRect();
+    var pad = 8;
+    spot.style.display = 'block';
+    spot.style.top = Math.max(4, r.top - pad) + 'px';
+    spot.style.left = Math.max(4, r.left - pad) + 'px';
+    spot.style.width = Math.min(window.innerWidth - 8, r.width + pad * 2) + 'px';
+    spot.style.height = Math.min(window.innerHeight - 8, r.height + pad * 2) + 'px';
+  }
+  function showTourOnTop() {
+    if (tourDlg.open) tourDlg.close();
+    if (typeof tourDlg.showModal === 'function') tourDlg.showModal();
+    else tourDlg.setAttribute('open', '');
+  }
+  function paintStep() {
+    var step = tour.steps[tour.i];
+    tipCount.textContent = 'خطوة ' + (tour.i + 1) + ' من ' + tour.steps.length + ' — ' + tour.p.name;
+    tipTitle.textContent = step.title;
+    tipText.textContent = step.text;
+    tipBack.disabled = tour.i === 0;
+    tipNext.textContent = tour.i === tour.steps.length - 1 ? 'خلصنا ✅' : 'التالي ➡️';
+    tipDl.hidden = !step.download;
+    if (step.dialog) {
+      var openBtn = tour.p.card.querySelector('.detail-open-btn');
+      var pd = document.getElementById('productDialog');
+      if (openBtn && pd && !pd.open) openBtn.click();
+      showTourOnTop(); /* نافذة الجولة فوق نافذة التفاصيل */
+      positionSpot(pd);
+      setTimeout(function () { positionSpot(pd); }, reduced() ? 30 : 200);
+    } else {
+      closeProductDialog();
+      if (!tourDlg.open) showTourOnTop();
+      gotoCard(tour.p);
+      positionSpot(step.target());
+      setTimeout(function () { if (tour) positionSpot(tour.steps[tour.i].target()); }, reduced() ? 60 : 500);
+    }
+    tipNext.focus();
+  }
+  function endTour(msg) {
+    closeProductDialog();
+    if (tourDlg.open) tourDlg.close(); else tourDlg.removeAttribute('open');
+    tour = null;
+    if (msg) tourStatus.textContent = msg;
+    tourStart.focus();
+  }
+  function startTour() {
+    var p = products[parseInt(tourSelect.value, 10) || 0];
+    var hasDetail = !!p.card.querySelector('.detail-open-btn') && !!document.getElementById('productDialog');
+    var steps = [
+      { title: 'ده كارت ' + p.name, text: p.desc || p.meta, target: function () { return p.card; } },
+      { title: 'الإصدار والحجم والسعر بصراحة',
+        text: p.meta + (p.premium ? ' — ' + p.premium : ' — مجاني بالكامل.'),
+        target: function () { return p.card.querySelector('.chooser-meta') || p.card; } },
+      { title: 'زر التنزيل الأصلي',
+        text: 'ده زر التنزيل الحقيقي بتاع الكارت، بنفس تجميع الأجزاء والتحقق من سلامة الملف. دوس «نزّل بالزر الأصلي» تحت وهنضغطه هو نفسه، مش نسخة منه.',
+        download: true, target: function () { return p.btn; } }
+    ];
+    if (hasDetail) {
+      steps.push({ title: 'نافذة التفاصيل قبل التنزيل', dialog: true,
+        text: 'دي نافذة تفاصيل ' + p.name + ' الحقيقية: الوصف والإصدار والحجم' +
+          (p.shotSrc ? ' وصورة حقيقية من جوه المنتج.' : ' — ولسه مفيش صورة من جوه المنتج ده في المعرض، فمش هنعرض صورة مش بتاعته.') });
+      steps.push({ title: 'التنزيل من التفاصيل بيضغط الزر الأصلي', dialog: true,
+        text: 'زر التنزيل اللي في نافذة التفاصيل بيضغط زر الكارت الأصلي نفسه برضه، فالتحقق من سلامة الملف بيحصل زي ما هو. كده خلصت الجولة — دوس «خلصنا» وارجع للكارت.' });
+    }
+    tour = { p: p, steps: steps, i: 0 };
+    tourStatus.textContent = '';
+    showTourOnTop();
+    paintStep();
+  }
+  tourStart.addEventListener('click', startTour);
+  tipNext.addEventListener('click', function () {
+    if (!tour) return;
+    if (tour.i >= tour.steps.length - 1) { endTour('خلصت جولة ' + tour.p.name + ' ✅ الكارت قدامك فوق لو عايز تنزّل.'); return; }
+    tour.i++; paintStep();
+  });
+  tipBack.addEventListener('click', function () {
+    if (!tour || tour.i === 0) return;
+    tour.i--; paintStep();
+  });
+  tipSkip.addEventListener('click', function () { if (tour) endTour('وقّفت الجولة — تقدر تبدأها تاني في أي وقت.'); });
+  tipDl.addEventListener('click', function () {
+    if (!tour) return;
+    var btn = tour.p.btn;
+    endTour('بنضغط زر تنزيل الكارت الأصلي دلوقتي…');
+    btn.click();
+  });
+  tourDlg.addEventListener('cancel', function (e) {
+    e.preventDefault();
+    if (tour) endTour('وقّفت الجولة — تقدر تبدأها تاني في أي وقت.');
+  });
+  tourDlg.addEventListener('keydown', function (e) {
+    if (!tour) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); tipNext.click(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); tipBack.click(); }
+  });
+  var tourTouchX = null;
+  tip.addEventListener('touchstart', function (e) {
+    tourTouchX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null;
+  }, { passive: true });
+  tip.addEventListener('touchend', function (e) {
+    if (tourTouchX === null || !e.changedTouches || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - tourTouchX; tourTouchX = null;
+    if (Math.abs(dx) < 48) return;
+    if (dx < 0) tipNext.click(); else tipBack.click();
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (!tour) return;
+    var step = tour.steps[tour.i];
+    positionSpot(step.dialog ? document.getElementById('productDialog') : step.target());
+  });
+
+  /* ================= 3) وضع العرض التقديمي ================= */
+  var presStart = document.getElementById('r6PresStart');
+  var presStatus = document.getElementById('r6PresStatus');
+  var presDlg = el('dialog', 'r6-pres');
+  presDlg.id = 'r6PresDialog';
+  presDlg.setAttribute('aria-labelledby', 'r6SlideName');
+  var presIn = el('div', 'r6-pres-in');
+  var presTop = el('div', 'r6-pres-top');
+  presTop.appendChild(el('b', null, '🖥️ كتالوج Hamo Dev — المطور: محمد أسامة'));
+  var presCount = el('span', 'r6-pres-count');
+  presTop.appendChild(presCount);
+  var slide = el('div', 'r6-slide');
+  var slideImg = el('img'); slideImg.decoding = 'async';
+  var slideName = el('h3'); slideName.id = 'r6SlideName';
+  var slideMeta = el('p', 'r6-meta');
+  var slideDesc = el('p');
+  var slideNote = el('p', 'r6-muted');
+  slide.appendChild(slideImg); slide.appendChild(slideName);
+  slide.appendChild(slideMeta); slide.appendChild(slideDesc); slide.appendChild(slideNote);
+  var presBar = el('div', 'r6-pres-bar');
+  var presNext = el('button', 'r6-btn r6-btn-primary', 'التالي ➡️'); presNext.type = 'button';
+  var presPrev = el('button', 'r6-btn', '⬅️ اللي قبله'); presPrev.type = 'button';
+  var presPlay = el('button', 'r6-btn', '▶️ عرض تلقائي'); presPlay.type = 'button';
+  presPlay.setAttribute('aria-pressed', 'false');
+  var presDl = el('button', 'r6-btn', '⬇️ تنزيل'); presDl.type = 'button';
+  var presExit = el('button', 'r6-btn', 'خروج ✕ (Esc)'); presExit.type = 'button';
+  presBar.appendChild(presNext); presBar.appendChild(presPrev);
+  presBar.appendChild(presPlay); presBar.appendChild(presDl); presBar.appendChild(presExit);
+  presIn.appendChild(presTop); presIn.appendChild(slide); presIn.appendChild(presBar);
+  presDlg.appendChild(presIn);
+  document.body.appendChild(presDlg);
+
+  var presIdx = 0, presTimer = null;
+  function paintSlide() {
+    var p = products[presIdx];
+    presCount.textContent = (presIdx + 1) + ' / ' + products.length;
+    slideName.textContent = p.name;
+    slideMeta.textContent = 'الإصدار ' + p.version + ' · ' + p.size;
+    slideDesc.textContent = p.desc;
+    slideNote.textContent = (p.premium || 'مجاني بالكامل.') +
+      (p.shotSrc ? ' الصورة دي حقيقية من جوه المنتج.' : ' لسه مفيش صورة من جوه المنتج ده في المعرض.');
+    if (p.shotSrc) { slideImg.src = p.shotSrc; slideImg.alt = p.shotAlt; slideImg.className = 'r6-shot'; slideImg.hidden = false; }
+    else if (p.iconSrc) { slideImg.src = p.iconSrc; slideImg.alt = p.iconAlt; slideImg.className = 'r6-icon'; slideImg.hidden = false; }
+    else slideImg.hidden = true;
+    presDl.textContent = '⬇️ ' + text(p.btn);
+  }
+  function presGo(d) {
+    presIdx = (presIdx + d + products.length) % products.length;
+    paintSlide();
+  }
+  function presSetAutoplay(on) {
+    if (presTimer) { clearInterval(presTimer); presTimer = null; }
+    presPlay.setAttribute('aria-pressed', on ? 'true' : 'false');
+    presPlay.textContent = on ? '⏸️ وقّف العرض التلقائي' : '▶️ عرض تلقائي';
+    if (on) presTimer = setInterval(function () { presGo(1); }, 5000);
+  }
+  function closePres(msg) {
+    presSetAutoplay(false);
+    if (document.fullscreenElement && document.exitFullscreen) {
+      try { document.exitFullscreen(); } catch (e) {}
+    }
+    if (presDlg.open) presDlg.close(); else presDlg.removeAttribute('open');
+    if (msg) presStatus.textContent = msg;
+    presStart.focus();
+  }
+  presStart.addEventListener('click', function () {
+    presIdx = 0;
+    presStatus.textContent = '';
+    if (typeof presDlg.showModal === 'function') { if (!presDlg.open) presDlg.showModal(); }
+    else presDlg.setAttribute('open', '');
+    paintSlide();
+    if (presDlg.requestFullscreen) {
+      try {
+        var pr = presDlg.requestFullscreen();
+        if (pr && pr.catch) pr.catch(function () {});
+      } catch (e) {}
+    }
+    presNext.focus();
+  });
+  presNext.addEventListener('click', function () { presGo(1); });
+  presPrev.addEventListener('click', function () { presGo(-1); });
+  presPlay.addEventListener('click', function () {
+    presSetAutoplay(presPlay.getAttribute('aria-pressed') !== 'true');
+  });
+  presDl.addEventListener('click', function () {
+    var btn = products[presIdx].btn;
+    closePres('بنضغط زر تنزيل الكارت الأصلي دلوقتي…');
+    btn.click();
+  });
+  presExit.addEventListener('click', function () { closePres('خرجت من العرض التقديمي.'); });
+  presDlg.addEventListener('cancel', function (e) {
+    e.preventDefault();
+    closePres('خرجت من العرض التقديمي.');
+  });
+  presDlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); presGo(1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); presGo(-1); }
+    else if (e.key === ' ' && e.target === presDlg) { e.preventDefault(); presPlay.click(); }
+  });
+  var presTouchX = null;
+  slide.addEventListener('touchstart', function (e) {
+    presTouchX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null;
+  }, { passive: true });
+  slide.addEventListener('touchend', function (e) {
+    if (presTouchX === null || !e.changedTouches || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - presTouchX; presTouchX = null;
+    if (Math.abs(dx) < 48) return;
+    presGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ================= 4) نسخ احتياطي لتفضيلات الزائر ================= */
+  /* المفاتيح الفعلية المستخدمة في الصفحة (localStorage بس — مفتاح الجلسة
+     hamodev-stats-session في sessionStorage ومش بيتصدّر). */
+  var KEYS = ['hamodev-prefs', 'hamodev-favs', 'hamodev-fav-versions', 'hamodev-ratings',
+    'hamodev-recent', 'hamodev-lang', 'hamodev-data-saver', 'hamodev-reading',
+    'hamodev-tour-done', 'hamodev-stats'];
+  var KEY_LABELS = {
+    'hamodev-prefs': 'شكل الموقع (الثيم والخط واللون والخلفية والحركة)',
+    'hamodev-favs': 'المفضلة', 'hamodev-fav-versions': 'إصدارات المفضلة المحفوظة',
+    'hamodev-ratings': 'تقييماتك بالنجوم', 'hamodev-recent': 'آخر ما شفته',
+    'hamodev-lang': 'اللغة', 'hamodev-data-saver': 'توفير البيانات',
+    'hamodev-reading': 'وضع القراءة', 'hamodev-tour-done': 'جولة الترحيب',
+    'hamodev-stats': 'إحصائيات زيارتك المحلية'
+  };
+  var exportBtn = document.getElementById('r6Export');
+  var importFile = document.getElementById('r6ImportFile');
+  var preview = document.getElementById('r6ImportPreview');
+  var importActions = document.getElementById('r6ImportActions');
+  var importApply = document.getElementById('r6ImportApply');
+  var importCancel = document.getElementById('r6ImportCancel');
+  var backupStatus = document.getElementById('r6BackupStatus');
+  var pendingImport = null;
+
+  function backupSay(msg, isErr) {
+    backupStatus.textContent = msg;
+    backupStatus.className = 'r6-status' + (isErr ? ' r6-err' : '');
+  }
+  exportBtn.addEventListener('click', function () {
+    var data = {}, count = 0;
+    KEYS.forEach(function (k) {
+      try {
+        var raw = localStorage.getItem(k);
+        if (raw !== null) { data[k] = JSON.parse(raw); count++; }
+      } catch (e) {}
+    });
+    var payload = {
+      app: 'hamodev-site-prefs', version: 1,
+      exportedAt: new Date().toISOString(), data: data
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'hamodev-prefs-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    backupSay('اتصدّرت نسختك الاحتياطية (' + count + ' مجموعة تفضيلات محفوظة على جهازك) في ملف hamodev-prefs-backup.json — الملف على جهازك بس، ومفيش حاجة اترفعت لأي حد.');
+  });
+
+  function isPlainObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+  function isStrArr(v) {
+    return Array.isArray(v) && v.length <= 200 &&
+      v.every(function (x) { return typeof x === 'string' && x.length <= 200; });
+  }
+  function validateValue(k, v) {
+    if (k === 'hamodev-prefs') {
+      if (!isPlainObj(v)) return false;
+      var allowed = {
+        theme: ['dark', 'light', 'auto'], font: ['small', 'medium', 'large'],
+        accent: ['gold', 'emerald', 'copper', 'amber'],
+        bg: ['night', 'ember', 'oasis', 'plain'], motion: ['full', 'reduce']
+      };
+      return Object.keys(v).every(function (f) {
+        return allowed[f] && allowed[f].indexOf(v[f]) !== -1;
+      });
+    }
+    if (k === 'hamodev-favs' || k === 'hamodev-recent') return isStrArr(v);
+    if (k === 'hamodev-fav-versions') {
+      return isPlainObj(v) && Object.keys(v).length <= 200 &&
+        Object.keys(v).every(function (f) { return typeof v[f] === 'string' && v[f].length <= 50; });
+    }
+    if (k === 'hamodev-ratings') {
+      return isPlainObj(v) && Object.keys(v).length <= 200 &&
+        Object.keys(v).every(function (f) {
+          return typeof v[f] === 'number' && v[f] >= 1 && v[f] <= 5;
+        });
+    }
+    if (k === 'hamodev-lang') return v === 'ar' || v === 'en';
+    if (k === 'hamodev-data-saver' || k === 'hamodev-reading' || k === 'hamodev-tour-done') {
+      return typeof v === 'boolean';
+    }
+    if (k === 'hamodev-stats') {
+      if (!isPlainObj(v)) return false;
+      if (typeof v.visits !== 'number' || v.visits < 0 || v.visits > 1000000) return false;
+      if (v.first !== null && typeof v.first !== 'string') return false;
+      if (v.last !== null && typeof v.last !== 'string') return false;
+      return ['sections', 'products'].every(function (f) {
+        return isPlainObj(v[f]) && Object.keys(v[f]).length <= 500 &&
+          Object.keys(v[f]).every(function (x) {
+            return typeof v[f][x] === 'number' && v[f][x] >= 0;
+          });
+      });
+    }
+    return false;
+  }
+  function validatePayload(obj) {
+    if (!isPlainObj(obj)) return 'الملف مش نسخة احتياطية من الموقع ده.';
+    if (obj.app !== 'hamodev-site-prefs' || obj.version !== 1) {
+      return 'الملف ده مش نسخة احتياطية من موقع Hamo Dev (أو إصدارها مش مدعوم) — اترفض ومفيش حاجة اتغيّرت.';
+    }
+    if (!isPlainObj(obj.data)) return 'الملف تالف: مفيهوش بيانات تفضيلات — اترفض ومفيش حاجة اتغيّرت.';
+    var keys = Object.keys(obj.data);
+    if (!keys.length) return 'الملف فاضي: مفيهوش أي تفضيلات — اترفض ومفيش حاجة اتغيّرت.';
+    for (var i = 0; i < keys.length; i++) {
+      if (KEYS.indexOf(keys[i]) === -1) {
+        return 'الملف فيه بيانات غريبة عن الموقع ده — اترفض كله ومفيش حاجة اتغيّرت.';
+      }
+      if (!validateValue(keys[i], obj.data[keys[i]])) {
+        return 'قيمة «' + (KEY_LABELS[keys[i]] || keys[i]) + '» في الملف مش سليمة — اترفض الملف كله ومفيش حاجة اتغيّرت.';
+      }
+    }
+    return null;
+  }
+  function clearPending() {
+    pendingImport = null;
+    preview.hidden = true; preview.textContent = '';
+    importActions.hidden = true;
+    importFile.value = '';
+  }
+  importFile.addEventListener('change', function () {
+    var file = importFile.files && importFile.files[0];
+    clearPending();
+    if (!file) return;
+    if (file.size > 512 * 1024) {
+      backupSay('الملف أكبر من نسخة تفضيلات معقولة — اترفض ومفيش حاجة اتغيّرت.', true);
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var obj = null;
+      try { obj = JSON.parse(String(reader.result || '')); }
+      catch (e) {
+        backupSay('الملف تالف ومش JSON سليم — اترفض ومفيش حاجة اتغيّرت على جهازك.', true);
+        return;
+      }
+      var err = validatePayload(obj);
+      if (err) { backupSay(err, true); return; }
+      pendingImport = obj.data;
+      var lines = Object.keys(obj.data).map(function (k) {
+        var v = obj.data[k];
+        var extra = Array.isArray(v) ? ' (' + v.length + ' عنصر)'
+          : isPlainObj(v) ? ' (' + Object.keys(v).length + ' قيمة)' : '';
+        return '• ' + (KEY_LABELS[k] || k) + extra;
+      });
+      preview.textContent = 'معاينة النسخة قبل التطبيق — هتستبدل اللي على جهازك دلوقتي في: ' +
+        lines.join('، ') + '. دوس «طبّق النسخة دي» لو موافق، أو «إلغاء» ومفيش حاجة هتتغيّر.';
+      preview.hidden = false;
+      importActions.hidden = false;
+      backupSay('الملف سليم وجاهز — لسه ما اتطبّقش أي حاجة. راجع المعاينة الأول.');
+    };
+    reader.onerror = function () {
+      backupSay('مقدرناش نقرا الملف — مفيش حاجة اتغيّرت على جهازك.', true);
+    };
+    reader.readAsText(file);
+  });
+  importCancel.addEventListener('click', function () {
+    clearPending();
+    backupSay('اتلغى الاستيراد — تفضيلاتك زي ما هي، مفيش حاجة اتغيّرت.');
+  });
+  importApply.addEventListener('click', function () {
+    if (!pendingImport) return;
+    /* التحقق الكامل حصل قبل أي كتابة — هنا بنكتب المفاتيح السليمة بس */
+    try {
+      Object.keys(pendingImport).forEach(function (k) {
+        localStorage.setItem(k, JSON.stringify(pendingImport[k]));
+      });
+    } catch (e) {
+      backupSay('حصلت مشكلة أثناء الحفظ على جهازك — جرّب تاني.', true);
+      return;
+    }
+    backupSay('اتطبّقت النسخة الاحتياطية ✅ بنعيد تحميل الصفحة عشان تفضيلاتك تظهر على طول…');
+    setTimeout(function () { location.reload(); }, 600);
+  });
 })();
 </script>
 

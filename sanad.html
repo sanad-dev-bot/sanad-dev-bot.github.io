@@ -291,6 +291,20 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 .evtq-search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
 .evtq-search .field{flex:1 1 220px}
 @media print{.season-actions,.evtq-search{display:none!important}}
+/* round18: server-channels planner + ready channel names */
+.chan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:14px}
+.chan-list{margin:8px 0;padding-inline-start:20px}
+.chan-list li{margin:6px 0;overflow-wrap:anywhere}
+.chan-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#channels-planner .step-check input{width:44px;height:44px;accent-color:var(--accent)}
+#channels-planner .week-types input{width:44px;height:44px;accent-color:var(--accent);flex:none}
+.channame-search{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.channame-search .field{flex:1 1 220px}
+.channame-list{list-style:none;margin:8px 0;padding:0}
+.channame-list li{padding:8px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.channame-list li:last-child{border-bottom:0}
+.channame-set[hidden],.channame-list li[hidden]{display:none!important}
+@media print{.chan-actions,.channame-search{display:none!important}}
 </style>
 </head>
 <body data-bg="night">
@@ -1459,6 +1473,92 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <p class="status" id="evtq-empty" hidden>مفيش سؤال فعاليات مطابق لبحثك. جرّب كلمة زي موسيقى أو أسئلة أو مسابقات أو ترحيب أو زحمة.</p>
 </section>
 
+<section id="channels-planner" aria-labelledby="channels-planner-h" class="reveal">
+<h2 id="channels-planner-h">مخطط قنوات سيرفرك 🗂️<a class="h-anchor" href="#channels-planner" aria-label="رابط مباشر لقسم مخطط قنوات السيرفر" title="رابط مباشر لقسم مخطط قنوات السيرفر">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">مساعد تخطيط في الصفحة دي بس</span><br><strong>ده مخطط ترتيب قنوات توضيحي في الصفحة دي بس — إنت صاحب السيرفر اللي بينشئ كل قناة وتصنيف بنفسه يدويًا في ديسكورد، وسند لا ينشئ القنوات تلقائيًا.</strong> الاستثناء الوحيد الموصوف في الصفحة دي هو قناة 🤖-ai اللي بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر مرة واحدة. الاقتراحات اللي تحت مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات إنشاء قنوات مخترعة، وترتيب القنوات وصلاحيات كل قناة قرارك إنت ترتبه بنفسك في إعدادات سيرفرك.</p>
+<div class="panel">
+<p style="margin:0"><strong>نوع سيرفرك</strong> — بيغيّر التصنيفات والقنوات المقترحة تحت، واختيارك وقائمة التحقق بيتحفظوا على جهازك بس (localStorage)، ومفيش حاجة بتتبعت لأي مكان ولا بتتنشئ في ديسكورد من الصفحة دي.</p>
+<div class="week-types" role="radiogroup" aria-label="نوع السيرفر لمخطط القنوات">
+<label><input type="radio" name="chan-type" value="games" checked> 🎮 سيرفر ألعاب</label>
+<label><input type="radio" name="chan-type" value="community"> 💬 سيرفر مجتمع</label>
+<label><input type="radio" name="chan-type" value="study"> 📚 سيرفر دراسة</label>
+<label><input type="radio" name="chan-type" value="friends"> 🏠 سيرفر صحاب</label>
+</div>
+<div class="progress-wrap">
+<p style="margin:0 0 8px"><strong id="chan-progress-label">تقدّم مخطط قنوات السيرفر: 0 من 12 قناة</strong></p>
+<div class="progress-track" role="progressbar" aria-label="تقدّم مخطط قنوات السيرفر" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="chan-progress"><div class="progress-fill" id="chan-progress-fill"></div></div>
+<p class="status" id="chan-status" role="status" aria-live="polite"></p>
+</div>
+<div class="chan-grid" id="chan-grid"></div>
+<noscript><p>المخطط التفاعلي محتاج جافاسكربت عشان يعرض الاقتراحات حسب نوع سيرفرك. من غيره افتكر الأساس: إنت اللي بتنشئ القنوات يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>.</p></noscript>
+<div class="chan-actions">
+<button type="button" class="btn" id="chan-download">⬇️ نزّل مخطط القنوات ملف نصي</button>
+<button type="button" class="btn alt" id="chan-copy">انسخ مخطط القنوات</button>
+<button type="button" class="btn alt" id="chan-reset">ابدأ المخطط من الأول</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> المخطط ده مساعد تخطيط في الصفحة دي بس؛ إنت اللي بتنشئ التصنيفات والقنوات وتسميها وترتب صلاحياتها بنفسك يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا — الاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>. وزر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا، ودي أوسع صلاحية — <a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا، وتقدر بعد الإضافة تقلل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p></div>
+</div>
+</section>
+
+<section id="channel-names" aria-labelledby="channel-names-h" class="reveal">
+<h2 id="channel-names-h">أسماء قنوات جاهزة 🏷️<a class="h-anchor" href="#channel-names" aria-label="رابط مباشر لقسم أسماء القنوات الجاهزة" title="رابط مباشر لقسم أسماء القنوات الجاهزة">🔗</a></h2>
+<p style="text-align:center;color:var(--muted)"><span class="example-tag">أسماء مقترحة للنسخ بس</span><br><strong>دي مجموعات أسماء قنوات جاهزة للنسخ حسب نوع سيرفرك، وكل اسم جنبه غرضه باختصار — إنت صاحب السيرفر اللي بينشئ كل قناة ويسميها بنفسه يدويًا في ديسكورد، وسند لا ينشئ القنوات ولا يسميها تلقائيًا.</strong> الاستثناء الوحيد الموصوف في الصفحة دي هو قناة 🤖-ai اللي بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر مرة واحدة، فما تنشئهاش يدويًا بنفس الاسم وتستنى سند يشتغل فيها. الأغراض مبنية بس على المميزات الموصوفة أصلًا في الصفحة دي: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ <code>/ai setup</code>، وإدارة وحماية بالعربي، وترحيب ومستويات — ومفيش أوامر أو مميزات مخترعة، واختار من الأسماء اللي يناسب سيرفرك وسيب الباقي.</p>
+<p style="text-align:center;color:var(--muted)">وبصراحة في الصلاحيات: زر «ضيف سند لسيرفرك» في الصفحة دي بيطلب صلاحية <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى اللي كل ميزة محتاجاه فعلًا — فبعد الإضافة قلّل صلاحيات رول سند من إعدادات سيرفرك للحد اللي يناسبك، وحطه فوق الرولات اللي عايزه يتحكم فيها.</p>
+<div class="channame-search">
+<div class="field"><label for="channame-search">ابحث في أسماء القنوات بالعربي</label><input type="search" id="channame-search" placeholder="مثال: موسيقى، ترحيب، مذاكرة، مستويات، سهرة…" autocomplete="off"></div>
+<button type="button" class="btn alt" id="channame-clear">امسح البحث</button>
+</div>
+<p class="status" id="channame-status" role="status" aria-live="polite"></p>
+<div class="grid" id="channame-grid">
+<div class="card channame-set" data-channame-set="games"><h3>🎮 أسماء سيرفر ألعاب</h3><ul class="channame-list">
+<li data-channame><code>🎮-اللوبي</code> — نقطة تجمع اللاعبين قبل ما يتوزعوا على الماتشات، تنشئها وتسميها بنفسك.</li>
+<li data-channame><code>🕹️-ماتشات-النهارده</code> — الأعضاء يتفقوا فيها بنفسهم على ماتشات اليوم ومواعيدها.</li>
+<li data-channame><code>🔎-فريق-ناقص</code> — اللي ناقصه لاعب يكتب هنا ويدور على فريق بنفسه.</li>
+<li data-channame><code>🏆-لوحة-المستويات</code> — مكان مناسب كل عضو يشوف فيه مستواه ونقاطه بـ <code>/level rank</code>.</li>
+<li data-channame><code>🎧-طلبات-الأغاني</code> — قناة أوامر الموسيقى: اكتب <code>شغل</code> واسم أغنية أو مغني وسند يكمل بالمشابه.</li>
+<li data-channame><code>🔊-روم-السهرة</code> — روم صوتية تنشئها بنفسك لسهرات اللعب والموسيقى.</li>
+<li data-channame><code>👋-أهلا-بالجدد</code> — قناة ترحيب واضحة تحدّدها بـ <code>/welcome set-channel</code> لاستقبال اللاعبين الجدد.</li>
+<li data-channame><code>🤖-ai</code> — الاستثناء الوحيد: بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر، مش إنشاء يدوي.</li>
+</ul><button type="button" class="btn alt" data-channame-copy="games">انسخ مجموعة الألعاب</button></div>
+<div class="card channame-set" data-channame-set="community"><h3>💬 أسماء سيرفر مجتمع</h3><ul class="channame-list">
+<li data-channame><code>💬-قهوة-السيرفر</code> — دردشة يومية خفيفة بين الأعضاء، تنشئها وتسميها بنفسك.</li>
+<li data-channame><code>🌙-سهرة-هادية</code> — نقاشات ليلية هادية على مزاج الأعضاء.</li>
+<li data-channame><code>📣-أخبار-السيرفر</code> — إعلاناتك إنت تنشرها بنفسك يدويًا، وسند لا ينشرها تلقائيًا.</li>
+<li data-channame><code>👋-عرّف-بنفسك</code> — الجدد يعرفوا بنفسهم، وقناة الترحيب تحدّدها بـ <code>/welcome set-channel</code>.</li>
+<li data-channame><code>🎧-أغاني-على-مزاجك</code> — قناة أوامر الموسيقى: <code>شغل</code> واسم مغني وسند يكمل بأغاني شبهها.</li>
+<li data-channame><code>❓-اسأل-هنا</code> — أسئلة الأعضاء العامة، و<code>/help</code> يعرض كل أوامر سند بالعربي.</li>
+<li data-channame><code>🛟-محتاج-مساعدة</code> — الأعضاء يكتبوا مشكلتهم وإنت وفريقك تتابعوا بنفسكم يدويًا.</li>
+<li data-channame><code>🤖-ai</code> — الاستثناء الوحيد: بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر، مش إنشاء يدوي.</li>
+</ul><button type="button" class="btn alt" data-channame-copy="community">انسخ مجموعة المجتمع</button></div>
+<div class="card channame-set" data-channame-set="study"><h3>📚 أسماء سيرفر دراسة</h3><ul class="channame-list">
+<li data-channame><code>📚-مذاكرة-جماعية</code> — الأعضاء يذاكروا ويتناقشوا مع بعض، تنشئها وتسميها بنفسك.</li>
+<li data-channame><code>❓-سؤال-واقف-معايا</code> — اللي واقف معاه سؤال يكتبه وزمايله يساعدوه بنفسهم.</li>
+<li data-channame><code>📝-ملخصات-الأعضاء</code> — ملخصات يكتبها الأعضاء بنفسهم، وسند لا يكتبها ولا ينشرها تلقائيًا.</li>
+<li data-channame><code>⏰-مواعيد-الجلسات</code> — مواعيد جلسات المذاكرة إنت اللي بتحددها وتعلنها بنفسك يدويًا.</li>
+<li data-channame><code>🔇-روم-التركيز</code> — روم صوتية هادية تنشئها بنفسك لجلسات التركيز.</li>
+<li data-channame><code>👋-بداية-الطريق</code> — استقبال الطلبة الجدد، وقناة الترحيب تحدّدها بـ <code>/welcome set-channel</code>.</li>
+<li data-channame><code>🏆-تشجيع-المستويات</code> — كل عضو يشوف مستواه ونقاطه بـ <code>/level rank</code> تشجيعًا عامًا من غير وعد بنتيجة.</li>
+<li data-channame><code>🤖-ai</code> — الاستثناء الوحيد: بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر، مش إنشاء يدوي.</li>
+</ul><button type="button" class="btn alt" data-channame-copy="study">انسخ مجموعة الدراسة</button></div>
+<div class="card channame-set" data-channame-set="friends"><h3>🏠 أسماء سيرفر صحاب</h3><ul class="channame-list">
+<li data-channame><code>🏠-قعدة-الصحاب</code> — الدردشة الأساسية بين الصحاب، تنشئها وتسميها بنفسك.</li>
+<li data-channame><code>😂-ضحك-وبس</code> — هزار وخفيف من غير ما يزحم قناة الكلام الأساسي.</li>
+<li data-channame><code>🎧-سهرة-أغاني</code> — قناة أوامر الموسيقى: <code>شغل</code> واسم مغني وسند يكمل بالمشابه لوحده.</li>
+<li data-channame><code>📸-ذكرياتنا</code> — صور وذكريات الصحاب يشاركوها بنفسهم.</li>
+<li data-channame><code>👋-مين-دخل-جديد</code> — ترحيب خفيف بالصحاب الجدد تحدّد قناته بـ <code>/welcome set-channel</code>.</li>
+<li data-channame><code>🔊-روم-القعدة</code> — روم صوتية تنشئها بنفسك لقعدات الصوت والسهرات.</li>
+<li data-channame><code>🧪-تجربة-الأوامر</code> — قناة تجريبية تجربوا فيها <code>/help</code> و<code>/channel lock</code> قبل أي استخدام حقيقي.</li>
+<li data-channame><code>🤖-ai</code> — الاستثناء الوحيد: بتتجهز بـ <code>/ai setup</code> من صاحب السيرفر، مش إنشاء يدوي.</li>
+</ul><button type="button" class="btn alt" data-channame-copy="friends">انسخ مجموعة الصحاب</button></div>
+</div>
+<p class="status" id="channame-empty" hidden>مفيش اسم قناة مطابق لبحثك. جرّب كلمة زي موسيقى أو ترحيب أو مذاكرة أو مستويات أو سهرة.</p>
+<div class="chan-actions">
+<button type="button" class="btn" id="channame-download">⬇️ نزّل كل أسماء القنوات ملف نصي</button>
+<button type="button" class="btn alt" id="channame-copy-visible">انسخ الأسماء الظاهرة</button>
+</div>
+<div class="warn"><p style="margin:0"><strong>بصراحة:</strong> الأسماء دي اقتراحات للنسخ بس؛ إنت اللي بتنشئ كل قناة وتسميها بنفسك يدويًا في ديسكورد، وسند لا ينشئ القنوات ولا يسميها تلقائيًا — الاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>. وزر «ضيف سند لسيرفرك» بيطلب <code>Administrator</code> حاليًا وهي أوسع صلاحية، و<a href="#perms">حاسبة الصلاحيات</a> بتوضح الحد الأدنى لكل ميزة، فقلّل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.</p></div>
+</section>
+
 <section id="server-tips" aria-labelledby="server-tips-h" class="reveal">
 <h2 id="server-tips-h">نصائح إدارة سيرفرك بصراحة 🧭<a class="h-anchor" href="#server-tips" aria-label="رابط مباشر لقسم نصائح إدارة السيرفر" title="رابط مباشر لقسم نصائح إدارة السيرفر">🔗</a></h2>
 <p style="text-align:center;color:var(--muted)">نصائح عملية هادية مأخوذة بس من محتوى الصفحة دي — ترتيب الرولات، والصلاحيات، والترحيب، والمستويات، وإدارة من غير توتر. مفيش وعود كاذبة ولا أرقام نمو: اللي يتحقق فعليًا بيتوقف على نشاط أعضائك والصلاحيات اللي تفعّلها.</p>
@@ -1699,6 +1799,8 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <section id="whats-new" aria-labelledby="whats-new-h" class="reveal">
 <h2 id="whats-new-h">جديد في صفحة سند 🆕<a class="h-anchor" href="#whats-new" aria-label="رابط مباشر لقسم جديد في الصفحة" title="رابط مباشر لقسم جديد في الصفحة">🔗</a></h2>
 <div class="grid">
+<div class="card"><h3>🗂️ مخطط قنوات سيرفر وأسماء قنوات جاهزة — 31 ديسمبر 2026</h3><p>الجولة الثامنة عشرة لصفحة سند (31 ديسمبر 2026): مخطط قنوات سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — تصنيفات وقنوات مقترحة وغرض كل قناة، وقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس: إنت صاحب السيرفر اللي بينشئ كل تصنيف وقناة بنفسه يدويًا في ديسكورد وسند لا ينشئ القنوات تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ <code>/ai setup</code>، من غير أوامر أو مميزات إنشاء قنوات مخترعة — وقسم أسماء قنوات جاهزة للنسخ والتنزيل حسب نوع السيرفر (ألعاب ومجتمع ودراسة وصحاب) وغرض قصير لكل اسم، ببحث عربي فوري وعدّاد، وصريح إنك إنت اللي بتنشئ القنوات وتسميها بنفسك يدويًا وسند لا ينشئها ولا يسميها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
+
 <div class="card"><h3>🗓️ مخطط مواسم سيرفر وأسئلة فعاليات — 31 ديسمبر 2026</h3><p>الجولة السابعة عشرة لصفحة سند (31 ديسمبر 2026): مخطط مواسم سيرفر توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) والموسم اللي بتخطط له (بداية دراسة أو إجازة أو فعاليات أو نهاية سنة) — ترتيب البيت قبل الزحمة، وسهرات إجازة خفيفة، وفعاليات إنت اللي بتديرها، وشكر ومراجعة في الختام — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش جدولة أو إدارة مواسم تلقائية جوه البوت وإنت اللي بتختار الموسم وبتعلن وبتنفّذ بنفسك، من غير أوامر أو مميزات مواسم مخترعة — وقسم أسئلة فعاليات لصاحب سيرفر (ليلة موسيقى وليلة أسئلة ومسابقات وترحيب وقت الفعالية وإدارة وقت الزحمة وصلاحيات قبل فعالية كبيرة) ببحث عربي فوري وعدّاد، إجاباته من محتوى الصفحة بس ومن غير أوامر أو جوائز أو مميزات أو شهادات مخترعة، وصريح إن الفعاليات إنت اللي بتعلن عنها وبتديرها يدويًا وسند لا يجدولها تلقائيًا — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة، مع تدقيق أخير على الفيض الأفقي وأهداف اللمس والتباين والروابط الخارجية. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
 
 <div class="card"><h3>🤝 مخطط شراكات سيرفرات ورسائل شكر جاهزة — 31 ديسمبر 2026</h3><p>الجولة السادسة عشرة لصفحة سند (31 ديسمبر 2026): مخطط شراكات بين السيرفرات توضيحي حسب نوع سيرفرك (ألعاب أو مجتمع أو دراسة أو صحاب) — اختيار شريك مناسب وتجهيز سيرفرك، ورسالة اقتراح شراكة جاهزة للنسخ تبعتها بنفسك في الخاص، وخطة إعلان متبادل كل صاحب سيرفر ينشرها يدويًا، ومتابعة ومراجعة وشكر — مبني بس على مميزات الصفحة الموجودة (الموسيقى اللي بتكمل بالمشابه وقناة 🤖-ai بـ <code>/ai setup</code> والإدارة والحماية بالعربي والترحيب والمستويات)، بقائمة تحقق محفوظة على جهازك وتقدّم ونسخ أو تنزيل للخطة، وموسوم بوضوح إنه مساعد تخطيط في الصفحة دي بس مش إدارة شراكات تلقائية جوه البوت وإنت اللي بتختار الشريك وبتكلّمه وبتعلن وبتتابع بنفسك، من غير أوامر أو مميزات شراكة مخترعة — وقسم رسائل شكر وتقدير جاهزة للنسخ (للأعضاء النشيطين والمشرفين وسيرفر شريك واحتفال بإنجاز وعضو ساعد غيره) ببحث عربي فوري وعدّاد ونسخ أو تنزيل، صريح إن صاحب السيرفر بينشرها بنفسه يدويًا في ديسكورد وإن سند لا ينشرها تلقائيًا، ومن غير أرقام أعضاء أو شهادات مخترعة — اللي بين القوسين أماكن بتملأها بنفسك — وبصراحة أن زر الإضافة الحالي يطلب Administrator وحاسبة الصلاحيات توضح الحد الأدنى لكل ميزة. تحديث لصفحة سند نفسها، من غير إصدار بوت جديد.</p></div>
@@ -1754,7 +1856,7 @@ input[type="checkbox"],input[type="radio"]{min-width:28px;min-height:28px}
 <h3 style="color:var(--accent)">روابط عميقة لأقسام الصفحة 🔗</h3>
 <p>عايز تبعت لحد قسم بعينه؟ دوس على القسم عشان توصله، وبعدين انسخ رابط القسم الحالي وابعهوله على طول — هيفتح عنده على نفس القسم.</p>
 <nav class="deep-links" aria-label="روابط عميقة لأقسام الصفحة">
-<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#partner-planner">مخطط شراكات السيرفرات</a><a href="#thank-you">رسائل شكر وتقدير</a><a href="#seasons-planner">مخطط مواسم السيرفر</a><a href="#events-questions">أسئلة الفعاليات</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
+<a href="#why">ليه سند؟</a><a href="#commands">الأوامر</a><a href="#library">مكتبة الأمثلة</a><a href="#try">جرّب الأوامر</a><a href="#quiz">اختبار الأوامر</a><a href="#start">ابدأ في دقيقة</a><a href="#perms">حاسبة الصلاحيات</a><a href="#fit">ينفع سيرفرك؟</a><a href="#examples">أمثلة السيرفرات</a><a href="#stories">قصص توضيحية</a><a href="#compare">مقارنة صادقة</a><a href="#plan">خطة الإعداد</a><a href="#generator">مولّد الإعداد</a><a href="#server-templates">مكتبة قوالب السيرفر</a><a href="#recommended-settings">إعدادات مقترحة</a><a href="#week-planner">مخطط الأسبوع الأول</a><a href="#events-planner">مخطط فعاليات السيرفر</a><a href="#month-planner">مخطط المحتوى الشهري</a><a href="#welcome-planner">مخطط ترحيب الأعضاء</a><a href="#contest-planner">مخطط مسابقات السيرفر</a><a href="#server-rules">قواعد سيرفر جاهزة</a><a href="#announcements">إعلانات جاهزة للنسخ</a><a href="#support-planner">مخطط دعم الأعضاء</a><a href="#mod-messages">رسائل جاهزة للمشرفين</a><a href="#partner-planner">مخطط شراكات السيرفرات</a><a href="#thank-you">رسائل شكر وتقدير</a><a href="#seasons-planner">مخطط مواسم السيرفر</a><a href="#events-questions">أسئلة الفعاليات</a><a href="#channels-planner">مخطط قنوات السيرفر</a><a href="#channel-names">أسماء قنوات جاهزة</a><a href="#server-tips">نصائح إدارة السيرفر</a><a href="#common-mistakes">أخطاء شائعة وحلولها</a><a href="#growth">حاسبة نمو توضيحية</a><a href="#faq">أسئلة شائعة</a><a href="#faq-advanced">أسئلة متقدمة</a><a href="#community">أسئلة المجتمع</a><a href="#support">الدعم وحل المشاكل</a><a href="#settings">التخصيص</a><a href="#share">المشاركة</a>
 </nav>
 <p><button type="button" class="btn alt" id="copy-section-link">🔗 انسخ رابط القسم الحالي</button></p>
 </div></section>
@@ -3190,6 +3292,205 @@ if(eq){eq.addEventListener("input",runEvtq);
  var evtqClear=document.getElementById("evtq-clear");
  if(evtqClear)evtqClear.addEventListener("click",function(){eq.value="";runEvtq();eq.focus();});
  runEvtq();}
+}
+/* round18: server-channels planner (planning aid only, owner creates channels manually) */
+var chanStatus=document.getElementById("chan-status");
+var chanGrid=document.getElementById("chan-grid");
+var chanTypeRadios=Array.prototype.slice.call(document.querySelectorAll('input[name="chan-type"]'));
+if(chanGrid&&chanTypeRadios.length){
+var CKEY="sanad-channels-plan-v1";
+var chanTypeNames={games:"سيرفر ألعاب",community:"سيرفر مجتمع",study:"سيرفر دراسة",friends:"سيرفر صحاب"};
+var chanLayouts={
+ games:[
+  {cat:"👋 الاستقبال والتعريف",why:"أول حاجة يشوفها اللاعب الجديد: ترحيب وقواعد وإعلانات واضحة.",channels:[["👋-الترحيب","استقبال الجدد، وحدّدها قناة ترحيب بـ /welcome set-channel"],["📜-القواعد","قواعد سيرفرك تكتبها وتنشرها بنفسك"],["📣-الإعلانات","إعلاناتك إنت تنشرها يدويًا، وسند لا ينشرها تلقائيًا"]]},
+  {cat:"🎮 اللعب والماتشات",why:"تنظيم اللعب بين الأعضاء بنفسهم، مع المستويات تشجيعًا عامًا.",channels:[["🎮-نقاش-الألعاب","كلام الأعضاء عن الألعاب والماتشات"],["🔎-بدور-على-فريق","اللي ناقصه فريق يكتب هنا ويدور بنفسه"],["🏆-المستويات","كل عضو يشوف مستواه ونقاطه بـ /level rank"]]},
+  {cat:"🎧 الصوت والموسيقى والذكاء الاصطناعي",why:"أوامر الموسيقى في قناتها، والروم الصوتية للسهرة، وقناة AI لأسئلة الأعضاء.",channels:[["🎧-أوامر-الموسيقى","اكتب شغل واسم أغنية أو مغني وسند يكمل بالمشابه"],["🔊 روم صوتية: سهرة-الموسيقى","روم صوتية تنشئها بنفسك للسهرات"],["🤖-ai","بتتجهز بـ /ai setup من صاحب السيرفر، مش إنشاء يدوي"]]},
+  {cat:"🛡️ الإدارة والدعم",why:"مكان للدعم ومكان خاص بالمشرفين وقناة تجريبية قبل أي تجربة حقيقية.",channels:[["🛟-الدعم","الأعضاء يكتبوا مشكلتهم وإنت وفريقك تتابعوا يدويًا"],["🧑‍✈️-المشرفين","قناة خاصة بالمشرفين ترتب صلاحياتها بنفسك"],["🧪-قناة-تجريبية","جرّب فيها /channel lock قبل ما تستخدمه وقت سبام حقيقي"]]}
+ ],
+ community:[
+  {cat:"👋 الاستقبال والتعريف",why:"الجديد يعرف هو فين والقواعد إيه من أول دقيقة.",channels:[["👋-الترحيب","استقبال الجدد، وحدّدها قناة ترحيب بـ /welcome set-channel"],["📜-القواعد","قواعد مجتمعك تكتبها وتنشرها بنفسك"],["📣-الإعلانات","إعلاناتك إنت تنشرها يدويًا، وسند لا ينشرها تلقائيًا"]]},
+  {cat:"💬 النقاش اليومي",why:"قلب المجتمع: دردشة وسهرات وأسئلة من غير زحمة في مكان واحد.",channels:[["💬-الدردشة","الكلام اليومي الأساسي بين الأعضاء"],["🌙-سهرة-هادية","نقاشات ليلية هادية على مزاج الأعضاء"],["❓-اسأل-هنا","أسئلة الأعضاء العامة، و/help يعرض أوامر سند بالعربي"]]},
+  {cat:"🎧 الصوت والموسيقى والذكاء الاصطناعي",why:"موسيقى بتكمل بالمشابه لليالي السمع، وقناة AI ترد على أسئلة الأعضاء.",channels:[["🎧-أوامر-الموسيقى","اكتب شغل واسم مغني وسند يكمل بأغاني شبهها"],["🔊 روم صوتية: سهرة-المجتمع","روم صوتية تنشئها بنفسك للسهرات"],["🤖-ai","بتتجهز بـ /ai setup من صاحب السيرفر، مش إنشاء يدوي"]]},
+  {cat:"🛡️ الإدارة والدعم",why:"دعم منظم وقناة مشرفين وتجربة آمنة لأوامر الإدارة.",channels:[["🛟-الدعم","الأعضاء يكتبوا مشكلتهم وإنت وفريقك تتابعوا يدويًا"],["🧑‍✈️-المشرفين","قناة خاصة بالمشرفين ترتب صلاحياتها بنفسك"],["🧪-قناة-تجريبية","جرّب فيها /channel lock قبل أي استخدام حقيقي"]]}
+ ],
+ study:[
+  {cat:"👋 الاستقبال والتعريف",why:"الطالب الجديد يعرف قواعد المذاكرة ومواعيد الجلسات من أول ما يدخل.",channels:[["👋-الترحيب","استقبال الجدد، وحدّدها قناة ترحيب بـ /welcome set-channel"],["📜-القواعد","قواعد مجموعة الدراسة تكتبها وتنشرها بنفسك"],["⏰-مواعيد-الجلسات","مواعيد الجلسات إنت اللي بتحددها وتعلنها يدويًا"]]},
+  {cat:"📚 المذاكرة والأسئلة",why:"مكان للمذاكرة الجماعية والأسئلة والملخصات اللي يكتبها الأعضاء بنفسهم.",channels:[["📚-المذاكرة-الجماعية","الأعضاء يذاكروا ويتناقشوا مع بعض"],["❓-سؤال-واقف-معايا","اللي واقف معاه سؤال يكتبه وزمايله يساعدوه"],["📝-ملخصات-الأعضاء","ملخصات يكتبها الأعضاء بنفسهم، وسند لا يكتبها تلقائيًا"]]},
+  {cat:"🎧 الصوت والموسيقى والذكاء الاصطناعي",why:"روم تركيز هادية، وموسيقى خفيفة للاستراحة، وقناة AI للأسئلة العامة.",channels:[["🔇 روم صوتية: روم-التركيز","روم صوتية هادية تنشئها بنفسك لجلسات التركيز"],["🎧-أوامر-الموسيقى","شغل واسم مغني لاستراحة خفيفة، وسند يكمل بالمشابه"],["🤖-ai","بتتجهز بـ /ai setup من صاحب السيرفر، مش إنشاء يدوي"]]},
+  {cat:"🛡️ الإدارة والدعم",why:"دعم للطلبة وقناة مشرفين وتشجيع بالمستويات من غير وعد بنتيجة.",channels:[["🛟-الدعم","الطلبة يكتبوا مشكلتهم وإنت وفريقك تتابعوا يدويًا"],["🏆-تشجيع-المستويات","كل عضو يشوف مستواه بـ /level rank تشجيعًا عامًا"],["🧪-قناة-تجريبية","جرّب فيها /channel lock قبل أي استخدام حقيقي"]]}
+ ],
+ friends:[
+  {cat:"👋 الاستقبال الخفيف",why:"ترحيب بسيط بالصحاب الجدد من غير تعقيد.",channels:[["👋-الترحيب","استقبال الصحاب الجدد، وحدّدها بـ /welcome set-channel"],["📜-قواعد-القعدة","قواعد خفيفة تكتبها بنفسك على مزاجكم"],["📣-أخبار-الصحاب","أخباركم إنتوا اللي بتنشروها بنفسكم يدويًا"]]},
+  {cat:"🏠 القعدة والدردشة",why:"الكلام الأساسي والهزار والذكريات كل واحد في مكانه.",channels:[["🏠-قعدة-الصحاب","الدردشة الأساسية بين الصحاب"],["😂-ضحك-وبس","هزار خفيف من غير ما يزحم الكلام الأساسي"],["📸-ذكرياتنا","صور وذكريات الصحاب يشاركوها بنفسهم"]]},
+  {cat:"🎧 الصوت والموسيقى والذكاء الاصطناعي",why:"سهرة أغاني بتكمل بالمشابه وروم قعدة وقناة AI لأسئلتكم.",channels:[["🎧-سهرة-أغاني","اكتب شغل واسم مغني وسند يكمل بالمشابه لوحده"],["🔊 روم صوتية: روم-القعدة","روم صوتية تنشئها بنفسك لقعدات الصوت"],["🤖-ai","بتتجهز بـ /ai setup من صاحب السيرفر، مش إنشاء يدوي"]]},
+  {cat:"🛡️ إدارة بسيطة",why:"على قد سيرفر صحاب صغير: دعم وتجربة أوامر ومستويات للهزار.",channels:[["🛟-الدعم","اللي عنده مشكلة يكتبها وإنت تتابعها بنفسك"],["🧪-تجربة-الأوامر","جرّبوا فيها /help و/channel lock بهدوء"],["🏆-المستويات","كل واحد يشوف مستواه ونقاطه بـ /level rank"]]}
+ ]
+};
+var chanSaved={type:"games",checks:{}};
+try{var cs=JSON.parse(localStorage.getItem(CKEY)||"null");if(cs&&typeof cs==="object")chanSaved=cs;}catch(e){}
+if(!chanSaved.checks||typeof chanSaved.checks!=="object")chanSaved.checks={};
+function chanType(){var r=chanTypeRadios.filter(function(x){return x.checked;})[0];return r?r.value:"games";}
+function chanBoxes(){return Array.prototype.slice.call(chanGrid.querySelectorAll(".chan-task"));}
+function chanSave(){
+ var t=chanType();chanSaved.type=t;
+ chanSaved.checks[t]=chanBoxes().map(function(b){return b.checked;});
+ try{localStorage.setItem(CKEY,JSON.stringify(chanSaved));}catch(e){}
+}
+function chanProgress(){
+ var boxes=chanBoxes();var done=boxes.filter(function(b){return b.checked;}).length;
+ var label=document.getElementById("chan-progress-label");
+ if(label)label.textContent="تقدّم مخطط قنوات السيرفر: "+done+" من "+boxes.length+" قناة";
+ var bar=document.getElementById("chan-progress");
+ if(bar){bar.setAttribute("aria-valuemax",String(boxes.length));bar.setAttribute("aria-valuenow",String(done));}
+ var fill=document.getElementById("chan-progress-fill");
+ if(fill)fill.style.width=(boxes.length?Math.round(done*100/boxes.length):0)+"%";
+}
+function renderChan(){
+ var t=chanType();var layout=chanLayouts[t]||chanLayouts.games;
+ var saved=Array.isArray(chanSaved.checks[t])?chanSaved.checks[t]:[];
+ chanGrid.innerHTML="";
+ var idx=0;
+ layout.forEach(function(group,gi){
+  var card=document.createElement("div");card.className="card plan-card step-card";
+  var when=document.createElement("p");when.className="plan-when";when.textContent="تصنيف "+(gi+1)+" — تنشئه بنفسك يدويًا";card.appendChild(when);
+  var h=document.createElement("h3");h.textContent=group.cat;card.appendChild(h);
+  var why=document.createElement("p");why.textContent=group.why;card.appendChild(why);
+  var ul=document.createElement("ul");ul.className="chan-list";
+  group.channels.forEach(function(ch){
+   var li=document.createElement("li");
+   var code=document.createElement("code");code.textContent=ch[0];li.appendChild(code);
+   li.appendChild(document.createTextNode(" — "+ch[1]));
+   ul.appendChild(li);
+  });
+  card.appendChild(ul);
+  group.channels.forEach(function(ch){
+   var lab=document.createElement("label");lab.className="step-check";
+   var box=document.createElement("input");box.type="checkbox";box.className="chan-task";
+   box.checked=!!saved[idx];idx++;
+   box.addEventListener("change",function(){chanSave();chanProgress();});
+   lab.appendChild(box);
+   lab.appendChild(document.createTextNode(ch[0]==="🤖-ai"?" جهّزت 🤖-ai بـ /ai setup (الاستثناء الوحيد، مش إنشاء يدوي)":" أنشأت «"+ch[0]+"» بنفسي يدويًا في ديسكورد"));
+   card.appendChild(lab);
+  });
+  chanGrid.appendChild(card);
+ });
+ chanProgress();
+}
+function chanPlanText(){
+ var t=chanType();var layout=chanLayouts[t]||chanLayouts.games;var boxes=chanBoxes();var idx=0;
+ var lines=["مخطط قنوات سيرفر توضيحي مع سند — مساعد تخطيط من صفحة سند بس: إنت اللي بتنشئ كل تصنيف وقناة بنفسك يدويًا في ديسكورد، وسند لا ينشئ القنوات تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ /ai setup",
+ "نوع السيرفر: "+(chanTypeNames[t]||t),""];
+ layout.forEach(function(group,gi){
+  lines.push("تصنيف "+(gi+1)+": "+group.cat+" — "+group.why);
+  group.channels.forEach(function(ch){
+   var done=boxes[idx]&&boxes[idx].checked;idx++;
+   lines.push((done?"[x] ":"[ ] ")+ch[0]+" — "+ch[1]);
+  });
+  lines.push("");
+ });
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ lines.push("المميزات المستخدمة من صفحة سند بس: موسيقى بتكمل بالمشابه، وقناة 🤖-ai بـ /ai setup، وإدارة وحماية بالعربي، وترحيب ومستويات. مفيش أوامر أو مميزات إنشاء قنوات مخترعة.");
+ return lines.join("\n");
+}
+function chanCopyText(text,msg,statusEl){
+ function done(){if(statusEl)statusEl.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){if(statusEl)statusEl.textContent="النسخ ما اشتغلش هنا، نزّل النص كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function chanExportText(text,name,msg,statusEl){
+ try{var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  if(statusEl)statusEl.textContent=msg;
+ }catch(e){if(statusEl)statusEl.textContent="التنزيل ما اشتغلش هنا، انسخ النص بزر النسخ والصقه في ملف عندك.";}
+}
+chanTypeRadios.forEach(function(r){r.checked=(r.value===chanSaved.type);});
+if(!chanTypeRadios.some(function(r){return r.checked;}))chanTypeRadios[0].checked=true;
+chanTypeRadios.forEach(function(r){r.addEventListener("change",function(){renderChan();chanSave();
+ if(chanStatus)chanStatus.textContent="اتغيّرت القنوات المقترحة حسب نوع سيرفرك، واختيارك اتحفظ على جهازك بس — والإنشاء نفسه يدويًا عليك في ديسكورد.";});});
+var cdl=document.getElementById("chan-download");
+if(cdl)cdl.addEventListener("click",function(){chanExportText(chanPlanText(),"sanad-channels-plan.txt","نزل مخطط القنوات كملف نصي (sanad-channels-plan.txt) ✅ من متصفحك على طول، من غير أي سيرفر.",chanStatus);});
+var ccp=document.getElementById("chan-copy");
+if(ccp)ccp.addEventListener("click",function(){chanCopyText(chanPlanText(),"اتنسخ مخطط القنوات ✅ الصقه في أي مكان عندك، وافتكر إن إنشاء القنوات يدويًا عليك في ديسكورد وسند لا ينشئها تلقائيًا.",chanStatus);});
+var crs=document.getElementById("chan-reset");
+if(crs)crs.addEventListener("click",function(){chanBoxes().forEach(function(b){b.checked=false;});chanSave();chanProgress();
+ if(chanStatus)chanStatus.textContent="بدأت مخطط القنوات من الأول، واتمسحت علامات التحقق لنوع سيرفرك الحالي من جهازك.";});
+renderChan();
+}
+
+/* round18: ready channel names: instant Arabic search + counter + copy/export */
+var channameStatus=document.getElementById("channame-status");
+var channameItems=Array.prototype.slice.call(document.querySelectorAll("[data-channame]"));
+if(channameItems.length){
+function channameNorm(t){return (t||"").toLowerCase()
+ .replace(/[\u064B-\u0652\u0640]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+var cnq=document.getElementById("channame-search");
+var channameEmpty=document.getElementById("channame-empty");
+function runChanname(){
+ var needle=channameNorm(cnq?cnq.value.trim():"");
+ var shown=0;
+ channameItems.forEach(function(item){
+  var hit=!needle||channameNorm(item.textContent).indexOf(needle)>-1;
+  item.hidden=!hit;if(hit)shown++;});
+ document.querySelectorAll("[data-channame-set]").forEach(function(set){
+  var any=Array.prototype.slice.call(set.querySelectorAll("[data-channame]")).some(function(i){return !i.hidden;});
+  set.hidden=!any;});
+ if(channameEmpty)channameEmpty.hidden=shown>0;
+ if(channameStatus)channameStatus.textContent=needle?("ظاهرة "+shown+" من "+channameItems.length+" أسماء قنوات مطابقة لبحثك — إنت اللي بتنشئها وتسميها بنفسك يدويًا."):
+  (channameItems.length+" اسم قناة جاهز للنسخ — إنت اللي بتنشئ كل قناة وتسميها بنفسك يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا.");
+ return shown;
+}
+function channameSetText(setEl){
+ var h=setEl.querySelector("h3");
+ var lines=[(h?h.textContent.trim():"أسماء قنوات")+" — إنت اللي بتنشئ كل قناة وتسميها بنفسك يدويًا في ديسكورد، وسند لا ينشئها ولا يسميها تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ /ai setup"];
+ setEl.querySelectorAll("[data-channame]").forEach(function(li){lines.push("- "+li.textContent.trim().replace(/\s+/g," "));});
+ return lines.join("\n");
+}
+function channameAllText(){
+ var lines=["أسماء قنوات جاهزة من صفحة سند — اقتراحات للنسخ بس: إنت اللي بتنشئ كل قناة وتسميها بنفسك يدويًا في ديسكورد، وسند لا ينشئ القنوات ولا يسميها تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ /ai setup",""];
+ document.querySelectorAll("[data-channame-set]").forEach(function(set){lines.push(channameSetText(set));lines.push("");});
+ lines.push("بصراحة: زر «ضيف سند لسيرفرك» بيطلب Administrator حاليًا وهي أوسع صلاحية؛ حاسبة الصلاحيات في صفحة سند بتوضح الحد الأدنى لكل ميزة، وقلل صلاحيات رول سند بعد الإضافة للحد اللي يناسبك.");
+ return lines.join("\n");
+}
+function channameCopyText(text,msg){
+ function done(){if(channameStatus)channameStatus.textContent=msg;}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){if(channameStatus)channameStatus.textContent="النسخ ما اشتغلش هنا، نزّل الأسماء كملف نصي بدل كده.";}ta.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+ else fallback();
+}
+function channameExportText(text,name,msg){
+ try{var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  if(channameStatus)channameStatus.textContent=msg;
+ }catch(e){if(channameStatus)channameStatus.textContent="التنزيل ما اشتغلش هنا، انسخ الأسماء بزر النسخ والصقها في ملف عندك.";}
+}
+if(cnq){cnq.addEventListener("input",runChanname);
+ var cnClear=document.getElementById("channame-clear");
+ if(cnClear)cnClear.addEventListener("click",function(){cnq.value="";runChanname();cnq.focus();});
+ runChanname();}
+document.querySelectorAll("[data-channame-copy]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var set=document.querySelector('[data-channame-set="'+btn.getAttribute("data-channame-copy")+'"]');
+  if(set)channameCopyText(channameSetText(set),"اتنسخت مجموعة الأسماء ✅ أنشئ القنوات وسمّيها بنفسك يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا.");
+ });});
+var cnVisible=document.getElementById("channame-copy-visible");
+if(cnVisible)cnVisible.addEventListener("click",function(){
+ var visible=channameItems.filter(function(i){return !i.hidden;});
+ var lines=["أسماء قنوات ظاهرة من صفحة سند — إنت اللي بتنشئ كل قناة وتسميها بنفسك يدويًا في ديسكورد، وسند لا ينشئها تلقائيًا، والاستثناء الوحيد قناة 🤖-ai بـ /ai setup"];
+ visible.forEach(function(li){lines.push("- "+li.textContent.trim().replace(/\s+/g," "));});
+ channameCopyText(lines.join("\n"),"اتنسخت "+visible.length+" أسماء ظاهرة ✅ أنشئها وسمّيها بنفسك يدويًا في ديسكورد.");
+});
+var cnDl=document.getElementById("channame-download");
+if(cnDl)cnDl.addEventListener("click",function(){
+ channameExportText(channameAllText(),"sanad-channel-names.txt","نزلت كل أسماء القنوات كملف نصي (sanad-channel-names.txt) ✅ من متصفحك على طول، وإنشاء القنوات وتسميتها يدويًا عليك.");
+});
 }
 })();
 </script>

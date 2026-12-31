@@ -1336,6 +1336,35 @@ html.r9-simple #monthly-review,html.r9-simple #by-your-job{display:none!importan
 html[data-theme="light"] #local-todo .r12-status,html[data-theme="light"] #by-your-day .r12-status{color:#065f46}
 html[data-theme="light"] .r17-empty,html[data-theme="light"] .r17-note{color:#5b4a2a}
 html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
+/* ===== الجولة الثامنة عشرة: ملاحظات محلية + حسب جهازك موسّع + أدوات إضافية ===== */
+#local-notes,#by-your-device{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+@media print{#local-notes,#by-your-device{content-visibility:visible}}
+.r18-form{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:700px){.r18-form{grid-template-columns:1fr 1fr;align-items:start}.r18-form .r18-wide{grid-column:1/-1}}
+.r18-form .r12-btn{min-height:48px}
+.r12-panel input[type="search"]{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(7,21,39,.55);color:#eef5ff;padding:12px;font-family:inherit;font-size:1rem;line-height:1.6}
+html[data-theme="light"] .r12-panel input[type="search"]{background:#fff8ea;color:#241703;border-color:#8a5a00}
+.r18-search{margin-top:16px}
+.r18-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.r18-note-card{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.r18-note-card.pinned{border:2px solid rgba(232,182,76,.75)}
+.r18-note-card h3{margin:0 0 6px;color:var(--ink);overflow-wrap:anywhere}
+.r18-note-body{margin:0 0 10px;color:var(--muted);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.r18-note-meta{font-size:.88rem;font-weight:800;color:var(--ink);margin:0 0 10px;overflow-wrap:anywhere}
+.r18-pin-badge{display:inline-block;background:#f2c14e;color:#241703;font-weight:900;font-size:.82rem;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.r18-mini{min-height:48px;min-width:48px;padding:8px 14px}
+.r18-empty{color:var(--muted);line-height:1.9;margin-top:14px}
+.r18-note{color:var(--muted);line-height:1.9;margin-top:12px;font-size:.95rem}
+.r18-note strong{color:var(--ink)}
+.r18-device-panel[hidden]{display:none}
+#r18NoteCancelEdit[hidden]{display:none!important}
+.r18-ltr{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#uuid-tool,#sha256-tool,#slug-tool{content-visibility:auto;contain-intrinsic-size:auto 520px}
+@media print{#uuid-tool,#sha256-tool,#slug-tool{content-visibility:visible}}
+html[data-theme="light"] #local-notes .r12-status,html[data-theme="light"] #by-your-device .r12-status{color:#065f46}
+html[data-theme="light"] .r18-empty,html[data-theme="light"] .r18-note,html[data-theme="light"] .r18-note-body{color:#5b4a2a}
+html.r9-simple #local-notes,html.r9-simple #by-your-device{display:none!important}
+
 </style>
 </head>
 <body>
@@ -2152,6 +2181,104 @@ html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
       <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق شغالة عادي، وكل وقت ليه رابط مباشر بصيغة ‎#day-…‎</p></noscript>
     </section>
 
+    <!-- ===== الجولة الثامنة عشرة 1: ملاحظات محلية ===== -->
+    <section class="r12-sec r12-panel" id="local-notes" aria-labelledby="localNotesTitle">
+      <span class="r12-tag">📝 ملاحظاتك — على جهازك بس</span>
+      <h2 id="localNotesTitle">📝 ملاحظاتك المحلية — اكتبها بنفسك</h2>
+      <p>اكتب ملاحظاتك انت بعنوان ونص، ولو حابب اربط كل ملاحظة بمنتج حقيقي من كروت الموقع، ودوّر فيها بحثاً فورياً متسامحاً مع الهمزات والتاء المربوطة والياء، وثبّت المهم منها فوق، وعدّلها أو احذفها بتأكيد. كل اللي تكتبه بيتحفظ في متصفحك على الجهاز ده فقط (localStorage) — مفيش تتبع، ومفيش خادم بيستقبل ملاحظاتك، ومفيش أي محتوى مخترع جاهز مكان كلامك.</p>
+      <p class="r18-note"><strong>تحذير صريح:</strong> ملاحظاتك مش مشفّرة على الجهاز — أي حد يقدر يفتح متصفحك على الجهاز ده يقدر يقرأها، ومسح بيانات المتصفح بيمسحها. فما تكتبش فيها كلمات سر أو أسرار بنكية، وصدّر نسخة لو الملاحظة مهمة.</p>
+      <form class="r18-form" id="r18NoteForm">
+        <div><label for="r18NoteTitle">عنوان الملاحظة</label>
+        <input type="text" id="r18NoteTitle" maxlength="120" placeholder="مثال: أجرّب حفظ القرآن الأسبوع ده" autocomplete="off"></div>
+        <div><label for="r18NoteProduct">منتج مرتبط (اختياري)</label>
+        <select id="r18NoteProduct">
+            <option value="">من غير منتج مرتبط</option>
+            <option value="auto-reply">الرد التلقائي (أندرويد فقط)</option>
+            <option value="prayer">أذكار وصلاة</option>
+            <option value="expenses">حاسبة المصاريف</option>
+            <option value="imgpdf">صور إلى PDF</option>
+            <option value="meds">تذكير الأدوية</option>
+            <option value="wacleaner">منظّم واتساب</option>
+            <option value="quran">حفظ القرآن</option>
+            <option value="attendance">بصمة الموظفين</option>
+            <option value="runner">METRO DASH</option>
+            <option value="racing">سباق العربيات</option>
+            <option value="quiz">أسئلة وذكاء</option>
+            <option value="pirates">عاصفة القراصنة</option>
+            <option value="motorcycle">سباق الموتوسيكل</option>
+            <option value="haunted-house">بيت مهجور — رعب 3D (ويندوز فقط)</option>
+        </select></div>
+        <div class="r18-wide"><label for="r18NoteBody">نص الملاحظة</label>
+        <textarea id="r18NoteBody" maxlength="4000" placeholder="اكتب ملاحظتك بكلامك انت…" autocomplete="off"></textarea></div>
+        <div class="r12-row r18-wide">
+          <button type="submit" class="r12-btn" id="r18NoteAdd">➕ ضيف الملاحظة</button>
+          <button type="button" class="r12-btn r12-ghost" id="r18NoteCancelEdit" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+      <div class="r18-search">
+        <label for="r18NoteSearch">🔎 دوّر في ملاحظاتك</label>
+        <input type="search" id="r18NoteSearch" placeholder="مثال: صلاه، مصاريف، قران… (البحث متسامح مع الهمزات والتاء المربوطة)" autocomplete="off">
+      </div>
+      <p class="r12-status" id="r18NoteCount" role="status" aria-live="polite">لسه مفيش ملاحظات محفوظة على الجهاز ده — ضيف أول ملاحظة فوق.</p>
+      <ul class="r18-list" id="r18NoteList"></ul>
+      <p class="r18-empty" id="r18NoteEmpty">القائمة فاضية دلوقتي — دي ملاحظاتك انت بس، ومفيش أي ملاحظة جاهزة مكتوبة مكانك.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r18NoteCopy">📋 انسخ ملاحظاتي</button>
+        <button type="button" class="r12-btn r12-ghost" id="r18NoteExport">⬇️ صدّرها ملفاً نصياً</button>
+        <button type="button" class="r12-btn r12-ghost" id="r18NoteClear">🗑️ امسح ملاحظاتي كلها</button>
+        <button type="button" class="r12-btn r12-ghost" id="r18NoteShare">↗ شارك قسم الملاحظات</button>
+        <button type="button" class="r12-btn r12-ghost" id="r18NoteCopyLink">🔗 انسخ رابط القسم</button>
+      </div>
+      <p class="r12-status" id="r18NoteStatus" role="status" aria-live="polite"></p>
+      <noscript><p>الملاحظات محتاجة جافاسكربت عشان تكتب وتحفظ على جهازك — من غيره مفيش أي بيانات بتتخزن أصلاً، وكروت المنتجات فوق شغالة عادي.</p></noscript>
+    </section>
+
+    <!-- ===== الجولة الثامنة عشرة 2: حسب جهازك موسّع ===== -->
+    <section class="r12-sec r12-panel" id="by-your-device" aria-labelledby="byDeviceTitle">
+      <span class="r12-tag">📱💻 ترشيحات حسب جهازك — بصراحة</span>
+      <h2 id="byDeviceTitle">📱💻 حسب جهازك — إيه اللي ينفع جهازك فعلاً؟</h2>
+      <p>اختار جهازك وهنرشح لك منتجات حقيقية من كروت الموقع، بأسباب مأخوذة من وصف كل كارت نفسه. بصراحة من الأول: الآيفون ما بيقبلش ملفات APK فطريقه نسخ الويب (PWA) حيث توجد بس، و«الرد التلقائي» أندرويد فقط، و«بيت مهجور» ويندوز فقط. ولو مفيش منتج يناسب جهازاً بصدق هنقول كده، مش هنخترع منتجاً. الأساسي في الكل مجاني وبدون إعلانات زي ما هو مكتوب على كل كارت، وأزرار التنزيل هنا بتضغط زرار الكارت الأصلي نفسه.</p>
+      <div class="r12-tabs" role="group" aria-label="اختار جهازك">
+        <button type="button" class="r12-btn r12-tab" data-r18-device="android" aria-pressed="true">📱 موبايل أندرويد</button>
+        <button type="button" class="r12-btn r12-tab" data-r18-device="iphone" aria-pressed="false">🍎 آيفون</button>
+        <button type="button" class="r12-btn r12-tab" data-r18-device="computer" aria-pressed="false">💻 كمبيوتر</button>
+        <button type="button" class="r12-btn r12-tab" data-r18-device="weak" aria-pressed="false">🪫 موبايل ضعيف / مساحة قليلة</button>
+      </div>
+      <div class="r12-grid r18-device-panel" id="device-android" data-r18-device-panel="android">
+        <div class="r12-card"><h3>💬 الرد التلقائي (أندرويد فقط)</h3><p>من وصف كارته: «مشغول ومش قادر ترد؟ شغّل وضع «مشغول» وخلي التطبيق يرد بدل منك على واتساب وماسنجر وغيرها» — ده مكانه الطبيعي على أندرويد، ومفيش منه نسخة ويب ولا آيفون لأن قراءة إشعارات برامج المراسلة والرد منها صلاحية أندرويد أصلية.</p><button type="button" class="r12-btn" data-r18-download="auto-reply">⬇️ تنزيل الرد التلقائي (أندرويد فقط)</button></div>
+        <div class="r12-card"><h3>🕌 أذكار وصلاة</h3><p>من وصف كارته: «مواقيت الصلاة لمدينتك في مصر مع تنبيه عند كل صلاة وقبلها، وأذكار صباح ومساء بعدّاد» — تنبيهات الصلاة على تليفونك الأندرويد على طول.</p><button type="button" class="r12-btn" data-r18-download="prayer">⬇️ تنزيل أذكار وصلاة</button></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — على الأندرويد بتنزّلها APK، وليها كمان نسخة ويب لو حبيت من غير تثبيت.</p><button type="button" class="r12-btn" data-r18-download="expenses">⬇️ تنزيل حاسبة المصاريف</button></div>
+        <div class="r12-card"><h3>🏃 METRO DASH</h3><p>من وصف كارته: «جري لا نهائي بلا مراحل: اهرب من درون الأمن وحارسه، فعّل الهوفر بورد بضغطة مزدوجة، اجري فوق أسطح القطارات» — لعبة أندرويد كاملة من كارته.</p><button type="button" class="r12-btn" data-r18-download="runner">⬇️ تنزيل METRO DASH</button></div>
+      </div>
+      <div class="r12-grid r18-device-panel" id="device-iphone" data-r18-device-panel="iphone" hidden>
+        <div class="r12-card"><h3>📖 حفظ القرآن (نسخة ويب)</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات» — على الآيفون من نسخة الويب في المتصفح، وتقدر تضيفها لشاشتك الرئيسية. مفيش APK للآيفون أصلاً.</p><a class="r12-btn" href="quran/">🌐 افتح حفظ القرآن من المتصفح</a></div>
+        <div class="r12-card"><h3>🧠 أسئلة وذكاء (نسخة ويب)</h3><p>من وصف كارته: «تحدى معلوماتك، بمراحل ونقاط ومؤقّت ووسائل مساعدة في العام والرياضة والجغرافيا والعلوم والذكاء» — العبها من متصفح الآيفون من غير تنزيل.</p><a class="r12-btn" href="quiz/">🌐 العب أسئلة وذكاء من المتصفح</a></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف (نسخة ويب)</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — نسخة الويب بتشتغل على الآيفون وبياناتها على جهازك.</p><a class="r12-btn" href="expenses/">🌐 افتح حاسبة المصاريف من المتصفح</a></div>
+        <div class="r12-card"><h3>📄 صور إلى PDF (نسخة ويب)</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — من متصفح الآيفون وبمعالجة محلية من غير رفع صورك.</p><a class="r12-btn" href="imgpdf/">🌐 افتح صور إلى PDF من المتصفح</a></div>
+        <div class="r12-card"><h3>🚫 اللي ما ينفعش آيفون بصراحة</h3><p>«الرد التلقائي» أندرويد فقط ومفيش منه نسخة ويب، و«بيت مهجور» ويندوز فقط، وباقي البرامج والألعاب اللي ملهاش نسخة ويب (زي أذكار وصلاة وتذكير الأدوية ومنظّم واتساب وبصمة الموظفين وباقي الألعاب) مفيش ليها طريق صادق على الآيفون دلوقتي — فمش هنرشحها لك هنا على إنها تنفع.</p></div>
+      </div>
+      <div class="r12-grid r18-device-panel" id="device-computer" data-r18-device-panel="computer" hidden>
+        <div class="r12-card"><h3>👻 بيت مهجور — رعب 3D (ويندوز فقط)</h3><p>من وصف كارته: «لعبة رعب من منظور الشخص الأول: استكشف بيتًا مهجورًا من طابقين بكشافك، اجمع 5 مفاتيح واهرب قبل أن تمسكك ليلى» — دي لعبة الكمبيوتر الوحيدة هنا، ولويندوز بس، وحجمها حوالي 100 ميجابايت زي ما هو مكتوب على كارته.</p><button type="button" class="r12-btn" data-r18-download="haunted-house">⬇️ تنزيل بيت مهجور لويندوز فقط</button></div>
+        <div class="r12-card"><h3>📖 حفظ القرآن (نسخة ويب)</h3><p>من وصف كارته: «المصحف كاملاً بالرسم العثماني: حفظ وتكرار وإخفاء تدريجي للتسميع ومراجعة متباعدة واختبارات» — من متصفح الكمبيوتر على طول.</p><a class="r12-btn" href="quran/">🌐 افتح حفظ القرآن من المتصفح</a></div>
+        <div class="r12-card"><h3>📄 صور إلى PDF (نسخة ويب)</h3><p>من وصف كارته: «حوّل صور المستندات والمذاكرة لملف PDF جاهز للحفظ والمشاركة في دقيقة» — للمستندات المصورة على الكمبيوتر، وبمعالجة محلية من غير رفع.</p><a class="r12-btn" href="imgpdf/">🌐 افتح صور إلى PDF من المتصفح</a></div>
+        <div class="r12-card"><h3>💰 حاسبة المصاريف (نسخة ويب)</h3><p>من وصف كارته: «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول» — من متصفح الكمبيوتر وبياناتك على جهازك.</p><a class="r12-btn" href="expenses/">🌐 افتح حاسبة المصاريف من المتصفح</a></div>
+        <div class="r12-card"><h3>🚫 اللي ما ينفعش كمبيوتر بصراحة</h3><p>برامج وألعاب الأندرويد نفسها (APK) ما بتتثبتش على الكمبيوتر، و«الرد التلقائي» أندرويد فقط — طريق الكمبيوتر الصادق هنا هو نسخ الويب الأربع ولعبة «بيت مهجور» لويندوز بس.</p></div>
+      </div>
+      <div class="r12-grid r18-device-panel" id="device-weak" data-r18-device-panel="weak" hidden>
+        <div class="r12-card"><h3>🌐 نسخ الويب الأول — من غير تثبيت</h3><p>لو المساحة قليلة، نسخ الويب ما بتاخدش مساحة تثبيت APK: حاسبة المصاريف من وصف كارته «سجّل مصروفك ودخلك واعرف فلوسك راحت فين وصافي الشهر على طول»، وأسئلة وذكاء وحفظ القرآن وصور إلى PDF كمان من المتصفح. بصراحة: نسخة الويب محتاجة متصفح وإنترنت أول مرة، وبعدها تقدر تضيفها لشاشتك الرئيسية.</p><a class="r12-btn" href="expenses/">🌐 افتح حاسبة المصاريف من المتصفح</a></div>
+        <div class="r12-card"><h3>🏍️ سباق الموتوسيكل — الأصغر حجماً على الكروت</h3><p>من وصف كارته: «سباق موتوسيكل ليلي في مدينة مبلولة: انعكاسات حقيقية في البرك ومطر ورشاش عجلات وتوهج وإضاءة حجمية وجودة تكيفية للموبايل» — حجمه حوالي 9.8 ميجابايت وهو الأصغر بين الألعاب والبرامج على الكروت، بس بصراحة رسومياته تقيلة بطبيعتها فممكن يلاج على موبايل ضعيف رغم صغر حجمه؛ الجودة التكيفية بتساعد ومش ضمان سلاسة.</p><button type="button" class="r12-btn" data-r18-download="motorcycle">⬇️ تنزيل سباق الموتوسيكل</button></div>
+        <div class="r12-card"><h3>🧹 منظّم واتساب — فضّي مساحة الأول</h3><p>من وصف كارته: «شوف أكبر ملفات واتساب والمكررة ووفّر مساحة تليفونك بأمان، من غير حذف تلقائي» — لو مشكلتك المساحة، ده بيساعدك تشوف اللي واكلها وانت اللي تقرر إيه يتحذف.</p><button type="button" class="r12-btn" data-r18-download="wacleaner">⬇️ تنزيل منظّم واتساب</button></div>
+        <div class="r12-card"><h3>🪫 بصراحة عن الموبايل الضعيف</h3><p>مفيش منتج هنا مضمون السلاسة على كل موبايل ضعيف، ومش هنخترع أرقام أداء: أغلب البرامج والألعاب أحجامها فوق 20 ميجابايت على كروتها، والألعاب ثلاثية الأبعاد أتقل على المعالج. الترتيب الصادق: جرّب نسخ الويب الأول، وبعدها الأصغر حجماً، ولو لاجّت امسحها — تجربتك على جهازك هي الحكم.</p></div>
+      </div>
+      <p class="r18-note"><strong>ملحوظة صادقة:</strong> الترشيحات دي من وصف الكروت وأحجامها المكتوبة عليها بس، ومفيش قياس لجهازك ولا تتبع — والرد التلقائي أندرويد فقط و«بيت مهجور» ويندوز فقط والآيفون طريقه نسخ الويب حيث توجد، في كل مكان يظهروا فيه هنا.</p>
+      <div class="r12-row">
+        <button type="button" class="r12-btn r12-ghost" id="r18DeviceShare">↗ شارك ترشيحات جهازك</button>
+        <button type="button" class="r12-btn r12-ghost" id="r18DeviceCopyLink">🔗 انسخ رابط الجهاز ده</button>
+      </div>
+      <p class="r12-status" id="r18DeviceStatus" role="status" aria-live="polite"></p>
+      <noscript><p>الترشيحات اللي فوق للقراءة من غير جافاسكربت — أزرار التنزيل الأصلية على كروت المنتجات فوق وروابط نسخ الويب شغالة عادي، وكل جهاز ليه رابط مباشر بصيغة ‎#device-…‎</p></noscript>
+    </section>
+
     <section class="web-apps" id="web-apps" aria-labelledby="webAppsTitle">
       <div class="sec-head" style="text-align:right">
         <div class="rule"></div>
@@ -2830,6 +2957,8 @@ html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
       </div>
       <div class="r6-card">
         <ul class="r6-week">
+          <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة الثامنة عشرة للموقع (النهارده)</b>
+            <small>قسم «ملاحظاتك المحلية» تكتب فيه ملاحظاتك بنفسك بعنوان ونص ومنتج مرتبط اختياري من كروت الموقع الحقيقية، وتدوّر فيها بحثاً فورياً متسامحاً مع الهمزات والتاء المربوطة، وتثبّت المهم وتعدّله وتحذفه بتأكيد وتنسخه أو تصدّره أو تمسحه — محفوظة على جهازك بس من غير تتبع ولا خادم، وبصراحة مش مشفّرة على الجهاز فما تكتبش فيها أسرار. وقسم «حسب جهازك» الموسّع بيرشح منتجات حقيقية لموبايل أندرويد وآيفون وكمبيوتر وموبايل ضعيف بأسباب من وصف الكروت وأحجامها وروابط مباشرة لكل جهاز، وبصراحة: الآيفون طريقه نسخ الويب حيث توجد لأنه ما بيقبلش APK، والرد التلقائي أندرويد فقط، و«بيت مهجور» ويندوز فقط، ومفيش منتج مضمون السلاسة على كل موبايل ضعيف. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (مولّد UUID بعشوائية تشفيرية، وحاسبة بصمة SHA-256 بـWeb Crypto وهي اتجاه واحد مش تشفير ولا حفظ كلمات سر، وصانع slug آمن للروابط للعربي والإنجليزي بتحويل صوتي تقريبي)، وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السابعة عشرة للموقع (النهارده)</b>
             <small>قسم «قائمة مهامك المحلية» تكتب فيه مهامك بنفسك بأولوية ومنتج مرتبط اختياري من كروت الموقع الحقيقية، وتعلّم على اللي خلصته وتفلتر الكل والمفتوح واللي خلص وتشوف تقدمك الحقيقي وتنسخه أو تصدّره أو تمسحه — محفوظة على جهازك بس من غير تتبع ولا إنجازات مخترعة. وقسم «حسب يومك» بيرشح منتجات حقيقية للصبح ويوم الشغل وبالليل والويك إند بأسباب من وصف الكروت وروابط مباشرة لكل وقت، والاقتراحات مش قياس، والرد التلقائي أندرويد فقط و«بيت مهجور» ويندوز فقط. وأدوات مجانية إضافية بتشتغل في متصفحك من غير سيرفر (منسّق ومدقّق JSON، ومحوّل ألوان HEX وRGB وHSL، ومحوّل Base64 يدعم العربي UTF-8 وهو ترميز مش تشفير)، وتحميل كسول للأقسام الجديدة وتدقيق نهائي للفيض واللمس والتباين وأزرار التنزيل — الموقع بس، من غير إصدارات جديدة للبرامج أو الألعاب.</small></li>
           <li><time datetime="2026-12-31">31 ديسمبر 2026</time><b>الجولة السادسة عشرة للموقع (النهارده)</b>
@@ -2963,6 +3092,8 @@ html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
         <a href="#by-your-job">💼 حسب شغلك</a>
         <a href="#local-todo">✅ قائمة مهامك المحلية</a>
         <a href="#by-your-day">🌅 حسب يومك</a>
+        <a href="#local-notes">📝 ملاحظاتك المحلية</a>
+        <a href="#by-your-device">📱💻 حسب جهازك</a>
         <a href="#free-tools">🧰 أدوات مجانية سريعة</a>
         <a href="#contact">📞 تواصل مع المطور</a>
       </div>
@@ -3101,6 +3232,23 @@ html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
           <p class="r9-status" id="r17ShareStatus" role="status" aria-live="polite"></p>
         </div>
 
+        <div class="r12-sharebox">
+          <h3>📝 شارك الملاحظات المحلية و«حسب جهازك»</h3>
+          <p class="r9-muted">شارك قسم «ملاحظاتك المحلية» أو قسم «حسب جهازك» برابطه المباشر — بمشاركة متصفحك لو موجودة، ولو مش موجودة بيتنسخ النص والرابط على طول. ملاحظاتك نفسها ما بتتشاركش أبداً، دي على جهازك بس ومش مشفّرة عليه.</p>
+          <div class="r9-row">
+            <button type="button" class="r9-btn" data-r18-share="notes">↗ شارك الملاحظات المحلية</button>
+            <button type="button" class="r9-btn" data-r18-share="device">↗ شارك «حسب جهازك»</button>
+            <button type="button" class="r9-btn" data-r18-copy-link="notes">🔗 انسخ رابط الملاحظات</button>
+            <button type="button" class="r9-btn" data-r18-copy-link="device">🔗 انسخ رابط «حسب جهازك»</button>
+          </div>
+          <label class="r9-label" for="r18Announcement">📣 إعلان جاهز للنسخ عن أقسام الجولة الثامنة عشرة</label>
+          <textarea class="r9-textarea" id="r18Announcement" readonly aria-label="نص إعلان أقسام الجولة الثامنة عشرة الجاهز للنسخ">📝 جديد على موقع Hamo Dev من المطور محمد أسامة: ملاحظات محلية تكتبها بنفسك بعنوان ونص ومنتج مرتبط وتثبّتها وتدوّر فيها، محفوظة على جهازك بس من غير تتبع ومش مشفّرة عليه فما تكتبش فيها أسرار، وترشيحات «حسب جهازك» لأندرويد وآيفون وكمبيوتر وموبايل ضعيف بصراحة عن حدود كل منصة، وأدوات مجانية جديدة في المتصفح (UUID وSHA-256 وslug عربي وإنجليزي) — جرّب من هنا: https://sanad-dev-bot.github.io/#local-notes</textarea>
+          <div class="r9-row">
+            <button type="button" class="r9-btn r9-btn-primary" id="r18CopyAnnouncement">📋 انسخ إعلان الجولة الثامنة عشرة</button>
+          </div>
+          <p class="r9-status" id="r18ShareStatus" role="status" aria-live="polite"></p>
+        </div>
+
         <noscript><p class="r9-muted">المشاركة محتاجة جافاسكربت — بس تقدر تنسخ رابط الموقع يدوياً: https://sanad-dev-bot.github.io/</p></noscript>
       </div>
     </div>
@@ -3231,7 +3379,7 @@ html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
   <section class="r11-sec" id="free-tools" aria-labelledby="freeToolsTitle">
     <div class="wrap"><div class="r11-tools-wrap">
       <h2 id="freeToolsTitle">🧰 أدوات مجانية سريعة</h2>
-      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين. والجديد في الجولة الرابعة عشرة: حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي. والجديد في الجولة الخامسة عشرة: حاسبة زكاة مال تقديرية غير ملزمة شرعياً، وحاسبة مساحة وحجم، وعدّاد تنازلي لتاريخ تختاره. والجديد في الجولة السادسة عشرة: حاسبة تقسيم فاتورة وبقشيش، ومقارنة نمو بسيط ومركّب توضيحية، ومقدّر وقت قراءة للنص العربي والإنجليزي.</p>
+      <p>أدوات صغيرة بتشتغل بالكامل جوه متصفحك على جهازك — مفيش سيرفر ومفيش أي نص أو كلمة سر بتتبعت لأي مكان أو بتتخزن. اقفل الصفحة وكل حاجة بتروح. والجديد: مؤقّت تركيز بومودورو، ومحوّل أرقام عربية وإنجليزية، وحاسبة أيام وعمر بين تاريخين. والجديد في الجولة الرابعة عشرة: حاسبة قسط شهرية توضيحية، وحاسبة مؤشر كتلة جسم بتوضيح غير طبي، ومنظّف نص وحروف للعربي والإنجليزي. والجديد في الجولة الخامسة عشرة: حاسبة زكاة مال تقديرية غير ملزمة شرعياً، وحاسبة مساحة وحجم، وعدّاد تنازلي لتاريخ تختاره. والجديد في الجولة السادسة عشرة: حاسبة تقسيم فاتورة وبقشيش، ومقارنة نمو بسيط ومركّب توضيحية، ومقدّر وقت قراءة للنص العربي والإنجليزي. والجديد في الجولة الثامنة عشرة: مولّد UUID بعشوائية تشفيرية، وحاسبة بصمة SHA-256 بـWeb Crypto وهي اتجاه واحد مش تشفير، وصانع slug آمن للروابط للعربي والإنجليزي.</p>
       <div class="r11-grid">
         <div class="r11-tool">
           <h3>🔢 عدّاد النص العربي</h3>
@@ -3498,7 +3646,46 @@ html.r9-simple #local-todo,html.r9-simple #by-your-day{display:none!important}
           <textarea class="r17-ltr" id="r17B64Out" readonly placeholder="الناتج هيظهر هنا…" autocomplete="off" spellcheck="false"></textarea>
           <div class="r12-out" id="r17B64Status" role="status" aria-live="polite">اكتب نصاً ودوس «حوّل لBase64»، أو الصق Base64 ودوس «فكّ Base64».</div>
         </div>
+    </div></div>          <div class="r12-out" id="r17B64Status" role="status" aria-live="polite">اكتب نصاً ودوس «حوّل لBase64»، أو الصق Base64 ودوس «فكّ Base64».</div>
+        </div>
     </div></div>
+        <div class="r11-tool" id="uuid-tool">
+          <h3>🆔 مولّد UUID عشوائي</h3>
+          <p>ولّد معرّفاً فريداً بصيغة UUID v4 بعشوائية تشفيرية من متصفحك نفسه (crypto) — على جهازك بس، من غير سيرفر ومن غير تخزين. دوس «ولّد» كل مرة عايز واحداً جديداً.</p>
+          <label for="r18UuidOut">الـUUID</label>
+          <input type="text" class="r18-ltr" id="r18UuidOut" readonly placeholder="دوس «ولّد UUID» وهيظهر هنا" autocomplete="off" spellcheck="false">
+          <div class="r12-row">
+            <button type="button" class="r12-btn" id="r18UuidGen">🆔 ولّد UUID</button>
+            <button type="button" class="r12-btn r12-ghost" id="r18UuidCopy">📋 انسخه</button>
+          </div>
+          <div class="r12-out" id="r18UuidStatus" role="status" aria-live="polite">لسه ما ولّدتش حاجة — دوس «ولّد UUID».</div>
+        </div>
+        <div class="r11-tool" id="sha256-tool">
+          <h3>🔒 حاسبة بصمة SHA-256</h3>
+          <p>احسب بصمة SHA-256 لأي نص بـWeb Crypto في متصفحك على جهازك بس، من غير سيرفر ومن غير تخزين. بصراحة: البصمة اتجاه واحد — ما ينفعش ترجع منها للنص الأصلي، وهي مش تشفير ومش طريقة لحفظ كلمات السر.</p>
+          <label for="r18ShaIn">النص</label>
+          <textarea id="r18ShaIn" placeholder="مثال: abc" autocomplete="off" spellcheck="false"></textarea>
+          <div class="r12-row">
+            <button type="button" class="r12-btn" id="r18ShaCalc">🔒 احسب البصمة</button>
+            <button type="button" class="r12-btn r12-ghost" id="r18ShaCopy">📋 انسخ البصمة</button>
+          </div>
+          <label for="r18ShaOut">بصمة SHA-256 (64 حرفاً سداسياً عشرياً)</label>
+          <textarea class="r18-ltr" id="r18ShaOut" readonly placeholder="البصمة هتظهر هنا…" autocomplete="off" spellcheck="false"></textarea>
+          <div class="r12-out" id="r18ShaStatus" role="status" aria-live="polite">اكتب نصاً ودوس «احسب البصمة» — نفس النص بيدي نفس البصمة دايماً، وأي تغيير صغير بيغيّرها كلها.</div>
+        </div>
+        <div class="r11-tool" id="slug-tool">
+          <h3>🔗 صانع Slug آمن للروابط (عربي وإنجليزي)</h3>
+          <p>حوّل أي عنوان عربي أو إنجليزي لslug آمن للروابط: الحروف العربية بتتحول لحروف لاتينية تقريبية، والمسافات لشرطات، والتشكيل والرموز بتتشال. كله في متصفحك على جهازك بس. بصراحة: التحويل الصوتي تقريبي، فراجع الناتج قبل ما تستخدمه في رابط منشور.</p>
+          <label for="r18SlugIn">العنوان</label>
+          <input type="text" id="r18SlugIn" placeholder="مثال: حفظ القرآن 2027 أو Hello World" autocomplete="off" spellcheck="false">
+          <label for="r18SlugOut">الـSlug</label>
+          <input type="text" class="r18-ltr" id="r18SlugOut" readonly placeholder="الـslug هيظهر هنا وانت بتكتب…" autocomplete="off" spellcheck="false">
+          <div class="r12-row">
+            <button type="button" class="r12-btn r12-ghost" id="r18SlugCopy">📋 انسخ الـslug</button>
+          </div>
+          <div class="r12-out" id="r18SlugStatus" role="status" aria-live="polite">اكتب عنواناً وهيظهر الـslug لحظياً هنا.</div>
+        </div>
+
   </section>
 
   <!-- Contact -->
@@ -9614,5 +9801,528 @@ label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){display:inlin
   hashInit();
 })();
 </script>
+<script>
+/* ===== الجولة الثامنة عشرة: ملاحظات محلية + حسب جهازك + أدوات إضافية + مشاركة (كله محلي، تهيئة كسولة) ===== */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var SITE = 'https://sanad-dev-bot.github.io/';
+  /* أي زر تنزيل جديد بيضغط زر الكارت الأصلي نفسه — مفيش data-apk مكرر */
+  function pressOriginal(key) {
+    var orig = null;
+    if (key === 'haunted-house') {
+      orig = document.querySelector('a.btn-download[href$="HauntedHouse3D.exe"]');
+    } else {
+      orig = document.querySelector('a.apk-download[data-apk^="' + key + '-"]');
+    }
+    if (orig) orig.click();
+    return !!orig;
+  }
+  function copyText(text, statusEl, okMsg) {
+    function done(ok) { if (statusEl) statusEl.textContent = ok ? okMsg : 'انسخ يدوياً: ' + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  }
+  function shareOrCopy(title, text, url, statusEl) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(
+        function () { if (statusEl) statusEl.textContent = 'تمام، اتبعتت المشاركة ✅'; },
+        function (err) { if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, statusEl, 'اتنسخ النص والرابط ✅ الصقه في أي مكان.'); });
+    } else {
+      copyText(text + ' ' + url, statusEl, 'متصفحك مفيهوش مشاركة مباشرة — اتنسخ النص والرابط ✅ الصقه في أي مكان.');
+    }
+  }
+  /* تطبيع عربي متسامح: همزات وتاء مربوطة وياء وتشكيل وأرقام عربية */
+  function normAr(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[ً-ٰٟـ]/g, '')
+      .replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+      .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  /* ---------- 1) ملاحظات محلية ---------- */
+  var NOTES_KEY = 'hamodev-local-notes-v1';
+  var PRODUCTS = {
+    'auto-reply': 'الرد التلقائي (أندرويد فقط)', 'prayer': 'أذكار وصلاة',
+    'expenses': 'حاسبة المصاريف', 'imgpdf': 'صور إلى PDF', 'meds': 'تذكير الأدوية',
+    'wacleaner': 'منظّم واتساب', 'quran': 'حفظ القرآن', 'attendance': 'بصمة الموظفين',
+    'runner': 'METRO DASH', 'racing': 'سباق العربيات', 'quiz': 'أسئلة وذكاء',
+    'pirates': 'عاصفة القراصنة', 'motorcycle': 'سباق الموتوسيكل',
+    'haunted-house': 'بيت مهجور — رعب 3D (ويندوز فقط)'
+  };
+  var editingId = '';
+  function loadNotes() {
+    try {
+      var raw = localStorage.getItem(NOTES_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (n) { return n && typeof n.title === 'string' && n.title; })
+        .map(function (n) {
+          return {
+            id: String(n.id || ''), title: n.title.slice(0, 120),
+            body: typeof n.body === 'string' ? n.body.slice(0, 4000) : '',
+            product: PRODUCTS[n.product] ? n.product : '', pinned: !!n.pinned,
+            updated: typeof n.updated === 'number' ? n.updated : 0
+          };
+        });
+    } catch (e) { return []; }
+  }
+  function saveNotes(list) {
+    try { localStorage.setItem(NOTES_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function sortedNotes(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      return b.updated - a.updated;
+    });
+  }
+  function notesText(list) {
+    var lines = ['📝 ملاحظاتي (من موقع Hamo Dev، محفوظة على جهازي بس ومش مشفّرة عليه)'];
+    if (!list.length) lines.push('لسه مفيش ملاحظات.');
+    sortedNotes(list).forEach(function (n) {
+      lines.push('');
+      lines.push((n.pinned ? '📌 ' : '') + n.title +
+        (n.product ? ' — مرتبط بـ' + PRODUCTS[n.product] : ''));
+      if (n.body) lines.push(n.body);
+    });
+    return lines.join('\n');
+  }
+  function renderNotes() {
+    var list = loadNotes();
+    var ul = $('r18NoteList'), empty = $('r18NoteEmpty'), count = $('r18NoteCount');
+    var searchEl = $('r18NoteSearch');
+    if (!ul) return;
+    var q = normAr(searchEl ? searchEl.value : '');
+    var shown = sortedNotes(list).filter(function (n) {
+      if (!q) return true;
+      var hay = normAr(n.title + ' ' + n.body + ' ' + (PRODUCTS[n.product] || ''));
+      return q.split(' ').every(function (tok) { return hay.indexOf(tok) !== -1; });
+    });
+    var pinnedCount = list.filter(function (n) { return n.pinned; }).length;
+    if (count) {
+      count.textContent = !list.length
+        ? 'لسه مفيش ملاحظات محفوظة على الجهاز ده — ضيف أول ملاحظة فوق.'
+        : (q
+          ? 'لقينا ' + shown.length + ' ملاحظة مطابقة لبحثك من أصل ' + list.length + ' على الجهاز ده.'
+          : 'عندك ' + list.length + ' ملاحظة على الجهاز ده' +
+            (pinnedCount ? '، منها ' + pinnedCount + ' مثبّتة فوق 📌' : '') +
+            ' — دي كتابتك انت بس، مش مشفّرة على الجهاز.');
+    }
+    ul.innerHTML = '';
+    shown.forEach(function (n) {
+      var li = document.createElement('li');
+      li.className = 'r18-note-card' + (n.pinned ? ' pinned' : '');
+      li.setAttribute('data-r18-note-id', n.id);
+      if (n.pinned) {
+        var badge = document.createElement('span');
+        badge.className = 'r18-pin-badge'; badge.textContent = '📌 مثبّتة';
+        li.appendChild(badge);
+      }
+      var h = document.createElement('h3'); h.textContent = n.title; li.appendChild(h);
+      if (n.body) {
+        var body = document.createElement('p');
+        body.className = 'r18-note-body'; body.textContent = n.body; li.appendChild(body);
+      }
+      var meta = document.createElement('p');
+      meta.className = 'r18-note-meta';
+      meta.textContent = (n.product ? '🔗 مرتبط بـ' + PRODUCTS[n.product] + ' · ' : '') +
+        'آخر تعديل: ' + (n.updated ? new Date(n.updated).toISOString().slice(0, 10) : 'غير معروف');
+      li.appendChild(meta);
+      var row = document.createElement('div'); row.className = 'r12-row';
+      function miniBtn(text, label, fn) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'r12-btn r12-ghost r18-mini';
+        b.textContent = text; b.setAttribute('aria-label', label);
+        b.addEventListener('click', fn); row.appendChild(b); return b;
+      }
+      miniBtn(n.pinned ? '📌 فك التثبيت' : '📌 ثبّت فوق',
+        (n.pinned ? 'فك تثبيت ملاحظة: ' : 'ثبّت ملاحظة: ') + n.title, function () {
+          var cur = loadNotes();
+          cur.forEach(function (x) { if (x.id === n.id) x.pinned = !x.pinned; });
+          saveNotes(cur); renderNotes();
+          var st = $('r18NoteStatus');
+          if (st) st.textContent = n.pinned
+            ? 'اتشال تثبيت «' + n.title + '».' : 'اتثبّتت «' + n.title + '» فوق 📌';
+        });
+      miniBtn('✏️ عدّل', 'عدّل ملاحظة: ' + n.title, function () {
+        editingId = n.id;
+        $('r18NoteTitle').value = n.title;
+        $('r18NoteBody').value = n.body;
+        $('r18NoteProduct').value = n.product;
+        $('r18NoteAdd').textContent = '💾 احفظ التعديل';
+        $('r18NoteCancelEdit').hidden = false;
+        var st = $('r18NoteStatus');
+        if (st) st.textContent = 'بتعدّل «' + n.title + '» — غيّر اللي عايزه ودوس «احفظ التعديل».';
+        $('r18NoteTitle').focus();
+      });
+      var delBtn = miniBtn('🗑️ احذف', 'احذف ملاحظة: ' + n.title, function () {
+        if (delBtn.getAttribute('data-armed') !== '1') {
+          delBtn.setAttribute('data-armed', '1');
+          delBtn.textContent = '⚠️ متأكد؟ دوس تاني للحذف';
+          var st0 = $('r18NoteStatus');
+          if (st0) st0.textContent = 'حذف «' + n.title + '» نهائي ومفيش نسخة عندنا — لو متأكد دوس زرار الحذف تاني.';
+          setTimeout(function () {
+            delBtn.removeAttribute('data-armed'); delBtn.textContent = '🗑️ احذف';
+          }, 6000);
+          return;
+        }
+        saveNotes(loadNotes().filter(function (x) { return x.id !== n.id; }));
+        if (editingId === n.id) cancelEdit();
+        renderNotes();
+        var st = $('r18NoteStatus');
+        if (st) st.textContent = 'اتحذفت «' + n.title + '» من ملاحظاتك على الجهاز ده.';
+      });
+      if (n.product) {
+        var dl = document.createElement('button');
+        dl.type = 'button'; dl.className = 'r12-btn r18-mini';
+        dl.textContent = '⬇️ تنزيل ' + PRODUCTS[n.product];
+        dl.setAttribute('data-r18-note-download', n.product);
+        dl.addEventListener('click', function () { pressOriginal(n.product); });
+        row.appendChild(dl);
+      }
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+    if (empty) {
+      empty.hidden = shown.length > 0;
+      empty.textContent = !list.length
+        ? 'القائمة فاضية دلوقتي — دي ملاحظاتك انت بس، ومفيش أي ملاحظة جاهزة مكتوبة مكانك.'
+        : 'مفيش ملاحظة مطابقة لبحثك — جرّب كلمة تانية أو امسح البحث عشان تشوف الكل.';
+    }
+  }
+  function cancelEdit() {
+    editingId = '';
+    var add = $('r18NoteAdd'), cancel = $('r18NoteCancelEdit');
+    if (add) add.textContent = '➕ ضيف الملاحظة';
+    if (cancel) cancel.hidden = true;
+    var titleEl = $('r18NoteTitle'), bodyEl = $('r18NoteBody'), prodEl = $('r18NoteProduct');
+    if (titleEl) titleEl.value = '';
+    if (bodyEl) bodyEl.value = '';
+    if (prodEl) prodEl.value = '';
+  }
+  function initNotes() {
+    var form = $('r18NoteForm');
+    if (!form) return;
+    renderNotes();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var titleEl = $('r18NoteTitle'), bodyEl = $('r18NoteBody'), prodEl = $('r18NoteProduct');
+      var title = titleEl.value.trim(), body = bodyEl.value.trim();
+      var st = $('r18NoteStatus');
+      if (!title) { if (st) st.textContent = 'اكتب عنوان الملاحظة الأول وبعدين دوس «ضيف الملاحظة».'; titleEl.focus(); return; }
+      var list = loadNotes();
+      if (editingId) {
+        var found = false;
+        list.forEach(function (x) {
+          if (x.id === editingId) {
+            x.title = title.slice(0, 120); x.body = body.slice(0, 4000);
+            x.product = PRODUCTS[prodEl.value] ? prodEl.value : '';
+            x.updated = Date.now(); found = true;
+          }
+        });
+        saveNotes(list); cancelEdit(); renderNotes();
+        if (st) st.textContent = found
+          ? 'اتحفظ تعديل «' + title + '» على الجهاز ده ✅'
+          : 'الملاحظة اللي كنت بتعدّلها مش موجودة خلاص — ضيفها من جديد لو عايز.';
+      } else {
+        list.push({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+          title: title.slice(0, 120), body: body.slice(0, 4000),
+          product: PRODUCTS[prodEl.value] ? prodEl.value : '',
+          pinned: false, updated: Date.now()
+        });
+        saveNotes(list); cancelEdit(); renderNotes();
+        if (st) st.textContent = 'اتضافت «' + title + '» لملاحظاتك على الجهاز ده ✅ — وفاكر إنها مش مشفّرة عليه.';
+      }
+      titleEl.focus();
+    });
+    var cancelBtn = $('r18NoteCancelEdit');
+    if (cancelBtn) cancelBtn.addEventListener('click', function () {
+      cancelEdit();
+      var st = $('r18NoteStatus');
+      if (st) st.textContent = 'اتلغى التعديل — ملاحظاتك زي ما هي.';
+    });
+    var searchEl = $('r18NoteSearch');
+    if (searchEl) searchEl.addEventListener('input', renderNotes);
+    var copyBtn = $('r18NoteCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(notesText(loadNotes()), $('r18NoteStatus'), 'اتنسخت ملاحظاتك كاملة ✅ الصقها في أي مكان — بس خلي بالك إنها مش مشفّرة.');
+    });
+    var exportBtn = $('r18NoteExport');
+    if (exportBtn) exportBtn.addEventListener('click', function () {
+      var blob = new Blob([notesText(loadNotes())], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hamo-dev-my-notes.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      var st = $('r18NoteStatus');
+      if (st) st.textContent = 'اتصدّرت ملاحظاتك ملفاً نصياً على جهازك ✅ — الملف نفسه مش مشفّر، خليه في مكان أمين.';
+    });
+    var clearBtn = $('r18NoteClear'), clearArmed = false, clearTimer = null;
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      var st = $('r18NoteStatus');
+      if (!loadNotes().length) { if (st) st.textContent = 'ملاحظاتك أصلاً فاضية، مفيش حاجة تتمسح.'; return; }
+      if (!clearArmed) {
+        clearArmed = true;
+        clearBtn.textContent = '⚠️ متأكد؟ دوس تاني للمسح النهائي';
+        if (st) st.textContent = 'مسح ملاحظاتك كلها نهائي ومفيش نسخة عندنا — لو متأكد دوس زرار المسح تاني، أو صدّرها الأول.';
+        clearTimer = setTimeout(function () {
+          clearArmed = false; clearBtn.textContent = '🗑️ امسح ملاحظاتي كلها';
+        }, 6000);
+        return;
+      }
+      clearTimeout(clearTimer); clearArmed = false;
+      clearBtn.textContent = '🗑️ امسح ملاحظاتي كلها';
+      try { localStorage.removeItem(NOTES_KEY); } catch (e) {}
+      cancelEdit(); renderNotes();
+      if (st) st.textContent = 'اتمسحت ملاحظاتك كلها من الجهاز ده.';
+    });
+    var shareBtn = $('r18NoteShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('ملاحظاتك المحلية — Hamo Dev',
+        '📝 ملاحظات محلية على موقع Hamo Dev من المطور محمد أسامة: اكتب ملاحظاتك بعنوان ونص ومنتج مرتبط وثبّتها ودوّر فيها، محفوظة على جهازك بس من غير تتبع، من هنا:',
+        SITE + '#local-notes', $('r18NoteStatus'));
+    });
+    var copyLink = $('r18NoteCopyLink');
+    if (copyLink) copyLink.addEventListener('click', function () {
+      copyText(SITE + '#local-notes', $('r18NoteStatus'), 'اتنسخ رابط قسم الملاحظات ✅ — ملاحظاتك نفسها ما اتشاركتش.');
+    });
+  }
+
+  /* ---------- 2) حسب جهازك موسّع ---------- */
+  var DEVICES = {
+    android: 'موبايل أندرويد 📱', iphone: 'آيفون 🍎',
+    computer: 'كمبيوتر 💻', weak: 'موبايل ضعيف / مساحة قليلة 🪫'
+  };
+  var currentDevice = 'android';
+  function selectDevice(key, updateHash) {
+    if (!DEVICES[key]) key = 'android';
+    currentDevice = key;
+    document.querySelectorAll('[data-r18-device]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-r18-device') === key ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-r18-device-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-r18-device-panel') !== key;
+    });
+    if (updateHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#device-' + key); } catch (e) {}
+    }
+  }
+  function initDevice() {
+    document.querySelectorAll('[data-r18-device]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectDevice(btn.getAttribute('data-r18-device'), true);
+        var st = $('r18DeviceStatus');
+        if (st) st.textContent = 'دي ترشيحات «' + DEVICES[currentDevice] +
+          '» من وصف الكروت وأحجامها — اقتراحات صادقة بحدود كل منصة، مش قياس لجهازك. الرابط المباشر: ' + SITE + '#device-' + currentDevice;
+      });
+    });
+    document.querySelectorAll('#by-your-device [data-r18-download]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pressOriginal(btn.getAttribute('data-r18-download')); });
+    });
+    var shareBtn = $('r18DeviceShare');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      shareOrCopy('حسب جهازك — Hamo Dev',
+        '📱💻 ترشيحات «حسب جهازك» لـ' + DEVICES[currentDevice] + ' من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني وبصراحة عن حدود كل منصة، من هنا:',
+        SITE + '#device-' + currentDevice, $('r18DeviceStatus'));
+    });
+    var copyLink = $('r18DeviceCopyLink');
+    if (copyLink) copyLink.addEventListener('click', function () {
+      copyText(SITE + '#device-' + currentDevice, $('r18DeviceStatus'), 'اتنسخ رابط الجهاز ده ✅');
+    });
+  }
+
+  /* ---------- 3) أدوات إضافية محلية ---------- */
+  function initTools() {
+    /* مولّد UUID بعشوائية تشفيرية */
+    var uuidOut = $('r18UuidOut'), uuidStatus = $('r18UuidStatus');
+    function makeUuid() {
+      if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+      if (window.crypto && typeof crypto.getRandomValues === 'function') {
+        var b = new Uint8Array(16);
+        crypto.getRandomValues(b);
+        b[6] = (b[6] & 0x0f) | 0x40; /* إصدار 4 */
+        b[8] = (b[8] & 0x3f) | 0x80; /* variant */
+        var hex = Array.prototype.map.call(b, function (x) {
+          return x.toString(16).padStart(2, '0');
+        }).join('');
+        return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) +
+          '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+      }
+      return '';
+    }
+    var ug = $('r18UuidGen'), uc = $('r18UuidCopy');
+    if (ug) ug.addEventListener('click', function () {
+      var id = makeUuid();
+      if (!id) {
+        uuidOut.value = '';
+        uuidStatus.textContent = 'متصفحك مش موفّر عشوائية تشفيرية (crypto) هنا، فمش هنولّد UUID بعشوائية ضعيفة على إنه آمن — جرّب متصفحاً أحدث أو افتح الموقع بـHTTPS.';
+        return;
+      }
+      uuidOut.value = id;
+      uuidStatus.textContent = '✅ اتولّد UUID v4 بعشوائية تشفيرية من متصفحك — دوس تاني لو عايز واحداً جديداً، وكل دوسة بمعرّف مختلف.';
+    });
+    if (uc) uc.addEventListener('click', function () {
+      if (!uuidOut.value) { uuidStatus.textContent = 'مفيش UUID يتنسخ لسه — ولّد واحداً الأول.'; return; }
+      copyText(uuidOut.value, uuidStatus, 'اتنسخ الـUUID ✅');
+    });
+
+    /* حاسبة بصمة SHA-256 بـWeb Crypto — اتجاه واحد */
+    var shaIn = $('r18ShaIn'), shaOut = $('r18ShaOut'), shaStatus = $('r18ShaStatus');
+    var sc = $('r18ShaCalc'), scopy = $('r18ShaCopy');
+    if (sc) sc.addEventListener('click', function () {
+      if (!shaIn.value) {
+        shaOut.value = '';
+        shaStatus.textContent = 'اكتب نصاً الأول — الخانة فاضية دلوقتي.';
+        return;
+      }
+      if (!(window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function')) {
+        shaOut.value = '';
+        shaStatus.textContent = 'Web Crypto مش متاح في السياق ده (بيحتاج HTTPS أو localhost عادة)، فمش هنحسب بصمة وهمية — افتح الموقع الرسمي بـHTTPS وجرّب تاني.';
+        return;
+      }
+      var text = shaIn.value;
+      shaStatus.textContent = 'بيتحسب في متصفحك…';
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (x) {
+          return x.toString(16).padStart(2, '0');
+        }).join('');
+        shaOut.value = hex;
+        shaStatus.textContent = '✅ دي بصمة SHA-256 لنصك (64 حرفاً) — اتجاه واحد: ما ينفعش ترجع منها للنص الأصلي، وهي مش تشفير ومش حفظ لكلمات السر.';
+      }, function () {
+        shaOut.value = '';
+        shaStatus.textContent = 'حصلت مشكلة في حساب البصمة في متصفحك — جرّب تاني، ولو اتكررت جرّب متصفحاً أحدث.';
+      });
+    });
+    if (scopy) scopy.addEventListener('click', function () {
+      if (!shaOut.value) { shaStatus.textContent = 'مفيش بصمة تتنسخ لسه — احسب الأول.'; return; }
+      copyText(shaOut.value, shaStatus, 'اتنسخت البصمة ✅');
+    });
+
+    /* صانع slug آمن للروابط — عربي وإنجليزي */
+    var slugIn = $('r18SlugIn'), slugOut = $('r18SlugOut'), slugStatus = $('r18SlugStatus');
+    var AR_MAP = {
+      'ا': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'a', 'ب': 'b', 'ت': 't', 'ث': 'th',
+      'ج': 'j', 'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z',
+      'س': 's', 'ش': 'sh', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': 'a',
+      'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
+      'ه': 'h', 'ة': 'h', 'و': 'w', 'ؤ': 'w', 'ي': 'y', 'ى': 'a', 'ئ': 'y',
+      'ء': '', 'پ': 'p', 'چ': 'ch', 'گ': 'g', 'ڤ': 'v'
+    };
+    function makeSlug(raw) {
+      var s = String(raw || '')
+        .replace(/[ً-ٰٟـ]/g, '')
+        .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+        .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+      s = s.split('').map(function (ch) {
+        return Object.prototype.hasOwnProperty.call(AR_MAP, ch) ? AR_MAP[ch] : ch;
+      }).join('');
+      if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+      return s.toLowerCase()
+        .replace(/['’]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .replace(/-{2,}/g, '-');
+    }
+    function runSlug() {
+      if (!slugIn || !slugOut || !slugStatus) return;
+      var slug = makeSlug(slugIn.value);
+      slugOut.value = slug;
+      slugStatus.textContent = !slugIn.value.trim()
+        ? 'اكتب عنواناً وهيظهر الـslug لحظياً هنا.'
+        : (slug
+          ? '✅ ده الـslug الآمن للرابط: ' + slug + ' — التحويل الصوتي للعربي تقريبي، راجعه قبل النشر.'
+          : 'العنوان ده ما طلّعش أي حرف أو رقم ينفع في slug — جرّب عنواناً فيه حروف أو أرقام.');
+    }
+    if (slugIn) slugIn.addEventListener('input', runSlug);
+    var slugCopy = $('r18SlugCopy');
+    if (slugCopy) slugCopy.addEventListener('click', function () {
+      if (!slugOut.value) { slugStatus.textContent = 'مفيش slug يتنسخ لسه — اكتب عنواناً الأول.'; return; }
+      copyText(slugOut.value, slugStatus, 'اتنسخ الـslug ✅');
+    });
+  }
+
+  /* ---------- 4) مشاركة الأقسام الجديدة من قسم المشاركة ---------- */
+  function initShare() {
+    var status = $('r18ShareStatus');
+    var targets = {
+      notes: {
+        title: 'ملاحظاتك المحلية — Hamo Dev',
+        text: '📝 ملاحظات محلية على موقع Hamo Dev من المطور محمد أسامة: اكتب ملاحظاتك بعنوان ونص ومنتج مرتبط وثبّتها ودوّر فيها، محفوظة على جهازك بس من غير تتبع، من هنا:',
+        url: SITE + '#local-notes'
+      },
+      device: {
+        title: 'حسب جهازك — Hamo Dev',
+        text: '📱💻 ترشيحات «حسب جهازك» من برامج وألعاب Hamo Dev العربية من المطور محمد أسامة، الأساسي فيها مجاني وبصراحة عن حدود كل منصة، من هنا:',
+        url: SITE + '#by-your-device'
+      }
+    };
+    document.querySelectorAll('[data-r18-share]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r18-share')];
+        if (t) shareOrCopy(t.title, t.text, t.url, status);
+      });
+    });
+    document.querySelectorAll('[data-r18-copy-link]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = targets[btn.getAttribute('data-r18-copy-link')];
+        if (t) copyText(t.url, status, 'اتنسخ الرابط المباشر ✅ — ملاحظاتك نفسها ما اتشاركتش.');
+      });
+    });
+    var copyAnn = $('r18CopyAnnouncement');
+    if (copyAnn) copyAnn.addEventListener('click', function () {
+      copyText($('r18Announcement').value, status, 'اتنسخ إعلان الجولة الثامنة عشرة كامل ✅ الصقه في أي مكان.');
+    });
+  }
+
+  /* تهيئة كسولة: الأقسام الجديدة ما تتهيأش إلا لما تقرب من الشاشة أو تتلمس أو ييجي رابطها المباشر */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    initNotes(); initDevice(); initTools(); initShare();
+  }
+  var watched = ['local-notes', 'by-your-device', 'free-tools', 'share-tools']
+    .map(function (id) { return $(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window && watched.length) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); init(); }
+    }, { rootMargin: '900px' });
+    watched.forEach(function (el) { io.observe(el); });
+  } else if (window.requestIdleCallback) {
+    requestIdleCallback(init, { timeout: 3000 });
+  } else {
+    setTimeout(init, 800);
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inited && e.target && e.target.closest &&
+          e.target.closest('#local-notes,#by-your-device,#free-tools,#share-tools')) init();
+    }, true);
+  });
+  function hashInit() {
+    var hash = location.hash || '';
+    if (/^#(local-notes|by-your-device|free-tools|share-tools|device-(android|iphone|computer|weak)|uuid-tool|sha256-tool|slug-tool)$/.test(hash)) {
+      init();
+      var m = /^#device-(android|iphone|computer|weak)$/.exec(hash);
+      if (m) selectDevice(m[1], false);
+    }
+  }
+  window.addEventListener('hashchange', hashInit);
+  hashInit();
+})();
+</script>
+
 </body>
 </html>

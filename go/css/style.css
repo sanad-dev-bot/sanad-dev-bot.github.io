@@ -49,3 +49,5 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 .login-btn{width:100%;padding:14px;font-size:17px;margin-top:4px}
 .shortcut-hint{color:#bae6fd;font-size:14px;margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.brand-name{color:#fff;font-size:34px;margin:0 0 16px;text-shadow:0 2px 18px rgba(56,189,248,.6)}

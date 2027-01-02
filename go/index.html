@@ -3,47 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بوابة المواقع | اختر وجهتك</title>
-<meta name="description" content="بوابة واحدة لثلاثة مواقع: برومبتات الذكاء الاصطناعي، بوت سند، والبرامج والألعاب.">
+<title>تسجيل الدخول</title>
+<meta name="description" content="سجل دخولك أو اعمل حساب جديد باليوزر والباسورد.">
+<meta name="theme-color" content="#071a33">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
 </head>
-<body>
-<header class="top"><div class="wrap nav">
-<a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M12 2l2.4 6.2L21 9l-5 4.4L17.5 20 12 16.7 6.5 20 8 13.4 3 9l6.6-.8z"/></svg>بوابة المواقع</a>
-<nav><a href="ai.html">برومبتات AI</a><a href="library.html">المكتبة</a><a href="auth.html">تسجيل الدخول</a></nav>
-</div></header>
-<main class="wrap">
-<div class="hero">
-<span class="badge">❄️ أهلًا بيك</span>
-<h1>عايز تروح فين؟</h1>
-<p>لينك واحد يجمع كل حاجة. اختر الموقع اللي عايزه من التلاتة دول.</p>
-</div>
-<div class="grid">
-<a class="card portal-card" href="ai.html">
-<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="#38bdf8"/><circle cx="15" cy="13" r="1" fill="#38bdf8"/><path d="M9 17h6"/></svg>
-<h2>موقع برومبتات AI</h2>
-<p>اتعلم تشتغل على منظومة الذكاء الاصطناعي وتكلم الـ AI باحتراف، مع مكتبة برومبتات جاهزة للنسخ لبناء المواقع والألعاب وأكتر.</p>
-<span class="btn">ادخل الموقع</span>
-</a>
-<a class="card portal-card" href="https://sanad-dev-bot.github.io/sanad.html">
-<svg viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="1.6"><path d="M12 3v3M5 10a7 7 0 0 1 14 0v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><circle cx="9" cy="13" r="1" fill="#f43f5e"/><circle cx="15" cy="13" r="1" fill="#f43f5e"/></svg>
-<h2>موقع سند بوت</h2>
-<p>بوت سند لديسكورد: موسيقى، ذكاء اصطناعي، حماية وإدارة للسيرفرات، ونظام ليفلات.</p>
-<span class="btn red">ادخل موقع سند</span>
-</a>
-<a class="card portal-card" href="https://sanad-dev-bot.github.io/">
-<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1" fill="#38bdf8"/><circle cx="18.5" cy="14.5" r="1" fill="#38bdf8"/></svg>
-<h2>موقع البرامج والألعاب</h2>
-<p>البرامج والألعاب والمشاريع، ومنها لعبة الرعب «بيت مهجور» للتحميل المباشر.</p>
-<span class="btn">ادخل الموقع</span>
-</a>
-</div>
-<section class="card">
-<h2>ليه بوابة واحدة؟</h2>
-<p>بدل ما تحفظ تلات لينكات، احفظ لينك البوابة دي بس، ومنها توصل لأي موقع في ثانية. البوابة خفيفة وسريعة، وكل الصور والأيقونات جواها مش مربوطة بمواقع تانية.</p>
-</section>
+<body class="login-page">
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="login-wrap">
+  <img class="login-logo" src="assets/logo.svg" alt="الشعار">
+  <div class="login-card">
+    <div class="tabs">
+      <button class="btn red" data-tab="login" type="button">تسجيل دخول</button>
+      <button class="btn ghost" data-tab="register" type="button">حساب جديد</button>
+    </div>
+    <p id="auth-msg" class="notice hidden" role="status"></p>
+    <form id="login-form">
+      <label for="log-user">اسم المستخدم</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <input id="log-user" name="username" required autocomplete="username" placeholder="اسم المستخدم">
+      </div>
+      <label for="log-pass">كلمة المرور</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input id="log-pass" name="password" type="password" required autocomplete="current-password" placeholder="كلمة المرور">
+      </div>
+      <button class="btn login-btn" type="submit">دخول</button>
+    </form>
+    <form id="register-form" class="hidden">
+      <label for="reg-user">اسم المستخدم</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <input id="reg-user" name="username" required minlength="3" maxlength="30" autocomplete="username" placeholder="مثال: mohamed_dev">
+      </div>
+      <label for="reg-pass">كلمة المرور</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input id="reg-pass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8 حروف على الأقل">
+      </div>
+      <label for="reg-gmail">Gmail <span class="tag">اختياري</span></label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <input id="reg-gmail" name="gmail" type="email" autocomplete="email" placeholder="اختياري — سيبه فاضي لو مش عايز">
+      </div>
+      <button class="btn login-btn" type="submit">اعمل حسابي</button>
+    </form>
+  </div>
+  <p class="shortcut-hint">للاختصار: افتح الرابط مرة واحدة واختار إضافة إلى الشاشة الرئيسية</p>
 </main>
-<footer>بوابة المواقع ❄️ — برومبتات AI • سند بوت • البرامج والألعاب</footer>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js" defer></script>
+<script src="js/snow.js" defer></script>
 </body>
 </html>

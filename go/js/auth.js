@@ -28,7 +28,7 @@ async function handle(mode,form){
       const{data,error}=await sb.auth.signInWithPassword({email:toEmail(username),password});
       if(error)throw error;
       const{data:profile}=await sb.from("profiles").select("username,role").eq("id",data.user.id).single();
-      show("أهلًا بيك يا "+(profile?.username||username)+" ✅"+(profile?.role==="admin"?" (حساب أدمن)":""),true);
+      show("أهلًا بيك يا "+(profile?.username||username)+" ✅",true);setTimeout(()=>location.href="choices.html",600);
     }
   }catch(err){show("حصلت مشكلة: "+(err.message||err));}
 }

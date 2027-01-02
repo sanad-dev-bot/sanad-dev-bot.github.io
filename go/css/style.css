@@ -36,3 +36,16 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 .tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1}
 .hidden{display:none!important}
 @media(max-width:640px){.hero{padding-top:34px}.wrap{padding:14px}}
+
+/* Login first page */
+.login-page{min-height:100vh;background:radial-gradient(900px 500px at 20% 0%,rgba(56,189,248,.35),transparent 60%),radial-gradient(800px 500px at 85% 15%,rgba(244,63,94,.22),transparent 60%),linear-gradient(180deg,#04101f,#071a33 55%,#0a2444);overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.login-wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:28px 18px 36px;text-align:center}
+.login-logo{width:min(300px,78vw);aspect-ratio:1;object-fit:cover;border-radius:36px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(125,211,252,.35);margin:6px auto 20px;display:block}
+.login-card{background:rgba(10,36,68,.82);backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.35);border-radius:22px;padding:22px;text-align:right;box-shadow:0 20px 55px rgba(0,0,0,.45)}
+.field{position:relative;margin-bottom:14px}
+.field svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#7dd3fc;pointer-events:none}
+.field input{width:100%;box-sizing:border-box;padding:13px 44px 13px 14px;border-radius:13px;border:1px solid rgba(125,211,252,.4);background:rgba(4,16,31,.75);color:#fff;font-size:16px}
+.login-btn{width:100%;padding:14px;font-size:17px;margin-top:4px}
+.shortcut-hint{color:#bae6fd;font-size:14px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

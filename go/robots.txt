@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sanad-dev-bot.github.io/go/sitemap.xml
